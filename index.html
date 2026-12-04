@@ -101,7 +101,7 @@
     .quiet-btn:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(114,201,216,.08); }
     #scene-caption { position: fixed; z-index: 4; bottom: 25px; left: 50%; transform: translateX(-50%); width: min(780px, calc(100vw - 36px)); text-align: center; color: rgba(255,255,255,.92); font-size: .76rem; letter-spacing: .055em; line-height: 1.7; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 3px 12px #000; -webkit-text-stroke: .35px #000; paint-order: stroke fill; pointer-events: none; }
     #scene-caption strong { color: var(--gold-light); font-weight: 700; -webkit-text-stroke: .45px #000; }
-    #mini-player { position: fixed; z-index: 9; top: 18px; left: 18px; width: min(570px, calc(100vw - 40px)); min-height: 106px; display: flex; align-items: center; gap: 13px; padding: 10px 13px 10px 10px; border: 1px solid rgba(199,154,85,.62); background: rgba(4,9,17,.92); backdrop-filter: blur(18px); box-shadow: 0 14px 48px rgba(0,0,0,.42), 0 0 26px rgba(114,201,216,.08); transition: opacity .25s, transform .25s; }
+    #mini-player { position: fixed; z-index: 9; top: 18px; left: 18px; width: min(470px, calc(100vw - 40px)); min-height: 106px; display: flex; align-items: center; gap: 13px; padding: 10px 13px 10px 10px; border: 1px solid rgba(199,154,85,.62); background: rgba(4,9,17,.92); backdrop-filter: blur(18px); box-shadow: 0 14px 48px rgba(0,0,0,.42), 0 0 26px rgba(114,201,216,.08); transition: opacity .25s, transform .25s; }
     #mini-player.hidden { opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; }
     .mini-cover { width: 86px; height: 86px; flex: 0 0 86px; border: 1px solid rgba(114,201,216,.62); background-image: url("Quimera_Electrotango_1600x900.webp"); background-color: #101b2a; background-position: center; background-size: cover; box-shadow: 0 0 20px rgba(114,201,216,.16); }
     .mini-meta { min-width: 0; flex: 1; }
@@ -111,26 +111,37 @@
     .mini-control { width: 29px; height: 29px; border: 1px solid rgba(199,154,85,.45); background: transparent; color: var(--gold-light); cursor: pointer; }
     .mini-control:hover { background: rgba(199,154,85,.15); }
     #mini-hide { border: 0; background: transparent; color: #8390a0; cursor: pointer; font-size: 1rem; padding: 2px; }
-
-    .mini-spectrum-wrap { flex: 1 1 116px; min-width: 76px; height: 42px; display: flex; align-items: center; }
-    #mini-spectrum { width: 100%; height: 42px; display: block; }
-    .mini-controls { align-items: center; flex-wrap: nowrap; }
-    .mini-control.mode-control, .mini-control.lyric-control { width: 36px; font-size: .52rem; letter-spacing: -.02em; }
-    .mode-control.active { border-color: var(--cyan); color: var(--cyan); background: rgba(114,201,216,.1); }
-    .lyric-control.active { border-color: var(--gold-light); color: #fff; background: rgba(199,154,85,.18); }
-    .lyrics-panel { position: relative; isolation: isolate; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-8px); transition: max-height .48s cubic-bezier(.22,.75,.2,1), opacity .35s ease, transform .48s ease; border-top: 1px solid rgba(199,154,85,.28); }
-    .lyrics-panel::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("Quimera_Electrotango_1600x900.webp") center/cover no-repeat; opacity: .30; }
-    .lyrics-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(2,6,13,.72); }
-    .lyrics-panel.open { max-height: 174px; opacity: 1; transform: translateY(0); }
-    .mini-lyrics-panel { position: absolute; top: calc(100% + 1px); left: -1px; right: -1px; z-index: -1; border: 1px solid rgba(199,154,85,.48); border-top: 0; background: #07101c; box-shadow: 0 16px 35px rgba(0,0,0,.42); }
-    .mini-lyrics-panel.open { z-index: -1; }
-    .lyrics-panel-heading { padding: 8px 13px 4px; color: var(--cyan); font: 600 .55rem var(--sans); letter-spacing: .22em; }
-    .lyrics-lines { max-height: 138px; overflow: auto; padding: 2px 14px 12px; text-align: center; scrollbar-width: thin; scrollbar-color: rgba(199,154,85,.5) transparent; }
-    .lyric-line { min-height: 1.55em; padding: 2px 0; color: rgba(255,255,255,.62); font-size: .7rem; line-height: 1.5; -webkit-text-stroke: .25px #000; paint-order: stroke fill; transition: color .2s, opacity .2s, text-shadow .2s; }
-    .lyric-line.active { color: #fff; font-weight: 700; text-shadow: 0 0 4px #fff, 0 0 10px #72c9d8, 0 0 18px #72c9d8; animation: lyricLaser 1.7s ease-in-out infinite; }
-    .lyrics-placeholder { display: block; padding: 10px 0 12px; color: #b8c2d0; font-size: .65rem; -webkit-text-stroke: .25px #000; }
-    @keyframes lyricLaser { 0%,100% { opacity: .82; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.65); text-shadow: 0 0 5px #fff, 0 0 14px #9aeaff, 0 0 25px #4dc7ff; } }
-
+/* ===== ROCKOLA MEJORADA · Espectro, letras LRC y modos ===== */
+.mini-spectrum-wrap { flex: 1 1 116px; min-width: 76px; height: 42px; display: flex; align-items: center; }
+#mini-spectrum { width: 100%; height: 42px; display: block; }
+.mini-controls { align-items: center; flex-wrap: nowrap; }
+.mini-control.mode-control, .mini-control.lyric-control { width: 36px; font-size: .52rem; letter-spacing: -.02em; }
+.mode-control.active { border-color: var(--cyan); color: var(--cyan); background: rgba(114,201,216,.1); }
+.lyric-control.active { border-color: var(--gold-light); color: #fff; background: rgba(199,154,85,.18); }
+.lyrics-panel { position: relative; isolation: isolate; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-8px); transition: max-height .48s cubic-bezier(.22,.75,.2,1), opacity .35s ease, transform .48s ease; border-top: 1px solid rgba(199,154,85,.28); }
+.lyrics-panel::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("Quimera_Electrotango_1600x900.webp") center/cover no-repeat; opacity: .30; }
+.lyrics-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(2,6,13,.72); }
+.lyrics-panel.open { max-height: 174px; opacity: 1; transform: translateY(0); }
+.mini-lyrics-panel { position: absolute; top: calc(100% + 1px); left: -1px; right: -1px; z-index: -1; border: 1px solid rgba(199,154,85,.48); border-top: 0; background: #07101c; box-shadow: 0 16px 35px rgba(0,0,0,.42); }
+.lyrics-panel-heading { padding: 8px 13px 4px; color: var(--cyan); font: 600 .55rem var(--sans); letter-spacing: .22em; }
+.lyrics-lines { max-height: 138px; overflow: auto; padding: 2px 14px 12px; text-align: center; scrollbar-width: thin; scrollbar-color: rgba(199,154,85,.5) transparent; }
+.lyric-line { min-height: 1.55em; padding: 2px 0; color: rgba(255,255,255,.62); font-size: .7rem; line-height: 1.5; -webkit-text-stroke: .25px #000; paint-order: stroke fill; transition: color .2s, opacity .2s, text-shadow .2s; }
+.lyric-line.active { color: #fff; font-weight: 700; text-shadow: 0 0 4px #fff, 0 0 10px #72c9d8, 0 0 18px #72c9d8; animation: lyricLaser 1.7s ease-in-out infinite; }
+.lyrics-placeholder { display: block; padding: 10px 0 12px; color: #b8c2d0; font-size: .65rem; -webkit-text-stroke: .25px #000; }
+@keyframes lyricLaser { 0%,100% { opacity: .82; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.65); text-shadow: 0 0 5px #fff, 0 0 14px #9aeaff, 0 0 25px #4dc7ff; } }
+#album-spectrum { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 1; mix-blend-mode: screen; }
+.full-lyrics-panel { width: min(450px, 100%); margin-top: 13px; border: 1px solid rgba(199,154,85,.24); background: rgba(2,6,13,.3); }
+.full-lyrics-panel.open { max-height: 190px; }
+.full-lyrics-lines { max-height: 150px; }
+.full-lyrics-lines .lyric-line { font-size: .94rem; line-height: 1.65; -webkit-text-stroke: .5px #000; }
+.full-lyrics-lines .lyric-line.active { font-size: 1.05rem; }
+.audio-control.mode-control, .audio-control.lyric-control { width: 48px; font-size: .57rem; }
+@media (max-width: 760px) {
+  .mini-spectrum-wrap { display: flex; flex: 1 0 calc(100% - 72px); min-width: 0; height: 24px; margin-left: 71px; order: 5; }
+  #mini-spectrum { height: 24px; }
+  .mini-control.mode-control, .mini-control.lyric-control { width: 32px; font-size: .48rem; }
+  .lyrics-panel.open { max-height: 150px; }
+}
     #touch-controls { position: fixed; z-index: 6; right: 18px; bottom: 75px; display: none; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); gap: 5px; }
     .touch-btn { border: 1px solid rgba(114,201,216,.55); background: rgba(4,10,18,.78); color: var(--cyan); border-radius: 2px; font-size: 1rem; }
     .touch-up { grid-column: 2; grid-row: 1; }
@@ -165,19 +176,12 @@
     .now-playing { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 0; overflow: hidden; padding: 24px 28px; border-right: 1px solid rgba(199,154,85,.18); text-align: center; }
     .record-art { position: relative; width: min(420px, 38vw); max-height: 42vh; aspect-ratio: 16 / 9; flex: 0 1 auto; margin: 0 auto 18px; border: 1px solid rgba(199,154,85,.68); background: linear-gradient(145deg, #18283e, #050910); box-shadow: 0 0 55px rgba(114,201,216,.16), 0 0 24px rgba(199,154,85,.08); display: grid; place-items: center; overflow: hidden; }
     #record-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 1; background: #050910; }
-    #album-spectrum { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 1; mix-blend-mode: screen; }
-    .full-lyrics-panel { width: min(450px, 100%); margin-top: 13px; border: 1px solid rgba(199,154,85,.24); background: rgba(2,6,13,.3); }
-    .full-lyrics-panel.open { max-height: 190px; }
-    .full-lyrics-lines { max-height: 150px; }
-    .full-lyrics-lines .lyric-line { font-size: .94rem; line-height: 1.65; -webkit-text-stroke: .5px #000; }
-    .full-lyrics-lines .lyric-line.active { font-size: 1.05rem; }
     #current-track { max-width: 100%; margin: 0; color: var(--white); font: 500 1rem/1.5 var(--serif); }
     .track-state { margin: 7px 0 18px; color: var(--cyan); font-size: .6rem; letter-spacing: .19em; text-transform: uppercase; }
     .progress-row { display: flex; align-items: center; width: min(390px, 100%); gap: 10px; color: #8996a7; font: .64rem monospace; }
     #seek-bar { flex: 1; accent-color: var(--gold); cursor: pointer; }
     .audio-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; }
     .audio-control { width: 42px; height: 42px; border: 1px solid rgba(199,154,85,.48); background: rgba(199,154,85,.07); color: var(--gold-light); cursor: pointer; }
-    .audio-control.mode-control, .audio-control.lyric-control { width: 48px; font-size: .57rem; }
     .audio-control.primary { width: 54px; height: 54px; border-color: var(--gold); background: rgba(199,154,85,.2); font-size: 1.1rem; }
     .audio-control:hover { border-color: var(--cyan); color: var(--cyan); }
     .library { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 22px 24px 18px; }
@@ -224,15 +228,8 @@
 
     @media (max-width: 760px) {
       #topbar { top: 12px; width: calc(100vw - 24px); padding: 9px 11px; }
-      #mini-player { top: 80px; left: 12px; width: min(520px, calc(100vw - 24px)); min-height: 86px; gap: 7px; padding: 7px; flex-wrap: wrap; }
-      .mini-cover { width: 64px; height: 64px; flex-basis: 64px; }
-      .mini-spectrum-wrap { display: flex; flex: 1 0 calc(100% - 72px); min-width: 0; height: 24px; margin-left: 71px; order: 5; }
-      #mini-spectrum { height: 24px; }
-      .mini-controls { gap: 3px; }
-      .mini-control { width: 26px; height: 28px; }
-      .mini-control.mode-control, .mini-control.lyric-control { width: 32px; font-size: .48rem; }
-      .mini-lyrics-panel { top: calc(100% + 1px); }
-      .lyrics-panel.open { max-height: 150px; }
+      #mini-player { top: 80px; left: 12px; width: min(390px, calc(100vw - 24px)); min-height: 86px; }
+      .mini-cover { width: 86px; height: 86px; flex-basis: 86px; }
       #scene-caption { bottom: 16px; font-size: .68rem; width: calc(100vw - 28px); }
       #touch-controls.active { display: grid; }
       .overlay { padding: 14px; }
@@ -244,7 +241,7 @@
       .viewer-caption { padding: 0 70px; font-size: .57rem; }
       .audio-shell { height: 96vh; max-height: 96vh; overflow: hidden; }
       .audio-layout { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; max-height: none; overflow: hidden; }
-      .now-playing { flex: 0 0 auto; display: grid; grid-template-columns: minmax(104px, 34%) minmax(0,1fr); grid-template-rows: auto auto auto; column-gap: 15px; align-items: center; padding: 12px 15px; border-right: 0; border-bottom: 1px solid rgba(199,154,85,.18); text-align: left; overflow-y: auto; max-height: 52vh; }
+      .now-playing { flex: 0 0 auto; display: grid; grid-template-columns: minmax(104px, 34%) minmax(0,1fr); grid-template-rows: auto auto auto; column-gap: 15px; align-items: center; padding: 12px 15px; border-right: 0; border-bottom: 1px solid rgba(199,154,85,.18); text-align: left; }
       .record-art { grid-column: 1; grid-row: 1 / span 3; width: min(150px, 100%); max-height: 18vh; margin: 0; }
       #current-track { grid-column: 2; grid-row: 1; font-size: .82rem; }
       .track-state { grid-column: 2; grid-row: 2; margin: 4px 0 7px; font-size: .53rem; }
@@ -294,7 +291,7 @@
     #fps-meter { position: fixed; z-index: 60; right: 10px; bottom: 8px; padding: 3px 7px; background: rgba(0,0,0,.6); color: #9bdce5; font: .6rem monospace; display: none; }
     #topbar .topbar-actions { flex: 0 1 auto; max-width: 100%; }
     @media (max-width: 760px) { #topbar { left: 12px; right: 12px; width: auto; min-width: 0; max-width: none; } #prompt { font-size: .62rem; padding: 8px 14px 8px 9px; } #controls-hint { display: none; } #topbar .topbar-actions { gap: 5px; margin-left: auto; } #topbar .quiet-btn { padding: 7px 8px; font-size: .58rem; } }
-    @media (max-width: 900px) { #topbar { left: 12px; right: 12px; top: 12px; width: auto; max-width: none; } #mini-player { top: calc(var(--tb-b, 70px) + 10px); left: 12px; width: min(570px, calc(100vw - 24px)); min-height: 86px; } }
+    @media (max-width: 900px) { #topbar { left: 12px; right: 12px; top: 12px; width: auto; max-width: none; } #mini-player { top: calc(var(--tb-b, 70px) + 10px); left: 12px; width: min(470px, calc(100vw - 24px)); min-height: 86px; } }
     @media (max-width: 430px) { #topbar .topbar-actions { gap: 4px; } #topbar .quiet-btn { padding: 6px 6px; font-size: .54rem; letter-spacing: .05em; } }
     @media (max-width: 760px), (pointer: coarse) { #touch-controls { bottom: calc(var(--cap-h, 55px) + 22px); } #prompt { bottom: calc(var(--cap-h, 55px) + 22px + 89px + 10px); } #scene-caption { text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 3px 12px #000, 0 0 22px rgba(0,0,0,.85); } }
     @media (pointer: coarse) { #touch-controls.active { display: grid; } }
@@ -335,27 +332,27 @@
   </header>
 
   <div id="mini-player" class="hidden" aria-label="Minirreproductor persistente">
-    <div class="mini-cover" id="mini-cover"></div>
-    <div class="mini-meta">
-      <div class="mini-label">Archivo sonoro Quimera</div>
-      <div id="mini-track-name">Selecciona una composición</div>
-    </div>
-    <div class="mini-spectrum-wrap" aria-label="Analizador de espectro">
-      <canvas id="mini-spectrum" width="240" height="72"></canvas>
-    </div>
-    <div class="mini-controls">
-      <button class="mini-control" id="mini-prev" aria-label="Pista anterior" title="Pista anterior">‹</button>
-      <button class="mini-control play-control" id="mini-play" aria-label="Reproducir o pausar">▶</button>
-      <button class="mini-control" id="mini-next" aria-label="Pista siguiente" title="Pista siguiente">›</button>
-      <button class="mini-control mode-control" id="mini-mode" aria-label="Cambiar modo de reproducción" title="Modo: Secuencial">SEQ</button>
-      <button class="mini-control lyric-control" id="mini-lyrics" aria-label="Mostrar letras sincronizadas" title="Mostrar letras">LRC</button>
-    </div>
-    <button id="mini-hide" aria-label="Ocultar minirreproductor" title="Ocultar">×</button>
-    <div class="lyrics-panel mini-lyrics-panel" id="mini-lyrics-panel" aria-hidden="true">
-      <div class="lyrics-panel-heading">LETRA SINCRONIZADA</div>
-      <div class="lyrics-lines" id="mini-lyrics-lines"><span class="lyrics-placeholder">Selecciona una composición con archivo LRC.</span></div>
-    </div>
+  <div class="mini-cover" id="mini-cover"></div>
+  <div class="mini-meta">
+    <div class="mini-label">Archivo sonoro Quimera</div>
+    <div id="mini-track-name">Selecciona una composición</div>
   </div>
+  <div class="mini-spectrum-wrap" aria-label="Analizador de espectro">
+    <canvas id="mini-spectrum" width="240" height="72"></canvas>
+  </div>
+  <div class="mini-controls">
+    <button class="mini-control" id="mini-prev" aria-label="Pista anterior" title="Pista anterior">‹</button>
+    <button class="mini-control play-control" id="mini-play" aria-label="Reproducir o pausar">▶</button>
+    <button class="mini-control" id="mini-next" aria-label="Pista siguiente" title="Pista siguiente">›</button>
+    <button class="mini-control mode-control" id="mini-mode" aria-label="Cambiar modo de reproducción" title="Modo: Secuencial">SEQ</button>
+    <button class="mini-control lyric-control" id="mini-lyrics" aria-label="Mostrar letras sincronizadas" title="Mostrar letras">LRC</button>
+  </div>
+  <button id="mini-hide" aria-label="Ocultar minirreproductor" title="Ocultar">×</button>
+  <div class="lyrics-panel mini-lyrics-panel" id="mini-lyrics-panel" aria-hidden="true">
+    <div class="lyrics-panel-heading">LETRA SINCRONIZADA</div>
+    <div class="lyrics-lines" id="mini-lyrics-lines"><span class="lyrics-placeholder">Selecciona una composición con archivo LRC.</span></div>
+  </div>
+</div>
 
   <div id="scene-caption">Haz clic en una puerta u objeto para acceder. <strong>Arrastra</strong> para mirar alrededor.</div>
 
@@ -377,41 +374,41 @@
   </section>
 
   <section id="audio-overlay" class="overlay" aria-modal="true" role="dialog" aria-label="Banda Sonora: Quimera - Electrotango">
-    <div class="audio-shell">
-      <header class="audio-header">
-        <button class="audio-close" id="audio-close" aria-label="Cerrar reproductor">×</button>
-        <div><div class="audio-kicker">Archivo sonoro · 26 composiciones</div><h2 class="audio-heading">Banda Sonora Quimera - Electrotango</h2></div>
-      </header>
-      <div class="audio-layout">
-        <div class="now-playing">
-          <div class="record-art">
-            <img id="record-cover" src="Quimera_Electrotango_1600x900.webp" alt="Carátula del álbum Quimera Electrotango" onerror="this.style.display='none'">
-            <canvas id="album-spectrum" width="640" height="160" aria-label="Analizador de espectro del álbum"></canvas>
-          </div>
-          <h3 id="current-track">Selecciona una composición</h3>
-          <div class="track-state" id="track-state">Archivo sonoro · En espera</div>
-          <div class="progress-row"><span id="elapsed">00:00</span><input id="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Posición de reproducción"><span id="duration">00:00</span></div>
-          <div class="audio-controls">
-            <button class="audio-control" id="audio-prev" aria-label="Pista anterior">Ⅱ‹</button>
-            <button class="audio-control primary" id="audio-play" aria-label="Reproducir">▶</button>
-            <button class="audio-control" id="audio-next" aria-label="Pista siguiente">›Ⅱ</button>
-            <button class="audio-control mode-control" id="audio-mode" aria-label="Cambiar modo de reproducción" title="Modo: Secuencial">SEQ</button>
-            <button class="audio-control lyric-control" id="audio-lyrics" aria-label="Mostrar letras sincronizadas" title="Mostrar letras">LRC</button>
-          </div>
-          <div class="lyrics-panel full-lyrics-panel" id="full-lyrics-panel" aria-hidden="true">
-            <div class="lyrics-panel-heading">LETRA SINCRONIZADA</div>
-            <div class="lyrics-lines full-lyrics-lines" id="full-lyrics-lines"><span class="lyrics-placeholder">Selecciona una composición con archivo LRC.</span></div>
-          </div>
+  <div class="audio-shell">
+    <header class="audio-header">
+      <button class="audio-close" id="audio-close" aria-label="Cerrar reproductor">×</button>
+      <div><div class="audio-kicker">Archivo sonoro · 26 composiciones</div><h2 class="audio-heading">Banda Sonora Quimera - Electrotango</h2></div>
+    </header>
+    <div class="audio-layout">
+      <div class="now-playing">
+        <div class="record-art">
+          <img id="record-cover" src="Quimera_Electrotango_1600x900.webp" alt="Carátula del álbum Quimera Electrotango" onerror="this.style.display='none'">
+          <canvas id="album-spectrum" width="640" height="160" aria-label="Analizador de espectro del álbum"></canvas>
         </div>
-        <div class="library">
-          <div class="library-head"><div class="library-title">Colección musical</div><div class="library-count" id="library-count">26 PISTAS</div></div>
-          <input id="track-search" type="search" placeholder="Buscar en el archivo sonoro…" autocomplete="off" aria-label="Buscar pista">
-          <div id="playlist"></div>
-          <p class="audio-note">La reproducción comienza únicamente cuando seleccionas una pista. Al cerrar esta ventana, la música puede continuar mientras recorres el ala visual.</p>
+        <h3 id="current-track">Selecciona una composición</h3>
+        <div class="track-state" id="track-state">Archivo sonoro · En espera</div>
+        <div class="progress-row"><span id="elapsed">00:00</span><input id="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Posición de reproducción"><span id="duration">00:00</span></div>
+        <div class="audio-controls">
+          <button class="audio-control" id="audio-prev" aria-label="Pista anterior">Ⅱ‹</button>
+          <button class="audio-control primary" id="audio-play" aria-label="Reproducir">▶</button>
+          <button class="audio-control" id="audio-next" aria-label="Pista siguiente">›Ⅱ</button>
+          <button class="audio-control mode-control" id="audio-mode" aria-label="Cambiar modo de reproducción" title="Modo: Secuencial">SEQ</button>
+          <button class="audio-control lyric-control" id="audio-lyrics" aria-label="Mostrar letras sincronizadas" title="Mostrar letras">LRC</button>
+        </div>
+        <div class="lyrics-panel full-lyrics-panel" id="full-lyrics-panel" aria-hidden="true">
+          <div class="lyrics-panel-heading">LETRA SINCRONIZADA</div>
+          <div class="lyrics-lines full-lyrics-lines" id="full-lyrics-lines"><span class="lyrics-placeholder">Selecciona una composición con archivo LRC.</span></div>
         </div>
       </div>
+      <div class="library">
+        <div class="library-head"><div class="library-title">Colección musical</div><div class="library-count" id="library-count">26 PISTAS</div></div>
+        <input id="track-search" type="search" placeholder="Buscar en el archivo sonoro…" autocomplete="off" aria-label="Buscar pista">
+        <div id="playlist"></div>
+        <p class="audio-note">La reproducción comienza únicamente cuando seleccionas una pista. Al cerrar esta ventana, la música puede continuar mientras recorres el ala visual.</p>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="webgl-fallback"><div><h2>La experiencia 3D no está disponible en este navegador.</h2><p>Activa la aceleración por hardware o prueba con una versión reciente de Chrome, Firefox o Edge.</p></div></div>
@@ -470,7 +467,7 @@ async function start(THREE, A) {
 
       const collections = [
       { id: 'ecosystem', title: 'Ecosistema Quimera', short: 'ECOSISTEMA', description: 'Una exposición del ecosistema para el conocimiento, la formación y la práctica interdisciplinaria.', images: ['Quimera_Negro.webp','Quimera.webp','Belerofonte_Negro.webp','Belerofonte.webp','Pegaso_Negro.webp','Pegaso.webp','Quimera_Ecosistema01.webp','Quimeratrix.webp'] },
-      { id: 'what', title: '¿Qué es Quimera?', short: '¿QUÉ ES QUIMERA?', description: 'La estructura que conecta conocimiento, metodología y aplicación para generar soluciones.', images: ['Quimera_QE.webp','MCS.webp','MGB.webp','MBE.webp','BMI.webp','MA.webp','MWCC.webp','IM.webp','TMC.webp','EDP.webp','IATAC.webp','Quimera_QE_Mod.webp','QE_glitch_Q.webp','QE_glitch_U.webp','QE_glitch_I.webp','QE_glitch_M.webp','QE_glitch_E.webp','QE_glitch_R.webp','QE_glitch_A.webp'], imageTitles: { 'MCS.webp': 'Medicina Y Ciencias De La Salud', 'MGB.webp': 'Medicina Genómica Y Biotecnología', 'MBE.webp': 'Medicina Basada En Evidencia', 'BMI.webp': 'Bioestadística Y Metodología De La Investigación', 'MA.webp': 'Medical Affairs', 'MWCC.webp': 'Medical Writing Y Comunicación Científica', 'IM.webp': 'Interpretación Médica', 'TMC.webp': 'Traducción Médica Y Científica', 'EDP.webp': 'Educación Y Desarrollo Profesional', 'IATAC.webp': 'Inteligencia Artificial Y Tecnología Aplicada Al Conocimiento' } },
+      { id: 'what', title: '¿Qué es Quimera?', short: '¿QUÉ ES QUIMERA?', description: 'La estructura que conecta conocimiento, metodología y aplicación para generar soluciones.', images: ['Quimera_QE.webp','Quimera_QE_Mod.webp','QE_glitch_Q.webp','QE_glitch_U.webp','QE_glitch_I.webp','QE_glitch_M.webp','QE_glitch_E.webp','QE_glitch_R.webp','QE_glitch_A.webp'] },
       { id: 'mission', title: 'Misión', short: 'MISIÓN', description: 'El propósito que transforma el conocimiento en capacidades, soluciones y servicio.', images: ['Quimera_Mision.webp','ECQ.webp','QM01_Investigacion.webp','QM02_Formacion.webp','QM03_Desarrollo.webp','QM04_Aplicacion.webp','QM05_Transferencia.webp','Quimera_M_Mod.webp','M_glitch_Q.webp','M_glitch_U.webp','M_glitch_I.webp','M_glitch_M.webp','M_glitch_E.webp','M_glitch_R.webp','M_glitch_A.webp'] },
       { id: 'vision', title: 'Visión', short: 'VISIÓN', description: 'Obras proyectivas que ilustran el horizonte que guía nuestra evolución y el futuro que buscamos construir.', images: ['Quimera_Vision.webp','Quimera_V_Mod.webp','V_glitch_01.webp','V_glitch_02.webp','V_glitch_03.webp','V_glitch_04.webp','V_glitch_05.webp','V_glitch_06.webp','V_glitch_07.webp','V_glitch_08.webp','V_glitch_09.webp','V_glitch_10.webp','V_glitch_11.webp'] },
       { id: 'principles', title: 'Principios', short: 'PRINCIPIOS', description: 'El origen simbólico y conceptual que da vida e identidad a nuestro ecosistema.', images: ['Quimera_Principios.webp','Quimera_P_Mod.webp','P_glitch_01.webp','P_glitch_02.webp','P_glitch_03.webp','P_glitch_04.webp','P_glitch_05.webp','P_glitch_06.webp','P_glitch_07.webp','P_glitch_08.webp','P_glitch_09.webp','P_glitch_10.webp','P_glitch_11.webp'] },
@@ -497,15 +494,13 @@ async function start(THREE, A) {
       { title: '15. Jueves De Lluvia', file: '15._Jueves_De_Lluvia.mp3' },
       { title: '16. Libertad Real', file: '16._Libertad_Real.mp3' },
       { title: '17. Utopía Del Despertar', file: '17._Utopía_Del_Despertar.mp3' },
-      { title: '18. La Idea En El País De Las Pesadillas', file: '18._La_Idea_En_El_País_De_Las_Pesadillas.mp3' },
+      { title: '18. La Idea En El Espejo (¡Recuerda, recuerda!)', file: '18._La_Idea_En_El_Espejo_(¡Recuerda,_recuerda!).mp3' },
       { title: '19. La Idea A Través Del Espejo (¡Recuerda, Recuerda!)', file: '19._La_Idea_A_Través_Del_Espejo_(¡Recuerda,_Recuerda!).mp3' },
       { title: '20. Tango De Obscuridad', file: '20._Tango_De_Obscuridad.mp3' },
       { title: '21. Tango de Luz 2.0', file: '21._Tango_de_Luz_2.0.mp3' },
-      { title: '22. Tango Crepuscular', file: '22._Tango_Crepuscular.mp3' },
-      { title: '23. Tango De Luz', file: '23._Tango_De_Luz.mp3' },
-      { title: '24. Futuro De Arrabal (Lado A)', file: '24._Futuro_De_Arrabal_(Lado_A).mp3' },
-      { title: '25. Futuro De Arrabal (Lado B)', file: '25._Futuro_De_Arrabal_(Lado_B).mp3' },
-      { title: '26. Tango Eterno', file: '26._Tango_Eterno.mp3' }
+      { title: '22. Tango De Luz', file: '22._Tango_De_Luz.mp3' },
+      { title: '23. Futuro De Arrabal (Lado A)', file: '23._Futuro_De_Arrabal_(Lado_A).mp3' },
+      { title: '24. Futuro De Arrabal (Lado B)', file: '24._Futuro_De_Arrabal_(Lado_B).mp3' }
     ];
 
   /* ------------------------------------------------------------------
@@ -664,29 +659,6 @@ async function start(THREE, A) {
   let currentTrackIndex = 0;
   let isPlaying = false;
   let seeking = false;
-
-  // Modos de reproducción de la rockola: secuencial, aleatorio y repetición.
-  const playbackModes = [
-    { id: 'sequence', label: 'Secuencial', short: 'SEQ' },
-    { id: 'shuffle', label: 'Aleatorio', short: 'SHF' },
-    { id: 'album', label: 'Repetir álbum', short: 'ALL' },
-    { id: 'single', label: 'Repetir pista', short: 'ONE' }
-  ];
-  let playbackModeIndex = 0;
-
-  // Letras sincronizadas: cada MP3 puede tener un LRC homónimo en la misma carpeta.
-  let lyricEntries = [];
-  let lyricActiveIndex = -1;
-  let lyricLoadToken = 0;
-  let lyricStatus = 'Selecciona una composición con archivo LRC.';
-  let miniLyricsOpen = false;
-  let fullLyricsOpen = false;
-
-  // Analizador Web Audio conectado una sola vez al elemento de audio.
-  let audioSourceNode = null;
-  let audioAnalyser = null;
-  let audioFrequencyData = null;
-  let analyserReady = false;
 
   function showToast(message) {
     toast.textContent = message;
@@ -1733,7 +1705,7 @@ async function start(THREE, A) {
           gl_FragColor = vec4(col, 1.); }` });
   }
 
-  function createPortal({ x, z, y = 0, title, subtitle, action, data, accent = 0xc79a55, width = 2.35, height = 3.75, rotationY = 0, showPlaque = true, label = 'Abrir', plaqueWidth = width + .9, plaqueHeight = .92, plaqueOffsetY = .78 }) {
+  function createPortal({ x, z, y = 0, title, subtitle, action, data, accent = 0xc79a55, width = 2.35, height = 3.75, rotationY = 0, showPlaque = true, label = 'Abrir' }) {
     const group = new THREE.Group(); group.position.set(x, y, z); group.rotation.y = rotationY;
     const rise = Math.min(1.7, width * .4), depth = .5, th = .36, b = new Batch(), accCol = new THREE.Color(accent);
     [-1, 1].forEach((s) => {
@@ -1775,15 +1747,12 @@ async function start(THREE, A) {
     let plaqueTop = height + rise;
     if (showPlaque) {
       const hexc = '#' + accent.toString(16).padStart(6, '0');
-      const plaqueY = height + rise + plaqueOffsetY;
-      const plaque = new THREE.Mesh(new THREE.PlaneGeometry(plaqueWidth, plaqueHeight), new THREE.MeshBasicMaterial({ map: makePlaqueTexture(title, subtitle, hexc), color: new THREE.Color(1.25, 1.25, 1.25) }));
-      plaque.position.set(0, plaqueY, .2); group.add(plaque);
-      const pb = new Batch(), pw = plaqueWidth + .08, ph = plaqueHeight + .06;
-      pb.box(pw, .06, .1, M.gold, 0, plaqueY + ph / 2, .18);
-      pb.box(pw, .06, .1, M.gold, 0, plaqueY - ph / 2, .18);
-      [-1, 1].forEach((side) => pb.box(.06, ph, .1, M.gold, side * pw / 2, plaqueY, .18));
+      const plaque = new THREE.Mesh(new THREE.PlaneGeometry(width + .9, .92), new THREE.MeshBasicMaterial({ map: makePlaqueTexture(title, subtitle, hexc), color: new THREE.Color(1.25, 1.25, 1.25) }));
+      plaque.position.set(0, height + rise + .78, .2); group.add(plaque); plaqueTop += 1.3;
+      const pb = new Batch(), pw = width + .98;
+      pb.box(pw, .06, .1, M.gold, 0, height + rise + .78 + .49, .18); pb.box(pw, .06, .1, M.gold, 0, height + rise + .78 - .49, .18);
+      [-1, 1].forEach((s) => pb.box(.06, .98, .1, M.gold, s * pw / 2, height + rise + .78, .18));
       pb.build(group);
-      plaqueTop = Math.max(plaqueTop, plaqueY + plaqueHeight / 2 + .06);
     }
     addEmitter(new THREE.Vector3(0, Math.min(3.2, height * .72), 1.2).applyEuler(group.rotation).add(group.position), accent, 9, 9, .3);
     const gl = makeGlowSprite(accent, width * 2.4, .18); gl.position.set(0, height * .62, .55); group.add(gl);
@@ -1873,78 +1842,17 @@ async function start(THREE, A) {
     const circle = new THREE.Mesh(new THREE.PlaneGeometry(15.4, 15.4), new THREE.MeshBasicMaterial({ map: TEX.runes, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(1.3, 1.2, 1.1) }));
     circle.rotation.x = -Math.PI / 2; circle.position.set(0, .05, cz); circle.renderOrder = 3; world.add(circle);
     updaters.push((t) => { circle.rotation.z = t * .06; circle.material.opacity = .65 + Math.sin(t * 1.4) * .15; });
-    /* Moneda tridimensional flotante del Instituto Quimera. La rotación usa el motor existente. */
-    const floating = new THREE.Group();
-    floating.position.set(0, 3.15, cz);
-
-    const coinGold = new THREE.MeshPhysicalMaterial({
-      color: 0x9a7138, metalness: .94, roughness: .27,
-      clearcoat: .48, clearcoatRoughness: .22
-    });
-    const coin = new THREE.Mesh(new THREE.CylinderGeometry(1.92, 1.92, .36, 112, 2, false), coinGold);
-    coin.rotation.x = Math.PI / 2;
-    coin.castShadow = true;
-    coin.receiveShadow = true;
-    floating.add(coin);
-
-    const rimMaterial = new THREE.MeshPhysicalMaterial({ color: 0xc99a4c, metalness: .98, roughness: .2, clearcoat: .6 });
-    const rimFront = new THREE.Mesh(new THREE.TorusGeometry(1.82, .09, 14, 112), rimMaterial);
-    rimFront.position.z = .205;
-    floating.add(rimFront);
-    const rimBack = rimFront.clone();
-    rimBack.position.z = -.205;
-    rimBack.rotation.y = Math.PI;
-    floating.add(rimBack);
-
-    const innerRimMaterial = new THREE.MeshStandardMaterial({ color: 0x6f4b22, metalness: .92, roughness: .3, emissive: 0x291807, emissiveIntensity: .16 });
-    const innerFront = new THREE.Mesh(new THREE.TorusGeometry(1.61, .025, 8, 96), innerRimMaterial);
-    innerFront.position.z = .218;
-    floating.add(innerFront);
-    const innerBack = innerFront.clone();
-    innerBack.position.z = -.218;
-    innerBack.rotation.y = Math.PI;
-    floating.add(innerBack);
-
-    const faceFront = makeEmblemPlane(3.35, 3.48, .99);
-    faceFront.position.z = .224;
-    faceFront.renderOrder = 4;
-    floating.add(faceFront);
-    const faceBack = makeEmblemPlane(3.35, 3.48, .99);
-    faceBack.position.z = -.224;
-    faceBack.rotation.y = Math.PI;
-    faceBack.scale.x = -1;
-    faceBack.renderOrder = 4;
-    floating.add(faceBack);
-
-    const studGeometry = new THREE.SphereGeometry(.045, 10, 8);
-    const studMaterial = new THREE.MeshStandardMaterial({ color: 0xe2bd78, metalness: .96, roughness: .22 });
-    const studs = new THREE.InstancedMesh(studGeometry, studMaterial, 32);
-    const studDummy = new THREE.Object3D();
-    for (let i = 0; i < 32; i++) {
-      const angle = i / 32 * Math.PI * 2;
-      studDummy.position.set(Math.cos(angle) * 1.77, Math.sin(angle) * 1.77, .238);
-      studDummy.scale.setScalar(1);
-      studDummy.updateMatrix();
-      studs.setMatrixAt(i, studDummy.matrix);
-    }
-    studs.instanceMatrix.needsUpdate = true;
-    floating.add(studs);
-
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(2.25, .025, 10, 112), new THREE.MeshBasicMaterial({ color: 0xc79a55, transparent: true, opacity: .72 }));
-    halo.position.z = .02;
-    floating.add(halo);
-    const glow = makeGlowSprite(0xffc070, 7.6, .25);
-    glow.position.z = -.22;
-    floating.add(glow);
-
-    const hit = new THREE.Mesh(new THREE.BoxGeometry(4.9, 5.1, 1.25), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
-    hit.position.z = .05;
-    hit.userData = { action: 'quimeraLink', data: { url: QUIMERA_PORTAL_URL }, title: 'Instituto Quimera', portalGroup: floating, label: 'Visitar el portal Quimera' };
-    floating.add(hit);
-    interactables.push(hit);
-    world.add(floating);
-    animatedObjects.push({ object: floating, speed: .48, axis: 'y' });
-    updaters.push((t) => { floating.position.y = 3.15 + Math.sin(t * .9) * .12; });
+    /* Emblema flotante que abre el portal de Quimera */
+    const floating = new THREE.Group(); floating.position.set(0, 3.15, cz);
+    const emblem = makeEmblemPlane(3.8, 3.95); emblem.position.z = .035; floating.add(emblem);
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(2.28, .04, 10, 80), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.05, .45), transparent: true, opacity: .85, side: THREE.DoubleSide })); halo.position.z = .08; floating.add(halo);
+    const inner = new THREE.Mesh(new THREE.TorusGeometry(2.02, .014, 8, 80), new THREE.MeshBasicMaterial({ color: new THREE.Color(.25, 1.1, 1.3), transparent: true, opacity: .75, side: THREE.DoubleSide })); inner.position.z = .1; floating.add(inner);
+    const gl = makeGlowSprite(0xffc070, 8.0, .26); gl.position.z = -.2; floating.add(gl);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(4.9, 5.1, 1.1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+    hit.position.z = .12; hit.userData = { action: 'quimeraLink', data: { url: QUIMERA_PORTAL_URL }, title: 'Instituto Quimera', portalGroup: floating, label: 'Visitar el portal Quimera' };
+    floating.add(hit); interactables.push(hit); world.add(floating);
+    animatedObjects.push({ object: floating, speed: .58, axis: 'y' });
+    updaters.push((t) => { floating.position.y = 3.15 + Math.sin(t * .9) * .12; inner.rotation.z = -t * .5; });
     const em = addEmitter(new THREE.Vector3(0, 3.4, cz + 1.4), 0xffc27a, 60, 22, .3); em.boost = 2.5;
     world.add(makeMotes(160, new THREE.Vector3(-5, .4, cz - 6), new THREE.Vector3(5, 6, cz + 6), { seed: 11, size: .09, amp: 1.4, speed: .5, colA: 0xffd48a, colB: 0x7fe6f6, gain: 3.6, fade: 60 }));
   }
@@ -2084,9 +1992,9 @@ async function start(THREE, A) {
     const ering = new THREE.Mesh(new THREE.TorusGeometry(1.9, .07, 10, 56), M.gold); ering.position.set(0, 12.2, -56.1); g.add(ering);
     const ering2 = new THREE.Mesh(new THREE.TorusGeometry(2.15, .028, 8, 56), new THREE.MeshBasicMaterial({ color: new THREE.Color(.45, 2.2, 2.6) })); ering2.position.set(0, 12.2, -56.1); g.add(ering2);
     animatedObjects.push({ object: ering2, speed: .0, axis: 'z' });
-    const tplaque = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 1.12), new THREE.MeshBasicMaterial({ map: makePlaqueTexture('PIERDA TODA IGNORANCIA', 'QUIEN CRUCE ESTE UMBRAL', '#c79a55'), color: new THREE.Color(1.25, 1.25, 1.25) }));
+    const tplaque = new THREE.Mesh(new THREE.PlaneGeometry(5.5, .72), new THREE.MeshBasicMaterial({ map: makePlaqueTexture('ATRAVIESA EL UMBRAL', 'INSTITUTO QUIMERA', '#c79a55'), color: new THREE.Color(1.25, 1.25, 1.25) }));
     tplaque.position.set(0, 9.55, -56.1); g.add(tplaque);
-    exteriorGatePortal = createPortal({ x: 0, z: GATE_Z, title: 'PIERDA TODA IGNORANCIA · QUIEN CRUCE ESTE UMBRAL', subtitle: 'Instituto Quimera', action: 'atrium', accent: 0xc79a55, width: 8.2, height: 6.25, showPlaque: false, label: 'Atravesar el umbral' });
+    exteriorGatePortal = createPortal({ x: 0, z: GATE_Z, title: 'ATRAVIESA EL UMBRAL', subtitle: 'Instituto Quimera', action: 'atrium', accent: 0xc79a55, width: 8.2, height: 6.25, showPlaque: false, label: 'Atravesar el umbral' });
 
     /* Estandartes, braseros gigantes y reflectores del portón */
     [-1, 1].forEach((s) => { addBanner(g, s * 11.4, 13.4, -56.0, 0, 2.0, 7.2); addBanner(g, s * 19.8, 13.4, -56.0, 0, 1.6, 6.0); });
@@ -2372,7 +2280,7 @@ async function start(THREE, A) {
     zoneBounds = { minX: -7.4, maxX: 7.4, minZ: -8.7, maxZ: 8.4 };
     setCamera(0, 1.72, 7.1, 0, 0);
     zoneTitle.textContent = 'Ala de Audio';
-    setCaption('Avanza con <strong>W/A/S/D</strong> o las flechas para acercarte a la rockola y ver la carátula. Pulsa <strong>Enter</strong> o haz clic para abrir las 26 pistas.');
+    setCaption('Avanza con <strong>W/A/S/D</strong> o las flechas para acercarte a la rockola y ver la carátula. Pulsa <strong>Enter</strong> o haz clic para abrir las 24 pistas.');
     $('back-button').style.visibility = 'visible';
   }
 
@@ -2385,7 +2293,7 @@ async function start(THREE, A) {
     const zPositions = [10.2, 3.4, -3.4, -10.2];
     collections.forEach((collection, index) => {
       const side = index < 4 ? -1 : 1, position = zPositions[index % 4];
-      createPortal({ x: side * 12.76, z: position, rotationY: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: collection.title, subtitle: `${String(index + 1).padStart(2, '0')} · ${collection.images.length} obras`, action: 'collection', data: collection, accent: index % 2 === 0 ? 0xc79a55 : 0x72c9d8, width: 2.35, height: 3.6, label: 'Entrar a ' + collection.title, plaqueWidth: 4.85, plaqueHeight: 1.16, plaqueOffsetY: 1.12 });
+      createPortal({ x: side * 12.76, z: position, rotationY: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: collection.title, subtitle: `${String(index + 1).padStart(2, '0')} · ${collection.images.length} obras`, action: 'collection', data: collection, accent: index % 2 === 0 ? 0xc79a55 : 0x72c9d8, width: 2.35, height: 3.6, label: 'Entrar a ' + collection.title });
     });
     flushFire(world);
     zoneBounds = { minX: -10.6, maxX: 10.6, minZ: -13.7, maxZ: 13.7 };
@@ -2635,17 +2543,14 @@ async function start(THREE, A) {
   function updateArtworkViewer() {
     if (!activeCollection) return;
     const filename = activeCollection.images[activeArtworkIndex], image = $('viewer-image');
-    const displayName = activeCollection.imageTitles && activeCollection.imageTitles[filename]
-      ? activeCollection.imageTitles[filename]
-      : cleanArtworkName(filename);
     image.classList.remove('missing');
-    image.alt = `${activeCollection.title}: ${displayName}`;
+    image.alt = `${activeCollection.title}: ${cleanArtworkName(filename)}`;
     image.onerror = () => {
       image.onerror = null; image.classList.add('missing');
       image.alt = `No se encontró el archivo ${filename}. Verifica que esté junto al index.html.`; image.setAttribute('src', 'data:,');
     };
     image.src = encodeURI(filename);
-    $('viewer-title').textContent = displayName;
+    $('viewer-title').textContent = cleanArtworkName(filename);
     $('viewer-count').textContent = `${String(activeArtworkIndex + 1).padStart(2, '0')} / ${String(activeCollection.images.length).padStart(2, '0')}`;
   }
   function closeArtwork() { imageOverlay.classList.remove('open'); }
@@ -2656,350 +2561,62 @@ async function start(THREE, A) {
 
   /* ---------- Reproductor de la rockola ---------- */
   function renderPlaylist(filter = '') {
-    const list = $('playlist'), query = filter.trim().toLocaleLowerCase('es');
-    const previousScrollTop = list.scrollTop;
-    list.innerHTML = '';
-    let visible = 0;
+    const list = $('playlist'), query = filter.trim().toLocaleLowerCase('es'); list.innerHTML = ''; let visible = 0;
     soundTracks.forEach((track, index) => {
       if (query && !track.title.toLocaleLowerCase('es').includes(query)) return;
       visible++;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = `track-item${index === currentTrackIndex ? ' active' : ''}`;
+      const button = document.createElement('button'); button.type = 'button'; button.className = `track-item${index === currentTrackIndex ? ' active' : ''}`;
       button.setAttribute('aria-label', `Reproducir ${track.title}`);
-      const number = document.createElement('span');
-      number.className = 'track-number';
-      number.textContent = String(index + 1).padStart(2, '0');
-      const name = document.createElement('span');
-      name.className = 'track-name';
-      name.textContent = track.title;
-      const status = document.createElement('span');
-      status.className = 'track-status';
-      status.textContent = index === currentTrackIndex && isPlaying ? '♪' : '›';
-      button.append(number, name, status);
-      button.addEventListener('click', () => selectTrack(index, true));
-      list.appendChild(button);
+      const number = document.createElement('span'); number.className = 'track-number'; number.textContent = String(index + 1).padStart(2, '0');
+      const name = document.createElement('span'); name.className = 'track-name'; name.textContent = track.title;
+      const status = document.createElement('span'); status.className = 'track-status'; status.textContent = index === currentTrackIndex && isPlaying ? '♪' : '›';
+      button.append(number, name, status); button.addEventListener('click', () => selectTrack(index, true)); list.appendChild(button);
     });
     $('library-count').textContent = `${visible} / ${soundTracks.length} PISTAS`;
-    if (!visible) {
-      const empty = document.createElement('p');
-      empty.className = 'audio-note';
-      empty.textContent = 'No se encontraron pistas con ese término.';
-      list.appendChild(empty);
-    }
-    list.scrollTop = previousScrollTop;
+    if (!visible) { const empty = document.createElement('p'); empty.className = 'audio-note'; empty.textContent = 'No se encontraron pistas con ese término.'; list.appendChild(empty); }
   }
-
   function formatTime(seconds) {
     if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
-    const m = Math.floor(seconds / 60), sec = Math.floor(seconds % 60);
-    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60); return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
-
-  function currentPlaybackMode() { return playbackModes[playbackModeIndex]; }
-
-  function updatePlaybackModeUI() {
-    const mode = currentPlaybackMode();
-    ['mini-mode', 'audio-mode'].forEach(id => {
-      const button = $(id);
-      if (!button) return;
-      button.textContent = mode.short;
-      button.title = `Modo: ${mode.label}. Haz clic para cambiar.`;
-      button.setAttribute('aria-label', `Modo de reproducción: ${mode.label}. Cambiar modo`);
-      button.classList.toggle('active', mode.id !== 'sequence');
-      button.setAttribute('aria-pressed', String(mode.id !== 'sequence'));
-    });
-  }
-
-  function cyclePlaybackMode() {
-    playbackModeIndex = (playbackModeIndex + 1) % playbackModes.length;
-    updatePlaybackModeUI();
-    showToast(`Modo de reproducción: ${currentPlaybackMode().label}`);
-  }
-
-  function ensureAudioAnalyser() {
-    try {
-      initSFX();
-      if (!audioCtx) return;
-      if (!audioSourceNode) {
-        audioSourceNode = audioCtx.createMediaElementSource(audio);
-        audioAnalyser = audioCtx.createAnalyser();
-        audioAnalyser.fftSize = 512;
-        audioAnalyser.smoothingTimeConstant = .84;
-        audioAnalyser.minDecibels = -88;
-        audioAnalyser.maxDecibels = -16;
-        audioSourceNode.connect(audioAnalyser);
-        audioAnalyser.connect(audioCtx.destination);
-        audioFrequencyData = new Uint8Array(audioAnalyser.frequencyBinCount);
-        analyserReady = true;
-      }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    } catch (error) {
-      console.warn('El analizador de audio no pudo conectarse; la reproducción continúa sin visualización espectral.', error);
-      analyserReady = false;
-    }
-  }
-
-  function drawSpectrum(canvasId, alpha, barsCount) {
-    const canvasElement = $(canvasId);
-    if (!canvasElement) return;
-    const rect = canvasElement.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = Math.max(1, Math.round(rect.width * dpr));
-    const height = Math.max(1, Math.round(rect.height * dpr));
-    if (canvasElement.width !== width || canvasElement.height !== height) {
-      canvasElement.width = width;
-      canvasElement.height = height;
-    }
-    const ctx = canvasElement.getContext('2d');
-    if (!ctx) return;
-    ctx.clearRect(0, 0, width, height);
-    const gap = Math.max(1, Math.round(width * .006));
-    const count = Math.min(barsCount, Math.floor(width / 3));
-    const barWidth = Math.max(1, (width - (count - 1) * gap) / count);
-    const bins = audioFrequencyData;
-    for (let i = 0; i < count; i++) {
-      let energy = 0;
-      if (analyserReady && bins && isPlaying) {
-        const pos = Math.floor(Math.pow(i / Math.max(1, count - 1), 1.65) * (bins.length - 1));
-        energy = bins[pos] / 255;
-      }
-      const shaped = Math.pow(energy, .82);
-      const barHeight = Math.max(1.5 * dpr, shaped * height * .88);
-      const x = i * (barWidth + gap);
-      const y = (height - barHeight) / 2;
-      ctx.fillStyle = `rgba(255,255,255,${alpha * (.22 + shaped * .78)})`;
-      ctx.fillRect(x, y, barWidth, barHeight);
-    }
-  }
-
-  function updateAudioVisualizers() {
-    if (audioAnalyser && audioFrequencyData && isPlaying) audioAnalyser.getByteFrequencyData(audioFrequencyData);
-    drawSpectrum('mini-spectrum', .88, 34);
-    drawSpectrum('album-spectrum', .5, 72);
-  }
-
-  function parseLRC(text) {
-    const entries = [];
-    let offset = 0;
-    const offsetMatch = text.match(/^\[offset:([+-]?\d+)\]/im);
-    if (offsetMatch) offset = Number(offsetMatch[1]) / 1000;
-    const lines = text.replace(/\r/g, '').split('\n');
-    const timestampPattern = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
-    lines.forEach(line => {
-      const timestamps = [...line.matchAll(timestampPattern)];
-      if (!timestamps.length) return;
-      const lyric = line.replace(timestampPattern, '').trim();
-      if (!lyric) return;
-      timestamps.forEach(match => {
-        const fraction = match[3] ? Number(`0.${match[3]}`) : 0;
-        const seconds = Number(match[1]) * 60 + Number(match[2]) + fraction + offset;
-        entries.push({ time: Math.max(0, seconds), text: lyric });
-      });
-    });
-    entries.sort((a, b) => a.time - b.time);
-    return entries;
-  }
-
-  function renderLyricsLines(containerId) {
-    const container = $(containerId);
-    if (!container) return;
-    container.replaceChildren();
-    if (!lyricEntries.length) {
-      const placeholder = document.createElement('span');
-      placeholder.className = 'lyrics-placeholder';
-      placeholder.textContent = lyricStatus;
-      container.appendChild(placeholder);
-      return;
-    }
-    const first = Math.max(0, lyricActiveIndex - 1);
-    const last = Math.min(lyricEntries.length - 1, Math.max(lyricActiveIndex + 2, 2));
-    for (let i = first; i <= last; i++) {
-      const line = document.createElement('div');
-      line.className = `lyric-line${i === lyricActiveIndex ? ' active' : ''}`;
-      line.textContent = lyricEntries[i].text;
-      container.appendChild(line);
-    }
-  }
-
-  function updateLyricsDisplays() {
-    renderLyricsLines('mini-lyrics-lines');
-    renderLyricsLines('full-lyrics-lines');
-  }
-
-  function updateSyncedLyrics() {
-    if (!lyricEntries.length) return;
-    const time = audio.currentTime || 0;
-    let nextIndex = -1;
-    for (let i = 0; i < lyricEntries.length; i++) {
-      if (lyricEntries[i].time <= time + .035) nextIndex = i;
-      else break;
-    }
-    if (nextIndex !== lyricActiveIndex) {
-      lyricActiveIndex = nextIndex;
-      updateLyricsDisplays();
-    }
-  }
-
-  function loadLyricsForTrack(track) {
-    const token = ++lyricLoadToken;
-    lyricEntries = [];
-    lyricActiveIndex = -1;
-    lyricStatus = 'Buscando archivo de letras sincronizadas…';
-    updateLyricsDisplays();
-    if (!track || !/\.mp3$/i.test(track.file)) {
-      lyricStatus = 'Esta pista no tiene un archivo LRC asociado.';
-      updateLyricsDisplays();
-      return;
-    }
-    const lrcPath = track.file.replace(/\.mp3$/i, '.lrc');
-    fetch(encodeURI(lrcPath), { cache: 'no-store' })
-      .then(response => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.text();
-      })
-      .then(text => {
-        if (token !== lyricLoadToken) return;
-        lyricEntries = parseLRC(text);
-        lyricActiveIndex = -1;
-        lyricStatus = lyricEntries.length
-          ? `${lyricEntries.length} líneas sincronizadas.`
-          : 'El archivo LRC no contiene marcas de tiempo válidas.';
-        updateLyricsDisplays();
-        updateSyncedLyrics();
-      })
-      .catch(error => {
-        if (token !== lyricLoadToken) return;
-        lyricEntries = [];
-        lyricStatus = `No se encontró ${lrcPath}.`;
-        updateLyricsDisplays();
-        console.info(`Archivo LRC no disponible: ${lrcPath}`, error);
-      });
-  }
-
-  function setLyricsPanel(kind, open) {
-    const isMini = kind === 'mini';
-    if (isMini) miniLyricsOpen = open;
-    else fullLyricsOpen = open;
-    const panel = $(isMini ? 'mini-lyrics-panel' : 'full-lyrics-panel');
-    const button = $(isMini ? 'mini-lyrics' : 'audio-lyrics');
-    if (!panel || !button) return;
-    panel.classList.toggle('open', open);
-    panel.setAttribute('aria-hidden', String(!open));
-    button.classList.toggle('active', open);
-    button.setAttribute('aria-pressed', String(open));
-    button.title = open ? 'Ocultar letras' : 'Mostrar letras sincronizadas';
-  }
-
-  function toggleLyrics(kind) {
-    if (kind === 'mini') setLyricsPanel('mini', !miniLyricsOpen);
-    else setLyricsPanel('full', !fullLyricsOpen);
-  }
-
   function updateAudioUI() {
     const track = soundTracks[currentTrackIndex];
     $('current-track').textContent = track ? track.title : 'Selecciona una composición';
     $('track-state').textContent = isPlaying ? 'Reproducción en curso' : (audio.src ? 'En pausa' : 'Archivo sonoro · En espera');
-    $('audio-play').textContent = isPlaying ? 'Ⅱ' : '▶';
-    $('audio-play').setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
+    $('audio-play').textContent = isPlaying ? 'Ⅱ' : '▶'; $('audio-play').setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
     $('mini-track-name').textContent = track ? track.title : 'Selecciona una composición';
-    $('mini-play').textContent = isPlaying ? 'Ⅱ' : '▶';
-    $('mini-play').setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
-    renderPlaylist($('track-search').value);
-    updatePlaybackModeUI();
-    applyAmbientZone();
+    $('mini-play').textContent = isPlaying ? 'Ⅱ' : '▶'; $('mini-play').setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
+    renderPlaylist($('track-search').value); applyAmbientZone();
   }
-
   async function selectTrack(index, autoplay) {
     currentTrackIndex = (index + soundTracks.length) % soundTracks.length;
-    miniPlayer.classList.remove('hidden');
     const track = soundTracks[currentTrackIndex];
-    audio.pause();
-    audio.src = encodeURI(track.file);
-    audio.load();
-    isPlaying = false;
-    lyricEntries = [];
-    lyricActiveIndex = -1;
-    updateAudioUI();
-    loadLyricsForTrack(track);
+    audio.pause(); audio.src = track.file; audio.load(); isPlaying = false; updateAudioUI();
     if (autoplay) {
-      ensureAudioAnalyser();
-      try {
-        await audio.play();
-      } catch (error) {
-        isPlaying = false;
-        updateAudioUI();
-        showToast(`No se pudo reproducir «${track.title}». Verifica el archivo MP3 y su ruta.`);
-      }
+      try { await audio.play(); }
+      catch (error) { isPlaying = false; updateAudioUI(); showToast(`No se pudo reproducir «${track.title}». Verifica el archivo MP3 y su ruta.`); }
     }
   }
-
   async function togglePlayback() {
     if (!audio.src) { await selectTrack(currentTrackIndex, true); return; }
-    if (audio.paused) {
-      ensureAudioAnalyser();
-      try { await audio.play(); }
-      catch (error) { showToast('El navegador no pudo iniciar la reproducción. Verifica el archivo de audio.'); }
-    } else audio.pause();
+    if (audio.paused) { try { await audio.play(); } catch (error) { showToast('El navegador no pudo iniciar la reproducción. Verifica el archivo de audio.'); } } else audio.pause();
   }
-
-  function getNextTrackIndex(manual = false) {
-    const mode = currentPlaybackMode().id;
-    if (mode === 'shuffle' && soundTracks.length > 1) {
-      let next = currentTrackIndex;
-      while (next === currentTrackIndex) next = Math.floor(Math.random() * soundTracks.length);
-      return next;
-    }
-    if (mode === 'album') return (currentTrackIndex + 1) % soundTracks.length;
-    if (mode === 'single' && !manual) return currentTrackIndex;
-    return (currentTrackIndex + 1) % soundTracks.length;
-  }
-
-  function nextTrack() { selectTrack(getNextTrackIndex(true), true); }
+  function nextTrack() { selectTrack((currentTrackIndex + 1) % soundTracks.length, true); }
   function previousTrack() { selectTrack((currentTrackIndex - 1 + soundTracks.length) % soundTracks.length, true); }
-
-  function handleTrackEnded() {
-    isPlaying = false;
-    const mode = currentPlaybackMode().id;
-    if (mode === 'single') {
-      audio.currentTime = 0;
-      ensureAudioAnalyser();
-      audio.play().catch(() => { isPlaying = false; updateAudioUI(); });
-      return;
-    }
-    if (mode === 'sequence' && currentTrackIndex === soundTracks.length - 1) {
-      updateAudioUI();
-      return;
-    }
-    selectTrack(getNextTrackIndex(false), true);
-  }
-
-  function openAudioPlayer() {
-    miniPlayer.classList.remove('hidden');
-    audioOverlay.classList.add('open');
-    renderPlaylist($('track-search').value);
-    updateAudioUI();
-    updateLyricsDisplays();
-    setTarget(null);
-  }
+  function openAudioPlayer() { miniPlayer.classList.remove('hidden'); audioOverlay.classList.add('open'); renderPlaylist($('track-search').value); updateAudioUI(); setTarget(null); }
   function closeAudioPlayer() { audioOverlay.classList.remove('open'); }
 
   audio.addEventListener('play', () => { isPlaying = true; updateAudioUI(); });
   audio.addEventListener('pause', () => { isPlaying = false; updateAudioUI(); });
-  audio.addEventListener('ended', handleTrackEnded);
+  audio.addEventListener('ended', nextTrack);
   audio.addEventListener('timeupdate', () => {
     if (seeking) return;
     const duration = audio.duration || 0;
-    $('elapsed').textContent = formatTime(audio.currentTime);
-    $('duration').textContent = formatTime(duration);
+    $('elapsed').textContent = formatTime(audio.currentTime); $('duration').textContent = formatTime(duration);
     $('seek-bar').value = duration ? Math.round((audio.currentTime / duration) * 1000) : 0;
-    updateSyncedLyrics();
   });
   audio.addEventListener('loadedmetadata', () => { $('duration').textContent = formatTime(audio.duration); });
-  audio.addEventListener('error', () => {
-    if (audio.src) showToast(`No se encontró el archivo: ${soundTracks[currentTrackIndex].file}`);
-  });
+  audio.addEventListener('error', () => { if (audio.src) showToast(`No se encontró el archivo: ${soundTracks[currentTrackIndex].file}`); });
 
   /* ---------- Botones de la interfaz ---------- */
   $('enter-gallery').addEventListener('click', enterGallery);
@@ -3016,16 +2633,11 @@ async function start(THREE, A) {
   $('mini-next').addEventListener('click', nextTrack);
   $('mini-play').addEventListener('click', togglePlayback);
   $('mini-hide').addEventListener('click', () => miniPlayer.classList.add('hidden'));
-  $('mini-mode').addEventListener('click', cyclePlaybackMode);
-  $('audio-mode').addEventListener('click', cyclePlaybackMode);
-  $('mini-lyrics').addEventListener('click', () => toggleLyrics('mini'));
-  $('audio-lyrics').addEventListener('click', () => toggleLyrics('full'));
   $('track-search').addEventListener('input', (event) => renderPlaylist(event.target.value));
   $('seek-bar').addEventListener('input', () => { seeking = true; });
   $('seek-bar').addEventListener('change', (event) => {
     if (Number.isFinite(audio.duration)) audio.currentTime = (Number(event.target.value) / 1000) * audio.duration;
     seeking = false;
-    updateSyncedLyrics();
   });
   imageOverlay.addEventListener('click', (event) => { if (event.target === imageOverlay) closeArtwork(); });
   audioOverlay.addEventListener('click', (event) => { if (event.target === audioOverlay) closeAudioPlayer(); });
@@ -3092,7 +2704,6 @@ async function start(THREE, A) {
     updateLightPool(simT, dt);
     sky.position.copy(camera.position); updateMoon();
     if (reflection && reflection.enabled && Q.refl[Q.level] > 0 && (Q.level >= 2 || (reflTick++ & 1) === 0)) reflection.update(renderer, scene, camera, [sky]);
-    updateAudioVisualizers();
     if (gradePass.uniforms.uFlash.value > 0) gradePass.uniforms.uFlash.value = Math.max(0, gradePass.uniforms.uFlash.value - dt * 1.4);
     composer.render(dt);
     if (DEBUG) {
@@ -3158,9 +2769,6 @@ async function start(THREE, A) {
 
     setLoader(.8, 'Levantando el castillo sobre el lago…'); await nextFrame(); await sleep(16);
     buildExterior('arrival');
-    updatePlaybackModeUI();
-    setLyricsPanel('mini', false);
-    setLyricsPanel('full', false);
     applyReflectionQuality(); applyAmbientZone();
     setLoader(.93, 'Encendiendo antorchas y braseros…'); await nextFrame();
     try { await Promise.race([renderer.compileAsync(scene, camera), sleep(3500)]); } catch (e) { try { renderer.compile(scene, camera); } catch (e2) {} }
