@@ -2196,11 +2196,12 @@ function drawSpectrumLoop() {
     zoneBounds = { minX: -3.9, maxX: 3.9, minZ: -55.7, maxZ: journey === 'return' ? 68.5 : 60 };
     // Regreso desde el vestíbulo → aparecer cerca del Emblema del Instituto Quimera,
 // mirando hacia el sendero (hacia el castillo, -z). El emblema queda detrás.
-if (journey === 'return') setCamera(0, 1.72, 63, 0, 0);
+if (journey === 'return') setCamera(0, 1.72, -51, Math.PI, 0);
+else setCamera(0, 1.72, 60, 0, 0);
 else setCamera(0, 1.72, 60, 0, 0);
     zoneTitle.textContent = journey === 'return' ? 'Regreso por el sendero' : 'Sendero de acceso';
     setCaption(journey === 'return'
-  ? 'Has regresado al inicio del sendero. A tu espalda, el <strong>Emblema del Instituto Quimera</strong> gira lentamente y abre el portal al Ecosistema. Frente a ti, el sendero conduce nuevamente al castillo.'
+  ? 'Has salido del castillo y estás al inicio del sendero. Frente a ti, al otro extremo, el <strong>Emblema del Instituto Quimera</strong> gira lentamente y abre el portal al Ecosistema. A tus espaldas queda el portón del castillo.'
   : 'El sendero emerge de la oscuridad. A tu espalda se encuentra el <strong>Emblema del Instituto Quimera</strong>, que abre el portal del Ecosistema. Frente a ti, aproximadamente <strong>cien pasos</strong> conducen al castillo.');
     $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'hidden';
     topbar.classList.add('visible');
@@ -2214,7 +2215,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   if (emblemDistance < 5.8) {
     setCaption('Estás junto al <strong>Emblema del Instituto Quimera</strong>. Haz clic sobre él para visitar el portal principal del Ecosistema.');
   } else {
-    setCaption('Recorre el sendero hacia el castillo con <strong>W</strong> o <strong>↑</strong>. A tus espaldas, el <strong>Emblema giratorio del Instituto Quimera</strong> abre el portal al Ecosistema.');
+    setCaption('Frente a ti, al final del sendero, el <strong>Emblema giratorio del Instituto Quimera</strong> abre el portal al Ecosistema. Avanza con <strong>W</strong> o <strong>↑</strong>.');
   }
   return;
 }
@@ -2489,7 +2490,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     const rows = Math.ceil(collection.images.length / 2); galleryLength = Math.max(27, 8 + rows * 4.5);
     const pillarCount = rows, bayWidth = (galleryLength - 2.2) / pillarCount;
     newWorld('interior', 0x0a101c, .0072);
-    buildHall({ W: 20, L: galleryLength, wallH: 8, rise: 3.4, bays: pillarCount, pal: collections.indexOf(collection), chandStep: pillarCount > 6 ? 2 : 1, shaftEvery: pillarCount > 6 ? 2 : 1, dust: 140 });
+    buildHall({ W: 20, L: galleryLength, wallH: 8, rise: 3.4, bays: pillarCount, pal: collections.indexOf(collection), chandStep: pillarCount > 6 ? 2 : 1, shaftEvery: pillarCount > 6 ? 2 : 1, dust: 140, winY: 4.7, winH: 4.37 });
     returnPortal = addReturnPortal(20, galleryLength, 'Regresar a las ocho colecciones');
     flushFire(world);
     zoneBounds = { minX: -7.6, maxX: 7.6, minZ: -galleryLength / 2 + 2, maxZ: galleryLength / 2 - 2 };
@@ -2603,7 +2604,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   function buildVisualHub(returnedCollectionIndex) {
   currentZone = 'visualHub'; activeCollection = null; $('touch-controls').classList.add('active');
   newWorld('interior', 0x100d0f, .0064);
-  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 5.6, winH: 4.0, sconces: true });
+  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 5.85, winH: 3.75, sconces: true });
   returnPortal = addReturnPortal(26, 32, 'Regresar al vestíbulo');
   const zPositions = [10.2, 3.4, -3.4, -10.2];
   collections.forEach((collection, index) => {
