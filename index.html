@@ -2198,7 +2198,6 @@ function drawSpectrumLoop() {
 // mirando hacia el sendero (hacia el castillo, -z). El emblema queda detrás.
 if (journey === 'return') setCamera(0, 1.72, -51, Math.PI, 0);
 else setCamera(0, 1.72, 60, 0, 0);
-else setCamera(0, 1.72, 60, 0, 0);
     zoneTitle.textContent = journey === 'return' ? 'Regreso por el sendero' : 'Sendero de acceso';
     setCaption(journey === 'return'
   ? 'Has salido del castillo y estás al inicio del sendero. Frente a ti, al otro extremo, el <strong>Emblema del Instituto Quimera</strong> gira lentamente y abre el portal al Ecosistema. A tus espaldas queda el portón del castillo.'
