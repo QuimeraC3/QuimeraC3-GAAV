@@ -470,15 +470,25 @@ async function start(THREE, A) {
   { id: 'what', title: '¿Qué es Quimera?', short: '¿QUÉ ES QUIMERA?', description: 'La estructura que conecta conocimiento, metodología y aplicación para generar soluciones.', images: [
       'Quimera_QE.webp',
       'MCS.webp',
+      'MCS01.webp',
       'MGB.webp',
+      'MGB01.webp',
       'MBE.webp',
+      'MBE01.webp',
       'BMI.webp',
+      'BMI01.webp',
       'MA.webp',
+      'MA01.webp',
       'MWCC.webp',
+      'MWCC01.webp',
       'IM.webp',
+      'IM01.webp',
       'TMC.webp',
+      'TMC01.webp',
       'EDP.webp',
+      'EDP01.webp',
       'IATAC.webp',
+      'IATAC01.webp',
       'Quimera_QE_Mod.webp',
       'QE_glitch_Q.webp',
       'QE_glitch_U.webp',
@@ -489,16 +499,26 @@ async function start(THREE, A) {
       'QE_glitch_A.webp'
     ],
     imageTitles: {
-      'MCS.webp':   'Medicina y Ciencias de la Salud',
-      'MGB.webp':   'Medicina Genómica y Biotecnología',
-      'MBE.webp':   'Medicina Basada en Evidencia',
-      'BMI.webp':   'Bioestadística y Metodología de la Investigación',
-      'MA.webp':    'Medical Affairs',
-      'MWCC.webp':  'Medical Writing y Comunicación Científica',
-      'IM.webp':    'Interpretación Médica',
-      'TMC.webp':   'Traducción Médica y Científica',
-      'EDP.webp':   'Educación y Desarrollo Profesional',
-      'IATAC.webp': 'Inteligencia Artificial y Tecnología Aplicada al Conocimiento'
+      'MCS.webp':      'Medicina y Ciencias de la Salud',
+      'MCS01.webp':    'MCS Imagen De Fondo',
+      'MGB.webp':      'Medicina Genómica y Biotecnología',
+      'MGB01.webp':    'MGB Imagen de Fondo',
+      'MBE.webp':      'Medicina Basada en Evidencia',
+      'MBE01.webp':    'MBE Imagen De Fondo',
+      'BMI.webp':      'Bioestadística y Metodología de la Investigación',
+      'BMI01.webp':    'BMI Imagen De Fondo',
+      'MA.webp':       'Medical Affairs',
+      'MA01.webp':     'MA Imagen De Fondo',
+      'MWCC.webp':     'Medical Writing y Comunicación Científica',
+      'MWCC01.webp':   'MWCC Imagen De Fondo',
+      'IM.webp':       'Interpretación Médica',
+      'IM01.webp':     'IM Imagen De Fondo',
+      'TMC.webp':      'Traducción Médica y Científica',
+      'TMC01.webp':    'TMC Imagen De Fondo',
+      'EDP.webp':      'Educación y Desarrollo Profesional',
+      'EDP01.webp':    'EDP Imagen De Fondo',
+      'IATAC.webp':    'Inteligencia Artificial y Tecnología Aplicada al Conocimiento',
+      'IATAC01.webp':  'IATAC Imagen De Fondo'
     }
   },
   { id: 'mission', title: 'Misión', short: 'MISIÓN', description: 'El propósito que transforma el conocimiento en capacidades, soluciones y servicio.', images: ['Quimera_Mision.webp','ECQ.webp','QM01_Investigacion.webp','QM02_Formacion.webp','QM03_Desarrollo.webp','QM04_Aplicacion.webp','QM05_Transferencia.webp','Quimera_M_Mod.webp','M_glitch_Q.webp','M_glitch_U.webp','M_glitch_I.webp','M_glitch_M.webp','M_glitch_E.webp','M_glitch_R.webp','M_glitch_A.webp'] },
@@ -1210,6 +1230,21 @@ function drawSpectrumLoop() {
     const t = canvasTex(c, true, false); t.userData.keep = false; return t;
   }
 
+  function makeThresholdPlaqueTexture() {
+    const c = makeCanvas(1200, 260), ctx = c.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+    grad.addColorStop(0, '#12203a'); grad.addColorStop(1, '#060b13');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = '#c79a55'; ctx.lineWidth = 7; ctx.strokeRect(14, 14, 1172, 232);
+    ctx.strokeStyle = 'rgba(234,210,160,.55)'; ctx.lineWidth = 2; ctx.strokeRect(31, 31, 1138, 198);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(199,154,85,.55)'; ctx.shadowBlur = 14;
+    ctx.fillStyle = '#f3dcaa'; ctx.font = '600 53px Cinzel, Georgia, serif';
+    ctx.fillText('PIERDA TODA IGNORANCIA', 600, 91, 1080);
+    ctx.fillText('QUIEN CRUCE ESTE UMBRAL', 600, 184, 1080);
+    const texture = canvasTex(c, true, false); texture.userData.keep = false; return texture;
+  }
+
   function makeBannerTexture(emblemImg) {
     const c = makeCanvas(512, 1024), g = c.getContext('2d');
     const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#16335a'); gr.addColorStop(1, '#0a1630');
@@ -1218,8 +1253,8 @@ function drawSpectrumLoop() {
     g.fillStyle = 'rgba(214,170,90,.9)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(52 + i * 51, 1000); g.lineTo(77 + i * 51, 1024); g.lineTo(102 + i * 51, 1000); g.fill(); }
     if (emblemImg) { g.globalAlpha = .96; g.drawImage(emblemImg, 106, 210, 300, 312); g.globalAlpha = 1; }
     else { g.strokeStyle = '#d6aa5a'; g.lineWidth = 8; g.beginPath(); g.arc(256, 360, 120, 0, 7); g.stroke(); g.fillStyle = '#ead2a0'; g.font = '600 150px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Q', 256, 366); }
-    g.fillStyle = '#ead2a0'; g.font = '600 46px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText('QUIMERA', 256, 620);
-    g.fillStyle = '#8fd5e1'; g.font = '24px Manrope, Arial, sans-serif'; g.fillText('INSTITUTO', 256, 672);
+    g.fillStyle = '#8fd5e1'; g.font = '24px Manrope, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('INSTITUTO', 256, 620);
+    g.fillStyle = '#ead2a0'; g.font = '600 46px Cinzel, Georgia, serif'; g.fillText('QUIMERA', 256, 672);
     for (const y of [130, 800]) { g.strokeStyle = 'rgba(114,201,216,.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(120, y); g.lineTo(392, y); g.stroke(); }
     return canvasTex(c, true, false);
   }
@@ -1913,6 +1948,56 @@ function drawSpectrumLoop() {
   }
   function makeEmblemPlane(w, h, op = .98) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), emblemMaterial(op)); m.renderOrder = 2; return m; }
 
+  /* Moneda institucional 3D: cuerpo metálico biselado, caras PBR y emblema a doble vista. */
+  function makeEmblemCoin(radius = 1.92, depth = .26) {
+    const coin = new THREE.Group();
+    const faceRadius = radius - .19;
+    const profile = [
+      new THREE.Vector2(radius - .24, -depth / 2),
+      new THREE.Vector2(radius - .12, -depth / 2),
+      new THREE.Vector2(radius - .035, -depth * .34),
+      new THREE.Vector2(radius, -depth * .16),
+      new THREE.Vector2(radius, depth * .16),
+      new THREE.Vector2(radius - .035, depth * .34),
+      new THREE.Vector2(radius - .12, depth / 2),
+      new THREE.Vector2(radius - .24, depth / 2)
+    ];
+    const bodyGeo = new THREE.LatheGeometry(profile, 112);
+    bodyGeo.rotateX(Math.PI / 2); // eje del cilindro orientado hacia la cámara (+Z)
+    const bodyMat = envMat(new THREE.MeshPhysicalMaterial({
+      color: 0xd5a64f, metalness: .96, roughness: .19,
+      clearcoat: 1, clearcoatRoughness: .14,
+      reflectivity: 1, side: THREE.DoubleSide
+    }), 1.35);
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.castShadow = true; body.receiveShadow = true; coin.add(body);
+
+    const faceTexture = emblemTexture();
+    const faceMat = envMat(new THREE.MeshPhysicalMaterial({
+      map: faceTexture, color: 0xffffff, transparent: true, alphaTest: .025,
+      metalness: .42, roughness: .28, clearcoat: .95, clearcoatRoughness: .16,
+      side: THREE.DoubleSide, depthWrite: true
+    }), .85);
+    const front = new THREE.Mesh(new THREE.CircleGeometry(faceRadius, 112), faceMat);
+    front.position.z = depth / 2 + .006; front.renderOrder = 2; coin.add(front);
+    const back = new THREE.Mesh(new THREE.CircleGeometry(faceRadius, 112), faceMat);
+    back.position.z = -depth / 2 - .006; back.rotation.y = Math.PI; back.renderOrder = 2; coin.add(back);
+
+    const rimMat = envMat(new THREE.MeshPhysicalMaterial({
+      color: 0xf0cb78, metalness: .98, roughness: .17,
+      clearcoat: 1, clearcoatRoughness: .12
+    }), 1.5);
+    const frontRim = new THREE.Mesh(new THREE.TorusGeometry(faceRadius + .035, .035, 10, 112), rimMat);
+    frontRim.position.z = depth / 2 + .009; coin.add(frontRim);
+    const backRim = new THREE.Mesh(new THREE.TorusGeometry(faceRadius + .035, .035, 10, 112), rimMat);
+    backRim.position.z = -depth / 2 - .009; backRim.rotation.y = Math.PI; coin.add(backRim);
+
+    // Grabado concéntrico fino sobre el canto visible de la moneda.
+    const edgeRing = new THREE.Mesh(new THREE.TorusGeometry(radius - .018, .012, 8, 112), rimMat);
+    edgeRing.position.z = 0; coin.add(edgeRing);
+    return coin;
+  }
+
   function makeEnergyMaterial(accent) {
     return new THREE.ShaderMaterial({
       uniforms: { uTime: timeU, uColor: { value: new THREE.Color(accent) }, uGain: { value: 1 }, uOpen: { value: 0 } }, fog: false,
@@ -2064,7 +2149,7 @@ function drawSpectrumLoop() {
     updaters.push((t) => { circle.rotation.z = t * .06; circle.material.opacity = .65 + Math.sin(t * 1.4) * .15; });
     /* Emblema flotante que abre el portal de Quimera */
     const floating = new THREE.Group(); floating.position.set(0, 3.15, cz);
-    const emblem = makeEmblemPlane(3.8, 3.95); emblem.position.z = .035; floating.add(emblem);
+    const emblemCoin = makeEmblemCoin(1.92, .26); emblemCoin.position.z = .035; floating.add(emblemCoin);
     const halo = new THREE.Mesh(new THREE.TorusGeometry(2.28, .04, 10, 80), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.05, .45), transparent: true, opacity: .85, side: THREE.DoubleSide })); halo.position.z = .08; floating.add(halo);
     const inner = new THREE.Mesh(new THREE.TorusGeometry(2.02, .014, 8, 80), new THREE.MeshBasicMaterial({ color: new THREE.Color(.25, 1.1, 1.3), transparent: true, opacity: .75, side: THREE.DoubleSide })); inner.position.z = .1; floating.add(inner);
     const gl = makeGlowSprite(0xffc070, 8.0, .26); gl.position.z = -.2; floating.add(gl);
@@ -2212,7 +2297,7 @@ function drawSpectrumLoop() {
     const ering = new THREE.Mesh(new THREE.TorusGeometry(1.9, .07, 10, 56), M.gold); ering.position.set(0, 12.2, -56.1); g.add(ering);
     const ering2 = new THREE.Mesh(new THREE.TorusGeometry(2.15, .028, 8, 56), new THREE.MeshBasicMaterial({ color: new THREE.Color(.45, 2.2, 2.6) })); ering2.position.set(0, 12.2, -56.1); g.add(ering2);
     animatedObjects.push({ object: ering2, speed: .0, axis: 'z' });
-    const tplaque = new THREE.Mesh(new THREE.PlaneGeometry(5.5, .72), new THREE.MeshBasicMaterial({ map: makePlaqueTexture('ATRAVIESA EL UMBRAL', 'INSTITUTO QUIMERA', '#c79a55'), color: new THREE.Color(1.25, 1.25, 1.25) }));
+    const tplaque = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 1.19), new THREE.MeshBasicMaterial({ map: makeThresholdPlaqueTexture(), color: new THREE.Color(1.25, 1.25, 1.25) }));
     tplaque.position.set(0, 9.55, -56.1); g.add(tplaque);
     exteriorGatePortal = createPortal({ x: 0, z: GATE_Z, title: 'ATRAVIESA EL UMBRAL', subtitle: 'Instituto Quimera', action: 'atrium', accent: 0xc79a55, width: 8.2, height: 6.25, showPlaque: false, label: 'Atravesar el umbral' });
 
@@ -2508,7 +2593,7 @@ function drawSpectrumLoop() {
   function buildVisualHub() {
     currentZone = 'visualHub'; activeCollection = null; $('touch-controls').classList.add('active');
     newWorld('interior', 0x100d0f, .0064);
-    buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 5.6, winH: 4.0, sconces: true });
+    buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.05, winH: 3.6, sconces: true });
     returnPortal = addReturnPortal(26, 32, 'Regresar al vestíbulo');
     const zPositions = [10.2, 3.4, -3.4, -10.2];
     collections.forEach((collection, index) => {
