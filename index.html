@@ -2194,11 +2194,14 @@ function drawSpectrumLoop() {
     buildTerrain(); buildLake(); buildCauseway(); buildPlaza(); buildCastle(); buildForest(); buildAtmosphere();
     flushFire(world);
     zoneBounds = { minX: -3.9, maxX: 3.9, minZ: -55.7, maxZ: journey === 'return' ? 68.5 : 60 };
-    if (journey === 'return') setCamera(0, 1.72, -52.3, Math.PI, 0); else setCamera(0, 1.72, 60, 0, 0);
+    // Regreso desde el vestíbulo → aparecer cerca del Emblema del Instituto Quimera,
+// mirando hacia el sendero (hacia el castillo, -z). El emblema queda detrás.
+if (journey === 'return') setCamera(0, 1.72, 63, 0, 0);
+else setCamera(0, 1.72, 60, 0, 0);
     zoneTitle.textContent = journey === 'return' ? 'Regreso por el sendero' : 'Sendero de acceso';
     setCaption(journey === 'return'
-      ? 'Has salido por el portón del castillo. Recorre el sendero hacia el <strong>Emblema del Instituto Quimera</strong>, que gira al otro extremo y abre el portal del Ecosistema.'
-      : 'El sendero emerge de la oscuridad. A tu espalda se encuentra el <strong>Emblema del Instituto Quimera</strong>, que abre el portal del Ecosistema. Frente a ti, aproximadamente <strong>cien pasos</strong> conducen al castillo.');
+  ? 'Has regresado al inicio del sendero. A tu espalda, el <strong>Emblema del Instituto Quimera</strong> gira lentamente y abre el portal al Ecosistema. Frente a ti, el sendero conduce nuevamente al castillo.'
+  : 'El sendero emerge de la oscuridad. A tu espalda se encuentra el <strong>Emblema del Instituto Quimera</strong>, que abre el portal del Ecosistema. Frente a ti, aproximadamente <strong>cien pasos</strong> conducen al castillo.');
     $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'hidden';
     topbar.classList.add('visible');
   }
@@ -2206,12 +2209,15 @@ function drawSpectrumLoop() {
   function updateExteriorApproach() {
     if (currentZone !== 'exterior' || !camera) { gateCTA.classList.remove('visible'); return; }
     if (exteriorJourney === 'return') {
-      gateCTA.classList.remove('visible');
-      const emblemDistance = Math.abs(camera.position.z - EXTERIOR_EMBLEM_Z);
-      if (emblemDistance < 5.8) setCaption('Has llegado al <strong>Emblema del Instituto Quimera</strong>. Haz clic sobre él para visitar el portal principal del Ecosistema.');
-      else setCaption('Desde el portón, recorre el sendero hacia el <strong>Emblema giratorio del Instituto Quimera</strong>. Avanza con <strong>W</strong> o <strong>↑</strong>; al llegar, haz clic sobre el emblema para abrir el Ecosistema.');
-      return;
-    }
+  gateCTA.classList.remove('visible');
+  const emblemDistance = Math.abs(camera.position.z - EXTERIOR_EMBLEM_Z);
+  if (emblemDistance < 5.8) {
+    setCaption('Estás junto al <strong>Emblema del Instituto Quimera</strong>. Haz clic sobre él para visitar el portal principal del Ecosistema.');
+  } else {
+    setCaption('Recorre el sendero hacia el castillo con <strong>W</strong> o <strong>↑</strong>. A tus espaldas, el <strong>Emblema giratorio del Instituto Quimera</strong> abre el portal al Ecosistema.');
+  }
+  return;
+}
     const distance = Math.abs(camera.position.z - GATE_Z);
     if (distance < 11.5) { gateCTA.classList.add('visible'); setCaption('Has llegado a la fachada del Instituto Quimera. Observa el emblema y el anuncio monumental; pulsa <strong>ATRAVESAR EL UMBRAL</strong> o haz clic en las puertas.'); }
     else { gateCTA.classList.remove('visible'); setCaption('El sendero emerge gradualmente de la oscuridad. Frente a ti, aproximadamente <strong>cien pasos</strong> conducen a la Galería de Arte. El <strong>Emblema giratorio</strong> a tu espalda abre el portal del Ecosistema Quimera.'); }
@@ -2511,10 +2517,11 @@ function drawSpectrumLoop() {
     updaters.push((t) => { cr.rotation.y = t * .5; core.rotation.y = -t * .8; r1.rotation.z = t * .45; r2.rotation.x = t * .35; g.position.y = Math.sin(t * .8) * .04; });
   }
 
-  function buildAtrium() {
-    currentZone = 'atrium'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
-    newWorld('interior', 0x0a1224, .0066);
-    buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 0, chandStep: 1, endEmblem: false, floorEmblemZ: 0 });
+  function buildAtrium(opts) {
+  opts = opts || {};
+  currentZone = 'atrium'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
+  newWorld('interior', 0x0a1224, .0066);
+  buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 0, chandStep: 1, endEmblem: false, floorEmblemZ: 0 });
     returnPortal = addReturnPortal(21, 22, 'Regresar al sendero');
     createPortal({ x: -4.1, z: -10.74, title: 'Ala de Audio', subtitle: 'Banda Sonora', action: 'audio', accent: 0x72c9d8, width: 3.0, height: 4.2, label: 'Entrar al Ala de Audio' });
     createPortal({ x: 4.1, z: -10.74, title: 'Ala Visual', subtitle: 'Ocho colecciones', action: 'visual', accent: 0xc79a55, width: 3.0, height: 4.2, label: 'Entrar al Ala Visual' });
@@ -2524,8 +2531,11 @@ function drawSpectrumLoop() {
     const bb = new Batch(); [-1, 1].forEach((s) => { bb.box(.5, 1.2, .5, M.stoneLight, s * 8.0, .6, -9.6, { tile: 1.2 }); addBrazier(bb, s * 8.0, 1.2, -9.6, .95, { intensity: 34, range: 16 }); }); bb.build(world);
     flushFire(world);
     zoneBounds = { minX: -8.5, maxX: 8.5, minZ: -9.0, maxZ: 9.0 };
-    setCamera(0, 1.72, 6.8, 0, 0);
-    zoneTitle.textContent = 'Vestíbulo central';
+  const spawnX   = opts.spawnX   !== undefined ? opts.spawnX   : 0;
+  const spawnZ   = opts.spawnZ   !== undefined ? opts.spawnZ   : 6.8;
+  const spawnYaw = opts.spawnYaw !== undefined ? opts.spawnYaw : 0;
+  setCamera(spawnX, 1.72, spawnZ, spawnYaw, 0);
+  zoneTitle.textContent = 'Vestíbulo central';
     setCaption('Desplázate usando <strong>W/A/S/D</strong> o las <strong>flechas</strong>. Arrastra con el ratón para observar a tu alrededor. Las puertas del fondo abren las dos alas; la puerta a tu espalda devuelve al sendero.');
     $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'visible';
   }
@@ -2590,20 +2600,34 @@ function drawSpectrumLoop() {
   }
 
   /* ---------- Ala Visual: el gran corredor de las ocho colecciones ---------- */
-  function buildVisualHub() {
-    currentZone = 'visualHub'; activeCollection = null; $('touch-controls').classList.add('active');
-    newWorld('interior', 0x100d0f, .0064);
-    buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.05, winH: 3.6, sconces: true });
-    returnPortal = addReturnPortal(26, 32, 'Regresar al vestíbulo');
-    const zPositions = [10.2, 3.4, -3.4, -10.2];
-    collections.forEach((collection, index) => {
-      const side = index < 4 ? -1 : 1, position = zPositions[index % 4];
-      createPortal({ x: side * 12.76, z: position, rotationY: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: collection.title, subtitle: `${String(index + 1).padStart(2, '0')} · ${collection.images.length} obras`, action: 'collection', data: collection, accent: index % 2 === 0 ? 0xc79a55 : 0x72c9d8, width: 2.35, height: 3.6, label: 'Entrar a ' + collection.title });
-    });
-    flushFire(world);
-    zoneBounds = { minX: -10.6, maxX: 10.6, minZ: -13.7, maxZ: 13.7 };
+  function buildVisualHub(returnedCollectionIndex) {
+  currentZone = 'visualHub'; activeCollection = null; $('touch-controls').classList.add('active');
+  newWorld('interior', 0x100d0f, .0064);
+  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 5.6, winH: 4.0, sconces: true });
+  returnPortal = addReturnPortal(26, 32, 'Regresar al vestíbulo');
+  const zPositions = [10.2, 3.4, -3.4, -10.2];
+  collections.forEach((collection, index) => {
+    const side = index < 4 ? -1 : 1, position = zPositions[index % 4];
+    createPortal({ x: side * 12.76, z: position, rotationY: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: collection.title, subtitle: `${String(index + 1).padStart(2, '0')} · ${collection.images.length} obras`, action: 'collection', data: collection, accent: index % 2 === 0 ? 0xc79a55 : 0x72c9d8, width: 2.35, height: 3.6, label: 'Entrar a ' + collection.title });
+  });
+  flushFire(world);
+  zoneBounds = { minX: -10.6, maxX: 10.6, minZ: -13.7, maxZ: 13.7 };
+
+  // ⬇ Spawn frente a la puerta de la colección de la que se viene, mirando hacia el centro del corredor.
+  if (typeof returnedCollectionIndex === 'number' && returnedCollectionIndex >= 0 && returnedCollectionIndex < collections.length) {
+    const index = returnedCollectionIndex;
+    const side  = index < 4 ? -1 : 1;
+    const doorX = side * 12.76;
+    const doorZ = zPositions[index % 4];
+    const spawnX   = doorX - side * 3.2;         // 3.2 u hacia el centro del corredor
+    const spawnZ   = doorZ;                       // misma altura que la puerta
+    const spawnYaw = side < 0 ? -Math.PI / 2 : Math.PI / 2;  // mirar hacia el eje x=0
+    setCamera(spawnX, 1.72, spawnZ, spawnYaw, 0);
+  } else {
     setCamera(0, 1.72, 11.2, 0, 0);
-    zoneTitle.textContent = 'Ala Visual · Ocho colecciones';
+  }
+
+  zoneTitle.textContent = 'Ala Visual · Ocho colecciones';
     setCaption('Ocho salas se distribuyen a ambos lados del corredor. Acércate a cada puerta con <strong>W/A/S/D</strong> o flechas y pulsa <strong>Enter</strong> para entrar.');
     $('back-button').style.visibility = 'visible';
   }
@@ -2821,20 +2845,36 @@ function drawSpectrumLoop() {
     else if (action === 'quimeraLink') { const url = data && data.url ? data.url : QUIMERA_PORTAL_URL; window.open(url, '_blank', 'noopener,noreferrer'); }
   }
 
-  function buildZone(zone) {
-    if (zone === 'exterior') buildExterior('return');
-    else if (zone === 'atrium') buildAtrium();
-    else if (zone === 'audio') buildAudioWing();
-    else if (zone === 'visualHub') buildVisualHub();
-    else if (zone === 'collection') buildCollectionRoom(activeCollection);
+  function buildZone(zone, fromZone) {
+  if (zone === 'exterior') buildExterior('return');
+  else if (zone === 'atrium') {
+    if (fromZone === 'audio') {
+      buildAtrium({ spawnX: -4.1, spawnZ: -7.4, spawnYaw: Math.PI });
+    } else if (fromZone === 'visualHub') {
+      buildAtrium({ spawnX:  4.1, spawnZ: -7.4, spawnYaw: Math.PI });
+    } else {
+      buildAtrium();
+    }
   }
+  else if (zone === 'audio') buildAudioWing();
+  else if (zone === 'visualHub') {
+    if (fromZone === 'collection' && activeCollection) {
+      const idx = collections.indexOf(activeCollection);
+      buildVisualHub(idx >= 0 ? idx : undefined);
+    } else {
+      buildVisualHub();
+    }
+  }
+  else if (zone === 'collection') buildCollectionRoom(activeCollection);
+}
 
   function goBack() {
-    if (transitionBusy) return;
-    const target = zoneStack.length ? zoneStack.pop() : 'atrium';
-    const destination = () => buildZone(target);
-    if (returnPortal && currentZone !== 'exterior') doorTransition(returnPortal, destination); else fadeTransition(destination);
-  }
+  if (transitionBusy) return;
+  const fromZone = currentZone;
+  const target = zoneStack.length ? zoneStack.pop() : 'atrium';
+  const destination = () => buildZone(target, fromZone);
+  if (returnPortal && currentZone !== 'exterior') doorTransition(returnPortal, destination); else fadeTransition(destination);
+}
 
   function enterGallery() {
     if (currentZone !== 'exterior' || !exteriorGatePortal) return;
@@ -2901,7 +2941,6 @@ function drawSpectrumLoop() {
   audio.load();
   isPlaying = false;
   updateAudioUI();
-  // Carga de letras en segundo plano (no bloquea la reproducción)
   loadLyricsForTrack(currentTrackIndex);
   if (autoplay) {
     try {
@@ -2937,10 +2976,8 @@ audio.addEventListener('ended', () => {
     audio.currentTime = 0;
     audio.play().catch(() => {});
   } else if (mode === 'shuffle') {
-    const next = Math.floor(Math.random() * soundTracks.length);
-    selectTrack(next, true);
+    selectTrack(Math.floor(Math.random() * soundTracks.length), true);
   } else {
-    // 'sequence' y 'album' avanzan igual
     nextTrack();
   }
 });
@@ -2979,11 +3016,15 @@ audio.addEventListener('error', () => { if (audio.src) showToast(`No se encontr�
   imageOverlay.addEventListener('click', (event) => { if (event.target === imageOverlay) closeArtwork(); });
   audioOverlay.addEventListener('click', (event) => { if (event.target === audioOverlay) closeAudioPlayer(); });
 
-/* ===== Wiring rockola mejorada: modos y letras ===== */
-if ($('mini-mode'))   $('mini-mode').addEventListener('click', cyclePlaybackMode);
-if ($('audio-mode'))  $('audio-mode').addEventListener('click', cyclePlaybackMode);
-if ($('mini-lyrics')) $('mini-lyrics').addEventListener('click', toggleLyrics);
+/* ===== Wiring rockola mejorada ===== */
+if ($('mini-mode'))    $('mini-mode').addEventListener('click', cyclePlaybackMode);
+if ($('audio-mode'))   $('audio-mode').addEventListener('click', cyclePlaybackMode);
+if ($('mini-lyrics'))  $('mini-lyrics').addEventListener('click', toggleLyrics);
 if ($('audio-lyrics')) $('audio-lyrics').addEventListener('click', toggleLyrics);
+
+applyPlaybackMode();
+drawSpectrumLoop();
+renderLyrics();
 
 // Inicializar UI de la rockola
 applyPlaybackMode();
