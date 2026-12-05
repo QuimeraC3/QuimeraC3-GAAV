@@ -466,42 +466,77 @@ async function start(THREE, A) {
   const DEBUG = params.has('debug');
 
       const collections = [
-      { id: 'ecosystem', title: 'Ecosistema Quimera', short: 'ECOSISTEMA', description: 'Una exposición del ecosistema para el conocimiento, la formación y la práctica interdisciplinaria.', images: ['Quimera_Negro.webp','Quimera.webp','Belerofonte_Negro.webp','Belerofonte.webp','Pegaso_Negro.webp','Pegaso.webp','Quimera_Ecosistema01.webp','Quimeratrix.webp'] },
-      { id: 'what', title: '¿Qué es Quimera?', short: '¿QUÉ ES QUIMERA?', description: 'La estructura que conecta conocimiento, metodología y aplicación para generar soluciones.', images: ['Quimera_QE.webp','Quimera_QE_Mod.webp','QE_glitch_Q.webp','QE_glitch_U.webp','QE_glitch_I.webp','QE_glitch_M.webp','QE_glitch_E.webp','QE_glitch_R.webp','QE_glitch_A.webp'] },
-      { id: 'mission', title: 'Misión', short: 'MISIÓN', description: 'El propósito que transforma el conocimiento en capacidades, soluciones y servicio.', images: ['Quimera_Mision.webp','ECQ.webp','QM01_Investigacion.webp','QM02_Formacion.webp','QM03_Desarrollo.webp','QM04_Aplicacion.webp','QM05_Transferencia.webp','Quimera_M_Mod.webp','M_glitch_Q.webp','M_glitch_U.webp','M_glitch_I.webp','M_glitch_M.webp','M_glitch_E.webp','M_glitch_R.webp','M_glitch_A.webp'] },
-      { id: 'vision', title: 'Visión', short: 'VISIÓN', description: 'Obras proyectivas que ilustran el horizonte que guía nuestra evolución y el futuro que buscamos construir.', images: ['Quimera_Vision.webp','Quimera_V_Mod.webp','V_glitch_01.webp','V_glitch_02.webp','V_glitch_03.webp','V_glitch_04.webp','V_glitch_05.webp','V_glitch_06.webp','V_glitch_07.webp','V_glitch_08.webp','V_glitch_09.webp','V_glitch_10.webp','V_glitch_11.webp'] },
-      { id: 'principles', title: 'Principios', short: 'PRINCIPIOS', description: 'El origen simbólico y conceptual que da vida e identidad a nuestro ecosistema.', images: ['Quimera_Principios.webp','Quimera_P_Mod.webp','P_glitch_01.webp','P_glitch_02.webp','P_glitch_03.webp','P_glitch_04.webp','P_glitch_05.webp','P_glitch_06.webp','P_glitch_07.webp','P_glitch_08.webp','P_glitch_09.webp','P_glitch_10.webp','P_glitch_11.webp'] },
-      { id: 'development', title: 'Desarrollo', short: 'DESARROLLO', description: 'Las áreas donde convergen nuestras capacidades para investigar, formar, comunicar e innovar.', images: ['Quimera_Desarrollo.webp','Quimera_D_Mod.webp','D_glitch_Q.webp','D_glitch_U.webp','D_glitch_I.webp','D_glitch_M.webp','D_glitch_E.webp','D_glitch_R.webp','D_glitch_A.webp'] },
-      { id: 'mythology', title: 'Mitología detrás de Quimera', short: 'MITOLOGÍA DETRÁS DE QUIMERA', description: 'La dimensión mitológica, simbólica y conceptual que dio nombre al Instituto Quimera. Esta colección reúne sus 35 obras.', images: ['Quimera_MDQ.webp','Quimeratrix.webp','Mod_01.webp','Mod_02.webp','Mod_03.webp','Mod_04.webp','Mod_05.webp','Mod_06.webp','Mod_07.webp','Mod_08.webp','Mod_09.webp','Mod_10.webp','Mod_11.webp','Mod_12.webp','Mod_13.webp','Mod_14.webp','01-borrador_T-P.webp','02-Teoria-Preg.webp','03-HECE.webp','04-MHDC.webp','ECQ.webp','MDQ_glitch_01.webp','MDQ_glitch_02.webp','MDQ_glitch_03.webp','MDQ_glitch_04.webp','MDQ_glitch_05.webp','MDQ_glitch_06.webp','MDQ_glitch_07.webp','MDQ_glitch_08.webp','MDQ_glitch_09.webp','MDQ_glitch_10.webp','MDQ_glitch_11.webp','MDQ_glitch_12.webp','MDQ_glitch_13.webp','MDQ_glitch_14.webp'] },
-      { id: 'electrotango', title: 'Quimera · Electrotango', short: 'QUIMERA · ELECTROTANGO', description: 'Una fusión musical y visual que expande el universo simbólico de Quimera.', images: ['Quimera_Electrotango.webp','Quimera_Electrotango_1600x900.webp'] }
-    ];
+  { id: 'ecosystem', title: 'Ecosistema Quimera', short: 'ECOSISTEMA', description: 'Una exposición del ecosistema para el conocimiento, la formación y la práctica interdisciplinaria.', images: ['Quimera_Negro.webp','Quimera.webp','Belerofonte_Negro.webp','Belerofonte.webp','Pegaso_Negro.webp','Pegaso.webp','Quimera_Ecosistema01.webp','Quimeratrix.webp'] },
+  { id: 'what', title: '¿Qué es Quimera?', short: '¿QUÉ ES QUIMERA?', description: 'La estructura que conecta conocimiento, metodología y aplicación para generar soluciones.', images: [
+      'Quimera_QE.webp',
+      'MCS.webp',
+      'MGB.webp',
+      'MBE.webp',
+      'BMI.webp',
+      'MA.webp',
+      'MWCC.webp',
+      'IM.webp',
+      'TMC.webp',
+      'EDP.webp',
+      'IATAC.webp',
+      'Quimera_QE_Mod.webp',
+      'QE_glitch_Q.webp',
+      'QE_glitch_U.webp',
+      'QE_glitch_I.webp',
+      'QE_glitch_M.webp',
+      'QE_glitch_E.webp',
+      'QE_glitch_R.webp',
+      'QE_glitch_A.webp'
+    ],
+    imageTitles: {
+      'MCS.webp':   'Medicina y Ciencias de la Salud',
+      'MGB.webp':   'Medicina Genómica y Biotecnología',
+      'MBE.webp':   'Medicina Basada en Evidencia',
+      'BMI.webp':   'Bioestadística y Metodología de la Investigación',
+      'MA.webp':    'Medical Affairs',
+      'MWCC.webp':  'Medical Writing y Comunicación Científica',
+      'IM.webp':    'Interpretación Médica',
+      'TMC.webp':   'Traducción Médica y Científica',
+      'EDP.webp':   'Educación y Desarrollo Profesional',
+      'IATAC.webp': 'Inteligencia Artificial y Tecnología Aplicada al Conocimiento'
+    }
+  },
+  { id: 'mission', title: 'Misión', short: 'MISIÓN', description: 'El propósito que transforma el conocimiento en capacidades, soluciones y servicio.', images: ['Quimera_Mision.webp','ECQ.webp','QM01_Investigacion.webp','QM02_Formacion.webp','QM03_Desarrollo.webp','QM04_Aplicacion.webp','QM05_Transferencia.webp','Quimera_M_Mod.webp','M_glitch_Q.webp','M_glitch_U.webp','M_glitch_I.webp','M_glitch_M.webp','M_glitch_E.webp','M_glitch_R.webp','M_glitch_A.webp'] },
+  { id: 'vision', title: 'Visión', short: 'VISIÓN', description: 'Obras proyectivas que ilustran el horizonte que guía nuestra evolución y el futuro que buscamos construir.', images: ['Quimera_Vision.webp','Quimera_V_Mod.webp','V_glitch_01.webp','V_glitch_02.webp','V_glitch_03.webp','V_glitch_04.webp','V_glitch_05.webp','V_glitch_06.webp','V_glitch_07.webp','V_glitch_08.webp','V_glitch_09.webp','V_glitch_10.webp','V_glitch_11.webp'] },
+  { id: 'principles', title: 'Principios', short: 'PRINCIPIOS', description: 'El origen simbólico y conceptual que da vida e identidad a nuestro ecosistema.', images: ['Quimera_Principios.webp','Quimera_P_Mod.webp','P_glitch_01.webp','P_glitch_02.webp','P_glitch_03.webp','P_glitch_04.webp','P_glitch_05.webp','P_glitch_06.webp','P_glitch_07.webp','P_glitch_08.webp','P_glitch_09.webp','P_glitch_10.webp','P_glitch_11.webp'] },
+  { id: 'development', title: 'Desarrollo', short: 'DESARROLLO', description: 'Las áreas donde convergen nuestras capacidades para investigar, formar, comunicar e innovar.', images: ['Quimera_Desarrollo.webp','Quimera_D_Mod.webp','D_glitch_Q.webp','D_glitch_U.webp','D_glitch_I.webp','D_glitch_M.webp','D_glitch_E.webp','D_glitch_R.webp','D_glitch_A.webp'] },
+  { id: 'mythology', title: 'Mitología detrás de Quimera', short: 'MITOLOGÍA DETRÁS DE QUIMERA', description: 'La dimensión mitológica, simbólica y conceptual que dio nombre al Instituto Quimera. Esta colección reúne sus 35 obras.', images: ['Quimera_MDQ.webp','Quimeratrix.webp','Mod_01.webp','Mod_02.webp','Mod_03.webp','Mod_04.webp','Mod_05.webp','Mod_06.webp','Mod_07.webp','Mod_08.webp','Mod_09.webp','Mod_10.webp','Mod_11.webp','Mod_12.webp','Mod_13.webp','Mod_14.webp','01-borrador_T-P.webp','02-Teoria-Preg.webp','03-HECE.webp','04-MHDC.webp','ECQ.webp','MDQ_glitch_01.webp','MDQ_glitch_02.webp','MDQ_glitch_03.webp','MDQ_glitch_04.webp','MDQ_glitch_05.webp','MDQ_glitch_06.webp','MDQ_glitch_07.webp','MDQ_glitch_08.webp','MDQ_glitch_09.webp','MDQ_glitch_10.webp','MDQ_glitch_11.webp','MDQ_glitch_12.webp','MDQ_glitch_13.webp','MDQ_glitch_14.webp'] },
+  { id: 'electrotango', title: 'Quimera · Electrotango', short: 'QUIMERA · ELECTROTANGO', description: 'Una fusión musical y visual que expande el universo simbólico de Quimera.', images: ['Quimera_Electrotango.webp','Quimera_Electrotango_1600x900.webp'] }
+];
 
     const soundTracks = [
-      { title: '01. Tango Futuro (Lado A)', file: '01._Tango_Futuro_(Lado_A).mp3' },
-      { title: '02. Tango Futuro (Lado B)', file: '02._Tango_Futuro_(Lado_B).mp3' },
-      { title: '03. Nivea Tierra 2090ngo (Lado A)', file: '03._Nivea_Tierra_2090ngo_(Lado_A).mp3' },
-      { title: '04. Nivea Tierra 2090ngo (Lado B)', file: '04._Nivea_Tierra_2090ngo_(Lado_B).mp3' },
-      { title: '05. Tangénesis (Lado A)', file: '05._Tangénesis_(Lado_A).mp3' },
-      { title: '06. Tangénesis (Lado B)', file: '06._Tangénesis_(Lado_B).mp3' },
-      { title: '07. Un Último Tango (Lado A)', file: '07._Un_Último_Tango_(Lado_A).mp3' },
-      { title: '08. Un Último Tango (Lado B)', file: '08._Un_Último_Tango_(Lado_B).mp3' },
-      { title: '09. Quimera Milonga (Lado A)', file: '09._Quimera_Milonga_(Lado_A).mp3' },
-      { title: '10. Quimera Milonga (Lado B)', file: '10._Quimera_Milonga_(Lado_B).mp3' },
-      { title: '11. Tangépico (Lado A)', file: '11._Tangépico_(Lado_A).mp3' },
-      { title: '12. Tangépico (Lado B)', file: '12._Tangépico_(Lado_B).mp3' },
-      { title: '13. La Mirada De La Noche (Lado A)', file: '13._La_Mirada_De_La_Noche_(Lado_A).mp3' },
-      { title: '14. La Mirada De La Noche (Lado B)', file: '14._La_Mirada_De_La_Noche_(Lado_B).mp3' },
-      { title: '15. Jueves De Lluvia', file: '15._Jueves_De_Lluvia.mp3' },
-      { title: '16. Libertad Real', file: '16._Libertad_Real.mp3' },
-      { title: '17. Utopía Del Despertar', file: '17._Utopía_Del_Despertar.mp3' },
-      { title: '18. La Idea En El Espejo (¡Recuerda, recuerda!)', file: '18._La_Idea_En_El_Espejo_(¡Recuerda,_recuerda!).mp3' },
-      { title: '19. La Idea A Través Del Espejo (¡Recuerda, Recuerda!)', file: '19._La_Idea_A_Través_Del_Espejo_(¡Recuerda,_Recuerda!).mp3' },
-      { title: '20. Tango De Obscuridad', file: '20._Tango_De_Obscuridad.mp3' },
-      { title: '21. Tango de Luz 2.0', file: '21._Tango_de_Luz_2.0.mp3' },
-      { title: '22. Tango De Luz', file: '22._Tango_De_Luz.mp3' },
-      { title: '23. Futuro De Arrabal (Lado A)', file: '23._Futuro_De_Arrabal_(Lado_A).mp3' },
-      { title: '24. Futuro De Arrabal (Lado B)', file: '24._Futuro_De_Arrabal_(Lado_B).mp3' }
-    ];
+  { title: '01. Tango Futuro (Lado A)', file: '01._Tango_Futuro_(Lado_A).mp3' },
+  { title: '02. Tango Futuro (Lado B)', file: '02._Tango_Futuro_(Lado_B).mp3' },
+  { title: '03. Nivea Tierra 2090ngo (Lado A)', file: '03._Nivea_Tierra_2090ngo_(Lado_A).mp3' },
+  { title: '04. Nivea Tierra 2090ngo (Lado B)', file: '04._Nivea_Tierra_2090ngo_(Lado_B).mp3' },
+  { title: '05. Tangénesis (Lado A)', file: '05._Tangénesis_(Lado_A).mp3' },
+  { title: '06. Tangénesis (Lado B)', file: '06._Tangénesis_(Lado_B).mp3' },
+  { title: '07. Un Último Tango (Lado A)', file: '07._Un_Último_Tango_(Lado_A).mp3' },
+  { title: '08. Un Último Tango (Lado B)', file: '08._Un_Último_Tango_(Lado_B).mp3' },
+  { title: '09. Quimera Milonga (Lado A)', file: '09._Quimera_Milonga_(Lado_A).mp3' },
+  { title: '10. Quimera Milonga (Lado B)', file: '10._Quimera_Milonga_(Lado_B).mp3' },
+  { title: '11. Tangépico (Lado A)', file: '11._Tangépico_(Lado_A).mp3' },
+  { title: '12. Tangépico (Lado B)', file: '12._Tangépico_(Lado_B).mp3' },
+  { title: '13. La Mirada De La Noche (Lado A)', file: '13._La_Mirada_De_La_Noche_(Lado_A).mp3' },
+  { title: '14. La Mirada De La Noche (Lado B)', file: '14._La_Mirada_De_La_Noche_(Lado_B).mp3' },
+  { title: '15. Jueves De Lluvia', file: '15._Jueves_De_Lluvia.mp3' },
+  { title: '16. Libertad Real', file: '16._Libertad_Real.mp3' },
+  { title: '17. Utopía Del Despertar', file: '17._Utopía_Del_Despertar.mp3' },
+  { title: '18. La Idea En El País De Las Pesadillas', file: '18._La_Idea_En_El_País_De_Las_Pesadillas.mp3' },
+  { title: '19. La Idea A Través Del Espejo (¡Recuerda, Recuerda!)', file: '19._La_Idea_A_Través_Del_Espejo_(¡Recuerda,_Recuerda!).mp3' },
+  { title: '20. Tango De Obscuridad', file: '20._Tango_De_Obscuridad.mp3' },
+  { title: '21. Tango de Luz 2.0', file: '21._Tango_de_Luz_2.0.mp3' },
+  { title: '22. Tango Crepuscular', file: '22._Tango_Crepuscular.mp3' },
+  { title: '23. Tango De Luz', file: '23._Tango_De_Luz.mp3' },
+  { title: '24. Futuro De Arrabal (Lado A)', file: '24._Futuro_De_Arrabal_(Lado_A).mp3' },
+  { title: '25. Futuro De Arrabal (Lado B)', file: '25._Futuro_De_Arrabal_(Lado_B).mp3' },
+  { title: '26. Tango Eterno', file: '26._Tango_Eterno.mp3' }
+];
 
   /* ------------------------------------------------------------------
      Referencias y estado
@@ -660,6 +695,188 @@ async function start(THREE, A) {
   let isPlaying = false;
   let seeking = false;
 
+/* ===== ROCKOLA MEJORADA · estado de modos, letras y analizador ===== */
+const playbackModes = [
+  { id: 'sequence', label: 'Secuencial', short: 'SEQ' },
+  { id: 'shuffle',  label: 'Aleatorio',  short: 'SHF' },
+  { id: 'album',    label: 'Repetir álbum', short: 'ALL' },
+  { id: 'single',   label: 'Repetir pista', short: 'ONE' }
+];
+let playbackModeIndex = 0;
+let lyricEntries = [];
+let lyricActiveIndex = -1;
+let lyricLoadToken = 0;
+let lyricStatus = 'Selecciona una composición con archivo LRC.';
+let miniLyricsOpen = false;
+let fullLyricsOpen = false;
+let audioSourceNode = null;
+let audioAnalyser = null;
+let audioFrequencyData = null;
+let analyserReady = false;
+let spectrumRafId = 0;
+
+/* ============================================================
+   ROCKOLA MEJORADA · lógica funcional
+   ============================================================ */
+function applyPlaybackMode() {
+  const mode = playbackModes[playbackModeIndex];
+  const mn = $('mini-mode');
+  const an = $('audio-mode');
+  if (mn) { mn.textContent = mode.short; mn.title = 'Modo: ' + mode.label; }
+  if (an) { an.textContent = mode.short; an.title = 'Modo: ' + mode.label; }
+}
+
+function cyclePlaybackMode() {
+  playbackModeIndex = (playbackModeIndex + 1) % playbackModes.length;
+  applyPlaybackMode();
+  showToast('Modo de reproducción: ' + playbackModes[playbackModeIndex].label);
+}
+
+function parseLRC(text) {
+  const lines = text.split(/\r?\n/);
+  const entries = [];
+  const timeReg = /\[(\d{1,2}):(\d{1,2})(?:[.:](\d{1,3}))?\]/g;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    const matches = [...line.matchAll(timeReg)];
+    if (!matches.length) continue;
+    const content = line.replace(timeReg, '').trim();
+    for (const m of matches) {
+      const min = parseInt(m[1], 10);
+      const sec = parseInt(m[2], 10);
+      const frac = m[3] ? parseInt(m[3].padEnd(3, '0').slice(0, 3), 10) : 0;
+      entries.push({ time: min * 60 + sec + frac / 1000, text: content });
+    }
+  }
+  entries.sort((a, b) => a.time - b.time);
+  return entries;
+}
+
+function renderLyrics() {
+  const miniContainer = $('mini-lyrics-lines');
+  const fullContainer = $('full-lyrics-lines');
+  const html = lyricEntries.length === 0
+    ? `<span class="lyrics-placeholder">${lyricStatus}</span>`
+    : lyricEntries.map((e, i) => `<div class="lyric-line" data-index="${i}">${e.text || '&nbsp;'}</div>`).join('');
+  if (miniContainer) miniContainer.innerHTML = html;
+  if (fullContainer) fullContainer.innerHTML = html;
+  lyricActiveIndex = -1;
+}
+
+function updateLyricHighlight(currentTime) {
+  if (!lyricEntries.length) return;
+  let idx = -1;
+  for (let i = 0; i < lyricEntries.length; i++) {
+    if (lyricEntries[i].time <= currentTime + 0.15) idx = i;
+    else break;
+  }
+  if (idx === lyricActiveIndex) return;
+  lyricActiveIndex = idx;
+  ['mini-lyrics-lines', 'full-lyrics-lines'].forEach(id => {
+    const container = $(id);
+    if (!container) return;
+    container.querySelectorAll('.lyric-line').forEach((el, i) => {
+      if (i === idx) {
+        el.classList.add('active');
+        try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      } else {
+        el.classList.remove('active');
+      }
+    });
+  });
+}
+
+async function loadLyricsForTrack(trackIndex) {
+  lyricLoadToken++;
+  const token = lyricLoadToken;
+  lyricEntries = [];
+  lyricActiveIndex = -1;
+  lyricStatus = 'Cargando letras…';
+  renderLyrics();
+  const track = soundTracks[trackIndex];
+  if (!track) return;
+  const base = track.file.replace(/\.mp3$/i, '.lrc');
+  try {
+    const res = await fetch(encodeURI(base), { cache: 'no-cache' });
+    if (token !== lyricLoadToken) return;
+    if (!res.ok) throw new Error('sin LRC');
+    const text = await res.text();
+    if (token !== lyricLoadToken) return;
+    lyricEntries = parseLRC(text);
+    lyricStatus = lyricEntries.length ? '' : 'Archivo LRC vacío o sin tiempos válidos.';
+  } catch (e) {
+    if (token !== lyricLoadToken) return;
+    lyricEntries = [];
+    lyricStatus = 'Esta composición no incluye archivo de letras.';
+  }
+  renderLyrics();
+  if (isPlaying) updateLyricHighlight(audio.currentTime);
+}
+
+function toggleLyrics() {
+  miniLyricsOpen = !miniLyricsOpen;
+  fullLyricsOpen = miniLyricsOpen;
+  const miniPanel = $('mini-lyrics-panel');
+  const fullPanel = $('full-lyrics-panel');
+  if (miniPanel) { miniPanel.classList.toggle('open', miniLyricsOpen); miniPanel.setAttribute('aria-hidden', String(!miniLyricsOpen)); }
+  if (fullPanel) { fullPanel.classList.toggle('open', fullLyricsOpen); fullPanel.setAttribute('aria-hidden', String(!fullLyricsOpen)); }
+  const miniBtn = $('mini-lyrics');
+  const fullBtn = $('audio-lyrics');
+  if (miniBtn) miniBtn.classList.toggle('active', miniLyricsOpen);
+  if (fullBtn) fullBtn.classList.toggle('active', fullLyricsOpen);
+}
+
+function setupAnalyser() {
+  if (!audioCtx || analyserReady) return;
+  try {
+    if (!audioSourceNode) {
+      audioSourceNode = audioCtx.createMediaElementSource(audio);
+      audioAnalyser = audioCtx.createAnalyser();
+      audioAnalyser.fftSize = 128;
+      audioAnalyser.smoothingTimeConstant = 0.75;
+      audioSourceNode.connect(audioAnalyser);
+      audioAnalyser.connect(audioCtx.destination);
+      audioFrequencyData = new Uint8Array(audioAnalyser.frequencyBinCount);
+      analyserReady = true;
+    }
+  } catch (e) { console.warn('Analyser no disponible:', e); }
+}
+
+function drawSpectrumLoop() {
+  if (spectrumRafId) cancelAnimationFrame(spectrumRafId);
+  const drawOne = (canvas, top, bottom) => {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    if (!analyserReady || !audioAnalyser || !audioFrequencyData) return;
+    audioAnalyser.getByteFrequencyData(audioFrequencyData);
+    const bars = 48;
+    const step = Math.max(1, Math.floor(audioFrequencyData.length / bars));
+    const barW = w / bars;
+    for (let i = 0; i < bars; i++) {
+      let sum = 0;
+      for (let j = 0; j < step; j++) sum += audioFrequencyData[i * step + j] || 0;
+      const v = sum / step / 255;
+      const bh = Math.max(2, v * h * 0.9);
+      const x = i * barW + barW * 0.15;
+      const y = h - bh;
+      const g = ctx.createLinearGradient(0, y, 0, h);
+      g.addColorStop(0, top);
+      g.addColorStop(1, bottom);
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, barW * 0.7, bh);
+    }
+  };
+  const loop = () => {
+    drawOne($('mini-spectrum'),  '#9aeaff', '#1b8298');
+    drawOne($('album-spectrum'), '#ffe0a0', '#a77833');
+    spectrumRafId = requestAnimationFrame(loop);
+  };
+  spectrumRafId = requestAnimationFrame(loop);
+}
+
   function showToast(message) {
     toast.textContent = message;
     toast.classList.add('show');
@@ -670,9 +887,12 @@ async function start(THREE, A) {
   /* La rosa de movimiento táctil y el aviso de interacción se apilan sobre el texto inferior (sin taparlo). */
   try { if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => document.documentElement.style.setProperty('--tb-b', Math.ceil(topbar.getBoundingClientRect().bottom) + 'px')).observe(topbar); } catch (e) {}
   try { if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => document.documentElement.style.setProperty('--cap-h', Math.max(40, Math.ceil(caption.getBoundingClientRect().height)) + 'px')).observe(caption); } catch (e) {}
-  function cleanArtworkName(filename) {
-    return filename.replace(/\.webp$/i, '').replace(/_/g, ' ').replace(/\bMod\b/gi, '·').replace(/glitch/gi, 'Glitch');
+  function cleanArtworkName(filename, collection) {
+  if (collection && collection.imageTitles && collection.imageTitles[filename]) {
+    return collection.imageTitles[filename];
   }
+  return filename.replace(/\.webp$/i, '').replace(/_/g, ' ').replace(/\bMod\b/gi, '·').replace(/glitch/gi, 'Glitch');
+}
 
 
   /* ==================================================================
@@ -2160,11 +2380,11 @@ async function start(THREE, A) {
     let imageMesh;
     const mat = new THREE.MeshStandardMaterial({ color: 0x9d9d9d, emissive: 0xffffff, emissiveIntensity: 0, roughness: .55, metalness: 0 });
     const texture = textureLoader.load(encodeURI(filename), (tex) => { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); mat.map = tex; mat.emissiveMap = tex; mat.needsUpdate = true; fadeIns.push({ mat, v: 0 }); },
-      undefined, () => { const fb = makePlaqueTexture('Archivo no disponible', cleanArtworkName(filename), '#72c9d8'); mat.map = fb; mat.emissiveMap = fb; mat.color.set(0xffffff); mat.needsUpdate = true; fadeIns.push({ mat, v: 0 }); });
+      undefined, () => { const fb = makePlaqueTexture('Archivo no disponible', cleanArtworkName(filename, collection), '#72c9d8'); mat.map = fb; mat.emissiveMap = fb; mat.color.set(0xffffff); mat.needsUpdate = true; fadeIns.push({ mat, v: 0 }); });
     texture.colorSpace = THREE.SRGBColorSpace;
     imageMesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat); imageMesh.position.z = .105; imageMesh.userData = { action: 'artwork', data: { collection, index }, label: 'Ampliar obra', title: cleanArtworkName(filename) };
     g.add(imageMesh); interactables.push(imageMesh);
-    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(2.8, width - .25), .34), new THREE.MeshBasicMaterial({ map: makePlaqueTexture(cleanArtworkName(filename), 'COLECCIÓN QUIMERA', '#c79a55'), color: new THREE.Color(1.2, 1.2, 1.2) }));
+    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(2.8, width - .25), .34), new THREE.MeshBasicMaterial({ map: makePlaqueTexture(cleanArtworkName(filename, collection), 'COLECCIÓN QUIMERA', '#c79a55'), color: new THREE.Color(1.2, 1.2, 1.2) }));
     plaque.position.set(0, -height / 2 - t - .3, .11); g.add(plaque);
     world.add(g); return g;
   }
@@ -2280,7 +2500,7 @@ async function start(THREE, A) {
     zoneBounds = { minX: -7.4, maxX: 7.4, minZ: -8.7, maxZ: 8.4 };
     setCamera(0, 1.72, 7.1, 0, 0);
     zoneTitle.textContent = 'Ala de Audio';
-    setCaption('Avanza con <strong>W/A/S/D</strong> o las flechas para acercarte a la rockola y ver la carátula. Pulsa <strong>Enter</strong> o haz clic para abrir las 24 pistas.');
+    setCaption('Avanza con <strong>W/A/S/D</strong> o las flechas para acercarte a la rockola y ver la carátula. Pulsa <strong>Enter</strong> o haz clic para abrir las 26 pistas.');
     $('back-button').style.visibility = 'visible';
   }
 
@@ -2544,13 +2764,13 @@ async function start(THREE, A) {
     if (!activeCollection) return;
     const filename = activeCollection.images[activeArtworkIndex], image = $('viewer-image');
     image.classList.remove('missing');
-    image.alt = `${activeCollection.title}: ${cleanArtworkName(filename)}`;
+    image.alt = `${activeCollection.title}: ${cleanArtworkName(filename, activeCollection)}`;
     image.onerror = () => {
       image.onerror = null; image.classList.add('missing');
       image.alt = `No se encontró el archivo ${filename}. Verifica que esté junto al index.html.`; image.setAttribute('src', 'data:,');
     };
     image.src = encodeURI(filename);
-    $('viewer-title').textContent = cleanArtworkName(filename);
+    $('viewer-title').textContent = cleanArtworkName(filename, activeCollection);
     $('viewer-count').textContent = `${String(activeArtworkIndex + 1).padStart(2, '0')} / ${String(activeCollection.images.length).padStart(2, '0')}`;
   }
   function closeArtwork() { imageOverlay.classList.remove('open'); }
@@ -2589,14 +2809,27 @@ async function start(THREE, A) {
     renderPlaylist($('track-search').value); applyAmbientZone();
   }
   async function selectTrack(index, autoplay) {
-    currentTrackIndex = (index + soundTracks.length) % soundTracks.length;
-    const track = soundTracks[currentTrackIndex];
-    audio.pause(); audio.src = track.file; audio.load(); isPlaying = false; updateAudioUI();
-    if (autoplay) {
-      try { await audio.play(); }
-      catch (error) { isPlaying = false; updateAudioUI(); showToast(`No se pudo reproducir «${track.title}». Verifica el archivo MP3 y su ruta.`); }
+  currentTrackIndex = (index + soundTracks.length) % soundTracks.length;
+  const track = soundTracks[currentTrackIndex];
+  audio.pause();
+  audio.src = track.file;
+  audio.load();
+  isPlaying = false;
+  updateAudioUI();
+  // Carga de letras en segundo plano (no bloquea la reproducción)
+  loadLyricsForTrack(currentTrackIndex);
+  if (autoplay) {
+    try {
+      initSFX();
+      setupAnalyser();
+      await audio.play();
+    } catch (error) {
+      isPlaying = false;
+      updateAudioUI();
+      showToast(`No se pudo reproducir «${track.title}». Verifica el archivo MP3 y su ruta.`);
     }
   }
+}
   async function togglePlayback() {
     if (!audio.src) { await selectTrack(currentTrackIndex, true); return; }
     if (audio.paused) { try { await audio.play(); } catch (error) { showToast('El navegador no pudo iniciar la reproducción. Verifica el archivo de audio.'); } } else audio.pause();
@@ -2606,17 +2839,36 @@ async function start(THREE, A) {
   function openAudioPlayer() { miniPlayer.classList.remove('hidden'); audioOverlay.classList.add('open'); renderPlaylist($('track-search').value); updateAudioUI(); setTarget(null); }
   function closeAudioPlayer() { audioOverlay.classList.remove('open'); }
 
-  audio.addEventListener('play', () => { isPlaying = true; updateAudioUI(); });
-  audio.addEventListener('pause', () => { isPlaying = false; updateAudioUI(); });
-  audio.addEventListener('ended', nextTrack);
-  audio.addEventListener('timeupdate', () => {
-    if (seeking) return;
-    const duration = audio.duration || 0;
-    $('elapsed').textContent = formatTime(audio.currentTime); $('duration').textContent = formatTime(duration);
-    $('seek-bar').value = duration ? Math.round((audio.currentTime / duration) * 1000) : 0;
-  });
-  audio.addEventListener('loadedmetadata', () => { $('duration').textContent = formatTime(audio.duration); });
-  audio.addEventListener('error', () => { if (audio.src) showToast(`No se encontró el archivo: ${soundTracks[currentTrackIndex].file}`); });
+  audio.addEventListener('play', () => {
+  isPlaying = true;
+  initSFX();
+  setupAnalyser();
+  updateAudioUI();
+});
+audio.addEventListener('pause', () => { isPlaying = false; updateAudioUI(); });
+audio.addEventListener('ended', () => {
+  const mode = playbackModes[playbackModeIndex].id;
+  if (mode === 'single') {
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+  } else if (mode === 'shuffle') {
+    const next = Math.floor(Math.random() * soundTracks.length);
+    selectTrack(next, true);
+  } else {
+    // 'sequence' y 'album' avanzan igual
+    nextTrack();
+  }
+});
+audio.addEventListener('timeupdate', () => {
+  updateLyricHighlight(audio.currentTime);
+  if (seeking) return;
+  const duration = audio.duration || 0;
+  $('elapsed').textContent = formatTime(audio.currentTime);
+  $('duration').textContent = formatTime(duration);
+  $('seek-bar').value = duration ? Math.round((audio.currentTime / duration) * 1000) : 0;
+});
+audio.addEventListener('loadedmetadata', () => { $('duration').textContent = formatTime(audio.duration); });
+audio.addEventListener('error', () => { if (audio.src) showToast(`No se encontró el archivo: ${soundTracks[currentTrackIndex].file}`); });
 
   /* ---------- Botones de la interfaz ---------- */
   $('enter-gallery').addEventListener('click', enterGallery);
@@ -2642,7 +2894,19 @@ async function start(THREE, A) {
   imageOverlay.addEventListener('click', (event) => { if (event.target === imageOverlay) closeArtwork(); });
   audioOverlay.addEventListener('click', (event) => { if (event.target === audioOverlay) closeAudioPlayer(); });
 
+/* ===== Wiring rockola mejorada: modos y letras ===== */
+if ($('mini-mode'))   $('mini-mode').addEventListener('click', cyclePlaybackMode);
+if ($('audio-mode'))  $('audio-mode').addEventListener('click', cyclePlaybackMode);
+if ($('mini-lyrics')) $('mini-lyrics').addEventListener('click', toggleLyrics);
+if ($('audio-lyrics')) $('audio-lyrics').addEventListener('click', toggleLyrics);
+
+// Inicializar UI de la rockola
+applyPlaybackMode();
+drawSpectrumLoop();
+
   /* Sonido ambiental y calidad gráfica */
+// Inicializar el panel de letras con el placeholder
+renderLyrics();
   const updateSoundButton = () => { $('sound-button').textContent = 'Ambiente: ' + (ambientOn ? 'Sí' : 'No'); };
   $('sound-button').addEventListener('click', () => {
     initSFX(); ambientOn = !ambientOn; try { localStorage.setItem('quimera.ambient', ambientOn ? '1' : '0'); } catch (e) {}
