@@ -136,6 +136,45 @@
 .full-lyrics-lines .lyric-line { font-size: .94rem; line-height: 1.65; -webkit-text-stroke: .5px #000; }
 .full-lyrics-lines .lyric-line.active { font-size: 1.05rem; }
 .audio-control.mode-control, .audio-control.lyric-control { width: 48px; font-size: .57rem; }
+/* ===== Mini-reproductor: título bajo los controles y botón maximizar ===== */
+.mini-controls-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+.mini-controls { align-items: center; flex-wrap: nowrap; }
+.mini-control.maximize-control {
+  width: 32px;
+  font-size: .72rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.mini-control.maximize-control:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(114,201,216,.14);
+}
+#mini-track-title {
+  width: 100%;
+  max-width: 230px;
+  font-size: .55rem;
+  letter-spacing: .05em;
+  color: var(--cyan);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: .85;
+  line-height: 1.3;
+}
+@media (max-width: 760px) {
+  .mini-controls-wrap { gap: 2px; }
+  .mini-control.maximize-control { width: 26px; font-size: .6rem; }
+  #mini-track-title { max-width: 190px; font-size: .5rem; }
+}
 @media (max-width: 760px) {
   .mini-spectrum-wrap { display: flex; flex: 1 0 calc(100% - 72px); min-width: 0; height: 24px; margin-left: 71px; order: 5; }
   #mini-spectrum { height: 24px; }
@@ -340,13 +379,17 @@
   <div class="mini-spectrum-wrap" aria-label="Analizador de espectro">
     <canvas id="mini-spectrum" width="240" height="72"></canvas>
   </div>
+  <div class="mini-controls-wrap">
   <div class="mini-controls">
     <button class="mini-control" id="mini-prev" aria-label="Pista anterior" title="Pista anterior">‹</button>
     <button class="mini-control play-control" id="mini-play" aria-label="Reproducir o pausar">▶</button>
     <button class="mini-control" id="mini-next" aria-label="Pista siguiente" title="Pista siguiente">›</button>
     <button class="mini-control mode-control" id="mini-mode" aria-label="Cambiar modo de reproducción" title="Modo: Secuencial">SEQ</button>
     <button class="mini-control lyric-control" id="mini-lyrics" aria-label="Mostrar letras sincronizadas" title="Mostrar letras">LRC</button>
+    <button class="mini-control maximize-control" id="mini-maximize" aria-label="Abrir reproductor completo" title="Abrir reproductor">⤢</button>
   </div>
+  <div id="mini-track-title">Selecciona una composición</div>
+</div>
   <button id="mini-hide" aria-label="Ocultar minirreproductor" title="Ocultar">×</button>
   <div class="lyrics-panel mini-lyrics-panel" id="mini-lyrics-panel" aria-hidden="true">
     <div class="lyrics-panel-heading">LETRA SINCRONIZADA</div>
@@ -2603,7 +2646,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   function buildVisualHub(returnedCollectionIndex) {
   currentZone = 'visualHub'; activeCollection = null; $('touch-controls').classList.add('active');
   newWorld('interior', 0x100d0f, .0064);
-  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 5.85, winH: 3.75, sconces: true });
+  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.1, winH: 3.5, sconces: true });
   returnPortal = addReturnPortal(26, 32, 'Regresar al vestíbulo');
   const zPositions = [10.2, 3.4, -3.4, -10.2];
   collections.forEach((collection, index) => {
@@ -2930,6 +2973,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     $('track-state').textContent = isPlaying ? 'Reproducción en curso' : (audio.src ? 'En pausa' : 'Archivo sonoro · En espera');
     $('audio-play').textContent = isPlaying ? 'Ⅱ' : '▶'; $('audio-play').setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
     $('mini-track-name').textContent = track ? track.title : 'Selecciona una composición';
+const miniTitle = $('mini-track-title');
+if (miniTitle) miniTitle.textContent = track ? track.title : 'Selecciona una composición';
     $('mini-play').textContent = isPlaying ? 'Ⅱ' : '▶'; $('mini-play').setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
     renderPlaylist($('track-search').value); applyAmbientZone();
   }
@@ -3021,6 +3066,17 @@ if ($('mini-mode'))    $('mini-mode').addEventListener('click', cyclePlaybackMod
 if ($('audio-mode'))   $('audio-mode').addEventListener('click', cyclePlaybackMode);
 if ($('mini-lyrics'))  $('mini-lyrics').addEventListener('click', toggleLyrics);
 if ($('audio-lyrics')) $('audio-lyrics').addEventListener('click', toggleLyrics);
+if ($('mini-maximize')) $('mini-maximize').addEventListener('click', () => {
+  // Reabre el reproductor completo sin necesidad de volver al Ala de Audio.
+  if (typeof openAudioPlayer === 'function') {
+    openAudioPlayer();
+  } else {
+    audioOverlay.classList.add('open');
+    renderPlaylist($('track-search').value);
+    updateAudioUI();
+    setTarget(null);
+  }
+});
 
 applyPlaybackMode();
 drawSpectrumLoop();
