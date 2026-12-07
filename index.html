@@ -486,15 +486,16 @@ function setLoader(p, msg) {
   try {
     setLoader(.03, 'Invocando el motor gráfico…');
     const THREE = await import('three');
-    const [ec, rp, ub, op, sp, bu] = await Promise.all([
+    const [ec, rp, ub, op, sp, bu, gl] = await Promise.all([
       import('three/addons/postprocessing/EffectComposer.js'),
       import('three/addons/postprocessing/RenderPass.js'),
       import('three/addons/postprocessing/UnrealBloomPass.js'),
       import('three/addons/postprocessing/OutputPass.js'),
       import('three/addons/postprocessing/ShaderPass.js'),
-      import('three/addons/utils/BufferGeometryUtils.js')
+      import('three/addons/utils/BufferGeometryUtils.js'),
+      import('three/addons/loaders/GLTFLoader.js')
     ]);
-    await start(THREE, { EffectComposer: ec.EffectComposer, RenderPass: rp.RenderPass, UnrealBloomPass: ub.UnrealBloomPass, OutputPass: op.OutputPass, ShaderPass: sp.ShaderPass, mergeGeometries: bu.mergeGeometries });
+    await start(THREE, { EffectComposer: ec.EffectComposer, RenderPass: rp.RenderPass, UnrealBloomPass: ub.UnrealBloomPass, OutputPass: op.OutputPass, ShaderPass: sp.ShaderPass, mergeGeometries: bu.mergeGeometries, GLTFLoader: gl.GLTFLoader });
   } catch (err) {
     console.error(err);
     $('webgl-fallback').classList.add('show');
@@ -2236,6 +2237,7 @@ function drawSpectrumLoop() {
     newWorld('exterior', 0x0b1830, .0092);
     buildTerrain(); buildLake(); buildCauseway(); buildPlaza(); buildCastle(); buildForest(); buildAtmosphere();
     flushFire(world);
+    quimeraEncounter.attach(journey);
     zoneBounds = { minX: -3.9, maxX: 3.9, minZ: -55.7, maxZ: journey === 'return' ? 68.5 : 60 };
     // Regreso desde el vestíbulo → aparecer cerca del Emblema del Instituto Quimera,
 // mirando hacia el sendero (hacia el castillo, -z). El emblema queda detrás.
@@ -2251,6 +2253,7 @@ else setCamera(0, 1.72, 60, 0, 0);
 
   function updateExteriorApproach() {
     if (currentZone !== 'exterior' || !camera) { gateCTA.classList.remove('visible'); return; }
+    if (quimeraEncounter.captionActive()) { if (exteriorJourney !== 'return') gateCTA.classList.toggle('visible', Math.abs(camera.position.z - GATE_Z) < 11.5); return; }
     if (exteriorJourney === 'return') {
   gateCTA.classList.remove('visible');
   const emblemDistance = Math.abs(camera.position.z - EXTERIOR_EMBLEM_Z);
@@ -2745,7 +2748,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (overlayOpen() || transitionBusy) { setTarget(null); return; }
     let best = null, bestScore = 1e9; camera.getWorldDirection(_dir2);
     for (const o of interactables) {
-      if (!o.userData.action) continue; o.getWorldPosition(_p3); const d = _p3.distanceTo(camera.position), maxD = o.userData.action === 'quimeraLink' ? 7.8 : (o.userData.action === 'atrium' && currentZone === 'exterior' ? 11.5 : 6.2);
+      if (!o.userData.action) continue; o.getWorldPosition(_p3); const d = _p3.distanceTo(camera.position), maxD = o.userData.action === 'quimeraLink' ? 7.8 : o.userData.action === 'quimeraBell' ? 19 : o.userData.action === 'quimeraBeast' ? 9 : o.userData.action === 'quimeraRune' ? 4.2 : (o.userData.action === 'atrium' && currentZone === 'exterior' ? 11.5 : 6.2);
       if (d > maxD) continue; _v1.subVectors(_p3, camera.position).normalize(); const dot = _v1.dot(_dir2); if (dot < .2) continue;
       const score = d * (2 - dot); if (score < bestScore) { bestScore = score; best = o; }
     }
@@ -2767,7 +2770,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (!camera || !interactables.length || transitionBusy) return;
     if (targetObj) { const i = targetObj.userData; handleAction(i.action, i.data, i.portalGroup); return; }
     let nearest = null, nd = 6.2;
-    for (const o of interactables) { if (!o.userData || !o.userData.action) continue; o.getWorldPosition(_p3); const d = camera.position.distanceTo(_p3), lim = (o.userData.action === 'atrium' && currentZone === 'exterior') ? 11.5 : 6.2; if (d < lim && d - lim < nd - 6.2) { nd = d - lim + 6.2; nearest = o; } }
+    for (const o of interactables) { if (!o.userData || !o.userData.action) continue; o.getWorldPosition(_p3); const d = camera.position.distanceTo(_p3), lim = (o.userData.action === 'atrium' && currentZone === 'exterior') ? 11.5 : o.userData.action === 'quimeraBell' ? 19 : o.userData.action === 'quimeraRune' ? 4.2 : 6.2; if (d < lim && d - lim < nd - 6.2) { nd = d - lim + 6.2; nearest = o; } }
     if (nearest) handleAction(nearest.userData.action, nearest.userData.data, nearest.userData.portalGroup);
     else showToast('Acércate a la puerta, obra o rockola para interactuar.');
   }
@@ -2885,6 +2888,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     else if (action === 'back') goBack();
     else if (action === 'openAudio') { initSFX(); playPortalSFX(); openAudioPlayer(); }
     else if (action === 'artwork') openArtwork(data.collection, data.index);
+    else if (action === 'quimeraRune' || action === 'quimeraBell' || action === 'quimeraBeast') quimeraEncounter.onAction(action, data || {});
     else if (action === 'quimeraLink') { const url = data && data.url ? data.url : QUIMERA_PORTAL_URL; window.open(url, '_blank', 'noopener,noreferrer'); }
   }
 
@@ -3108,6 +3112,454 @@ renderLyrics();
   });
 
   /* ==================================================================
+     QUIMERA EN EL SENDERO · encuentro, comportamiento y prueba de las tres campanadas
+     · Quimera.glb y Belerofonte_Pegaso.glb (glTF 2.0) se cargan una sola vez con GLTFLoader y se
+       reutilizan en cada visita al exterior (no se destruyen al cambiar de sala).
+     · Máquina de estados: HIDDEN → APPEARING → RESTING → DETECTING → ALERT → OBSERVING ⇄ APPROACHING
+       → GREETING / INTERACTING → FAREWELL; prueba: CHASING ⇄ STUNNED → DEFEATED.
+     · Prueba: tres runas ocultas junto a los braseros cargan el Emblema que corona la puerta; cada carga
+       permite una campanada. La 1.ª enfurece a Quimera; la 3.ª convoca a Belerofonte sobre Pegaso.
+     · Arquitectura preparada para IA conversacional: onEvent()/say() concentran percepción y diálogo.
+     ================================================================== */
+  const quimeraEncounter = (() => {
+    const BEAST_URL = 'Quimera.glb', HERO_URL = 'Belerofonte_Pegaso.glb';
+    const LAIR = { x: 2.35, z: 13 }, LANE = 2.45, RUNES = [{ z: 37.4, x: -4.5 }, { z: 6.4, x: 4.5 }, { z: -24.6, x: -4.5 }];
+    const BELL_POS = new THREE.Vector3(0, 12.2, -55.9);
+    const S = { beast: null, hero: null, loading: false, failed: false, state: 'HIDDEN', since: 0, t: 0, journey: 'arrival',
+      mixer: null, actions: {}, current: null, oneShotEnd: 0, yaw: 0, pos: new THREE.Vector3(LAIR.x, 0, LAIR.z), speed: 0,
+      greeted: false, roared: false, charges: 0, tolls: 0, runesUsed: [false, false, false], trial: false, defeated: false,
+      captionUntil: 0, captionText: '', collider: null, runeObjs: [], bell: null, heroMixer: null, heroActions: {}, scene3: null,
+      look: { yaw: 0, pitch: 0 }, bones: {}, fade: 1, emitter: null, cooldown: 0, embers: null };
+    try { S.defeated = sessionStorage.getItem('quimera.vencida') === '1'; } catch (e) {}
+    const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0);
+    const chaseSpeed = () => (coarse ? 3.5 : 5.5);
+
+    /* ---------- sonido sintetizado (mismo bus de efectos de la galería) ---------- */
+    function roarSFX(vol = 1, dur = 1.7) {
+      if (!audioCtx || !sfxBus || !noiseBuf) return;
+      try {
+        const ctx = audioCtx, now = ctx.currentTime;
+        const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.playbackRate.value = .55;
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(260, now); lp.frequency.exponentialRampToValueAtTime(900, now + .35); lp.frequency.exponentialRampToValueAtTime(180, now + dur);
+        const g = ctx.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.55 * vol, now + .18); g.gain.exponentialRampToValueAtTime(.0001, now + dur);
+        src.connect(lp); lp.connect(g); g.connect(sfxBus); src.start(now, Math.random() * 2, dur + .1);
+        [68, 103, 151].forEach((f, i) => {
+          const o = ctx.createOscillator(), og = ctx.createGain(), vib = ctx.createOscillator(), vg = ctx.createGain();
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 1.25, now); o.frequency.exponentialRampToValueAtTime(f * .8, now + dur);
+          vib.frequency.value = 23 + i * 7; vg.gain.value = f * .08; vib.connect(vg); vg.connect(o.frequency);
+          const olp = ctx.createBiquadFilter(); olp.type = 'lowpass'; olp.frequency.value = 520;
+          og.gain.setValueAtTime(.0001, now); og.gain.exponentialRampToValueAtTime(.09 * vol, now + .2); og.gain.exponentialRampToValueAtTime(.0001, now + dur);
+          o.connect(olp); olp.connect(og); og.connect(sfxBus); o.start(now); vib.start(now); o.stop(now + dur + .05); vib.stop(now + dur + .05);
+        });
+      } catch (e) {}
+    }
+    function bellSFX(strong = true) {
+      if (!audioCtx || !sfxBus) return;
+      try {
+        const ctx = audioCtx, now = ctx.currentTime, base = strong ? 146.8 : 293.7;
+        [[1, .22, 6], [2, .12, 4.5], [2.76, .1, 3.5], [3.0, .06, 3], [5.4, .05, 2], [8.9, .025, 1.2]].forEach(([m, a, d]) => {
+          const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = base * m;
+          const amp = a * (strong ? 1 : .25);
+          g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(amp, now + .008); g.gain.exponentialRampToValueAtTime(.0001, now + d * (strong ? 1 : .4));
+          o.connect(g); g.connect(sfxBus); o.start(now); o.stop(now + d + .1);
+        });
+      } catch (e) {}
+    }
+    function whooshSFX() {
+      if (!audioCtx || !sfxBus || !noiseBuf) return;
+      try {
+        const ctx = audioCtx, now = ctx.currentTime, src = ctx.createBufferSource(); src.buffer = noiseBuf; src.playbackRate.value = 1.6;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .8; bp.frequency.setValueAtTime(300, now); bp.frequency.exponentialRampToValueAtTime(1600, now + 1.2);
+        const g = ctx.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.3, now + .6); g.gain.exponentialRampToValueAtTime(.0001, now + 1.8);
+        src.connect(bp); bp.connect(g); g.connect(sfxBus); src.start(now, 0, 1.9);
+      } catch (e) {}
+    }
+
+    /* ---------- leyendas: la escena narra lo que ocurre ---------- */
+    function say(html, secs = 7) { S.captionText = html; S.captionUntil = S.t + secs; setCaption(html); }
+    const captionActive = () => currentZone === 'exterior' && S.t < S.captionUntil;
+    const runKey = () => (coarse ? '' : ' Mantén pulsada <strong>Mayús</strong> para correr.');
+
+    /* ---------- carga de los modelos (una sola vez) ---------- */
+    function prepare(root) {
+      root.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+          if (o.geometry) o.geometry.userData.keep = true;
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach((m) => { m.userData.keep = true; ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap'].forEach((k) => { if (m[k]) m[k].userData.keep = true; }); envMat(m, .9); });
+        }
+      });
+      return root;
+    }
+    function load() {
+      if (S.loading || S.beast || S.failed || !A.GLTFLoader) return;
+      S.loading = true;
+      const loader = new A.GLTFLoader();
+      loader.loadAsync(BEAST_URL).then((gltf) => {
+        S.beast = prepare(gltf.scene); S.beast.name = 'Quimera';
+        S.mixer = new THREE.AnimationMixer(S.beast);
+        gltf.animations.forEach((c) => { S.actions[c.name] = S.mixer.clipAction(c); });
+        ['neck2', 'headL', 'goat2', 'headG', 'drag6', 'headD'].forEach((n) => { S.bones[n] = S.beast.getObjectByName(n); });
+        S.mats = []; S.beast.traverse((o) => { if (o.isMesh) S.mats.push(o.material); });
+        S.loading = false;
+        if (currentZone === 'exterior' && world) attach(S.journey);
+        return loader.loadAsync(HERO_URL).then((h) => {
+          S.hero = prepare(h.scene); S.hero.name = 'Belerofonte_Pegaso'; S.hero.visible = false;
+          S.heroMixer = new THREE.AnimationMixer(S.hero); h.animations.forEach((c) => { S.heroActions[c.name] = S.heroMixer.clipAction(c); });
+          S.heroMats = []; S.hero.traverse((o) => { if (o.isMesh) S.heroMats.push(o.material); });
+        });
+      }).catch((err) => { S.failed = true; S.loading = false; console.warn('[Quimera] No se pudieron cargar los modelos 3D (' + BEAST_URL + ', ' + HERO_URL + '):', err && err.message); });
+    }
+
+    /* ---------- runas, campana y efectos de la escena ---------- */
+    let runeTex = null;
+    function runeTexture() {
+      if (runeTex) return runeTex;
+      const c = makeCanvas(256, 256), g = c.getContext('2d'), rr = mulberry32(77);
+      g.translate(128, 128); g.strokeStyle = '#fff'; g.lineCap = 'round'; g.shadowColor = '#7fe6f6'; g.shadowBlur = 14;
+      g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 104, 0, Math.PI * 2); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 90, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 9; g.beginPath(); g.moveTo(0, -70); g.lineTo(0, 70); g.moveTo(0, -20); g.lineTo(46, -58); g.moveTo(0, 18); g.lineTo(-46, 52); g.moveTo(-40, -30); g.lineTo(40, 30); g.stroke();
+      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; drawGlyph(g, Math.cos(a) * 97, Math.sin(a) * 97, 7, rr); }
+      runeTex = canvasTex(c, true, false); runeTex.userData.keep = true; return runeTex;
+    }
+    function buildRunes() {
+      S.runeObjs = [];
+      RUNES.forEach((r, i) => {
+        const side = Math.sign(r.x);
+        const x = (S.journey === 'return' ? -r.x : r.x);
+        const m = new THREE.MeshBasicMaterial({ map: runeTexture(), transparent: true, opacity: .05, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(.5, 1.6, 1.9), side: THREE.DoubleSide });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(.78, .78), m); mesh.position.set(x, .95, r.z); mesh.rotation.y = x > 0 ? -Math.PI / 2 : Math.PI / 2;
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(.4, 1.3, 1.3), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+        hit.position.copy(mesh.position); hit.userData = { action: 'quimeraRune', data: { index: i }, label: 'Despertar la runa' };
+        world.add(mesh); world.add(hit);
+        const glow = makeGlowSprite(0x7fe6f6, 2.2, 0); glow.position.copy(mesh.position).add(new THREE.Vector3(-Math.sign(x) * .12, 0, 0)); world.add(glow);
+        S.runeObjs.push({ mesh, hit, glow, x, z: r.z, active: false, flare: 0 });
+        void side;
+      });
+    }
+    function buildBell() {
+      const g = new THREE.Group(); g.position.copy(BELL_POS);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.42, .045, 10, 72), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.25, .85, .32), transparent: true, opacity: .0, depthWrite: false }));
+      const wave = new THREE.Mesh(new THREE.TorusGeometry(2.4, .09, 8, 72), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.2, 1.9, 2.2), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+      const glow = makeGlowSprite(0xffc870, 9, 0);
+      const hit = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      hit.userData = { action: 'quimeraBell', data: {}, label: 'Tañer el Emblema' };
+      g.add(ring, wave, glow, hit); world.add(g);
+      S.bell = { g, ring, wave, glow, hit, waveT: 9, pulse: 0 };
+    }
+    function syncInteractables() {
+      const want = [];
+      if (S.beast && !S.defeated) {
+        S.runeObjs.forEach((r) => { if (!r.active && !S.runesUsed[RUNES.findIndex((q) => q.z === r.z)]) want.push(r.hit); });
+        if (S.bell) want.push(S.bell.hit);
+        if (S.beastHit && !S.trial) want.push(S.beastHit);
+      }
+      const all = [...S.runeObjs.map((r) => r.hit), S.bell && S.bell.hit, S.beastHit].filter(Boolean);
+      for (const o of all) { const i = interactables.indexOf(o); if (i >= 0) interactables.splice(i, 1); }
+      want.forEach((o) => interactables.push(o));
+    }
+
+    /* ---------- integración con la zona exterior ---------- */
+    function attach(journey) {
+      S.journey = journey || 'arrival';
+      if (!world || currentZone !== 'exterior') return;
+      if (!S.beast) { load(); return; }
+      buildRunes(); buildBell();
+      S.runeObjs.forEach((r, i) => { if (S.runesUsed[i]) { r.active = true; r.mesh.material.color.setRGB(1.6, 1.1, .45); r.mesh.material.opacity = .35; } });
+      world.add(S.beast);
+      const shadows = Q.level > 0; [S.beast, S.hero].forEach((r) => r && r.traverse((o) => { if (o.isMesh) o.castShadow = shadows; }));
+      if (S.hero) { world.add(S.hero); S.hero.visible = false; }
+      S.beastHit = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3, 4.6), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      S.beastHit.position.set(0, 1.6, 0); S.beastHit.userData = { action: 'quimeraBeast', data: {}, label: 'Escuchar a Quimera' };
+      S.beast.add(S.beastHit);
+      S.collider = { x: S.pos.x, z: S.pos.z, r: 0 }; colliders.push(S.collider);
+      S.emitter = addEmitter(new THREE.Vector3(0, 4, 0), 0xff5a22, 0, 9, .6); S.emitter.boost = 1;
+      S.emitter2 = addEmitter(new THREE.Vector3(0, 3, 0), 0xffc890, 0, 12, .15); S.emitter2.boost = 1;
+      // posición inicial: guarida (o donde estaba, si la prueba sigue en curso)
+      const faceStart = S.journey === 'return' ? Math.PI : 0;
+      S.pos.set(S.journey === 'return' ? -LAIR.x : LAIR.x, 0, LAIR.z); S.yaw = faceStart; S.speed = 0;
+      S.beast.visible = !S.defeated; S.fade = 0; setOpacity(S.mats, 0);
+      if (S.defeated) { S.state = 'DEFEATED'; S.collider.r = 0; }
+      else if (S.trial) { S.fade = 1; setOpacity(S.mats, 1); setState('CHASING'); S.cooldown = 3; }
+      else setState('HIDDEN');
+      play(S.trial ? 'OBSERVATION' : 'RESTING', 0);
+      syncInteractables();
+      updaters.push(update);
+    }
+    function setOpacity(mats, a) {
+      if (!mats) return;
+      mats.forEach((m) => { const t = a < .999; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = a; m.depthWrite = !t || a > .6; });
+    }
+    function setState(s) { S.state = s; S.since = S.t; }
+
+    /* ---------- animación: mezcla suave entre clips ---------- */
+    function play(name, fade = .5, o = {}) {
+      const a = S.actions[name]; if (!a) return;
+      if (S.current === a && !o.restart) { a.timeScale = o.timeScale ?? 1; return; }
+      a.reset(); a.enabled = true; a.setEffectiveWeight(1); a.timeScale = o.timeScale ?? 1;
+      if (o.once) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; S.oneShotEnd = S.t + a.getClip().duration / (a.timeScale || 1); } else { a.setLoop(THREE.LoopRepeat, Infinity); S.oneShotEnd = 0; }
+      a.play();
+      if (S.current && S.current !== a && fade > 0) S.current.crossFadeTo(a, fade, false); else if (S.current && S.current !== a) S.current.stop();
+      S.current = a; S.currentName = name;
+    }
+    const oneShotDone = () => S.oneShotEnd > 0 && S.t >= S.oneShotEnd - .05;
+
+    /* ---------- utilidades espaciales ---------- */
+    function playerPos() { return camera.position; }
+    function distToPlayer() { return Math.hypot(camera.position.x - S.pos.x, camera.position.z - S.pos.z); }
+    function turnToward(x, z, rate, dt) {
+      const want = Math.atan2(x - S.pos.x, z - S.pos.z); let d = Math.atan2(Math.sin(want - S.yaw), Math.cos(want - S.yaw));
+      const m = rate * dt; d = Math.max(-m, Math.min(m, d)); S.yaw += d; return Math.abs(Math.atan2(Math.sin(want - S.yaw), Math.cos(want - S.yaw)));
+    }
+    function moveToward(x, z, speed, dt, stopAt = .3) {
+      const dx = x - S.pos.x, dz = z - S.pos.z, d = Math.hypot(dx, dz);
+      const off = turnToward(x, z, speed > 3 ? 2.6 : 1.8, dt);
+      if (d <= stopAt) { S.speed += (0 - S.speed) * Math.min(1, dt * 6); return true; }
+      const target = off > 1.2 ? speed * .25 : speed; S.speed += (target - S.speed) * Math.min(1, dt * 3);
+      const step = Math.min(d, S.speed * dt); S.pos.x += Math.sin(S.yaw) * step; S.pos.z += Math.cos(S.yaw) * step;
+      S.pos.x = THREE.MathUtils.clamp(S.pos.x, -3.25, 3.25); S.pos.z = THREE.MathUtils.clamp(S.pos.z, -50.5, 58);
+      return false;
+    }
+    function locomotion(dt) {
+      if (S.speed > 2.4) play('RUN', .35, { timeScale: THREE.MathUtils.clamp(S.speed / 5.2, .7, 1.4) });
+      else if (S.speed > .25) play('WALK', .45, { timeScale: THREE.MathUtils.clamp(S.speed / 1.7, .6, 1.5) });
+      void dt;
+    }
+    /* la mirada de las tres cabezas sigue al visitante (se suma a la animación) */
+    function lookAtPlayer(dt, amount) {
+      const p = playerPos(); const want = Math.atan2(p.x - S.pos.x, p.z - S.pos.z); let d = Math.atan2(Math.sin(want - S.yaw), Math.cos(want - S.yaw));
+      d = THREE.MathUtils.clamp(d, -1.1, 1.1) * amount;
+      const dy = (p.y - 2.3) / Math.max(2, distToPlayer()), pitch = THREE.MathUtils.clamp(-Math.atan(dy), -.4, .35) * amount;
+      S.look.yaw += (d - S.look.yaw) * Math.min(1, dt * 3); S.look.pitch += (pitch - S.look.pitch) * Math.min(1, dt * 3);
+      [['neck2', .4, .3], ['headL', .6, .7], ['goat2', .5, .2], ['headG', .5, .6], ['drag6', .4, .3], ['headD', .6, .7]].forEach(([n, ky, kp]) => {
+        const b = S.bones[n]; if (!b) return; _e.set(S.look.pitch * kp, S.look.yaw * ky, 0); _q.setFromEuler(_e); b.quaternion.premultiply(_q);
+      });
+    }
+
+    /* ---------- acciones del visitante ---------- */
+    function onAction(action, data) {
+      if (!S.beast || S.defeated) return;
+      initSFX();
+      if (action === 'quimeraRune') {
+        const i = data.index, r = S.runeObjs[i]; if (!r || r.active) return;
+        r.active = true; r.flare = 1; S.runesUsed[i] = true; S.charges++;
+        r.mesh.material.color.setRGB(1.6, 1.1, .45); playPortalSFX();
+        const n = S.runesUsed.filter(Boolean).length;
+        say(`Has despertado una runa (<strong>${n}/3</strong>). El <strong>Emblema sobre la puerta del castillo</strong> vibra: ve y tañe la campana.` + (S.trial ? runKey() : ''), 8);
+        onEvent('rune', { n });
+        syncInteractables();
+      } else if (action === 'quimeraBell') {
+        if (S.state === 'HERO') return;
+        if (S.charges <= 0) { bellSFX(false); S.bell.pulse = .4; say('El Emblema permanece mudo. Despierta antes una de las <strong>runas</strong> ocultas junto a los braseros del sendero.', 6); return; }
+        S.charges--; S.tolls++; bellSFX(true); S.bell.waveT = 0; S.bell.pulse = 1; if (gradePass) gradePass.uniforms.uFlash.value = Math.max(gradePass.uniforms.uFlash.value, .28);
+        onEvent('toll', { n: S.tolls });
+      } else if (action === 'quimeraBeast') {
+        if (S.trial) { say('Quimera no atiende razones: solo el sonido del Emblema puede detenerla.' + runKey(), 5); return; }
+        setState('INTERACTING'); play('INTERACTION', .5, { once: true }); roarSFX(.25, 1);
+        say('«Tres runas duermen junto a los braseros del sendero. Despiértalas y el <strong>Emblema que corona la puerta</strong> sonará como una campana. Tres campanadas convocarán a quien puede vencerme…» — susurran las tres cabezas de Quimera.', 13);
+        onEvent('interact', {});
+      }
+    }
+
+    /* Percepción y diálogo concentrados aquí: punto de enganche para una futura IA conversacional */
+    function onEvent(type, info) {
+      if (type === 'toll') {
+        if (info.n === 1) { S.trial = true; syncInteractables(); setState('ALERT_CHASE'); play('ROAR', .3, { once: true, restart: true }); roarSFX(1, 2); say('¡<strong>PRIMERA CAMPANADA</strong>! Quimera ruge enfurecida y te persigue. Despierta otra runa y vuelve a tañer el Emblema sin que te alcance.' + runKey(), 10); }
+        else if (info.n === 2) { setState('STUNNED'); play('STUNNED', .3, { once: true, restart: true }); roarSFX(.7, 1.4); say('¡<strong>SEGUNDA CAMPANADA</strong>! Quimera se tambalea, aturdida… pero no tardará en recuperarse. Falta una runa: corre por ella y regresa al Emblema.' + runKey(), 10); }
+        else if (info.n >= 3) startHero();
+      }
+      if (window.quimeraAI && typeof window.quimeraAI.onEvent === 'function') { try { window.quimeraAI.onEvent(type, info, { state: S.state, tolls: S.tolls }); } catch (e) {} }
+    }
+
+    /* ---------- tercera campanada: llegan Belerofonte y Pegaso ---------- */
+    function startHero() {
+      setState('HERO'); S.heroT = 0; play('STUNNED', .3, { once: true, restart: true }); roarSFX(.8, 1.6);
+      say('¡<strong>TERCERA CAMPANADA</strong>! El cielo se abre: desde las nubes desciende <strong>BELEROFONTE</strong> montado sobre <strong>PEGASO</strong>…', 9);
+      if (!S.hero) { S.heroT = 99; return; }
+      const B = S.pos.clone(), toward = Math.sign(camera.position.z - B.z) || 1;
+      const strike = new THREE.Vector3(B.x + (B.x > 0 ? -1 : 1) * 1.5, 6.4, B.z + toward * 9.5);
+      S.heroPath = new THREE.CatmullRomCurve3([new THREE.Vector3(-30, 52, B.z - toward * 90), new THREE.Vector3(-14, 30, B.z - toward * 40), new THREE.Vector3(8, 16, B.z + toward * 2), new THREE.Vector3(5, 9, B.z + toward * 14), strike]);
+      S.heroExit = new THREE.CatmullRomCurve3([strike, new THREE.Vector3(strike.x - 6, 13, strike.z + toward * 16), new THREE.Vector3(-20, 34, B.z + toward * 50), new THREE.Vector3(-45, 70, B.z + toward * 110)]);
+      if (S.hero.parent !== world) world.add(S.hero);
+      S.heroLight = addEmitter(new THREE.Vector3(), 0xffe2b0, 0, 26, .1); S.heroLight.boost = 2;
+      S.heroStrike = strike; S.hero.visible = true; S.hero.scale.setScalar(1.5); setOpacity(S.heroMats, 1);
+      S.heroMixer.stopAllAction(); S.heroActions.FLY.reset().play(); S.heroCur = S.heroActions.FLY; whooshSFX();
+      S.hero.position.copy(S.heroPath.getPointAt(0));
+    }
+    function heroPlay(name, fade = .4, once = false) {
+      const a = S.heroActions[name]; if (!a || S.heroCur === a) return;
+      a.reset(); a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity); a.clampWhenFinished = once; a.play();
+      if (S.heroCur) S.heroCur.crossFadeTo(a, fade, false); S.heroCur = a;
+    }
+    function orientHero(dir) { if (dir.lengthSq() < 1e-6) return; const y = Math.atan2(dir.x, dir.z); S.hero.rotation.set(0, y, 0); }
+    function updateHero(dt) {
+      if (!S.hero || !S.heroPath) { if (S.heroT > 3) defeatBeast(); return; }
+      S.heroT += dt; const T = S.heroT;
+      if (T < 6) {                                          // descenso
+        const u = Math.min(1, T / 6), e = 1 - Math.pow(1 - u, 2), p = S.heroPath.getPointAt(e), ahead = S.heroPath.getPointAt(Math.min(1, e + .02));
+        S.hero.position.copy(p); orientHero(_v.subVectors(ahead, p));
+        if (T > 4.6) heroPlay('GLIDE', .6);
+        if (T > 2.6 && S.currentName !== 'ROAR' && !S.heroRoared) { S.heroRoared = true; play('ROAR', .4, { once: true, restart: true }); roarSFX(1, 2.2); }
+      } else if (T < 9.2) {                                 // encabritado y lanzada
+        heroPlay('ATTACK', .35, true); S.hero.position.copy(S.heroStrike); S.hero.position.y += Math.sin(T * 2) * .15;
+        orientHero(_v.set(S.pos.x - S.heroStrike.x, 0, S.pos.z - S.heroStrike.z));
+        if (T > 7.1 && !S.struck) { S.struck = true; strikeFX(); }
+      } else if (T < 16) {                                  // se eleva y se marcha
+        if (!S.exitStart) { S.exitStart = T; heroPlay('FLY', .5); whooshSFX(); }
+        const u = Math.min(1, (T - S.exitStart) / 6.5), e = u * u, p = S.heroExit.getPointAt(e), ahead = S.heroExit.getPointAt(Math.min(1, e + .02));
+        S.hero.position.copy(p); orientHero(_v.subVectors(ahead, p)); setOpacity(S.heroMats, Math.max(0, 1 - Math.max(0, u - .7) / .3));
+      } else if (S.hero.visible) { S.hero.visible = false; S.heroPath = null; }
+    }
+    function strikeFX() {
+      // haz de luz dorada desde la punta de la lanza hasta Quimera
+      const from = S.heroStrike.clone().add(new THREE.Vector3(0, 3.3, 0)), to = S.pos.clone().add(new THREE.Vector3(0, 2.3, 0));
+      const len = from.distanceTo(to), beam = makeBeam(.05, .22, len, 0xffd27a, 3);
+      beam.position.copy(from).lerp(to, .5); beam.quaternion.setFromUnitVectors(UP, _v.subVectors(to, from).normalize()); world.add(beam);
+      S.beam = { mesh: beam, t: 0 };
+      if (gradePass) gradePass.uniforms.uFlash.value = .65; bellSFX(true); roarSFX(1, 2.6);
+      defeatBeast();
+    }
+    function defeatBeast() {
+      if (S.state === 'DEFEATING' || S.state === 'DEFEATED') return;
+      setState('DEFEATING'); play('DEFEAT', .25, { once: true, restart: true });
+      say('La lanza de <strong>Belerofonte</strong> atraviesa la bruma: <strong>Quimera</strong> cae vencida. El sendero queda en paz y las puertas de la Galería te esperan.', 14);
+      try { sessionStorage.setItem('quimera.vencida', '1'); } catch (e) {}
+    }
+    function makeEmbers(origin) {
+      const n = 380, g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), vel = [];
+      for (let i = 0; i < n; i++) { pos.set([origin.x + (Math.random() - .5) * 3, Math.random() * 3.5, origin.z + (Math.random() - .5) * 4.5], i * 3); vel.push([(Math.random() - .5) * .6, .6 + Math.random() * 1.6, (Math.random() - .5) * .6]); }
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const m = new THREE.PointsMaterial({ color: new THREE.Color(2.2, 1.1, .4), size: .09, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false });
+      const pts = new THREE.Points(g, m); world.add(pts); return { pts, vel, t: 0 };
+    }
+
+    /* ---------- bucle por fotograma ---------- */
+    function update(time, dt) {
+      if (!S.beast || currentZone !== 'exterior') return;
+      S.t += dt;
+      const d = distToPlayer(), pz = camera.position.z, towardGate = S.journey === 'return' ? -1 : 1;
+      const progress = S.journey === 'return' ? pz - (-51) : 60 - pz;   // metros recorridos del sendero
+      // runas: invisibles de lejos, se insinúan al acercarse
+      S.runeObjs.forEach((r) => {
+        const rd = Math.hypot(camera.position.x - r.x, pz - r.z), near = THREE.MathUtils.clamp((7 - rd) / 4, 0, 1);
+        const base = r.active ? .4 : (S.greeted || S.trial ? .05 + near * .55 : .02 + near * .2);
+        r.flare = Math.max(0, r.flare - dt * .6);
+        r.mesh.material.opacity = Math.min(1, base * (.8 + .2 * Math.sin(time * 3 + r.z)) + r.flare);
+        r.glow.material.opacity = (r.active ? .25 : near * .35) + r.flare * .8;
+        r.mesh.rotation.x = 0; r.mesh.material.rotation = time * .2;
+      });
+      // emblema-campana: brillo según la carga, onda al tañer
+      if (S.bell) {
+        const b = S.bell, charged = S.charges > 0 && !S.defeated;
+        b.pulse = Math.max(0, b.pulse - dt * .5);
+        b.ring.material.opacity = (charged ? .55 + .3 * Math.sin(time * 4) : .0) + b.pulse * .8;
+        b.glow.material.opacity = (charged ? .22 + .1 * Math.sin(time * 4) : 0) + b.pulse * .5;
+        if (b.waveT < 2.5) { b.waveT += dt; const k = b.waveT / 2.5; b.wave.scale.setScalar(1 + k * 7); b.wave.material.opacity = (1 - k) * .9; } else b.wave.material.opacity = 0;
+      }
+      // fundido de aparición / desaparición
+      const wantFade = S.state === 'HIDDEN' || S.state === 'DEFEATED' ? 0 : (S.state === 'DEFEATING' && S.t - S.since > 6 ? Math.max(0, 1 - (S.t - S.since - 6) / 3) : 1);
+      if (Math.abs(S.fade - wantFade) > .001) { S.fade += Math.sign(wantFade - S.fade) * Math.min(Math.abs(wantFade - S.fade), dt / (wantFade > S.fade ? 3 : 1)); setOpacity(S.mats, S.fade); }
+      S.beast.visible = S.fade > .005;
+
+      switch (S.state) {
+        case 'HIDDEN':
+          if (progress > 14 && Math.abs(pz - S.pos.z) < 36) { setState('APPEARING'); roarSFX(.25, 1.4); say('Entre la bruma del sendero se materializa <strong>QUIMERA</strong>: león, cabra y dragón en un solo cuerpo. Descansa… por ahora.', 7); }
+          break;
+        case 'APPEARING': if (S.t - S.since > 3) setState('RESTING'); break;
+        case 'RESTING':
+          play('RESTING', .6);
+          if (d < 21) { setState('DETECTING'); play('OBSERVATION', 1.4); say('Las tres cabezas de Quimera han percibido tu presencia.', 4); }
+          break;
+        case 'DETECTING':
+          if (S.t - S.since > 1.6) { setState('ALERT'); play('ALERT', .8, { once: true }); if (!S.roared) { S.roared = true; setTimeout(() => roarSFX(.6, 1.6), 500); } }
+          break;
+        case 'ALERT':
+          turnToward(camera.position.x, pz, 1.2, dt);
+          if (oneShotDone()) { setState('OBSERVING'); play('OBSERVATION', .6); }
+          break;
+        case 'OBSERVING': case 'APPROACHING': {
+          // acompaña al visitante por su carril, sin cerrarle el paso
+          const laneX = (S.pos.x >= 0 ? 1 : -1) * LANE;
+          const tz = THREE.MathUtils.clamp(pz + towardGate * 4.5, -48, 56);
+          if (!S.greeted && d < 9.5) { S.greeted = true; setState('GREETING'); play('GREETING', .5, { once: true }); say('Quimera inclina sus tres cabezas: te reconoce como visitante del Instituto. <strong>Haz clic sobre ella</strong> para escuchar su enigma.', 9); break; }
+          if ((S.journey === 'arrival' && pz < -43) || (S.journey === 'return' && pz > 57)) { setState('FAREWELL'); play('FAREWELL', .5, { once: true }); say('Quimera se despide con un rugido sereno y regresa a su guarida.', 6); roarSFX(.35, 1.5); break; }
+          if (Math.abs(tz - S.pos.z) > 3.2 || Math.abs(laneX - S.pos.x) > .6) { S.state = 'APPROACHING'; moveToward(laneX, tz, Math.abs(tz - S.pos.z) > 9 ? 3.2 : 1.7, dt, .6); locomotion(dt); }
+          else { S.state = 'OBSERVING'; S.speed = Math.max(0, S.speed - dt * 4); turnToward(camera.position.x, pz, 1.4, dt); play('OBSERVATION', .6); }
+          break;
+        }
+        case 'GREETING': case 'INTERACTING':
+          turnToward(camera.position.x, pz, 1.6, dt);
+          if (oneShotDone()) { setState('OBSERVING'); play('OBSERVATION', .6); }
+          break;
+        case 'FAREWELL':
+          if (oneShotDone()) setState('RETURNING');
+          break;
+        case 'RETURNING': {
+          const lx = S.journey === 'return' ? -LAIR.x : LAIR.x;
+          if (moveToward(lx, LAIR.z, 1.7, dt, .5)) { S.speed = 0; setState('RESTING'); }
+          else locomotion(dt);
+          if (S.state === 'RETURNING' && d < 12 && ((S.journey === 'arrival' && pz > -40) || (S.journey === 'return' && pz < 54))) { setState('OBSERVING'); }
+          break;
+        }
+        case 'ALERT_CHASE':
+          turnToward(camera.position.x, pz, 2.2, dt);
+          if (oneShotDone()) setState('CHASING');
+          break;
+        case 'CHASING':
+          S.cooldown = Math.max(0, S.cooldown - dt);
+          if (S.cooldown > 0) { S.speed = Math.max(0, S.speed - dt * 6); play('ROAR', .3, { once: true }); turnToward(camera.position.x, pz, 1.5, dt); break; }
+          moveToward(camera.position.x, pz, chaseSpeed(), dt, 1.6); locomotion(dt);
+          if (d < 2.6) {                                     // ¡alcanzado! retrocede sin bloquear el control
+            const kx = (camera.position.x - S.pos.x) / Math.max(.01, d), kz = (camera.position.z - S.pos.z) / Math.max(.01, d);
+            camera.position.x += kx * 7; camera.position.z += kz * 7; clampPosition(camera.position); vel.set(0, 0, 0);
+            if (gradePass) gradePass.uniforms.uFlash.value = .35; roarSFX(.9, 1.4); S.cooldown = 2.4; S.speed = 0;
+            play('ROAR', .2, { once: true, restart: true }); say('¡Quimera te alcanzó y te hizo retroceder! Aléjate corriendo y vuelve a intentarlo.' + runKey(), 5);
+          }
+          break;
+        case 'STUNNED':
+          S.speed = Math.max(0, S.speed - dt * 6);
+          if (S.t - S.since > 4.5) { setState('CHASING'); }
+          break;
+        case 'HERO':
+          S.speed = Math.max(0, S.speed - dt * 6);
+          turnToward(S.heroStrike ? S.heroStrike.x : camera.position.x, S.heroStrike ? S.heroStrike.z : pz, 1.5, dt);
+          if (oneShotDone() && S.currentName === 'STUNNED') play('ALERT', .5, { once: true, restart: true });
+          break;
+        case 'DEFEATING':
+          if (!S.embers && S.t - S.since > 5.5) S.embers = makeEmbers(S.pos);
+          if (S.t - S.since > 9.5) { setState('DEFEATED'); S.defeated = true; syncInteractables(); }
+          break;
+        default: break;
+      }
+      if (S.state === 'HERO' || S.state === 'DEFEATING' || (S.heroPath && S.state === 'DEFEATED')) updateHero(dt);
+      else if (S.hero && S.hero.visible && S.heroT < 30) updateHero(dt);
+      if (S.heroMixer && S.hero && S.hero.visible) S.heroMixer.update(dt);
+      if (S.heroLight) { if (S.hero && S.hero.visible) { S.heroLight.pos.copy(S.hero.position).add(_v.set(0, 2.5, 3)); S.heroLight.intensity = 60; } else S.heroLight.intensity = 0; }
+      if (S.beam) { S.beam.t += dt; S.beam.mesh.material.uniforms.uI.value = 3 * Math.max(0, 1 - S.beam.t / 1.6); if (S.beam.t > 1.7) { world.remove(S.beam.mesh); S.beam.mesh.geometry.dispose(); S.beam.mesh.material.dispose(); S.beam = null; } }
+      if (S.embers) {
+        const e = S.embers; e.t += dt; const p = e.pts.geometry.attributes.position;
+        for (let i = 0; i < e.vel.length; i++) { p.array[i * 3] += e.vel[i][0] * dt; p.array[i * 3 + 1] += e.vel[i][1] * dt; p.array[i * 3 + 2] += e.vel[i][2] * dt; }
+        p.needsUpdate = true; e.pts.material.opacity = Math.max(0, 1 - e.t / 5);
+        if (e.t > 5) { world.remove(e.pts); e.pts.geometry.dispose(); e.pts.material.dispose(); S.embers = null; }
+      }
+
+      // transformar el modelo y actualizar el esqueleto
+      S.beast.position.set(S.pos.x, .004, S.pos.z); S.beast.rotation.set(0, S.yaw, 0);
+      S.mixer.update(dt);
+      const lookAmt = ['DETECTING', 'ALERT', 'OBSERVING', 'GREETING', 'INTERACTING', 'APPROACHING', 'ALERT_CHASE', 'CHASING', 'RESTING'].includes(S.state) ? (S.state === 'RESTING' ? .35 : 1) : 0;
+      lookAtPlayer(dt, lookAmt);
+      if (S.collider) { S.collider.x = S.pos.x + Math.sin(S.yaw) * .2; S.collider.z = S.pos.z + Math.cos(S.yaw) * .2; S.collider.r = S.defeated || S.fade < .5 ? 0 : 1.75; }
+      if (S.emitter) { const hd = S.bones.headD; if (hd) hd.getWorldPosition(S.emitter.pos); S.emitter.intensity = S.beast.visible ? 12 * S.fade : 0; }
+      if (S.emitter2) { S.emitter2.pos.set(S.pos.x + Math.sin(S.yaw) * 3.2, 3.4, S.pos.z + Math.cos(S.yaw) * 3.2); S.emitter2.intensity = S.beast.visible ? 22 * S.fade : 0; }
+      if (S.t >= S.captionUntil && S.captionUntil > 0) { S.captionUntil = 0; updateExteriorApproach(); }
+    }
+
+    return { load, attach, onAction, captionActive, state: () => ({ state: S.state, tolls: S.tolls, charges: S.charges, runes: S.runesUsed.slice(), trial: S.trial, defeated: S.defeated, pos: S.pos.toArray().map((v) => +v.toFixed(2)), loaded: !!S.beast, hero: !!S.hero, clip: S.currentName }),
+      _S: S, _step: (n, dt = .05) => { for (let i = 0; i < n; i++) { update(0, dt); } return S.state; } };
+  })();
+
+  /* ==================================================================
      BUCLE PRINCIPAL, CALIDAD ADAPTATIVA Y ARRANQUE
      ================================================================== */
   const SH_R = 72, _L = new THREE.Vector3(), _R = new THREE.Vector3(), _U = new THREE.Vector3(), _C = new THREE.Vector3();
@@ -3214,6 +3666,7 @@ renderLyrics();
     buildComposer(); updatePx();
 
     setLoader(.8, 'Levantando el castillo sobre el lago…'); await nextFrame(); await sleep(16);
+    quimeraEncounter.load();
     buildExterior('arrival');
     applyReflectionQuality(); applyAmbientZone();
     setLoader(.93, 'Encendiendo antorchas y braseros…'); await nextFrame();
@@ -3228,7 +3681,7 @@ renderLyrics();
         look: (yw, pt = 0) => { yaw = targetYaw = yw; pitch = targetPitch = pt; },
         go: (zone, arg) => { runBuild(() => { if (zone === 'collection') { activeCollection = typeof arg === 'number' ? collections[arg] : arg; buildCollectionRoom(activeCollection); } else if (zone === 'exterior') buildExterior(arg || 'arrival'); else buildZone(zone); }); },
         act: (a, d) => handleAction(a, d, null), interactables: () => interactables.map((o) => ({ a: o.userData.action, t: o.userData.title || o.userData.label })), pool: () => lightPool.map((l) => +l.intensity.toFixed(1)),
-        quality: (n) => { Q.auto = false; applyQuality(n, true); }, hold: (v) => { transitionBusy = !!v; },
+        quality: (n) => { Q.auto = false; applyQuality(n, true); }, hold: (v) => { transitionBusy = !!v; }, qe: quimeraEncounter,
         settle: () => { for (let i = 0; i < 5; i++) updateLightPool(simT, 1); }, frames: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))))
       };
     }
