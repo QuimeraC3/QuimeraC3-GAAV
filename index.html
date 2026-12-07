@@ -393,6 +393,14 @@
     .lab-dir small { color: var(--muted); font-size: .66rem; }
     .lab-dir button:focus-visible { outline: 1px solid var(--gold); }
     @media (max-width: 560px) { #lab-info { top: auto; bottom: 10px; right: 10px; transform: translateY(24px); max-height: 70vh; } #lab-info.open { transform: none; } }
+
+    /* ===== v6 · Fichas del laboratorio: desplazamiento y botón «regresar» ===== */
+    #lab-info { max-height: min(82vh, 760px); max-height: min(82dvh, 760px); overflow: hidden; }
+    .lab-info-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-color: var(--dept, #c79a55) rgba(255,255,255,.06); padding-top: 58px; }
+    .lab-info-body::-webkit-scrollbar { width: 11px; } .lab-info-body::-webkit-scrollbar-thumb { background: var(--dept, #c79a55); border: 3px solid #08101a; border-radius: 8px; } .lab-info-body::-webkit-scrollbar-track { background: rgba(255,255,255,.05); }
+    .lab-info-back { position: absolute; top: 8px; left: 8px; z-index: 2; width: 42px; height: 42px; border: 1px solid rgba(199,154,85,.7); background: rgba(6,10,17,.72); color: var(--gold-light); cursor: pointer; font: 700 1.3rem/1 var(--sans); }
+    .lab-info-back:hover, .lab-info-back:focus-visible { background: rgba(199,154,85,.2); outline: none; box-shadow: 0 0 0 2px rgba(199,154,85,.45); }
+    @media (max-width: 560px) { #lab-info { max-height: 70vh; max-height: 70dvh; } }
     /* ===== Ala Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -499,6 +507,32 @@
     .opac-sub { margin: 0; font: .76rem var(--sans); color: #c9b08a; } .opac-snip { margin: 6px 0 0; font: .84rem/1.5 Georgia, serif; color: #e0d0b0; } .opac-res mark { background: rgba(232,196,122,.4); color: #fff; padding: 0 1px; }
     .opac-act { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; } .opac-act button { border: 1px solid #c79a55; background: #2a180c; color: #f3dcaa; padding: 6px 10px; font: 700 .66rem var(--sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; } .opac-act button:hover, .opac-act button:focus-visible { background: #c79a55; color: #1a0e06; }
     @media (max-width: 560px) { .opac-sugg { display: none; } .opac-search { flex-direction: column; align-items: stretch; } }
+
+    /* ===== v6 · Desplazamiento real, rueda del ratón y botón «regresar» ===== */
+    #acad-panel, #acad-opac { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; overscroll-behavior: contain; }
+    .acad-card { max-height: calc(100vh - 2 * clamp(8px, 2.4vw, 28px)); max-height: calc(100dvh - 2 * clamp(8px, 2.4vw, 28px)); min-height: 0; overflow: hidden; grid-template-rows: auto minmax(0, 1fr) auto; }
+    .acad-body { min-height: 0; overflow: hidden; }
+    .acad-nav, .acad-main, .opac-res { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-gutter: stable; scrollbar-width: auto; scrollbar-color: var(--area, #c79a55) rgba(120,80,40,.12); }
+    .acad-main { min-height: 0; overflow-y: scroll; }
+    .acad-main::after { content: ''; display: block; height: var(--spacer, 0px); }
+    .acad-main::-webkit-scrollbar, .opac-res::-webkit-scrollbar, .acad-nav::-webkit-scrollbar { width: 12px; height: 10px; }
+    .acad-main::-webkit-scrollbar-track { background: rgba(120,80,40,.1); }
+    .acad-main::-webkit-scrollbar-thumb, .acad-nav::-webkit-scrollbar-thumb { background: var(--area, #c79a55); border: 3px solid #f3e7cc; border-radius: 8px; }
+    .acad-nav button.on { border-left-color: var(--area, #c79a55); background: rgba(201,161,90,.22); color: #2a170a; }
+    .acad-main section.flash > h3 { animation: acadFlash 1.2s ease; } @keyframes acadFlash { 0%, 40% { background: color-mix(in srgb, var(--area, #c79a55) 30%, transparent); } 100% { background: transparent; } }
+    .acad-back { position: absolute; top: 8px; left: 8px; z-index: 3; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(120,80,40,.5); background: rgba(255,250,240,.85); color: #5a3a1e; font: 700 1.35rem/1 var(--sans, Arial), sans-serif; cursor: pointer; }
+    .acad-back:hover, .acad-back:focus-visible { background: #fff; outline: 2px solid var(--area, #c79a55); }
+    .acad-card .acad-head { padding-left: 62px; }
+    .book-top .acad-back { position: static; background: rgba(255,248,232,.92); }
+    .book-top { gap: 10px; } .book-top .book-title { flex: 1; text-align: center; }
+    .opac-screen { max-height: calc(100vh - 2 * clamp(8px, 2.4vw, 28px)); max-height: calc(100dvh - 2 * clamp(8px, 2.4vw, 28px)); min-height: 0; overflow: hidden; grid-template-rows: auto auto auto auto minmax(0, 1fr); }
+    .opac-bar .acad-back { position: static; background: #24160b; color: #f3dcaa; border-color: #8a6a3a; flex: none; }
+    .opac-res { min-height: 0; overflow-y: scroll; scrollbar-color: #c79a55 #0a0704; }
+    .opac-res::-webkit-scrollbar-track { background: #0a0704; }
+    .opac-res::-webkit-scrollbar-thumb { background: #c79a55; border: 3px solid #0a0704; border-radius: 8px; }
+    .book .colophon .copy { font: 600 .78em/1.4 var(--sans, Arial), sans-serif; letter-spacing: .02em; color: #5a3a1e; margin-top: -2px; }
+    @media (max-width: 760px) { .acad-card .acad-head { padding-left: 58px; } .acad-main { scrollbar-width: thin; } }
+    @media (max-width: 560px) { .acad-foot { padding: 6px 8px; gap: 6px; } .acad-foot .acad-btn { padding: 7px 9px; font-size: .6rem; letter-spacing: .06em; } .acad-mid { gap: 5px; } .acad-head { padding-top: 12px; padding-bottom: 6px; } .acad-lead { font-size: .85rem; } }
   </style>
 </head>
 <body>
@@ -2550,16 +2584,18 @@ else setCamera(0, 1.72, 60, 0, 0);
     const titlePx = 162, subPx = 58;            // «INSTITUTO QUIMERA» +50 % (108 → 162 px), en una sola línea
     ctx.shadowColor = 'rgba(199,154,85,.6)'; ctx.shadowBlur = 30; ctx.fillStyle = '#ead2a0'; ctx.font = `600 ${titlePx}px Cinzel, Georgia, serif`;
     const ttl = ctx.measureText('· INSTITUTO QUIMERA ·').width <= 2080 ? '· INSTITUTO QUIMERA ·' : 'INSTITUTO QUIMERA';
-    ctx.fillText(ttl, 1100, 205);
+    /* v6: menos espacio entre los renglones 2–3 y 4–5; el bloque completo queda centrado en el anuncio
+       (el título desciende ~47 px) */
+    ctx.fillText(ttl, 1100, 252);
     ctx.shadowBlur = 0; ctx.fillStyle = '#8fd5e1'; ctx.font = `500 ${subPx}px Manrope, Arial, sans-serif`;
-    ctx.fillText('· INVESTIGACIÓN · DOCENCIA · SERVICIO · DIVULGACIÓN ·', 1100, 318, 2060);
+    ctx.fillText('· INVESTIGACIÓN · DOCENCIA · SERVICIO · DIVULGACIÓN ·', 1100, 365, 2060);
     ctx.fillStyle = '#e0e5ec'; ctx.font = '500 38px Manrope, Arial, sans-serif';
-    ctx.fillText('Un espacio para recorrer las expresiones sonoras, visuales y educativas que acompañan', 1100, 460, 2020);
-    ctx.fillText('la identidad, la arquitectura y el pensamiento del Instituto Quimera.', 1100, 512, 2020);
-    ctx.fillStyle = '#8fd5e1'; ctx.fillText('· UNA EXPERIENCIA INMERSIVA · EXPLORA A TU PROPIO RITMO ·', 1100, 680, 2020);
+    ctx.fillText('Un espacio para recorrer las expresiones sonoras, visuales y educativas que acompañan', 1100, 465, 2020);
+    ctx.fillText('la identidad, la arquitectura y el pensamiento del Instituto Quimera.', 1100, 517, 2020);
+    ctx.fillStyle = '#8fd5e1'; ctx.fillText('· UNA EXPERIENCIA INMERSIVA · EXPLORA A TU PROPIO RITMO ·', 1100, 627, 2020);
     const currentYear = new Date().getFullYear();
     ctx.fillStyle = 'rgba(234,210,160,.8)'; ctx.font = '500 25px Manrope, Arial, sans-serif';
-    ctx.fillText(`• © ${currentYear} Instituto Quimera. • Dr.C. Cesar Cerezo Camacho. • Todos los derechos reservados. •`, 1100, 790, 2080);
+    ctx.fillText(`• © ${currentYear} Instituto Quimera. • Dr.C. Cesar Cerezo Camacho. • Todos los derechos reservados. •`, 1100, 737, 2080);
     const t = canvasTex(c, true, false); t.userData.keep = false; return t;
   }
 
@@ -5036,11 +5072,12 @@ renderLyrics();
     /* ==================================================================
        PANEL INFORMATIVO DEL LABORATORIO
        ================================================================== */
-    const INFO = { root: null };
+    const INFO = { root: null, stack: [], cur: null };
     function buildInfoDOM() {
       const r = pzEl('aside', ''); r.id = 'lab-info'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-labelledby', 'lab-info-title');
-      r.innerHTML = '<button type="button" class="lab-info-close" aria-label="Cerrar la ficha">×</button><div class="lab-info-body"></div>';
-      document.body.appendChild(r); r.querySelector('.lab-info-close').addEventListener('click', closeInfo);
+      r.innerHTML = '<button type="button" class="lab-info-back" aria-label="Regresar a la ficha anterior" title="Regresar">←</button><button type="button" class="lab-info-close" aria-label="Cerrar la ficha">×</button><div class="lab-info-body"></div>';
+      document.body.appendChild(r); r.querySelector('.lab-info-close').addEventListener('click', closeInfo); r.querySelector('.lab-info-back').addEventListener('click', infoBack);
+      r.addEventListener('wheel', (e) => { if (e.ctrlKey) return; const b = r.querySelector('.lab-info-body'), dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY; b.scrollTop += dy; e.preventDefault(); }, { passive: false });
       r.addEventListener('click', (e) => { const b = e.target.closest('[data-item]'); if (b) { const [d, i] = b.dataset.item.split(':').map(Number); showInfo({ d, i }); } });
       INFO.root = r;
     }
@@ -5049,8 +5086,12 @@ renderLyrics();
       const D = LAB_DEPTS[d];
       return `<details class="lab-inv"><summary>Inventario del departamento · ${D.items.length} equipos</summary><ol>${D.items.map((it, i) => `<li><button type="button" data-item="${d}:${i}">${esc(it.name)}</button><small>${esc(it.cat)}</small></li>`).join('')}</ol></details>`;
     }
-    function showInfo(data) {
+    /* historial de fichas: el botón ← vuelve a la anterior (o cierra si es la primera) */
+    function infoBack() { const prev = INFO.stack.pop(); if (!prev) { closeInfo(); return; } INFO.cur = null; showInfo(prev, { back: true }); }
+    function showInfo(data, o = {}) {
       if (!INFO.root) buildInfoDOM();
+      if (o.fresh) INFO.stack = []; else if (!o.back && INFO.cur && JSON.stringify(INFO.cur) !== JSON.stringify(data)) INFO.stack.push(INFO.cur);
+      INFO.cur = data; INFO.root.querySelector('.lab-info-back').title = INFO.stack.length ? 'Regresar a la ficha anterior' : 'Regresar (cerrar)';
       const body = INFO.root.querySelector('.lab-info-body'); let html = '', color = '#c79a55';
       if (data.dir) {
         const total = LAB_DEPTS.reduce((s, D) => s + D.items.length, 0);
@@ -5069,7 +5110,7 @@ renderLyrics();
       document.body.classList.add('lab-ui-open'); setTarget(null); keys.clear(); initSFX(); playChimeSFX();
       setTimeout(() => INFO.root.querySelector('.lab-info-close').focus({ preventScroll: true }), 40);
     }
-    function closeInfo() { if (!INFO.root) return; INFO.root.classList.remove('open'); if (!PZ.open) document.body.classList.remove('lab-ui-open'); }
+    function closeInfo() { if (!INFO.root) return; INFO.stack = []; INFO.cur = null; INFO.root.classList.remove('open'); if (!PZ.open) document.body.classList.remove('lab-ui-open'); }
 
     /* ==================================================================
        ALA DE INVESTIGACIÓN · LABORATORIO — motor visual "AAA": IBL propio, suelo epóxico con reflejo planar,
@@ -5229,6 +5270,7 @@ renderLyrics();
       LM.wains = patchAO(ph({ color: 0x353c45, roughness: .35, metalness: .15, clearcoat: .6, clearcoatRoughness: .25 }));
       const ct = ceilTex(); ct.repeat.set(20, 15); LM.ceil = sm({ map: ct, roughness: .95, metalness: 0 });
       LM.corridor = keep(new THREE.MeshStandardMaterial({ color: 0x2c333c, roughness: .12, metalness: .1, envMapIntensity: 1 })); if (reflFloor) injectReflection(LM.corridor, reflFloor, { amount: .9, blur: 2.2, distort: .01, f0: .06 });
+      LM.etched = keep(new THREE.MeshBasicMaterial({ map: etchedEmblemTex(), transparent: true, depthWrite: false, side: THREE.FrontSide, opacity: .8, color: new THREE.Color(.95, 1.0, 1.06) }));
       LM.frost = keep(new THREE.MeshBasicMaterial({ map: frostTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
       LM.blob = keep(new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: .62, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -2 }));
       LM.bio = keep(new THREE.MeshBasicMaterial({ map: signBio(), color: new THREE.Color(1.05, 1.05, 1.05) }));
@@ -5591,6 +5633,22 @@ renderLyrics();
     function sfxClack(v = .05) { if (!audioCtx || !sfxBus) return; try { const c = audioCtx, now = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.setValueAtTime(180, now); o.frequency.exponentialRampToValueAtTime(60, now + .05); g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(.0001, now + .08); o.connect(g); g.connect(sfxBus); o.start(now); o.stop(now + .09); } catch (e) {} }
 
     /* ---------- Departamentos ---------- */
+    /* emblema del Instituto sobre medallón (muros del Ala de Investigación) */
+    function wallEmblem(T, r) {
+      const q = P(labBatch, T); q.cyl(r, r, .03, 48, LM.dark, 0, 0, .015, { rx: HALF }); q.tor(r, .022, M.gold, 0, 0, .03);
+      const e = makeEmblemPlane(r * 1.74, r * 1.81, .98); e.applyMatrix4(T); e.translateZ(.034); world.add(e);
+    }
+    /* cristal grabado al ácido con bisel: el emblema como luz y sombra sobre el vidrio */
+    function etchedEmblemTex() {
+      const S = 512, src = emblemTexture().image, c = makeCanvas(S, S), x = c.getContext('2d');
+      const mask = makeCanvas(S, S), mx = mask.getContext('2d'); try { mx.drawImage(src, 0, 0, S, S); } catch (e) {}
+      mx.globalCompositeOperation = 'source-in'; mx.fillStyle = '#fff'; mx.fillRect(0, 0, S, S);
+      const tint = (col) => { const t = makeCanvas(S, S), tx = t.getContext('2d'); tx.drawImage(mask, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = col; tx.fillRect(0, 0, S, S); return t; };
+      const dark = tint('rgba(30,50,70,.55)'), lite = tint('rgba(255,255,255,1)'), frost = tint('rgba(235,245,255,.6)');
+      x.drawImage(dark, 3, 3); x.drawImage(lite, -2, -2); x.drawImage(frost, 0, 0);
+      x.globalCompositeOperation = 'source-atop'; const g = x.createLinearGradient(0, 0, S, S); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(.5, 'rgba(160,220,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.2)'); x.fillStyle = g; x.fillRect(0, 0, S, S);
+      return canvasTex(c, true, false);
+    }
     function buildDept(di, cx, north, opts = {}) {
       const D = LAB_DEPTS[di], F = new THREE.Matrix4().makeRotationY(north ? 0 : Math.PI).setPosition(cx, 0, north ? -2 : 2), p = P(labBatch, F);
       const acc = LM.acc[D.id];
@@ -5606,6 +5664,9 @@ renderLyrics();
         const s1 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, .78), LM.dept[D.id]); s1.applyMatrix4(itemMatrix(F, 0, -.09, 3.7)); world.add(s1);
         const s2 = new THREE.Mesh(new THREE.PlaneGeometry(4.6, .58), LM.dept[D.id]); s2.applyMatrix4(itemMatrix(F, 0, .09, 3.7, Math.PI)); world.add(s2);
         p.plane(.32, .4, LM.bio, 1.7, 1.75, .06); p.box(2.2, .012, 1.2, acc, 0, .006, -.6);
+        /* emblemas en el friso del pasillo y emblema biselado en el 2.º cristal desde cada extremo, sobre la cinta biselada */
+        [-4.7, 4.7].forEach((u) => wallEmblem(itemMatrix(F, u, -.09, 3.7, 0), .36));
+        [-1, 1].forEach((sd) => { const pw = (8 - 1.15) / 3, u = sd * (8 - pw * 1.5); [.003, -.003].forEach((dz) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.78, .81), LM.etched); m.applyMatrix4(itemMatrix(F, u, dz, 1.9, dz < 0 ? Math.PI : 0)); m.translateZ(.004); m.renderOrder = 3; world.add(m); }); });
         for (let k = 0; k < 3; k++) p.box(.6, .01, .1, acc, 0, .008, .6 + k * .35, { ry: 0 });
         slidingDoor(F, D);
       } else {
@@ -5613,8 +5674,14 @@ renderLyrics();
         const s2 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, .78), LM.dept[D.id]); s2.applyMatrix4(itemMatrix(F, 0, .44, 3.55, Math.PI)); world.add(s2);
         p.box(6.3, .86, .02, LM.dark, 0, 3.55, -.42); [-2.6, 2.6].forEach((x) => p.cyl(.01, .01, .5, 4, LM.steel, x, 4.15, -.4));
       }
-      const bt = new THREE.Mesh(new THREE.PlaneGeometry(6.4, .8), LM.dept[D.id]); bt.applyMatrix4(itemMatrix(F, opts.titleU || 0, 15.96, 3.5)); world.add(bt);
+      /* rótulo del fondo: colgante, por delante de la columna central (ya no queda mutilado) */
+      const tU = Math.max(-4.55, Math.min(4.55, opts.titleU || 0)), TV = 15.42, BT = itemMatrix(F, tU, TV, 3.45), bq = P(labBatch, BT);
+      bq.box(6.56, .94, .05, LM.dark, 0, 0, -.035); bq.box(6.56, .025, .07, acc, 0, -.47, -.02); bq.box(6.56, .02, .07, LM.steel, 0, .47, -.02);
+      [-2.9, 2.9].forEach((x) => { bq.cyl(.007, .007, 4.4 - 3.45 - .47, 4, LM.steel, x, (4.4 - 3.45 + .47) / 2, -.03); bq.box(.12, .03, .12, LM.steel, x, 4.4 - 3.45 - .015, -.03); });
+      const bt = new THREE.Mesh(new THREE.PlaneGeometry(6.4, .8), LM.dept[D.id]); bt.applyMatrix4(BT); bt.translateZ(.002); world.add(bt);
       p.box(15.8, .05, .03, acc, 0, 2.95, -15.97); p.box(15.8, .04, .05, acc, 0, 4.36, -15.95);
+      /* emblemas del Instituto en el muro del fondo, a los lados del rótulo */
+      (tU ? [tU + 6.3, tU + 10.9] : [-4.35, 4.35]).filter((u) => Math.abs(u) < 7.2 && Math.abs(u) > .8).forEach((u) => wallEmblem(itemMatrix(F, u, 15.97, 3.62), .44));
       const wall = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'wall'), benchI = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'bench'), floorI = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'floor');
       const segs = opts.split ? [[-7.7, -2.0], [2.0, 7.7]] : [[-7.7, 7.7]]; let si = 0, u = null;
       const per = opts.split ? Math.ceil(wall.length / 2) : wall.length;
@@ -5678,6 +5745,7 @@ renderLyrics();
       for (let x = -23; x <= 23; x += 1.5) [-1, 1].forEach((s) => p.box(.06, .01, .06, LM.cyan, x, .01, s * 1.6));
       const emb = makeEmblemPlane(2.2, 2.3, .9); emb.rotation.x = -HALF; emb.position.set(0, .012, 0); world.add(emb); const er = mesh(new THREE.TorusGeometry(1.35, .025, 6, 64), M.gold, 0, .014, 0); er.rotation.x = HALF; er.scale.z = .2; world.add(er);
       [-1, 1].forEach((s) => { const t = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.11), LM.title); t.position.set(s * (W / 2 - .02), 2.45, 0); t.rotation.y = -s * HALF; world.add(t); });
+      [-1, 1].forEach((s) => wallEmblem(new THREE.Matrix4().makeTranslation(s * (W / 2 - .01), 3.62, 0).multiply(new THREE.Matrix4().makeRotationY(-s * HALF)), .4));
       /* paneles LED instanciados (encendido escalonado en la llegada) */
       const panelPos = []; for (let x = -22.5; x <= 22.6; x += 3) for (let z = -16.5; z <= 16.6; z += 3) if (Math.abs(((x + 16) % 8 + 8) % 8) > .6) panelPos.push([x, z]);
       const pg = new THREE.BoxGeometry(1.2, .04, .6), pmat = keep(LM.panelMat || (LM.panelMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.5, 1.58) })));
@@ -5912,6 +5980,8 @@ renderLyrics();
       if (reflFloor) injectReflection(AM.floor, reflFloor, { amount: .42, blur: 4.4, distort: .03, f0: .04 });
       AM.wood = patchAO(sm({ map: wt.map, normalMap: wt.normalMap, roughnessMap: wt.orm, roughness: .8, metalness: 0, color: 0xcf9f6c }));
       AM.woodDark = patchAO(sm({ map: wt.map, normalMap: wt.normalMap, roughnessMap: wt.orm, roughness: .7, metalness: 0, color: 0x6a3f20 }));
+      AM.black = keep(new THREE.MeshPhysicalMaterial({ color: 0x08080a, roughness: .2, metalness: .05, clearcoat: 1, clearcoatRoughness: .07, envMapIntensity: 1.2 }));
+      AM.gold = envMat(sm({ color: 0xe0b45a, metalness: 1, roughness: .2 }), 1.6);
       AM.lacquer = keep(new THREE.MeshPhysicalMaterial({ color: 0x4a2a14, roughness: .35, metalness: 0, clearcoat: .9, clearcoatRoughness: .15 }));
       const pt = plasterTex(); AM.plaster = patchAO(sm({ map: pt.map, normalMap: pt.nrm, normalScale: new THREE.Vector2(.5, .5), roughness: .9, metalness: 0 }));
       AM.ceil = patchAO(sm({ map: pt.map, roughness: .95, metalness: 0, color: 0xd9c8aa }));
@@ -5934,8 +6004,22 @@ renderLyrics();
         leather: sm({ color: new THREE.Color(A.hex).multiplyScalar(.45), roughness: .5, metalness: 0 }),
         accent: keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(A.hex).multiplyScalar(1.4) }))
       }));
-      const tc = makeCanvas(1400, 300), tx = tc.getContext('2d'); tx.fillStyle = '#2a180c'; tx.fillRect(0, 0, 1400, 300); tx.strokeStyle = '#d9b46a'; tx.lineWidth = 10; tx.strokeRect(12, 12, 1376, 276);
-      tx.textAlign = 'center'; tx.fillStyle = '#f3dcaa'; tx.font = '600 104px Cinzel, Georgia, serif'; tx.fillText('BIBLIOTECA GENERAL', 700, 150); tx.fillStyle = '#e8d2a8'; tx.font = '500 38px Manrope, Arial'; tx.fillText('Ala Académica · Instituto Quimera', 700, 230);
+      /* anuncio: «INSTITUTO QUIMERA» (tamaño que tenía «BIBLIOTECA GENERAL», 104 px) · «BIBLIOTECA GENERAL» (−20 %, 83 px) · «ALA ACADÉMICA» (38 px, sin cambio) */
+      const tc = makeCanvas(1400, 410), tx = tc.getContext('2d'), tg = tx.createLinearGradient(0, 0, 0, 410); tg.addColorStop(0, '#2e1a0d'); tg.addColorStop(1, '#22130a'); tx.fillStyle = tg; tx.fillRect(0, 0, 1400, 410);
+      tx.strokeStyle = '#d9b46a'; tx.lineWidth = 10; tx.strokeRect(12, 12, 1376, 386); tx.strokeStyle = 'rgba(217,180,106,.45)'; tx.lineWidth = 2; tx.strokeRect(30, 30, 1340, 350);
+      tx.textAlign = 'center'; tx.textBaseline = 'alphabetic'; tx.shadowColor = 'rgba(0,0,0,.55)'; tx.shadowBlur = 6;
+      tx.fillStyle = '#f3dcaa'; tx.font = '600 104px Cinzel, Georgia, serif'; tx.fillText('INSTITUTO QUIMERA', 700, 148, 1300);
+      tx.fillStyle = '#ecd3a2'; tx.font = '600 83px Cinzel, Georgia, serif'; tx.fillText('BIBLIOTECA GENERAL', 700, 262, 1300);
+      tx.fillStyle = '#d9b46a'; tx.fillRect(520, 291, 360, 2);
+      tx.fillStyle = '#e8d2a8'; tx.font = '500 38px Manrope, Arial'; tx.fillText('ALA ACADÉMICA', 700, 350);
+      AM.vitral = keep(new THREE.MeshBasicMaterial({ map: stainedGlassTex(), color: new THREE.Color(1.55, 1.5, 1.42), toneMapped: true }));
+      AM.crystal = keep(new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .02, metalness: 0, transparent: true, opacity: .14, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.6, depthWrite: false, side: THREE.FrontSide }));
+      AM.crystalRim = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uC: { value: new THREE.Color(0xbfe9ff) } },
+        vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform vec3 uC; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1. - abs(dot(normalize(vN), normalize(vV))), 3.); gl_FragColor = vec4(uC * (f * .9 + .02), 1.); }' }));
+      AM.dnaA = keep(new THREE.MeshStandardMaterial({ color: 0xe8c47a, metalness: .85, roughness: .25, emissive: 0x5a3a10, emissiveIntensity: .5 }));
+      AM.dnaB = keep(new THREE.MeshStandardMaterial({ color: 0x6fd6ea, metalness: .4, roughness: .3, emissive: 0x1d6a7a, emissiveIntensity: .7 }));
+      AM.dnaBase = [0xff6b6b, 0x5ad07a, 0x5aa0ff, 0xffd34d].map((c) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .4, metalness: .1, emissive: c, emissiveIntensity: .35 })));
       AM.libTitle = keep(new THREE.MeshBasicMaterial({ map: canvasTex(tc, true, false), color: new THREE.Color(1.15, 1.15, 1.15) }));
       AM.wingTitle = keep(new THREE.MeshBasicMaterial({ map: wingSignTex('ALA ACADÉMICA', 'Diez áreas del conocimiento · Biblioteca General'), color: new THREE.Color(1.15, 1.15, 1.15) }));
       acadEnv = buildAcadEnv();
@@ -5979,7 +6063,7 @@ renderLyrics();
       /* rótulo interior (abre la ficha del área) */
       const t2 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 1.15), AMa.sign); t2.applyMatrix4(itemMatrix(F, 0, ROOM_D - .09, 3.75)); world.add(t2);
       t2.userData = { action: 'acadArea', data: { a: ai }, label: 'Conocer el área: ' + A.name }; interactables.push(t2); p.box(6.4, 1.3, .06, AM.brass, 0, 3.75, -ROOM_D + .03);
-      /* estaciones del fondo (I, II, III) y laterales (IV, V) */
+      /* estaciones de izquierda a derecha: I (muro izquierdo) · II, III, IV (muro del fondo) · V (muro derecho) · VI (mesa) */
       const panel = (si, u, v, yaw) => {
         const T = itemMatrix(F, u, v, 0, yaw), q = P(acadBatch, T);
         q.box(2.02, 2.5, .1, AM.woodDark, 0, 1.8, -.06); q.box(2.1, .06, .16, AM.brass, 0, 3.08, -.02); q.box(2.1, .06, .16, AM.brass, 0, .53, -.02);
@@ -5988,14 +6072,20 @@ renderLyrics();
         pl.userData = { action: 'acadInfo', data: { a: ai, s: si }, label: `Estación ${ROMAN[si]} · ${A.stations[si].t}` }; interactables.push(pl);
         const bm = makeBeam(.08, .55, 1.0, 0xffd9a0, .1); bm.applyMatrix4(T.clone().multiply(new THREE.Matrix4().makeTranslation(0, 2.85, .55))); bm.rotateX(-.45); det.add(bm);
       };
-      panel(0, -3.25, ROOM_D - .1, 0); panel(1, 0, ROOM_D - .1, 0); panel(2, 3.25, ROOM_D - .1, 0);
-      panel(3, -5.15, 6.4, HALF); panel(4, 5.15, 6.4, -HALF);
-      /* estación VI: mesa interactiva con holograma cálido */
-      const TT = itemMatrix(F, 0, 5.9), q = P(acadBatch, TT);
-      q.cyl(.95, .95, .07, 40, AM.lacquer, 0, .82, 0); q.tor(.95, .025, AM.brass, 0, .855, 0, { rx: HALF }); q.cyl(.16, .35, .78, 20, AM.woodDark, 0, .39, 0); q.cyl(.5, .55, .05, 30, AM.woodDark, 0, .025, 0);
-      const scr = new THREE.Mesh(atlasPlane(.95, 1.14, 2, 1), AMa.panels); scr.applyMatrix4(TT.clone().multiply(new THREE.Matrix4().makeTranslation(0, .865, .1))); scr.rotateX(-HALF); world.add(scr);
+      panel(0, -5.15, 6.4, HALF);
+      panel(1, -3.25, ROOM_D - .1, 0); panel(2, 0, ROOM_D - .1, 0); panel(3, 3.25, ROOM_D - .1, 0);
+      panel(4, 5.15, 6.4, -HALF);
+      /* estación VI: mesa de trabajo rectangular (proporción del cartel VI), negra con bordes dorados */
+      const TT = itemMatrix(F, 0, 5.9), q = P(acadBatch, TT), TW = 1.52, TD = 1.82, TY = .82;
+      q.box(TW, .07, TD, AM.black, 0, TY, 0);                                                      // cubierta de laca negra
+      [-1, 1].forEach((sx) => q.box(.035, .095, TD + .07, AM.gold, sx * (TW / 2 + .0175), TY + .004, 0));  // canto dorado
+      [-1, 1].forEach((sz) => q.box(TW + .07, .095, .035, AM.gold, 0, TY + .004, sz * (TD / 2 + .0175)));
+      [-1, 1].forEach((sx) => q.box(.014, .006, 1.3, AM.gold, sx * .53, TY + .037, 0)); [-1, 1].forEach((sz) => q.box(1.074, .006, .014, AM.gold, 0, TY + .037, sz * .643)); // filete dorado del cartel
+      q.box(TW - .22, .1, TD - .22, AM.black, 0, TY - .085, 0); q.box(TW - .2, .02, TD - .2, AM.gold, 0, TY - .14, 0);       // faldón
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a_, b_]) => { q.box(.1, TY - .14, .1, AM.black, a_ * (TW / 2 - .16), (TY - .14) / 2, b_ * (TD / 2 - .16)); q.box(.13, .05, .13, AM.gold, a_ * (TW / 2 - .16), .025, b_ * (TD / 2 - .16)); q.box(.12, .02, .12, AM.gold, a_ * (TW / 2 - .16), TY - .16, b_ * (TD / 2 - .16)); });
+      const scr = new THREE.Mesh(atlasPlane(.95, 1.14, 2, 1), AMa.panels); scr.applyMatrix4(TT.clone().multiply(new THREE.Matrix4().makeTranslation(0, TY + .04, 0))); scr.rotateX(-HALF); world.add(scr);
       scr.userData = { action: 'acadInfo', data: { a: ai, s: 5 }, label: `Estación VI · ${A.stations[5].t}` }; interactables.push(scr);
-      footprintCollider(TT, 1.9, 1.9); blob(TT, 2.1, 2.1);
+      footprintCollider(TT, TW + .1, TD + .1); blob(TT, TW + .3, TD + .3);
       const hg = new THREE.Group(); hg.applyMatrix4(TT); det.add(hg); const hold = new THREE.Group(); hold.position.y = 1.55; hg.add(hold);
       const hm = holoMat(new THREE.Color(A.hex).getHex(), .75), hm2 = holoMat(0xffe2b0, .5);
       const book = new THREE.Group(); hold.add(book); [-1, 1].forEach((s) => { const pg = mesh(new THREE.BoxGeometry(.34, .008, .46), hm, s * .18, 0, 0, book); pg.rotation.z = -s * .18; });
@@ -6021,6 +6111,58 @@ renderLyrics();
       /* iluminación cálida */
       pendant(p, 0, 3.0, -5.9); pendant(p, -3.0, 3.2, -2.7); pendant(p, 0, 3.4, -9.4);
       const lp = new THREE.Vector3(0, 3.0, -6).applyMatrix4(F); EMITS.push(addEmitter(lp, 0xffb66a, 26, 15, .05));
+    }
+
+    /* ---------- Doble hélice de ADN (esfera de la biblioteca) ---------- */
+    function dnaHelix(g, o) {
+      const { R: rr, H: hh, turns, pairs } = o, N = 120, ptsA = [], ptsB = [];
+      for (let i = 0; i <= N; i++) { const t = i / N, a = t * turns * Math.PI * 2, y = (t - .5) * hh; ptsA.push(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr)); ptsB.push(new THREE.Vector3(Math.cos(a + Math.PI * .82) * rr, y, Math.sin(a + Math.PI * .82) * rr)); }
+      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsA), 240, .024, 10, false), AM.dnaA, 0, 0, 0, g);
+      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsB), 240, .024, 10, false), AM.dnaB, 0, 0, 0, g);
+      const bg = new THREE.CylinderGeometry(.011, .011, 1, 8), sg = new THREE.SphereGeometry(.03, 12, 8), up = new THREE.Vector3(0, 1, 0);
+      for (let k = 0; k < pairs; k++) {
+        const t = (k + .5) / pairs, a = t * turns * Math.PI * 2, y = (t - .5) * hh, pA = new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr), pB = new THREE.Vector3(Math.cos(a + Math.PI * .82) * rr, y, Math.sin(a + Math.PI * .82) * rr), mid = pA.clone().add(pB).multiplyScalar(.5);
+        const pair = k % 4, mA = AM.dnaBase[pair], mB = AM.dnaBase[pair ^ 1];        // A–T y G–C: cada mitad del peldaño con el color de su base
+        [[pA, mid, mA], [mid, pB, mB]].forEach(([p0, p1, m]) => { const len = p0.distanceTo(p1), c = mesh(bg, m, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2, (p0.z + p1.z) / 2, g); c.scale.y = len; c.quaternion.setFromUnitVectors(up, p1.clone().sub(p0).normalize()); });
+        mesh(sg, AM.dnaA, pA.x, pA.y, pA.z, g); mesh(sg, AM.dnaB, pB.x, pB.y, pB.z, g);
+      }
+    }
+    /* ---------- Vitral del emblema del Instituto Quimera (vidrio emplomado procedural) ---------- */
+    function stainedGlassTex() {
+      const S = 1024, c = makeCanvas(S, S), x = c.getContext('2d'), C = S / 2, rn = mulberry32(2026), TAU = Math.PI * 2;
+      /* proporciones del emblema: anillo exterior, dos anillos, 12 radios, círculo central con triángulo y Q */
+      const R0 = 508, R1 = 486, R2 = 462, R3 = 356, R4 = 212, RT = 188;
+      const glass = (path, base, hi) => { x.save(); path(); x.clip(); x.fillStyle = base; x.fillRect(0, 0, S, S);
+        const g = x.createRadialGradient(C - 120, C - 160, 40, C, C, 560); g.addColorStop(0, hi); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = .35; x.fillStyle = g; x.fillRect(0, 0, S, S);
+        for (let i = 0; i < 70; i++) { const px = rn() * S, py = rn() * S, r = 10 + rn() * 46; const gg = x.createRadialGradient(px, py, 0, px, py, r); gg.addColorStop(0, rn() > .5 ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.16)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 1; x.fillStyle = gg; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+        x.globalAlpha = .08; x.strokeStyle = '#fff'; x.lineWidth = 1; for (let i = 0; i < 40; i++) { const y0 = rn() * S; x.beginPath(); x.moveTo(0, y0); x.bezierCurveTo(S * .3, y0 + rn() * 40 - 20, S * .6, y0 + rn() * 40 - 20, S, y0 + rn() * 30 - 15); x.stroke(); }
+        x.restore(); };
+      const ring = (ra, rb) => () => { x.beginPath(); x.arc(C, C, ra, 0, TAU); x.arc(C, C, rb, 0, TAU, true); };
+      const sector = (ra, rb, a0, a1) => () => { x.beginPath(); x.arc(C, C, ra, a0, a1); x.arc(C, C, rb, a1, a0, true); x.closePath(); };
+      const tri = () => { x.beginPath(); for (let k = 0; k < 3; k++) { const a = -HALF + k * TAU / 3; x.lineTo(C + Math.cos(a) * RT, C + Math.sin(a) * RT * 1.0 + 18); } x.closePath(); };
+      x.fillStyle = '#120c08'; x.fillRect(0, 0, S, S);
+      glass(ring(R0, R1), '#b87a1c', '#ffe7a8');                      // anillo exterior dorado
+      glass(ring(R1, R2), '#e2b04a', '#fff3c8');                      // anillo dorado claro
+      const off = -HALF + Math.PI / 12;                                // radios del emblema (12)
+      for (let k = 0; k < 12; k++) { const a0 = off + k * TAU / 12, a1 = a0 + TAU / 12;
+        glass(sector(R2, R3, a0, a1), k % 2 ? '#1f4fa8' : '#17357a', '#8fc4ff');        // zafiro
+        glass(sector(R3, R4, a0, a1), k % 2 ? '#1a8a9a' : '#126a7e', '#a8f4ff'); }      // turquesa
+      glass(() => { x.beginPath(); x.arc(C, C, R4, 0, TAU); }, '#0e1f4a', '#4f7fd8');   // medallón central
+      glass(tri, '#d99a2a', '#fff0b0');                                                 // triángulo dorado
+      x.save(); tri(); x.clip(); glass(() => { x.beginPath(); x.arc(C, C + 30, 92, 0, TAU); }, '#8a1a2a', '#ff9aa8'); x.restore();   // corazón rubí
+      /* plomo */
+      x.lineJoin = 'round'; x.lineCap = 'round'; const lead = (w) => { x.strokeStyle = '#1a1511'; x.lineWidth = w; x.stroke(); x.strokeStyle = 'rgba(120,110,100,.35)'; x.lineWidth = w * .25; x.stroke(); };
+      [R0 - 2, R1, R2, R3, R4].forEach((r, i) => { x.beginPath(); x.arc(C, C, r, 0, TAU); lead(i === 0 ? 22 : 12); });
+      for (let k = 0; k < 12; k++) { const a = off + k * TAU / 12; x.beginPath(); x.moveTo(C + Math.cos(a) * R4, C + Math.sin(a) * R4); x.lineTo(C + Math.cos(a) * R2, C + Math.sin(a) * R2); lead(11); }
+      for (let k = 0; k < 12; k++) { const a = off + (k + .5) * TAU / 12; x.beginPath(); x.moveTo(C + Math.cos(a) * (R3 + 4), C + Math.sin(a) * (R3 + 4)); x.lineTo(C + Math.cos(a) * (R2 - 4), C + Math.sin(a) * (R2 - 4)); lead(6); }
+      tri(); lead(13); x.beginPath(); x.arc(C, C + 30, 92, 0, TAU); lead(8);
+      /* la «Q» en vidrio crema con contorno de plomo */
+      x.font = '700 150px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.lineWidth = 16; x.strokeStyle = '#1a1511'; x.strokeText('Q', C, C + 38); x.fillStyle = '#fff4d6'; x.fillText('Q', C, C + 38);
+      x.globalAlpha = .35; x.fillStyle = '#ffe2a0'; x.fillText('Q', C - 3, C + 35); x.globalAlpha = 1;
+      /* pátina y viñeta suave */
+      const v = x.createRadialGradient(C, C, R4, C, C, R0); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(20,10,0,.28)'); x.fillStyle = v; x.fillRect(0, 0, S, S);
+      return canvasTex(c, true, false);
     }
 
     /* ---------- Biblioteca General ---------- */
@@ -6076,17 +6218,30 @@ renderLyrics();
       [[-13.5, -34], [13.5, -34], [-13.5, -44], [13.5, -44]].forEach(([x, z]) => EMITS.push(addEmitter(new THREE.Vector3(x, 3.2, z), 0xffc27a, 16, 9, .03)));
       /* esfera armilar giratoria en el centro */
       const gT = new THREE.Matrix4().makeTranslation(0, 0, -38), gq = P(b, gT); gq.cyl(.4, .55, .12, 24, AM.woodDark, 0, .06, 0); gq.cyl(.06, .1, 1.1, 12, AM.brass, 0, .67, 0); footprintCollider(gT, 1.1, 1.1); blob(gT, 1.4, 1.4);
-      const arm = new THREE.Group(); arm.position.set(0, 1.75, -38); world.add(arm); const armI = new THREE.Group(); arm.add(armI);
-      [[0, 0], [HALF, 0], [HALF * .5, .4], [0, HALF]].forEach(([rx, rz], k) => { const r = mesh(new THREE.TorusGeometry(.55 - k * .02, .014, 8, 64), AM.brass, 0, 0, 0, armI); r.rotation.set(rx, 0, rz); });
-      mesh(new THREE.SphereGeometry(.16, 24, 16), AM.area[9].leather, 0, 0, 0, armI); const eq = mesh(new THREE.TorusGeometry(.62, .02, 8, 64), M.gold, 0, 0, 0, arm); eq.rotation.x = HALF * .6;
-      ANIM.push((t) => { armI.rotation.y = t * .25; armI.rotation.z = Math.sin(t * .2) * .2; });
+      /* esfera de cristal (mismo tamaño que la antigua esfera armilar, r = 0.62) con una doble hélice de ADN dentro */
+      const arm = new THREE.Group(); arm.position.set(0, 1.84, -38); world.add(arm); const helix = new THREE.Group(); arm.add(helix);
+      gq.tor(.2, .03, AM.brass, 0, 1.24, 0, { rx: HALF }); gq.cyl(.21, .12, .06, 24, AM.brass, 0, 1.21, 0);
+      dnaHelix(helix, { R: .2, H: .96, turns: 2.1, pairs: 22 });
+      const shell = mesh(new THREE.SphereGeometry(.62, 64, 40), AM.crystal, 0, 0, 0, arm); shell.renderOrder = 3;
+      const rim = mesh(new THREE.SphereGeometry(.625, 64, 40), AM.crystalRim, 0, 0, 0, arm); rim.renderOrder = 4;
+      const core = makeGlowSprite(0x9fe8ff, 1.1, .22); arm.add(core);
+      EMITS.push(addEmitter(new THREE.Vector3(0, 1.84, -38), 0x9fd8ff, 5, 4, 0));
+      ANIM.push((t) => { helix.rotation.y = t * .35; arm.position.y = 1.84 + Math.sin(t * .8) * .012; core.material.opacity = .18 + .06 * Math.sin(t * 1.7); });
       const emb = makeEmblemPlane(2.6, 2.7, .9); emb.rotation.x = -HALF; emb.position.set(0, .012, -38); world.add(emb);
       /* ventanales del fondo con luz de atardecer y rosetón */
       [-9, 9].forEach((x) => { p.box(3.4, 5.9, .25, AM.woodDark, x, 4.2, Z1 + .05); const w = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 5.5), M.glassCol[0]); w.position.set(x, 4.2, Z1 + .2); world.add(w); for (let k = 1; k < 4; k++) p.box(.06, 5.5, .08, AM.woodDark, x - 1.5 + k * .75, 4.2, Z1 + .24); for (let k = 1; k < 5; k++) p.box(3.0, .06, .08, AM.woodDark, x, 1.45 + k * 1.1, Z1 + .24);
         if (Q.level >= 1) { const bm = makeBeam(.9, 2.4, 9, 0xffc27a, .07); bm.position.set(x * .78, 3.2, Z1 + 3.6); bm.rotation.x = -1.0; bm.rotation.z = x > 0 ? .18 : -.18; world.add(bm); }
         EMITS.push(addEmitter(new THREE.Vector3(x, 4, Z1 + 1.4), 0xffb060, 30, 16, .03)); });
-      const rose = new THREE.Mesh(new THREE.CircleGeometry(1.35, 48), M.glassCol[2]); rose.position.set(0, 5.55, Z1 + .2); world.add(rose); const rr = mesh(new THREE.TorusGeometry(1.38, .1, 10, 64), AM.woodDark, 0, 5.55, Z1 + .22); world.add(rr);
-      const lt = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.2), AM.libTitle); lt.position.set(0, 3.75, Z1 + .2); world.add(lt);
+      /* vitral del emblema del Instituto (vidrio emplomado, retroiluminado) */
+      const VR = 1.45, VY = 6.0, vit = new THREE.Mesh(new THREE.CircleGeometry(VR, 96), AM.vitral); vit.position.set(0, VY, Z1 + .2); world.add(vit);
+      const vf = mesh(new THREE.TorusGeometry(VR + .04, .11, 12, 96), AM.woodDark, 0, VY, Z1 + .23); world.add(vf);
+      const vb = mesh(new THREE.TorusGeometry(VR + .17, .035, 8, 96), AM.brass, 0, VY, Z1 + .27); world.add(vb);
+      for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; p.sph(.045, AM.brass, Math.cos(a) * (VR + .17), VY + Math.sin(a) * (VR + .17), Z1 + .3); }
+      if (Q.level >= 1) { const vbm = makeBeam(1.1, 2.0, 8.5, 0xffc98a, .05); vbm.position.set(0, VY - 1.0, Z1 + 3.7); vbm.rotation.x = -1.05; world.add(vbm); }
+      EMITS.push(addEmitter(new THREE.Vector3(0, VY - .6, Z1 + 1.6), 0xffb877, 18, 12, .03));
+      /* anuncio de tres renglones, debajo del vitral y sin tocar su marco */
+      const LY = 3.32; p.box(5.86, 1.86, .08, AM.woodDark, 0, LY, Z1 + .16); p.box(5.94, .05, .12, AM.brass, 0, LY + .95, Z1 + .18); p.box(5.94, .05, .12, AM.brass, 0, LY - .95, Z1 + .18);
+      const lt = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.64), AM.libTitle); lt.position.set(0, LY, Z1 + .21); world.add(lt);
       /* área de cómputo: terminales del catálogo */
       [-2.3, 0, 2.3].forEach((x, k) => {
         const T = new THREE.Matrix4().makeTranslation(x, 0, Z1 + 3.4).multiply(new THREE.Matrix4().makeRotationY(x * -.12)), q = P(b, T);
@@ -6189,7 +6344,35 @@ renderLyrics();
        ALA ACADÉMICA · INTERFAZ: estaciones, áreas, cuestionarios, libros hojeables,
        hemeroteca y catálogo de búsqueda (OPAC)
        ================================================================== */
-    const AUI = { panel: null, book: null, opac: null, quiz: null, bk: null, idx: null, filter: -1 };
+    const AUI = { panel: null, book: null, opac: null, quiz: null, bk: null, idx: null, filter: -1, stack: [], cur: null, backing: false };
+    /* ---------- Historial de navegación (botón ← en cada página y subpágina) ---------- */
+    const routeKey = (e) => e ? [e.k, e.a, e.s, e.b, e.j].join(':') : '';
+    function track(e) { if (AUI.backing) { AUI.cur = e; return; } if (AUI.cur && routeKey(AUI.cur) !== routeKey(e)) { AUI.stack.push(AUI.cur); if (AUI.stack.length > 60) AUI.stack.shift(); } AUI.cur = e; }
+    function resetNav() { AUI.stack = []; AUI.cur = null; }
+    function closeAcad(r) { resetNav(); uiClose(r); }
+    function renderRoute(e) {
+      if (e.k === 'station') showStation(e.a, e.s); else if (e.k === 'area') showArea(e.a); else if (e.k === 'dir') showDir(); else if (e.k === 'journal') showJournal(e.a, e.j);
+      else if (e.k === 'quiz') showQuiz(e.a); else if (e.k === 'book') openBook(e.a, e.b, e.pg || 0); else if (e.k === 'opac') openOpac();
+    }
+    function acadBack() {
+      const top = [AUI.book, AUI.opac, AUI.panel].find((r) => r && r.classList.contains('open'));
+      if (AUI.cur && AUI.cur.k === 'book' && AUI.bk) AUI.cur.pg = AUI.bk.k;
+      const prev = AUI.stack.pop(); if (!prev) { if (top) closeAcad(top); return; }
+      if (AUI.bk && AUI.cur && AUI.cur.k === 'book') AUI.bk.busy = false;
+      AUI.backing = true; try { renderRoute(prev); } finally { AUI.backing = false; }
+      tone([523, 392], 'sine', .1, .018);
+    }
+    /* Rueda del ratón: desplaza el contenido aunque el puntero esté sobre el encabezado, el pie o los márgenes */
+    function wheelScroll(root, mainSel) {
+      root.addEventListener('wheel', (e) => {
+        if (e.ctrlKey) return; const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY; if (!dy) return;
+        const own = e.target.closest && e.target.closest('.acad-main, .acad-nav, .opac-res, .lab-info-body, .pin');
+        if (own && own.scrollHeight > own.clientHeight + 1) { const room = dy > 0 ? own.scrollHeight - own.clientHeight - own.scrollTop : own.scrollTop; if (room > 1) { own.scrollTop += dy; e.preventDefault(); return; } }
+        const main = root.querySelector(mainSel); if (main && main.scrollHeight > main.clientHeight + 1) { main.scrollTop += dy; }
+        e.preventDefault();
+      }, { passive: false });
+    }
+    const BACK_BTN = '<button type="button" class="acad-back" aria-label="Regresar a la página anterior" title="Regresar">←</button>';
     const anyAcadOpen = () => [AUI.panel, AUI.book, AUI.opac].some((r) => r && r.classList.contains('open'));
     function uiOpen(root) { root.classList.add('open'); document.body.classList.add('lab-ui-open'); setTarget(null); keys.clear(); initSFX(); }
     function uiClose(root) { if (!root) return; root.classList.remove('open'); if (!anyAcadOpen() && !PZ.open && !(INFO.root && INFO.root.classList.contains('open'))) document.body.classList.remove('lab-ui-open'); }
@@ -6200,27 +6383,42 @@ renderLyrics();
     /* ---------- Panel principal (estación, área, directorio, revista, cuestionario) ---------- */
     function buildPanel() {
       const r = document.createElement('section'); r.id = 'acad-panel'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-labelledby', 'acad-title');
-      r.innerHTML = '<div class="acad-card"><button type="button" class="acad-x" aria-label="Cerrar">×</button><header class="acad-head"><p class="acad-kicker"></p><h2 id="acad-title"></h2><p class="acad-lead"></p></header><div class="acad-body"><nav class="acad-nav" aria-label="Contenido"></nav><article class="acad-main" tabindex="0"></article></div><footer class="acad-foot"></footer></div>';
-      document.body.appendChild(r); AUI.panel = r;
+      r.innerHTML = '<div class="acad-card">' + BACK_BTN + '<button type="button" class="acad-x" aria-label="Cerrar">×</button><header class="acad-head"><p class="acad-kicker"></p><h2 id="acad-title"></h2><p class="acad-lead"></p></header><div class="acad-body"><nav class="acad-nav" aria-label="Contenido"></nav><article class="acad-main" tabindex="0"></article></div><footer class="acad-foot"></footer></div>';
+      document.body.appendChild(r); AUI.panel = r; wheelScroll(r, '.acad-main');
       r.addEventListener('click', (e) => {
-        if (e.target === r || e.target.closest('.acad-x')) return uiClose(r);
+        if (e.target === r || e.target.closest('.acad-x')) return closeAcad(r);
+        if (e.target.closest('.acad-back')) return acadBack();
         const b = e.target.closest('[data-go]'); if (!b) return; const d = b.dataset, a = +d.a;
         if (d.go === 'station') showStation(a, +d.s); else if (d.go === 'area') showArea(a); else if (d.go === 'quiz') showQuiz(a); else if (d.go === 'book') openBook(a, +d.b);
-        else if (d.go === 'journal') showJournal(a, +d.j); else if (d.go === 'locate') { uiClose(r); locateBay(a); } else if (d.go === 'opac') openOpac(); else if (d.go === 'dir') showDir();
-        else if (d.go === 'anchor') { const t = r.querySelector('#' + d.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        else if (d.go === 'journal') showJournal(a, +d.j); else if (d.go === 'locate') { closeAcad(r); locateBay(a); } else if (d.go === 'opac') openOpac(); else if (d.go === 'dir') showDir();
+        else if (d.go === 'anchor') { scrollToTopic(d.id, b); }
         else if (d.go === 'answer') answerQuiz(+d.i); else if (d.go === 'next') nextQuiz(); else if (d.go === 'retry') showQuiz(AUI.quiz.a);
       });
     }
     function panel(color, kicker, title, lead, nav, main, foot) {
       if (!AUI.panel) buildPanel(); const r = AUI.panel; r.style.setProperty('--area', color);
+      if (AUI.book && AUI.book.classList.contains('open')) uiClose(AUI.book); if (AUI.opac && AUI.opac.classList.contains('open')) uiClose(AUI.opac);
       r.querySelector('.acad-kicker').innerHTML = kicker; r.querySelector('#acad-title').textContent = title; r.querySelector('.acad-lead').innerHTML = lead || '';
       const nv = r.querySelector('.acad-nav'); nv.innerHTML = nav || ''; nv.hidden = !nav; r.querySelector('.acad-main').innerHTML = main; r.querySelector('.acad-foot').innerHTML = foot || '';
-      r.querySelector('.acad-main').scrollTop = 0; if (!r.classList.contains('open')) { uiOpen(r); playChimeSFX(); }
+      const mainEl = r.querySelector('.acad-main'); mainEl.scrollTop = 0; mainEl.style.removeProperty('--spacer'); mainEl.classList.toggle('anchored', !!nav);
+      r.querySelector('.acad-back').title = AUI.stack.length ? 'Regresar a la página anterior' : 'Regresar (cerrar)';
+      if (!r.classList.contains('open')) { uiOpen(r); playChimeSFX(); }
       setTimeout(() => r.querySelector('.acad-x').focus({ preventScroll: true }), 30);
+    }
+    /* Al elegir un concepto del índice, su texto sube hasta la parte superior del panel derecho */
+    function scrollToTopic(id, navBtn) {
+      const r = AUI.panel, main = r.querySelector('.acad-main'), t = r.querySelector('#' + id); if (!t) return;
+      const secs = main.querySelectorAll('section'), last = secs[secs.length - 1];
+      if (last) main.style.setProperty('--spacer', Math.max(0, main.clientHeight - last.offsetHeight - 28) + 'px');
+      const top = main.scrollTop + t.getBoundingClientRect().top - main.getBoundingClientRect().top - 6;
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      main.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+      r.querySelectorAll('.acad-nav button').forEach((x) => x.classList.toggle('on', x === navBtn));
+      t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
     }
     const btn = (go, label, attrs = '', cls = '') => `<button type="button" class="acad-btn ${cls}" data-go="${go}" ${attrs}>${label}</button>`;
     function showStation(a, s) {
-      const A = ACAD[a], S = A.stations[s];
+      track({ k: 'station', a, s }); const A = ACAD[a], S = A.stations[s];
       const nav = S.s.map((x, i) => `<button type="button" data-go="anchor" data-id="st-${i}">${esc(x[0])}</button>`).join('') + '<button type="button" data-go="anchor" data-id="st-gl">Glosario</button><button type="button" data-go="anchor" data-id="st-ref">Para profundizar</button>';
       let main = S.s.map((x, i) => `<section id="st-${i}"><h3>${esc(x[0])}</h3>${x[1] ? `<p>${esc(x[1])}</p>` : ''}${x[2].length ? `<ul>${x[2].map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}</section>`).join('');
       main += `<section id="st-gl"><h3>Glosario</h3><dl class="acad-gl">${S.g.map((g) => `<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl></section>`;
@@ -6229,7 +6427,7 @@ renderLyrics();
       panel(A.hex, `${esc(A.name)} · Estación ${ROMAN[s]} de VI`, S.t, esc(S.k), nav, main, foot);
     }
     function showArea(a) {
-      const A = ACAD[a];
+      track({ k: 'area', a }); const A = ACAD[a];
       let main = `<p class="acad-intro">${esc(A.intro)}</p><h3>Estaciones interactivas</h3><div class="acad-grid">${A.stations.map((S, s) => `<button type="button" class="acad-tile" data-go="station" data-a="${a}" data-s="${s}"><b>${ROMAN[s]}</b><span>${esc(S.t)}</span><small>${esc(S.k)}</small></button>`).join('')}</div>`;
       main += `<h3>En la Biblioteca General</h3><p class="acad-small">${bayWhere(a)}</p><div class="acad-cols"><div><h4>Libros</h4><ul class="acad-links">${A.stations.map((S, s) => `<li><button type="button" data-go="book" data-a="${a}" data-b="${s}">${esc(S.t)}</button></li>`).join('')}<li><button type="button" data-go="book" data-a="${a}" data-b="6"><b>Compendio de ${esc(A.name)}</b></button></li></ul></div>`;
       main += `<div><h4>Hemeroteca</h4><ul class="acad-links">${A.journals.map((j, k) => `<li><button type="button" data-go="journal" data-a="${a}" data-j="${k}">${esc(j[0])}</button><small>${esc(j[1])}</small></li>`).join('')}</ul><h4>Obras de referencia</h4><ul class="acad-plain">${A.classics.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div></div>`;
@@ -6237,16 +6435,16 @@ renderLyrics();
       panel(A.hex, `Ala Académica · ${roomWhere(a)}`, A.name, '', '', main, foot);
     }
     function showDir() {
-      const main = `<p class="acad-intro">Diez áreas del conocimiento, cinco a cada lado del pasillo, y al fondo la <b>Biblioteca General</b>, con una sección bibliohemerográfica por área y un catálogo de búsqueda. Cada sala tiene seis estaciones interactivas, una mesa holográfica y un cuestionario.</p><div class="acad-grid two">${ACAD.map((A, a) => `<button type="button" class="acad-tile" style="--c:${A.hex}" data-go="area" data-a="${a}"><b>${a + 1}</b><span>${esc(A.name)}</span><small>${roomWhere(a)}</small></button>`).join('')}</div>`;
+      track({ k: 'dir' }); const main = `<p class="acad-intro">Diez áreas del conocimiento, cinco a cada lado del pasillo, y al fondo la <b>Biblioteca General</b>, con una sección bibliohemerográfica por área y un catálogo de búsqueda. Cada sala tiene seis estaciones interactivas, una mesa holográfica y un cuestionario.</p><div class="acad-grid two">${ACAD.map((A, a) => `<button type="button" class="acad-tile" style="--c:${A.hex}" data-go="area" data-a="${a}"><b>${a + 1}</b><span>${esc(A.name)}</span><small>${roomWhere(a)}</small></button>`).join('')}</div>`;
       panel('#c79a55', 'Ala Académica · Instituto Quimera', 'Directorio', '', '', main, `<span></span><div class="acad-mid">${btn('opac', 'Abrir el catálogo de la biblioteca', '', 'gold')}</div><span></span>`);
     }
     function showJournal(a, j) {
-      const A = ACAD[a], J = A.journals[j];
+      track({ k: 'journal', a, j }); const A = ACAD[a], J = A.journals[j];
       const main = `<div class="acad-journal"><div class="acad-jcover" style="--c:${A.hex}"><b>${esc(J[0])}</b><small>${esc(J[1])}</small></div><div><h3>${esc(J[0])}</h3><p><b>Editorial / sociedad:</b> ${esc(J[1])}</p><p><b>Enfoque:</b> ${esc(J[2])}</p><p><b>Ubicación:</b> hemeroteca de ${esc(A.name)} · ${bayWhere(a)}.</p><p class="acad-note">Consulta los números recientes, las políticas de acceso abierto y las instrucciones para autores en el sitio oficial de la revista.</p></div></div>`;
       panel(A.hex, `Hemeroteca · ${esc(A.short)}`, J[0], '', '', main, `${btn('area', '‹ Ver el área', `data-a="${a}"`)}<div class="acad-mid">${btn('locate', 'Ubicar en la biblioteca', `data-a="${a}"`)}</div><span></span>`);
     }
     /* ---------- Cuestionario ---------- */
-    function showQuiz(a) { AUI.quiz = { a, i: 0, score: 0, done: false }; renderQuiz(); }
+    function showQuiz(a) { track({ k: 'quiz', a }); AUI.quiz = { a, i: 0, score: 0, done: false }; renderQuiz(); }
     function renderQuiz() {
       const Qz = AUI.quiz, A = ACAD[Qz.a], q = A.quiz[Qz.i];
       if (!q) {
@@ -6284,7 +6482,7 @@ renderLyrics();
         P_('break', '', 0); P_('h2', '<h2>Hemeroteca</h2>', 160); A.journals.forEach((j) => P_('p', `<p class="gl"><b>${esc(j[0])}</b> — ${esc(j[1])}. ${esc(j[2])}</p>`, 80 + j[2].length));
         P_('h3', '<h3>Obras de referencia</h3>', 90); A.classics.forEach((c) => P_('p', `<p class="ref">${esc(c)}</p>`, 50 + c.length));
       }
-      P_('break', '', 0); P_('p', `<div class="colophon"><p>Biblioteca General · Ala Académica</p><p><b>Instituto Quimera</b></p><p>Contenido educativo de divulgación. No sustituye la formación profesional, las normas vigentes ni la consulta con especialistas.</p></div>`, 400);
+      P_('break', '', 0); P_('p', `<div class="colophon"><p>Biblioteca General · Ala Académica</p><p><b>Instituto Quimera</b></p><p class="copy">©${new Date().getFullYear()} Dr.C. César Cerezo Camacho. Todos los derechos reservados.</p><p>Contenido educativo de divulgación. No sustituye la formación profesional, las normas vigentes ni la consulta con especialistas.</p></div>`, 400);
       return out;
     }
     function paginate(blocks, cap) {
@@ -6298,22 +6496,23 @@ renderLyrics();
       });
       flush(); return pages;
     }
-    function openBook(a, b) {
-      const A = ACAD[a], title = b < 6 ? A.stations[b].t : 'Compendio de ' + A.name;
+    function openBook(a, b, pg = 0) {
+      if (AUI.cur && AUI.cur.k === 'book' && AUI.bk) AUI.cur.pg = AUI.bk.k;
+      track({ k: 'book', a, b }); const A = ACAD[a], title = b < 6 ? A.stations[b].t : 'Compendio de ' + A.name;
       if (!AUI.book) buildBook();
       const r = AUI.book, single = window.innerWidth < 760, cap = single ? 1250 : 1650;
       const cover = `<div class="cover"><div class="emb">Q</div><h1>${esc(title)}</h1><p>${b < 6 ? 'Estación ' + ROMAN[b] + ' · ' : ''}${esc(A.name)}</p><p class="pub">Biblioteca General · Instituto Quimera</p></div>`;
       const pages = [cover, ...paginate(bookBlocks(a, b), cap)];
-      AUI.bk = { a, b, pages, k: 0, single, busy: false, title };
+      AUI.bk = { a, b, pages, k: 0, single, busy: false, title }; AUI.bk.k = Math.max(0, Math.min(pg, spreads() - 1));
       r.style.setProperty('--area', A.hex); r.querySelector('.book-title').textContent = title; r.classList.toggle('single', single);
       renderSpread(); if (AUI.panel && AUI.panel.classList.contains('open')) uiClose(AUI.panel); if (AUI.opac && AUI.opac.classList.contains('open')) uiClose(AUI.opac);
       uiOpen(r); sfxPage(); setTimeout(() => r.querySelector('.book-next').focus({ preventScroll: true }), 40);
     }
     function buildBook() {
       const r = document.createElement('section'); r.id = 'acad-book'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-label', 'Libro');
-      r.innerHTML = '<div class="book-wrap"><div class="book-top"><span class="book-title"></span><button type="button" class="acad-x" aria-label="Cerrar el libro">×</button></div><div class="book"><div class="pg left"></div><div class="pg right"></div><div class="spine"></div></div><div class="book-ctrl"><button type="button" class="acad-btn book-prev" aria-label="Página anterior">‹</button><span class="pgnum" aria-live="polite"></span><button type="button" class="acad-btn book-next" aria-label="Página siguiente">›</button><button type="button" class="acad-btn book-toc">Inicio</button><button type="button" class="acad-btn book-loc">Ubicar en la biblioteca</button></div></div>';
-      document.body.appendChild(r); AUI.book = r;
-      r.addEventListener('click', (e) => { if (e.target === r || e.target.closest('.acad-x')) uiClose(r); else if (e.target.closest('.book-next')) turn(1); else if (e.target.closest('.book-prev')) turn(-1); else if (e.target.closest('.book-toc')) { AUI.bk.k = 0; renderSpread(); sfxPage(); } else if (e.target.closest('.book-loc')) { uiClose(r); locateBay(AUI.bk.a); } });
+      r.innerHTML = '<div class="book-wrap"><div class="book-top">' + BACK_BTN + '<span class="book-title"></span><button type="button" class="acad-x" aria-label="Cerrar el libro">×</button></div><div class="book"><div class="pg left"></div><div class="pg right"></div><div class="spine"></div></div><div class="book-ctrl"><button type="button" class="acad-btn book-prev" aria-label="Página anterior">‹</button><span class="pgnum" aria-live="polite"></span><button type="button" class="acad-btn book-next" aria-label="Página siguiente">›</button><button type="button" class="acad-btn book-toc">Inicio</button><button type="button" class="acad-btn book-loc">Ubicar en la biblioteca</button></div></div>';
+      document.body.appendChild(r); AUI.book = r; wheelScroll(r, '.pg.right .pin');
+      r.addEventListener('click', (e) => { if (e.target === r || e.target.closest('.acad-x')) closeAcad(r); else if (e.target.closest('.acad-back')) acadBack(); else if (e.target.closest('.book-next')) turn(1); else if (e.target.closest('.book-prev')) turn(-1); else if (e.target.closest('.book-toc')) { AUI.bk.k = 0; renderSpread(); sfxPage(); } else if (e.target.closest('.book-loc')) { closeAcad(r); locateBay(AUI.bk.a); } });
       let sx = null; const bk = r.querySelector('.book');
       bk.addEventListener('pointerdown', (e) => { sx = e.clientX; }); bk.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) turn(dx < 0 ? 1 : -1); });
     }
@@ -6373,19 +6572,21 @@ renderLyrics();
     }
     function buildOpac() {
       const r = document.createElement('section'); r.id = 'acad-opac'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-labelledby', 'opac-title');
-      r.innerHTML = `<div class="opac-screen"><div class="opac-bar"><span class="opac-led"></span><h2 id="opac-title">Biblioteca General · Catálogo en línea</h2><button type="button" class="acad-x" aria-label="Cerrar el catálogo">×</button></div>
+      r.innerHTML = `<div class="opac-screen"><div class="opac-bar">${BACK_BTN}<span class="opac-led"></span><h2 id="opac-title">Biblioteca General · Catálogo en línea</h2><button type="button" class="acad-x" aria-label="Cerrar el catálogo">×</button></div>
         <div class="opac-search"><input type="search" placeholder="Busca un libro, tema, término o revista… (p. ej., GRADE, CRISPR, falsos amigos)" aria-label="Buscar en el catálogo" autocomplete="off"><span class="opac-count" aria-live="polite"></span></div>
         <div class="opac-chips" role="toolbar" aria-label="Filtrar por área"><button type="button" data-f="-1" class="on">Todas</button>${ACAD.map((A, a) => `<button type="button" data-f="${a}" style="--c:${A.hex}">${esc(A.short)}</button>`).join('')}</div>
         <div class="opac-sugg">Sugerencias: ${['valor p', 'CRISPR', 'falsos amigos', 'pirámide de Miller', 'GRADE', 'MSL', 'primera persona', 'alucinación'].map((s) => `<button type="button" data-q="${s}">${s}</button>`).join('')}</div>
         <ol class="opac-res"></ol></div>`;
       document.body.appendChild(r); AUI.opac = r;
+      wheelScroll(r, '.opac-res');
       const inp = r.querySelector('input'); let tmr = 0; inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(runSearch, 120); });
       r.addEventListener('click', (e) => {
-        if (e.target === r || e.target.closest('.acad-x')) return uiClose(r);
+        if (e.target === r || e.target.closest('.acad-x')) return closeAcad(r);
+        if (e.target.closest('.acad-back')) return acadBack();
         const c = e.target.closest('[data-f]'); if (c) { AUI.filter = +c.dataset.f; r.querySelectorAll('[data-f]').forEach((b) => b.classList.toggle('on', b === c)); runSearch(); return; }
         const sg = e.target.closest('[data-q]'); if (sg) { inp.value = sg.dataset.q; runSearch(); inp.focus(); return; }
         const it = e.target.closest('[data-act]'); if (!it) return; const d = it.dataset, a = +d.a;
-        if (d.act === 'locate') { uiClose(r); locateBay(a); } else if (d.act === 'book') openBook(a, +d.b); else if (d.act === 'journal') { uiClose(r); showJournal(a, +d.j); } else if (d.act === 'station') { uiClose(r); showStation(a, +d.s); } else if (d.act === 'area') { uiClose(r); showArea(a); }
+        if (d.act === 'locate') { closeAcad(r); locateBay(a); } else if (d.act === 'book') openBook(a, +d.b); else if (d.act === 'journal') { uiClose(r); showJournal(a, +d.j); } else if (d.act === 'station') { uiClose(r); showStation(a, +d.s); } else if (d.act === 'area') { uiClose(r); showArea(a); }
       });
     }
     function runSearch() {
@@ -6398,19 +6599,22 @@ renderLyrics();
       }).join('');
     }
     function openOpac() {
-      if (!AUI.opac) buildOpac(); if (AUI.panel && AUI.panel.classList.contains('open')) uiClose(AUI.panel);
+      track({ k: 'opac' }); if (!AUI.opac) buildOpac(); if (AUI.panel && AUI.panel.classList.contains('open')) uiClose(AUI.panel);
       uiOpen(AUI.opac); runSearch(); tone([880, 1175], 'sine', .12, .02); setTimeout(() => AUI.opac.querySelector('input').focus({ preventScroll: true }), 60);
     }
 
     function acadAction(action, d) {
       if (ACAD_INTRO) { ACAD_INTRO.done(); return; }
+      resetNav();
       if (action === 'acadInfo') showStation(d.a, d.s); else if (action === 'acadArea') { if (d.dir) showDir(); else showArea(d.a); }
       else if (action === 'acadQuiz') showQuiz(d.a); else if (action === 'acadBook') openBook(d.a, d.b); else if (action === 'acadJournal') showJournal(d.a, d.j); else if (action === 'acadSearch') openOpac();
     }
     function acadKey(e) {
       if (ACAD_INTRO) { e.preventDefault(); ACAD_INTRO.done(); return true; }
       const top = [AUI.book, AUI.opac, AUI.panel].find((r) => r && r.classList.contains('open')); if (!top) return false;
-      if (e.key === 'Escape') { e.preventDefault(); uiClose(top); return true; }
+      if (e.key === 'Escape') { e.preventDefault(); closeAcad(top); return true; }
+      const typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
+      if ((e.key === 'Backspace' && !typing) || (e.altKey && e.key === 'ArrowLeft')) { e.preventDefault(); acadBack(); return true; }
       if (top === AUI.book && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); turn(e.key === 'ArrowRight' ? 1 : -1); }
       return true;
     }
@@ -6420,7 +6624,7 @@ renderLyrics();
       if (INTRO) { endIntro(); return; }
       if (action === 'dnaPuzzle') { initSFX(); playPortalSFX(); openPuzzle(); }
       else if (action === 'labDescend') descend();
-      else if (action === 'labInfo') showInfo(data);
+      else if (action === 'labInfo') showInfo(data, { fresh: true });
       else if (action === 'wingDoor') { const w = WINGS.find((q) => q.key === data.wing); if (!solved) { if (w) denyWing(w); } else enterWing(data.wing); }
       else if (action.startsWith('acad')) acadAction(action, data);
     }
@@ -6428,7 +6632,7 @@ renderLyrics();
       if (INTRO) { e.preventDefault(); endIntro(); return true; }
       if (acadKey(e)) return true;
       if (PZ.open) { if (e.key === 'Escape' && PZ.phase === 'play') { e.preventDefault(); closePuzzle(); } return true; }
-      if (INFO.root && INFO.root.classList.contains('open')) { if (e.key === 'Escape') { e.preventDefault(); closeInfo(); } return true; }
+      if (INFO.root && INFO.root.classList.contains('open')) { if (e.key === 'Escape') { e.preventDefault(); closeInfo(); } else if (e.key === 'Backspace' || (e.altKey && e.key === 'ArrowLeft')) { e.preventDefault(); infoBack(); } return true; }
       return false;
     }
     const debug = {
