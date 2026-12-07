@@ -23,6 +23,7 @@ _Biología celular y molecular · núcleo compartido_
 | 12 | Balanza analítica (0,1 mg) | Servicios | Pesaje de precisión con cámara cortavientos. | Preparación de soluciones, medios y tampones. |
 | 13 | Micropipetas y pipeteador | Biología molecular | Juego de micropipetas de 0,1 µL a 10 mL con puntas con filtro. | Dispensación exacta de volúmenes en todas las técnicas del laboratorio. |
 | 14 | Agitador orbital e incubador | Biotecnología | Agitación controlada con temperatura para cultivos en matraz. | Crecimiento de bacterias y levaduras y expresión de proteínas recombinantes. |
+| 15 | Robot móvil autónomo de logística (AMR) | Automatización | Vehículo autónomo con LiDAR y sensores de proximidad que recorre el pasillo transportando muestras y reactivos; se detiene si una persona se cruza en su camino. | Traslado trazable de muestras entre departamentos, biobanco y servicios comunes. |
 
 ## Biotecnología Agroalimentaria, Acuícola y Pecuaria
 _Plantas · alimentos · acuicultura · producción animal_
@@ -109,6 +110,7 @@ _Secuenciación · bioinformática · aprendizaje automático_
 | 8 | Termociclador para bibliotecas | Biología molecular | Ciclos rápidos con tapa calefactada. | Amplificación de bibliotecas y PCR indexada. |
 | 9 | Secuenciador de nanoporos | Biotecnología genómica | Secuenciación en tiempo real de ADN y ARN nativos. | Detección de modificaciones de bases y análisis rápido. |
 | 10 | Servidores GPU para inteligencia artificial | Cómputo | Entrenamiento de modelos de aprendizaje profundo. | Predicción de variantes patogénicas, modelos de lenguaje de proteínas y diseño de guías CRISPR. |
-| 11 | Almacenamiento masivo de datos genómicos | Cómputo | Petabytes en sistemas redundantes y cifrados. | Resguardo de datos FASTQ, BAM y VCF con trazabilidad y privacidad. |
+| 11 | Célula robótica de automatización | Automatización | Brazo robótico de seis ejes dentro de un recinto con mamparas que traslada microplacas entre el hotel de placas y el lector. | Experimentos de alto rendimiento y cribados CRISPR sin intervención manual, de día y de noche. |
+| 12 | Almacenamiento masivo de datos genómicos | Cómputo | Petabytes en sistemas redundantes y cifrados. | Resguardo de datos FASTQ, BAM y VCF con trazabilidad y privacidad. |
 
-**Total: 71 equipos.**
+**Total: 73 equipos.**

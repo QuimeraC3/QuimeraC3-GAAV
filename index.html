@@ -748,13 +748,15 @@ async function start(THREE, A) {
     if (!audioCtx || !windGain) return;
     const t = audioCtx.currentTime, ext = currentZone === 'exterior';
     const duck = (typeof isPlaying !== 'undefined' && isPlaying) ? .35 : 1;
-    windGain.gain.setTargetAtTime((ext ? .5 : .07) * duck, t, .8);
-    droneGain.gain.setTargetAtTime((ext ? .035 : .12) * duck, t, 1.2);
+    const labZ = currentZone === 'lab';
+    windGain.gain.setTargetAtTime((ext ? .5 : labZ ? .0 : .07) * duck, t, .8);
+    droneGain.gain.setTargetAtTime((ext ? .035 : labZ ? .0 : .12) * duck, t, 1.2);
+    labWing.ambience(labZ);
     if (ambientBus) ambientBus.gain.setTargetAtTime(ambientOn ? 1 : 0, t, .3);
   }
 
   function crackleTick() {
-    if (!audioCtx || !ambientOn || audioCtx.state !== 'running' || Math.random() > .42) return;
+    if (!audioCtx || !ambientOn || audioCtx.state !== 'running' || currentZone === 'lab' || Math.random() > .42) return;
     const ctx = audioCtx, now = ctx.currentTime, duck = (typeof isPlaying !== 'undefined' && isPlaying) ? .35 : 1;
     const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.playbackRate.value = 3 + Math.random() * 4;
     const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random() * 3000; bp.Q.value = 1.4;
@@ -2757,7 +2759,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     camera.position.set(x, y, z); yaw = targetYaw = lookYaw; pitch = targetPitch = lookPitch;
     camera.rotation.order = 'YXZ'; camera.rotation.set(pitch, yaw, 0); vel.set(0, 0, 0);
   }
-  const overlayOpen = () => imageOverlay.classList.contains('open') || audioOverlay.classList.contains('open') || document.body.classList.contains('lab-ui-open');
+  const overlayOpen = () => imageOverlay.classList.contains('open') || audioOverlay.classList.contains('open') || document.body.classList.contains('lab-ui-open') || document.body.classList.contains('lab-intro');
 
   function clampPosition(p) {
     const b = zoneBounds; let maxX = b.maxX, minX = b.minX;
@@ -3672,7 +3674,8 @@ renderLyrics();
         { arch: 'microscope', slot: 'bench', name: 'Microscopio invertido de contraste de fases', cat: 'Biología celular', desc: 'Observa células vivas adheridas al fondo de frascos y placas sin teñirlas.', uso: 'Confluencia, morfología y control de contaminación en cultivos.' },
         { arch: 'balance', slot: 'bench', name: 'Balanza analítica (0,1 mg)', cat: 'Servicios', desc: 'Pesaje de precisión con cámara cortavientos.', uso: 'Preparación de soluciones, medios y tampones.' },
         { arch: 'pipettes', slot: 'bench', name: 'Micropipetas y pipeteador', cat: 'Biología molecular', desc: 'Juego de micropipetas de 0,1 µL a 10 mL con puntas con filtro.', uso: 'Dispensación exacta de volúmenes en todas las técnicas del laboratorio.' },
-        { arch: 'shaker', slot: 'bench', name: 'Agitador orbital e incubador', cat: 'Biotecnología', desc: 'Agitación controlada con temperatura para cultivos en matraz.', uso: 'Crecimiento de bacterias y levaduras y expresión de proteínas recombinantes.' }
+        { arch: 'shaker', slot: 'bench', name: 'Agitador orbital e incubador', cat: 'Biotecnología', desc: 'Agitación controlada con temperatura para cultivos en matraz.', uso: 'Crecimiento de bacterias y levaduras y expresión de proteínas recombinantes.' },
+        { arch: 'amr', slot: 'mobile', name: 'Robot móvil autónomo de logística (AMR)', cat: 'Automatización', desc: 'Vehículo autónomo con LiDAR y sensores de proximidad que recorre el pasillo transportando muestras y reactivos; se detiene si una persona se cruza en su camino.', uso: 'Traslado trazable de muestras entre departamentos, biobanco y servicios comunes.' }
       ]
     },
     {
@@ -3754,6 +3757,7 @@ renderLyrics();
         { arch: 'pcr', slot: 'bench', name: 'Termociclador para bibliotecas', cat: 'Biología molecular', desc: 'Ciclos rápidos con tapa calefactada.', uso: 'Amplificación de bibliotecas y PCR indexada.' },
         { arch: 'nanopore', slot: 'bench', name: 'Secuenciador de nanoporos', cat: 'Biotecnología genómica', desc: 'Secuenciación en tiempo real de ADN y ARN nativos.', uso: 'Detección de modificaciones de bases y análisis rápido.' },
         { arch: 'racks', slot: 'wall', name: 'Servidores GPU para inteligencia artificial', cat: 'Cómputo', desc: 'Entrenamiento de modelos de aprendizaje profundo.', uso: 'Predicción de variantes patogénicas, modelos de lenguaje de proteínas y diseño de guías CRISPR.' },
+        { arch: 'robotCell', slot: 'floor', name: 'Célula robótica de automatización', cat: 'Automatización', desc: 'Brazo robótico de seis ejes dentro de un recinto con mamparas que traslada microplacas entre el hotel de placas y el lector.', uso: 'Experimentos de alto rendimiento y cribados CRISPR sin intervención manual, de día y de noche.' },
         { arch: 'storage', slot: 'wall', name: 'Almacenamiento masivo de datos genómicos', cat: 'Cómputo', desc: 'Petabytes en sistemas redundantes y cifrados.', uso: 'Resguardo de datos FASTQ, BAM y VCF con trazabilidad y privacidad.' }
       ]
     }
@@ -3863,7 +3867,7 @@ renderLyrics();
       b.cyl(1.5, 1.7, .3, 8, M.stoneDark, 0, .15, 0, { tile: 1 }); b.cyl(1.1, 1.3, .35, 8, M.stoneLight, 0, .47, 0); b.cyl(.55, .8, 1.0, 8, M.gold, 0, 1.15, 0); b.cyl(.82, .62, .2, 8, M.goldBright, 0, 1.75, 0);
       b.cyl(.78, .78, .04, 40, M.silver, 0, 1.87, 0);
       /* atril con la leyenda */
-      b.cyl(.05, .07, 1.0, 10, M.gold, 0, .5, 2.05); b.box(1.62, .05, .86, M.bronze, 0, 1.03, 2.05, { rx: -.62 });
+      b.cyl(.05, .07, 1.0, 10, M.gold, 0, .5, 2.05); b.box(1.62, .86, .05, M.bronze, 0, 1.03, 2.05, { rx: -.62 });
       b.build(g);
       /* disco proyector */
       const disc = new THREE.Mesh(new THREE.CircleGeometry(.72, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(.35, 1.5, 1.9), transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -4316,59 +4320,169 @@ renderLyrics();
     function closeInfo() { if (!INFO.root) return; INFO.root.classList.remove('open'); if (!PZ.open) document.body.classList.remove('lab-ui-open'); }
 
     /* ==================================================================
-       SÓTANO 01 · LABORATORIO
+       SÓTANO 01 · LABORATORIO — motor visual "AAA": IBL propio, suelo epóxico con reflejo planar,
+       materiales PBR procedurales, sombras de contacto, encendido cinematográfico, puertas automáticas,
+       robots animados, equipos vivos, hologramas, partículas y ambiente sonoro
        ================================================================== */
-    const LM = {}; let labTex = null;
-    function screenTex(kind) {
-      const c = makeCanvas(512, 320), x = c.getContext('2d'); let seed = kind.length * 977; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      x.fillStyle = '#050b14'; x.fillRect(0, 0, 512, 320); x.fillStyle = '#0d1a2b'; x.fillRect(0, 0, 512, 26); x.fillStyle = '#72c9d8'; x.font = '600 15px Manrope, Arial'; x.fillText({ genome: 'NAVEGADOR GENÓMICO · chr7', molecule: 'MODELADO MOLECULAR · PDB', chart: 'ANÁLISIS · SERIES DE DATOS', seq: 'SECUENCIACIÓN · LECTURAS', cells: 'IMAGEN · FLUORESCENCIA', status: 'ESTADO DEL EQUIPO', ai: 'RED NEURONAL · ENTRENAMIENTO' }[kind] || kind, 10, 18);
-      if (kind === 'genome') { for (let r = 0; r < 9; r++) { const y = 40 + r * 30; x.fillStyle = '#1a2a3e'; x.fillRect(10, y + 10, 492, 2); for (let i = 0; i < 14; i++) { x.fillStyle = ['#3ddc84', '#4aa8ff', '#ffc93c', '#ff5d73', '#a77bff'][r % 5]; x.fillRect(10 + rnd() * 470, y + 4, 6 + rnd() * 40, 14); } } }
-      else if (kind === 'seq') { x.font = '700 15px monospace'; for (let r = 0; r < 15; r++) for (let i = 0; i < 40; i++) { const l = 'ACGT'[Math.floor(rnd() * 4)]; x.fillStyle = hexStr(BASES[l].color); x.fillText(l, 10 + i * 12.3, 48 + r * 18); } }
-      else if (kind === 'molecule') { const pts = []; for (let i = 0; i < 46; i++) pts.push([256 + Math.cos(i * .55) * (40 + i * 2.6) + rnd() * 18, 170 + Math.sin(i * .55) * (30 + i * 2) + rnd() * 18]); x.strokeStyle = 'rgba(160,200,255,.6)'; x.lineWidth = 3; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.stroke(); pts.forEach((p, i) => { x.fillStyle = ['#ff5d73', '#4aa8ff', '#e8e8e8', '#ffc93c'][i % 4]; x.beginPath(); x.arc(p[0], p[1], 6 + (i % 3) * 2, 0, 7); x.fill(); }); }
-      else if (kind === 'cells') { for (let i = 0; i < 40; i++) { const cx = rnd() * 512, cy = 30 + rnd() * 290, r = 10 + rnd() * 18, g = x.createRadialGradient(cx, cy, 1, cx, cy, r); g.addColorStop(0, i % 3 ? 'rgba(60,255,120,.95)' : 'rgba(80,140,255,.95)'); g.addColorStop(1, 'rgba(0,40,20,0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); } }
-      else if (kind === 'ai') { const L_ = [4, 7, 7, 3]; const P = L_.map((n, l) => Array.from({ length: n }, (_, i) => [70 + l * 125, 50 + (i + .5) * 260 / n])); x.strokeStyle = 'rgba(167,123,255,.35)'; for (let l = 0; l < 3; l++) P[l].forEach((a) => P[l + 1].forEach((b) => { x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); })); P.flat().forEach((p) => { x.fillStyle = '#c9a7ff'; x.beginPath(); x.arc(p[0], p[1], 8, 0, 7); x.fill(); }); }
-      else { for (let k = 0; k < 3; k++) { x.strokeStyle = ['#72c9d8', '#ffc93c', '#3ddc84'][k]; x.lineWidth = 2.5; x.beginPath(); let y = 160 + k * 30; for (let i = 0; i <= 60; i++) { y += (rnd() - .5) * 22; y = Math.max(40, Math.min(300, y)); i ? x.lineTo(10 + i * 8.2, y) : x.moveTo(10, y); } x.stroke(); } if (kind === 'status') { x.fillStyle = '#3ddc84'; x.font = '700 40px Manrope, Arial'; x.fillText('37.0 °C', 300, 90); } }
-      return canvasTex(c, true, false);
+    const LM = {}; let labTex = null, labEnv = null, introDone = false;
+    const labOnU = { value: 1 };                       // encendido global de pantallas y LEDs (intro)
+    const HALF = Math.PI / 2;
+    const ANIM = [];                                    // animaciones de la zona (se reinician en cada construcción)
+    let INTRO = null, DOORS = [], AMR = null, BLOBS = [], VAPOR = [], BUBBLES = [], PANELS = null, EMITS = [];
+
+    /* ---------- Texturas procedurales ---------- */
+    function hfNormal(N, fn, strength) { const h = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) h[y * N + x] = fn(x, y); return packTexture(heightToNormal(h, N, strength), N, false); }
+    function floorTex() {
+      const S = 1024, c = makeCanvas(S, S), x = c.getContext('2d'), rnd = mulberry32(7);
+      const g = x.createLinearGradient(0, 0, S, S); g.addColorStop(0, '#6f7882'); g.addColorStop(1, '#646d77'); x.fillStyle = g; x.fillRect(0, 0, S, S);
+      for (let i = 0; i < 14000; i++) {
+        const r = rnd(); x.fillStyle = r < .5 ? `rgba(255,255,255,${rnd() * .28})` : r < .88 ? `rgba(38,46,56,${rnd() * .28})` : r < .95 ? 'rgba(206,166,98,.55)' : 'rgba(110,196,214,.5)';
+        const s = .8 + rnd() * 3.6; x.beginPath(); x.ellipse(rnd() * S, rnd() * S, s, s * (.45 + rnd() * .6), rnd() * 3, 0, 7); x.fill();
+      }
+      x.strokeStyle = 'rgba(28,34,42,.6)'; x.lineWidth = 3; [1.5, S / 2].forEach((v) => { x.beginPath(); x.moveTo(v, 0); x.lineTo(v, S); x.stroke(); x.beginPath(); x.moveTo(0, v); x.lineTo(S, v); x.stroke(); });
+      const map = canvasTex(c, true, true), rn = mulberry32(9);
+      const nrm = hfNormal(512, (px, py) => { const sx = Math.min(px % 256, 256 - px % 256), sy = Math.min(py % 256, 256 - py % 256); return (Math.min(sx, sy) < 1.5 ? -1.2 : 0) + (rn() - .5) * .05; }, 2.2);
+      return { map, nrm };
     }
-    function rackTex(storage) {
-      const c = makeCanvas(128, 256), x = c.getContext('2d'); x.fillStyle = '#07090c'; x.fillRect(0, 0, 128, 256);
-      for (let u = 0; u < 21; u++) { x.fillStyle = '#121820'; x.fillRect(6, 6 + u * 11.9, 116, 10); for (let k = 0; k < 6; k++) { x.fillStyle = Math.random() > .3 ? (storage ? '#4aa8ff' : (Math.random() > .5 ? '#3ddc84' : '#a77bff')) : '#1d2a33'; x.fillRect(12 + k * (storage ? 18 : 6), 9 + u * 11.9, storage ? 12 : 3, 4); } }
-      return canvasTex(c, true, false);
+    function wallTex() {
+      const S = 512, c = makeCanvas(S, S), x = c.getContext('2d'), rnd = mulberry32(3);
+      x.fillStyle = '#e3e7ec'; x.fillRect(0, 0, S, S);
+      for (let i = 0; i < 3000; i++) { x.fillStyle = `rgba(${rnd() > .5 ? '255,255,255' : '70,80,92'},${rnd() * .05})`; x.fillRect(rnd() * S, rnd() * S, 2, 2); }
+      x.fillStyle = 'rgba(120,130,142,.5)'; x.fillRect(0, 0, 3, S); x.fillRect(S / 2, 0, 3, S); x.fillRect(0, 0, S, 2);
+      const map = canvasTex(c, true, true);
+      const nrm = hfNormal(256, (px, py) => ((px % 128) < 2 || py < 1 ? -1 : 0), 3);
+      return { map, nrm };
     }
-    function panelTex(base, seam, w = 512, h = 512, step = 128) {
-      const c = makeCanvas(w, h), x = c.getContext('2d'); x.fillStyle = base; x.fillRect(0, 0, w, h);
-      for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${Math.random() > .5 ? '255,255,255' : '0,0,0'},${Math.random() * .045})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
-      x.strokeStyle = seam; x.lineWidth = 2; for (let i = 0; i <= w; i += step) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } for (let j = 0; j <= h; j += step) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
+    function ceilTex() {
+      const S = 512, c = makeCanvas(S, S), x = c.getContext('2d'), rnd = mulberry32(5);
+      x.fillStyle = '#353b44'; x.fillRect(0, 0, S, S);
+      for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(10,12,16,${.15 + rnd() * .2})`; x.fillRect(rnd() * S, rnd() * S, 1.6, 1.6); }
+      x.fillStyle = '#5a636e'; for (let k = 0; k <= 4; k++) { x.fillRect(k * 128 - 3, 0, 6, S); x.fillRect(0, k * 128 - 3, S, 6); }
       return canvasTex(c, true, true);
     }
+    function steelNormal() { const rn = mulberry32(11), rows = Array.from({ length: 256 }, () => rn()); return hfNormal(256, (px, py) => rows[py] * .6 + rn() * .08, 1.4); }
+    function blobTex() {
+      const c = makeCanvas(128, 128), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
+      g.addColorStop(0, 'rgba(0,0,0,.95)'); g.addColorStop(.45, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+      return canvasTex(c, false, false);
+    }
+    function frostTex() {
+      const c = makeCanvas(1024, 64), x = c.getContext('2d'); x.fillStyle = 'rgba(235,243,250,.3)'; x.fillRect(0, 0, 1024, 64);
+      x.fillStyle = 'rgba(255,255,255,.0)'; x.globalCompositeOperation = 'destination-out'; x.font = '600 34px Cinzel, Georgia, serif'; x.textAlign = 'center';
+      x.fillStyle = 'rgba(0,0,0,.55)'; x.fillText('INSTITUTO QUIMERA · ALA ACADÉMICA ·', 512, 45); x.globalCompositeOperation = 'source-over';
+      const t = canvasTex(c, true, true); return t;
+    }
+    function signBio() {
+      const c = makeCanvas(256, 320), x = c.getContext('2d'); x.fillStyle = '#f4f4ef'; x.fillRect(0, 0, 256, 320);
+      x.fillStyle = '#f2c230'; x.beginPath(); x.moveTo(128, 18); x.lineTo(240, 210); x.lineTo(16, 210); x.closePath(); x.fill(); x.lineWidth = 9; x.strokeStyle = '#111'; x.stroke();
+      x.fillStyle = '#111'; x.beginPath(); x.arc(128, 140, 15, 0, 7); x.fill(); for (let k = 0; k < 3; k++) { const a = k * 2.094 - HALF; x.beginPath(); x.arc(128 + Math.cos(a) * 34, 140 + Math.sin(a) * 34, 24, 0, 7); x.lineWidth = 9; x.stroke(); }
+      x.font = '800 40px Manrope, Arial'; x.textAlign = 'center'; x.fillText('BSL-2', 128, 262); x.font = '600 20px Manrope, Arial'; x.fillText('RIESGO BIOLÓGICO', 128, 296);
+      return canvasTex(c, true, false);
+    }
+    function screenTex(kind) {
+      const c = makeCanvas(512, 320), x = c.getContext('2d'); let seed = kind.length * 977 + 13; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      x.fillStyle = '#040a13'; x.fillRect(0, 0, 512, 320);
+      x.strokeStyle = 'rgba(114,201,216,.08)'; x.lineWidth = 1; for (let i = 0; i < 512; i += 32) { x.beginPath(); x.moveTo(i, 26); x.lineTo(i, 320); x.stroke(); } for (let j = 26; j < 320; j += 32) { x.beginPath(); x.moveTo(0, j); x.lineTo(512, j); x.stroke(); }
+      if (kind === 'genome') { for (let r = 0; r < 9; r++) { const y = 40 + r * 30; x.fillStyle = '#1a2a3e'; x.fillRect(0, y + 10, 512, 2); for (let i = 0; i < 18; i++) { x.fillStyle = ['#3ddc84', '#4aa8ff', '#ffc93c', '#ff5d73', '#a77bff'][r % 5]; x.fillRect(rnd() * 500, y + 4, 6 + rnd() * 40, 14); } } }
+      else if (kind === 'seq') { x.font = '700 15px monospace'; for (let r = 0; r < 16; r++) for (let i = 0; i < 41; i++) { const l = 'ACGT'[Math.floor(rnd() * 4)]; x.fillStyle = hexStr(BASES[l].color); x.fillText(l, 6 + i * 12.3, 46 + r * 17.4); } }
+      else if (kind === 'molecule') { const pts = []; for (let i = 0; i < 52; i++) pts.push([256 + Math.cos(i * .55) * (36 + i * 2.4) + rnd() * 16, 172 + Math.sin(i * .55) * (28 + i * 1.9) + rnd() * 16]); x.strokeStyle = 'rgba(160,200,255,.6)'; x.lineWidth = 3; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.stroke(); pts.forEach((p, i) => { x.fillStyle = ['#ff5d73', '#4aa8ff', '#e8e8e8', '#ffc93c'][i % 4]; x.beginPath(); x.arc(p[0], p[1], 6 + (i % 3) * 2, 0, 7); x.fill(); }); }
+      else if (kind === 'cells') { for (let i = 0; i < 46; i++) { const cx = rnd() * 512, cy = 30 + rnd() * 290, r = 10 + rnd() * 18, g = x.createRadialGradient(cx, cy, 1, cx, cy, r); g.addColorStop(0, i % 3 ? 'rgba(60,255,120,.95)' : 'rgba(80,140,255,.95)'); g.addColorStop(1, 'rgba(0,40,20,0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); } }
+      else if (kind === 'ai') { const L_ = [4, 7, 7, 3]; const P_ = L_.map((n, l) => Array.from({ length: n }, (_, i) => [70 + l * 125, 50 + (i + .5) * 260 / n])); x.strokeStyle = 'rgba(167,123,255,.35)'; for (let l = 0; l < 3; l++) P_[l].forEach((a) => P_[l + 1].forEach((b) => { x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); })); P_.flat().forEach((p) => { x.fillStyle = '#c9a7ff'; x.beginPath(); x.arc(p[0], p[1], 8, 0, 7); x.fill(); }); }
+      else { for (let k = 0; k < 3; k++) { x.strokeStyle = ['#72c9d8', '#ffc93c', '#3ddc84'][k]; x.lineWidth = 2.5; x.beginPath(); let y = 160 + k * 30; for (let i = 0; i <= 64; i++) { y += (rnd() - .5) * 22; y = Math.max(40, Math.min(300, y)); i ? x.lineTo(i * 8, y) : x.moveTo(0, y); } x.stroke(); } if (kind === 'status') { x.fillStyle = '#3ddc84'; x.font = '700 40px Manrope, Arial'; x.fillText('37.0 °C', 300, 90); x.fillStyle = '#72c9d8'; x.font = '600 18px Manrope, Arial'; x.fillText('CO₂ 5.0 %  ·  HR 95 %', 300, 122); } }
+      x.fillStyle = '#0d1a2b'; x.fillRect(0, 0, 512, 26); x.fillStyle = '#72c9d8'; x.font = '600 15px Manrope, Arial';
+      x.fillText({ genome: 'NAVEGADOR GENÓMICO · chr7', molecule: 'MODELADO MOLECULAR · PDB', chart: 'ANÁLISIS · SERIES DE DATOS', seq: 'SECUENCIACIÓN · LECTURAS', cells: 'IMAGEN · FLUORESCENCIA', status: 'ESTADO DEL EQUIPO', ai: 'RED NEURONAL · ENTRENAMIENTO' }[kind] || kind, 10, 18);
+      x.fillStyle = '#3ddc84'; x.beginPath(); x.arc(496, 13, 5, 0, 7); x.fill();
+      return canvasTex(c, true, true);
+    }
+    /* Pantalla viva: desplazamiento del contenido, líneas de barrido y encendido */
+    function screenMat(kind, mode, speed, gain = 1.25) {
+      return keep(new THREE.ShaderMaterial({
+        uniforms: { map: { value: screenTex(kind) }, uT: timeU, uM: { value: mode }, uS: { value: speed }, uG: { value: gain }, uOn: labOnU },
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `uniform sampler2D map; uniform float uT, uM, uS, uG, uOn; varying vec2 vUv;
+          void main(){ vec2 uv = vUv; const float H = .918;
+            if (uv.y < H) {
+              if (uM < .5) uv.x = fract(uv.x + uT * uS);
+              else if (uM < 1.5) uv.y = mod(uv.y + uT * uS, H);
+              else if (uM < 2.5) { vec2 c = vec2(.5, .46); float a = uT * uS; mat2 r = mat2(cos(a), -sin(a), sin(a), cos(a)); uv = clamp(c + r * (uv - c) * vec2(1., 1.6) / vec2(1., 1.6), vec2(0.), vec2(1., H)); }
+              else uv += vec2(sin(uT * .7 + uv.y * 9.) * .004, cos(uT * .5 + uv.x * 7.) * .004);
+            }
+            vec3 c = texture2D(map, uv).rgb;
+            float scan = .9 + .1 * sin(vUv.y * 520.0 - uT * 9.0);
+            float vig = smoothstep(0., .05, vUv.x) * smoothstep(1., .95, vUv.x) * smoothstep(0., .05, vUv.y) * smoothstep(1., .95, vUv.y);
+            float on = clamp(uOn, 0., 1.); float boot = step(fract(uT * 13.), .5 + .5 * on);
+            gl_FragColor = vec4((c * uG * scan * (.7 + .3 * vig) + vec3(.012, .03, .05)) * on * mix(.6, 1., boot), 1.0); }`
+      }));
+    }
+    /* Racks de servidores: LEDs que parpadean por celda */
+    function rackMat(storage) {
+      return keep(new THREE.ShaderMaterial({
+        uniforms: { uT: timeU, uS: { value: storage ? 1 : 0 }, uOn: labOnU },
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `uniform float uT, uS, uOn; varying vec2 vUv;
+          float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          void main(){ vec2 g = vec2(vUv.x * (uS > .5 ? 5. : 10.), vUv.y * 22.); vec2 id = floor(g), f = fract(g);
+            float unit = step(.08, f.y) * step(f.y, .92); vec3 base = mix(vec3(.012, .016, .022), vec3(.05, .06, .075), unit);
+            float r = h(id), b = step(.42, fract(r * 91.7 + uT * (.3 + r * 2.4))) * step(.2, r);
+            float led = uS > .5 ? smoothstep(.3, .22, abs(f.x - .5)) * smoothstep(.22, .1, abs(f.y - .5)) : smoothstep(.22, .12, length(f - vec2(.5)));
+            vec3 col = uS > .5 ? vec3(.25, .6, 1.6) : (r > .85 ? vec3(1.6, .9, .15) : r > .45 ? vec3(.25, 1.5, .55) : vec3(.7, .45, 1.7));
+            gl_FragColor = vec4((base + col * led * b * 1.6) * clamp(uOn, 0., 1.), 1.); }`
+      }));
+    }
     function signTex(D, title, sub, w = 1200, h = 150) {
-      const c = makeCanvas(w, h), x = c.getContext('2d'); x.fillStyle = '#0b131d'; x.fillRect(0, 0, w, h);
-      x.fillStyle = D.hex; x.fillRect(0, 0, 18, h); x.fillRect(w - 18, 0, 18, h); x.fillRect(18, h - 8, w - 36, 8);
+      const c = makeCanvas(w, h), x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#0b1420'); g.addColorStop(1, '#101c2b'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.fillStyle = D.hex; x.fillRect(0, 0, 16, h); x.fillRect(w - 16, 0, 16, h); x.fillRect(16, h - 6, w - 32, 6);
       x.textAlign = 'center'; x.fillStyle = '#f5f1e9'; let fs = 52; x.font = `600 ${fs}px Manrope, Arial`; while (x.measureText(title).width > w - 90 && fs > 26) { fs -= 2; x.font = `600 ${fs}px Manrope, Arial`; }
       x.fillText(title, w / 2, sub ? h * .48 : h * .62); if (sub) { x.fillStyle = D.hex; x.font = `500 ${Math.round(h * .19)}px Manrope, Arial`; x.fillText(sub, w / 2, h * .8); }
       return canvasTex(c, true, false);
     }
+    function buildLabEnv() {
+      const pm = new THREE.PMREMGenerator(renderer), sc = new THREE.Scene();
+      const room = new THREE.Mesh(new THREE.BoxGeometry(48, 9, 36), new THREE.MeshBasicMaterial({ color: new THREE.Color(.26, .28, .32), side: THREE.BackSide })); room.position.y = 3; sc.add(room);
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(48, 36), new THREE.MeshBasicMaterial({ color: new THREE.Color(.16, .17, .19) })); fl.rotation.x = -HALF; fl.position.y = -1.4; sc.add(fl);
+      const pm_ = new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 7.2, 7.6) });
+      for (let x = -21; x <= 21; x += 6) for (let z = -15; z <= 15; z += 6) { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), pm_); p.rotation.x = HALF; p.position.set(x, 7.4, z); sc.add(p); }
+      const env = pm.fromScene(sc, .025, .1, 100).texture; pm.dispose();
+      sc.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+      env.userData.keep = true; return env;
+    }
     function initLabMats() {
       if (labTex) return; labTex = true;
-      const sm = (o) => stdMat(o);
-      LM.white = sm({ color: 0xe6eaef, roughness: .42, metalness: .05 }); LM.grey = sm({ color: 0xa9b3be, roughness: .5, metalness: .12 }); LM.dark = sm({ color: 0x252b33, roughness: .55, metalness: .2 });
-      LM.black = sm({ color: 0x0e1115, roughness: .35, metalness: .3 }); LM.steel = envMat(sm({ color: 0xc7cfd8, roughness: .26, metalness: .92 }), 1.2); LM.epoxy = sm({ color: 0x14181d, roughness: .2, metalness: .08 });
-      LM.blue = sm({ color: 0x2c5e9e, roughness: .4, metalness: .2 }); LM.yellow = sm({ color: 0xe8b62c, roughness: .45, metalness: .05 }); LM.chair = sm({ color: 0x29303a, roughness: .7, metalness: .05 });
-      LM.glass = keep(new THREE.MeshStandardMaterial({ color: 0xa8d8ff, roughness: .05, metalness: .1, transparent: true, opacity: .17, depthWrite: false, side: THREE.DoubleSide }));
-      LM.blueGlass = keep(new THREE.MeshStandardMaterial({ color: 0x7fc3ff, roughness: .08, metalness: .1, transparent: true, opacity: .45, depthWrite: false }));
-      LM.water = keep(new THREE.MeshStandardMaterial({ color: 0x2f8fcf, roughness: .05, metalness: .1, transparent: true, opacity: .7, emissive: 0x0b3b5a, emissiveIntensity: .6 }));
-      LM.algae = keep(new THREE.MeshStandardMaterial({ color: 0x45c45a, emissive: 0x1d7a2c, emissiveIntensity: .9, roughness: .15, transparent: true, opacity: .85 }));
-      LM.amberLiq = keep(new THREE.MeshStandardMaterial({ color: 0xe0a040, emissive: 0x6a3a08, emissiveIntensity: .6, roughness: .1, transparent: true, opacity: .8 }));
-      LM.plant = sm({ color: 0x3f9a45, roughness: .7, metalness: 0 }); LM.amberGlass = keep(new THREE.MeshStandardMaterial({ color: 0x8a4a12, roughness: .1, metalness: .1, transparent: true, opacity: .85 }));
+      const sm = (o) => stdMat(o), ph = (o) => keep(new THREE.MeshPhysicalMaterial(o)), sN = steelNormal();
+      LM.white = patchAO(ph({ color: 0xeef1f4, roughness: .3, metalness: 0, clearcoat: .55, clearcoatRoughness: .2 }));
+      LM.grey = patchAO(ph({ color: 0xaab4bf, roughness: .42, metalness: .1, clearcoat: .25, clearcoatRoughness: .35 }));
+      LM.dark = patchAO(sm({ color: 0x232930, roughness: .5, metalness: .25 }));
+      LM.black = sm({ color: 0x0d1014, roughness: .3, metalness: .35 });
+      LM.steel = sm({ color: 0xcfd6de, roughness: .3, metalness: .95, normalMap: sN, normalScale: new THREE.Vector2(.35, .35), envMapIntensity: 1.4 });
+      LM.alu = sm({ color: 0xb9c2cc, roughness: .38, metalness: .85, envMapIntensity: 1.1 });
+      LM.epoxy = ph({ color: 0x111418, roughness: .16, metalness: .05, clearcoat: 1, clearcoatRoughness: .06 });
+      LM.blue = ph({ color: 0x2c5e9e, roughness: .3, metalness: .2, clearcoat: .6 }); LM.yellow = ph({ color: 0xe8b62c, roughness: .4, metalness: .05, clearcoat: .4 }); LM.redPaint = ph({ color: 0xc62828, roughness: .35, clearcoat: .7 });
+      LM.chair = sm({ color: 0x29303a, roughness: .75, metalness: .05 }); LM.rubber = sm({ color: 0x15181c, roughness: .9, metalness: 0 });
+      LM.glass = keep(new THREE.MeshStandardMaterial({ color: 0xcfe7ff, roughness: .03, metalness: .1, transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.6 }));
+      LM.blueGlass = keep(new THREE.MeshStandardMaterial({ color: 0x8cc8ff, roughness: .05, metalness: .1, transparent: true, opacity: .42, depthWrite: false, envMapIntensity: 2 }));
+      LM.water = keep(new THREE.MeshStandardMaterial({ color: 0x2f8fcf, roughness: .04, metalness: .1, transparent: true, opacity: .72, emissive: 0x0b3b5a, emissiveIntensity: .7, envMapIntensity: 2 }));
+      LM.algae = keep(new THREE.MeshStandardMaterial({ color: 0x45c45a, emissive: 0x1d7a2c, emissiveIntensity: 1.0, roughness: .1, transparent: true, opacity: .82, envMapIntensity: 1.5 }));
+      LM.amberLiq = keep(new THREE.MeshStandardMaterial({ color: 0xe0a040, emissive: 0x6a3a08, emissiveIntensity: .7, roughness: .06, transparent: true, opacity: .8, envMapIntensity: 1.5 }));
+      LM.plant = sm({ color: 0x3f9a45, roughness: .7, metalness: 0 });
+      LM.amberGlass = keep(new THREE.MeshStandardMaterial({ color: 0x8a4a12, roughness: .06, metalness: .1, transparent: true, opacity: .85, envMapIntensity: 2 }));
       LM.led = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.34, 1.4) })); LM.grow = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, .45, 1.6) }));
       LM.cyan = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, 1.5, 1.9) })); LM.amber = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(2, 1.1, .2) })); LM.red = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(2, .25, .2) }));
       LM.violetGlow = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, .6, 2.0) }));
-      LM.floor = sm({ map: panelTex('#8d969f', 'rgba(40,46,54,.35)', 512, 512, 256), roughness: .32, metalness: .05 }); LM.floor.map.repeat.set(12, 9);
-      LM.wall = sm({ map: panelTex('#d9dee4', 'rgba(110,120,130,.45)', 512, 512, 256), roughness: .6, metalness: 0 });
-      LM.ceil = sm({ color: 0xc9cfd6, roughness: .8, metalness: 0 }); LM.corridor = sm({ color: 0x3a434e, roughness: .35, metalness: .05 });
-      LM.scr = {}; ['genome', 'molecule', 'chart', 'seq', 'cells', 'status', 'ai'].forEach((k) => { LM.scr[k] = keep(new THREE.MeshBasicMaterial({ map: screenTex(k), color: new THREE.Color(1.2, 1.2, 1.2) })); });
-      LM.rack = keep(new THREE.MeshBasicMaterial({ map: rackTex(false), color: new THREE.Color(1.3, 1.3, 1.3) })); LM.store = keep(new THREE.MeshBasicMaterial({ map: rackTex(true), color: new THREE.Color(1.3, 1.3, 1.3) }));
-      LM.acc = {}; LAB_DEPTS.forEach((D) => { const c = new THREE.Color(D.color); LM.acc[D.id] = keep(new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(1.5) })); LM.acc[D.id + 'S'] = sm({ color: c, roughness: .45, metalness: .1 }); });
+      LM.blinkG = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(.2, 1.6, .5) })); LM.blinkA = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1, .1) })); LM.blinkR = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, .2, .15) }));
+      LM.pulse = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, 1.4, 1.8) }));
+      const ft = floorTex(); ft.map.repeat.set(12, 9); ft.nrm.repeat.set(12, 9);
+      LM.floor = keep(new THREE.MeshStandardMaterial({ map: ft.map, normalMap: ft.nrm, normalScale: new THREE.Vector2(.45, .45), roughness: .14, metalness: 0, envMapIntensity: .8 }));
+      if (reflFloor) injectReflection(LM.floor, reflFloor, { amount: 1.0, blur: 3.0, distort: .02, f0: .06 });
+      const wt = wallTex(); LM.wall = patchAO(sm({ map: wt.map, normalMap: wt.nrm, normalScale: new THREE.Vector2(.6, .6), roughness: .55, metalness: 0, color: 0xd2d7dd }));
+      LM.wains = patchAO(ph({ color: 0x353c45, roughness: .35, metalness: .15, clearcoat: .6, clearcoatRoughness: .25 }));
+      const ct = ceilTex(); ct.repeat.set(20, 15); LM.ceil = sm({ map: ct, roughness: .95, metalness: 0 });
+      LM.corridor = keep(new THREE.MeshStandardMaterial({ color: 0x2c333c, roughness: .12, metalness: .1, envMapIntensity: 1 })); if (reflFloor) injectReflection(LM.corridor, reflFloor, { amount: .9, blur: 2.2, distort: .01, f0: .06 });
+      LM.frost = keep(new THREE.MeshBasicMaterial({ map: frostTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+      LM.blob = keep(new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: .62, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -2 }));
+      LM.bio = keep(new THREE.MeshBasicMaterial({ map: signBio(), color: new THREE.Color(1.05, 1.05, 1.05) }));
+      LM.scr = { genome: screenMat('genome', 0, .018), molecule: screenMat('molecule', 2, .25), chart: screenMat('chart', 0, .03), seq: screenMat('seq', 1, .05), cells: screenMat('cells', 3, 1), status: screenMat('status', 4, 0), ai: screenMat('ai', 3, 1) };
+      LM.rack = rackMat(false); LM.store = rackMat(true);
+      LM.acc = {}; LAB_DEPTS.forEach((D) => { const c = new THREE.Color(D.color); LM.acc[D.id] = keep(new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(1.5) })); });
       LM.dept = {}; LAB_DEPTS.forEach((D) => { LM.dept[D.id] = keep(new THREE.MeshBasicMaterial({ map: signTex(D, D.name, D.id === 'core' ? 'Biología celular · Biología molecular · Bioseguridad' : D.sub), color: new THREE.Color(1.15, 1.15, 1.15) })); });
       LM.area = {}; LAB_DEPTS.forEach((D) => Object.keys(LAB_AREAS).forEach((k) => { LM.area[D.id + k] = keep(new THREE.MeshBasicMaterial({ map: signTex(D, LAB_AREAS[k].name, '', 1024, 150), color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide })); }));
       const tc = makeCanvas(1400, 420), tx = tc.getContext('2d'); tx.fillStyle = '#0a121c'; tx.fillRect(0, 0, 1400, 420); tx.strokeStyle = '#c79a55'; tx.lineWidth = 10; tx.strokeRect(12, 12, 1376, 396);
@@ -4376,6 +4490,7 @@ renderLyrics();
       tx.fillStyle = '#8fd5e1'; tx.font = '600 56px Manrope, Arial'; tx.fillText('Laboratorio de Biotecnología Genómica', 700, 250);
       tx.fillStyle = '#e0e5ec'; tx.font = '500 34px Manrope, Arial'; tx.fillText('Instituto Quimera · Investigación · Docencia · Servicio · Divulgación', 700, 340);
       LM.title = keep(new THREE.MeshBasicMaterial({ map: canvasTex(tc, true, false), color: new THREE.Color(1.15, 1.15, 1.15) }));
+      LM.holo = {}; labEnv = buildLabEnv();
     }
 
     /* --- utilidades de colocación --- */
@@ -4385,21 +4500,33 @@ renderLyrics();
       return {
         T, add,
         box: (w, h, d, mat, x, y, z, o = {}) => { const g = new THREE.BoxGeometry(w, h, d); if (o.tile) projectUV(g, o.tile); add(g, mat, x, y, z, o); },
+        rbox: (w, h, d, r, mat, x, y, z, o = {}) => { const s = new THREE.Shape(), a = w / 2 - r, c = d / 2 - r; s.moveTo(-a, -d / 2); s.lineTo(a, -d / 2); s.absarc(a, -c, r, -HALF, 0); s.lineTo(w / 2, c); s.absarc(a, c, r, 0, HALF); s.lineTo(-a, d / 2); s.absarc(-a, c, r, HALF, Math.PI); s.lineTo(-w / 2, -c); s.absarc(-a, -c, r, Math.PI, Math.PI * 1.5); const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 4 }); g.rotateX(-HALF); add(g, mat, x, y, z, o); },
         cyl: (rt, rb, h, seg, mat, x, y, z, o) => add(new THREE.CylinderGeometry(rt, rb, h, seg), mat, x, y, z, o),
         sph: (r, mat, x, y, z, o) => add(new THREE.SphereGeometry(r, 14, 10), mat, x, y, z, o),
         plane: (w, h, mat, x, y, z, o) => add(new THREE.PlaneGeometry(w, h), mat, x, y, z, o),
-        tor: (R, r, mat, x, y, z, o) => add(new THREE.TorusGeometry(R, r, 8, 36), mat, x, y, z, o)
+        tor: (R, r, mat, x, y, z, o) => add(new THREE.TorusGeometry(R, r, 8, 36), mat, x, y, z, o),
+        /* grupo animado colocado con la misma transformación del equipo */
+        group: (x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.applyMatrix4(T); g.updateMatrix(); const o = new THREE.Group(); o.position.set(x, y, z); g.add(o); world.add(g); return o; }
       };
     }
-    const HALF = Math.PI / 2;
+    const mesh = (geo, mat, x = 0, y = 0, z = 0, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (parent) parent.add(m); return m; };
+    /* Sombra de contacto (oclusión ambiental falsa) bajo cada objeto */
+    function blob(T, w, d, s = 1.25) { _lv.set(0, 0, 0).applyMatrix4(T); const ry = Math.atan2(-T.elements[8], T.elements[0]); BLOBS.push([_lv.x, _lv.z, w * s, d * s, ry]); }
+    function flushBlobs() {
+      if (!BLOBS.length) return; const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-HALF);
+      const im = new THREE.InstancedMesh(g, LM.blob, BLOBS.length); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+      BLOBS.forEach(([x, z, w, d, ry], i) => { m4.compose(_lp.set(x, .006 + (i % 7) * .0004, z), q.setFromEuler(e.set(0, ry, 0)), _ls.set(w, 1, d)); im.setMatrixAt(i, m4); });
+      im.renderOrder = 1; world.add(im); BLOBS = [];
+    }
+
     /* Equipo genérico de mesa */
     function dev(w, d, h, o = {}) {
       return {
         fp: [w, d, h], b(p, acc) {
-          const body = o.mat || LM.white; p.box(w, h * .92, d, body, 0, h * .46, 0); p.box(w * .98, h * .08, d * .96, o.lid || LM.grey, 0, h * .96, -.0, { rx: o.slope ? -.06 : 0 });
+          const body = o.mat || LM.white; p.rbox(w, h * .92, d, Math.min(.04, w * .1), body, 0, 0, 0); p.box(w * .98, h * .08, d * .96, o.lid || LM.grey, 0, h * .96, -.0, { rx: o.slope ? -.06 : 0 });
           p.box(w * .9, .012, .012, acc, 0, h * .14, d / 2 + .004);
           if (o.screen !== false) p.plane(Math.min(.22, w * .4), Math.min(.13, h * .4), LM.scr[o.screen || 'status'], w * .22, h * .6, d / 2 + .006);
-          p.box(.03, .03, .01, LM.green || LM.cyan, -w * .38, h * .62, d / 2 + .006);
+          p.box(.03, .03, .01, LM.blinkG, -w * .38, h * .62, d / 2 + .006);
           if (o.extra) o.extra(p, acc);
         }
       };
@@ -4409,146 +4536,334 @@ renderLyrics();
       p.box(.26 * s, .025 * s, .22 * s, LM.dark, 0, .2 * s, .03 * s); p.box(.13 * s, .09 * s, .34 * s, LM.white, 0, .55 * s, -.02 * s);
       [-1, 1].forEach((k) => p.cyl(.018 * s, .022 * s, .13 * s, 10, LM.dark, k * .035 * s, .63 * s, .14 * s, { rx: -.7 }));
       p.cyl(.016 * s, .02 * s, .07 * s, 10, LM.steel, 0, inverted ? .15 * s : .47 * s, .03 * s); p.cyl(.05 * s, .05 * s, .04 * s, 14, LM.dark, 0, .58 * s, -.16 * s);
+      p.sph(.012 * s, LM.cyan, 0, .23 * s, .03 * s);
     }
+    function scopeAt(p, x, y, z, s = 1.2) { const T0 = p.T.clone().multiply(new THREE.Matrix4().makeTranslation(x, y, z)); scope(P(labBatch, T0), s); }
+    const spin = (o, axis, speed) => ANIM.push((t, dt) => { o.rotation[axis] += speed * dt; });
+
     const ARCH = {
-      bsc: { fp: [1.6, .85, 2.25], b(p, acc) { [-.72, .72].forEach((x) => [-.33, .33].forEach((z) => p.box(.05, .78, .05, LM.steel, x, .39, z))); p.box(1.6, 1.25, .82, LM.white, 0, 1.4, 0); p.box(1.42, .72, .3, LM.dark, 0, 1.3, .27); p.box(1.4, .03, .55, LM.steel, 0, .96, .1); p.plane(1.42, .62, LM.glass, 0, 1.44, .43, { rx: -.12 }); p.box(1.6, .32, .78, LM.grey, 0, 2.17, -.02); p.box(1.6, .05, .02, acc, 0, 2.0, .42); p.plane(.24, .1, LM.scr.status, .55, 1.92, .42); p.box(1.3, .02, .03, LM.led, 0, 1.63, .3); } },
-      fumehood: { fp: [1.8, .9, 2.4], b(p, acc) { p.box(1.8, .85, .86, LM.grey, 0, .425, 0); p.box(1.82, .04, .9, LM.epoxy, 0, .87, 0); [-1, 1].forEach((s) => p.box(.08, 1.35, .86, LM.white, s * .86, 1.56, 0)); p.box(1.8, .4, .86, LM.white, 0, 2.2, 0); p.box(1.64, 1.1, .04, LM.dark, 0, 1.45, -.4); p.plane(1.64, .78, LM.glass, 0, 1.5, .41); p.box(1.64, .04, .05, LM.steel, 0, 1.1, .43); p.cyl(.17, .17, 2.0, 14, LM.steel, 0, 3.4, -.15); p.box(1.8, .05, .02, acc, 0, 2.05, .44); p.plane(.24, .1, LM.scr.status, .62, 2.25, .435); } },
-      incubator: { fp: [1.6, .8, 1.95], b(p, acc) { [-.4, .4].forEach((x) => { p.box(.76, .15, .74, LM.dark, x, .075, 0); [.6, 1.47].forEach((y) => { p.box(.76, .84, .74, LM.white, x, y, 0); p.box(.03, .4, .04, LM.steel, x - .3, y, .39); p.plane(.16, .08, LM.scr.status, x + .2, y + .3, .375); p.box(.66, .01, .01, LM.grey, x, y - .38, .375); }); }); p.box(1.56, .03, .02, acc, 0, 1.93, .38); } },
-      freezer: { fp: [.92, .9, 2.0], b(p, acc) { p.box(.9, .1, .86, LM.dark, 0, .05, 0); p.box(.9, 1.85, .88, LM.white, 0, 1.03, 0); p.box(.03, .6, .05, LM.steel, .36, 1.1, .46); p.plane(.3, .12, LM.scr.status, 0, 1.78, .445); p.box(.86, .03, .02, acc, 0, 1.94, .45); p.box(.82, .01, .01, LM.grey, 0, 1.6, .445); } },
-      dewar: { fp: [.9, .8, 1.0], b(p, acc) { p.cyl(.28, .28, .85, 26, LM.steel, -.2, .425, 0); p.cyl(.13, .13, .12, 16, LM.dark, -.2, .91, 0); p.cyl(.22, .22, .7, 24, LM.steel, .26, .35, .08); p.cyl(.1, .1, .1, 14, LM.dark, .26, .75, .08); p.tor(.28, .015, LM.cyan, -.2, .7, 0, { rx: HALF }); p.box(.18, .08, .01, acc, -.2, .5, .285); } },
-      autoclave: { fp: [1.0, .85, 1.15], b(p, acc) { p.box(1.0, 1.1, .82, LM.white, 0, .55, 0); p.cyl(.32, .32, .07, 30, LM.steel, -.1, .6, .44, { rx: HALF }); p.tor(.32, .03, LM.grey, -.1, .6, .48); p.box(.08, .2, .06, LM.dark, .26, .6, .47); p.plane(.24, .13, LM.scr.status, .32, .95, .415); p.cyl(.05, .05, .03, 16, LM.steel, .32, .78, .425, { rx: HALF }); p.box(.98, .03, .02, acc, 0, 1.09, .42); } },
-      waterSys: { fp: [.7, .45, 1.6], b(p, acc) { p.cyl(.2, .2, .7, 18, LM.white, -.15, .35, 0); p.box(.5, .66, .3, LM.white, .08, 1.25, -.05); p.plane(.16, .1, LM.scr.status, .08, 1.38, .105); p.cyl(.015, .015, .4, 8, LM.steel, .25, 1.0, .2, { rz: HALF }); p.cyl(.03, .02, .1, 8, LM.steel, .42, .93, .2); p.box(.48, .02, .02, acc, .08, 1.56, .11); } },
-      centrifuge: dev(.62, .64, .36, { lid: LM.grey, screen: 'status', extra: (p) => p.cyl(.24, .27, .05, 26, LM.grey, 0, .37, -.04) }),
+      bsc: { fp: [1.6, .85, 2.25], b(p, acc) { [-.72, .72].forEach((x) => [-.33, .33].forEach((z) => p.box(.05, .78, .05, LM.steel, x, .39, z))); p.rbox(1.6, 1.25, .82, .05, LM.white, 0, .775, 0); p.box(1.42, .72, .3, LM.dark, 0, 1.3, .27); p.box(1.4, .03, .55, LM.steel, 0, .96, .1); p.plane(1.42, .62, LM.glass, 0, 1.44, .43, { rx: -.12 }); p.rbox(1.6, .32, .78, .04, LM.grey, 0, 2.01, -.02); p.box(1.6, .05, .02, acc, 0, 2.0, .42); p.plane(.24, .1, LM.scr.status, .55, 1.92, .42); p.box(1.3, .02, .03, LM.led, 0, 1.63, .3); p.box(.03, .03, .01, LM.blinkG, -.6, 1.93, .42); } },
+      fumehood: { fp: [1.8, .9, 2.4], b(p, acc) { p.box(1.8, .85, .86, LM.grey, 0, .425, 0); p.box(1.82, .04, .9, LM.epoxy, 0, .87, 0); [-1, 1].forEach((s) => p.box(.08, 1.35, .86, LM.white, s * .86, 1.56, 0)); p.box(1.8, .4, .86, LM.white, 0, 2.2, 0); p.box(1.64, 1.1, .04, LM.dark, 0, 1.45, -.4); p.plane(1.64, .78, LM.glass, 0, 1.5, .41); p.box(1.64, .04, .05, LM.steel, 0, 1.1, .43); p.cyl(.17, .17, 2.0, 14, LM.steel, 0, 3.4, -.15); p.box(1.8, .05, .02, acc, 0, 2.05, .44); p.plane(.24, .1, LM.scr.status, .62, 2.25, .435); p.box(1.5, .02, .03, LM.led, 0, 1.96, .2); VAPOR.push({ T: p.T, x: 0, y: .95, z: 0, n: 10, rise: .7, spread: .5, life: 3.5, size: .5 }); } },
+      incubator: { fp: [1.6, .8, 1.95], b(p, acc) { [-.4, .4].forEach((x) => { p.box(.76, .15, .74, LM.dark, x, .075, 0); [.6, 1.47].forEach((y) => { p.rbox(.76, .84, .74, .03, LM.white, x, y - .42, 0); p.box(.03, .4, .04, LM.steel, x - .3, y, .39); p.plane(.16, .08, LM.scr.status, x + .2, y + .3, .376); p.box(.66, .01, .01, LM.grey, x, y - .38, .376); p.box(.025, .025, .01, LM.blinkG, x + .32, y + .3, .376); }); }); p.box(1.56, .03, .02, acc, 0, 1.93, .38); } },
+      freezer: { fp: [.92, .9, 2.0], b(p, acc) { p.box(.9, .1, .86, LM.dark, 0, .05, 0); p.rbox(.9, 1.85, .88, .04, LM.white, 0, .1, 0); p.box(.03, .6, .05, LM.steel, .36, 1.1, .46); p.plane(.3, .12, LM.scr.status, 0, 1.78, .445); p.box(.86, .03, .02, acc, 0, 1.94, .45); p.box(.82, .01, .01, LM.grey, 0, 1.6, .445); p.box(.03, .03, .01, LM.blinkA, -.3, 1.78, .446); } },
+      dewar: { fp: [.9, .8, 1.0], b(p, acc) { p.cyl(.28, .28, .85, 30, LM.steel, -.2, .425, 0); p.cyl(.13, .13, .12, 16, LM.dark, -.2, .91, 0); p.cyl(.22, .22, .7, 28, LM.steel, .26, .35, .08); p.cyl(.1, .1, .1, 14, LM.dark, .26, .75, .08); p.tor(.28, .015, LM.cyan, -.2, .7, 0, { rx: HALF }); p.box(.18, .08, .01, acc, -.2, .5, .285); VAPOR.push({ T: p.T, x: -.2, y: .97, z: 0, n: 14, rise: .55, spread: .22, life: 3, size: .32 }, { T: p.T, x: .26, y: .8, z: .08, n: 10, rise: .5, spread: .2, life: 3, size: .28 }); } },
+      autoclave: { fp: [1.0, .85, 1.15], b(p, acc) { p.rbox(1.0, 1.1, .82, .04, LM.white, 0, 0, 0); p.cyl(.32, .32, .07, 30, LM.steel, -.1, .6, .44, { rx: HALF }); p.tor(.32, .03, LM.alu, -.1, .6, .48); p.box(.08, .2, .06, LM.dark, .26, .6, .47); p.plane(.24, .13, LM.scr.status, .32, .95, .415); p.cyl(.05, .05, .03, 16, LM.steel, .32, .78, .425, { rx: HALF }); p.box(.98, .03, .02, acc, 0, 1.09, .42); p.box(.03, .03, .01, LM.blinkA, .2, .95, .415); } },
+      waterSys: { fp: [.7, .45, 1.6], b(p, acc) { p.cyl(.2, .2, .7, 22, LM.white, -.15, .35, 0); p.rbox(.5, .66, .3, .03, LM.white, .08, .92, -.05); p.plane(.16, .1, LM.scr.status, .08, 1.38, .105); p.cyl(.015, .015, .4, 8, LM.steel, .25, 1.0, .2, { rz: HALF }); p.cyl(.03, .02, .1, 8, LM.steel, .42, .93, .2); p.box(.48, .02, .02, acc, .08, 1.56, .11); } },
+      centrifuge: { fp: [.62, .64, .4], b(p, acc) { p.rbox(.62, .3, .64, .06, LM.white, 0, 0, 0); p.box(.6, .02, .3, LM.grey, 0, .31, .14, { rx: -.15 }); p.plane(.16, .07, LM.scr.status, .16, .26, .3, { rx: -.6 }); p.cyl(.25, .27, .06, 32, LM.grey, 0, .33, -.05); p.cyl(.18, .18, .062, 32, LM.blueGlass, 0, .334, -.05); p.box(.6, .012, .012, acc, 0, .05, .324); const g = p.group(0, .33, -.05); const r = mesh(new THREE.CylinderGeometry(.15, .15, .02, 6), LM.steel, 0, 0, 0, g); for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; mesh(new THREE.CylinderGeometry(.018, .018, .05, 8), LM.amberGlass, Math.cos(a) * .11, .02, Math.sin(a) * .11, r); } spin(r, 'y', 38); } },
       pcr: dev(.32, .46, .26, { slope: true }),
       qpcr: dev(.5, .56, .42, { slope: true, screen: 'chart' }),
-      gel: { fp: [.85, .48, .5], b(p, acc) { p.box(.34, .08, .18, LM.blueGlass, -.22, .04, .05); p.box(.18, .09, .2, LM.dark, -.22, .045, -.15); p.box(.4, .48, .42, LM.dark, .2, .24, 0); p.plane(.22, .14, LM.scr.cells, .2, .28, .215); p.box(.38, .015, .01, acc, .2, .46, .212); } },
+      gel: { fp: [.85, .48, .5], b(p, acc) { p.box(.34, .08, .18, LM.blueGlass, -.22, .04, .05); p.box(.18, .09, .2, LM.dark, -.22, .045, -.15); p.rbox(.4, .48, .42, .03, LM.dark, .2, 0, 0); p.plane(.22, .14, LM.scr.cells, .2, .28, .216); p.box(.38, .015, .01, acc, .2, .46, .213); p.plane(.3, .14, LM.pulse, -.22, .085, .05, { rx: -HALF }); } },
       nanodrop: dev(.22, .3, .22, { screen: 'chart', extra: (p) => p.cyl(.01, .01, .08, 8, LM.steel, 0, .26, .02) }),
       microscope: { fp: [.5, .55, .66], b(p) { scope(p, 1.1); } },
-      balance: { fp: [.26, .42, .36], b(p, acc) { p.box(.24, .08, .38, LM.white, 0, .04, 0); p.box(.2, .22, .2, LM.glass, 0, .19, -.05); p.plane(.1, .04, LM.scr.status, 0, .06, .192); } },
+      balance: { fp: [.26, .42, .36], b(p, acc) { p.rbox(.24, .08, .38, .02, LM.white, 0, 0, 0); p.box(.2, .22, .2, LM.glass, 0, .19, -.05); p.plane(.1, .04, LM.scr.status, 0, .06, .192); } },
       pipettes: { fp: [.4, .28, .45], b(p, acc) { p.cyl(.12, .14, .02, 20, LM.dark, 0, .01, 0); p.cyl(.012, .012, .42, 8, LM.steel, 0, .22, 0); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; p.cyl(.014, .008, .26, 8, i % 2 ? LM.white : LM.grey, Math.cos(a) * .07, .26, Math.sin(a) * .07, { rz: Math.cos(a) * .15, rx: -Math.sin(a) * .15 }); p.sph(.012, acc, Math.cos(a) * .07, .4, Math.sin(a) * .07); } } },
-      shaker: { fp: [.72, .62, .48], b(p, acc) { p.box(.72, .34, .62, LM.white, 0, .17, 0); p.box(.64, .12, .52, LM.glass, 0, .4, 0); [-.18, .02, .2].forEach((x, i) => { p.cyl(.02, .07, .12, 14, LM.blueGlass, x, .4, i % 2 ? .1 : -.08); p.cyl(.05, .065, .05, 14, LM.amberLiq, x, .37, i % 2 ? .1 : -.08); }); p.plane(.18, .08, LM.scr.status, .18, .2, .313); p.box(.7, .02, .01, acc, 0, .05, .313); } },
-      growth: { fp: [1.5, .85, 2.05], b(p, acc) { p.box(1.5, 1.98, .84, LM.white, 0, .99, 0); p.box(1.36, 1.6, .02, LM.dark, 0, 1.05, -.38); [.48, 1.0, 1.52].forEach((y) => { p.box(1.3, .02, .62, LM.steel, 0, y, 0); p.box(1.2, .02, .05, LM.grow, 0, y + .4, 0); for (let i = 0; i < 6; i++) { p.cyl(.035, .03, .05, 8, LM.dark, -.5 + i * .2, y + .035, .1); p.sph(.05, LM.plant, -.5 + i * .2, y + .1, .1, { sy: 1.4 }); } }); p.plane(1.36, 1.6, LM.glass, 0, 1.05, .425); p.plane(.24, .1, LM.scr.status, .5, 1.93, .425); p.box(1.46, .03, .02, acc, 0, 1.97, .43); } },
+      shaker: { fp: [.72, .62, .5], b(p, acc) { p.rbox(.72, .32, .62, .04, LM.white, 0, 0, 0); p.plane(.18, .08, LM.scr.status, .18, .2, .313); p.box(.7, .02, .01, acc, 0, .05, .313); const g = p.group(0, .33, 0); mesh(new THREE.BoxGeometry(.62, .02, .52), LM.steel, 0, 0, 0, g); [-.18, .02, .2].forEach((x, i) => { mesh(new THREE.CylinderGeometry(.02, .07, .13, 16), LM.blueGlass, x, .075, i % 2 ? .1 : -.08, g); mesh(new THREE.CylinderGeometry(.05, .065, .05, 16), LM.amberLiq, x, .035, i % 2 ? .1 : -.08, g); }); ANIM.push((t) => { g.position.x = Math.sin(t * 13) * .012; g.position.z = Math.cos(t * 13) * .012; }); const lid = mesh(new THREE.BoxGeometry(.66, .16, .56), LM.glass, 0, .1, 0, g.parent); lid.renderOrder = 3; } },
+      growth: { fp: [1.5, .85, 2.05], b(p, acc) { p.rbox(1.5, 1.98, .84, .04, LM.white, 0, 0, 0); p.box(1.36, 1.6, .02, LM.dark, 0, 1.05, -.38); [.48, 1.0, 1.52].forEach((y) => { p.box(1.3, .02, .62, LM.steel, 0, y, 0); p.box(1.2, .02, .05, LM.grow, 0, y + .4, 0); for (let i = 0; i < 6; i++) { p.cyl(.035, .03, .05, 8, LM.dark, -.5 + i * .2, y + .035, .1); p.sph(.05, LM.plant, -.5 + i * .2, y + .1, .1, { sy: 1.4 }); p.sph(.035, LM.plant, -.5 + i * .2 + .03, y + .16, .08, { sy: 1.2 }); } }); p.plane(1.36, 1.6, LM.glass, 0, 1.05, .425); p.plane(.24, .1, LM.scr.status, .5, 1.93, .425); p.box(1.46, .03, .02, acc, 0, 1.97, .43); } },
       ledShelf: { fp: [1.6, .5, 2.0], b(p, acc) { [-.77, .77].forEach((x) => [-.22, .22].forEach((z) => p.cyl(.015, .015, 2.0, 6, LM.steel, x, 1.0, z))); [.35, .8, 1.25, 1.7].forEach((y) => { p.box(1.56, .02, .46, LM.steel, 0, y, 0); p.box(1.4, .015, .04, y > 1.5 ? LM.led : LM.grow, 0, y + .42, 0); for (let i = 0; i < 7; i++) for (let k = 0; k < 2; k++) { p.cyl(.04, .04, .12, 10, LM.blueGlass, -.6 + i * .2, y + .07, -.1 + k * .2); p.cyl(.008, .015, .07, 6, LM.plant, -.6 + i * .2, y + .14, -.1 + k * .2); } }); p.box(1.56, .02, .02, acc, 0, 1.98, .22); } },
-      ras: { fp: [3.0, 1.6, 1.3], b(p, acc) { [-1.0, 0, 1.0].forEach((x, i) => { p.cyl(.48, .48, .8, 30, i === 1 ? LM.blue : LM.white, x, .4, .15); p.cyl(.45, .45, .02, 30, LM.water, x, .78, .15); p.tor(.48, .02, LM.steel, x, .8, .15, { rx: HALF }); }); p.box(.5, .9, .45, LM.grey, 1.2, .45, -.55); p.box(.7, .5, .4, LM.dark, -1.1, .25, -.55); p.cyl(.04, .04, 2.6, 8, LM.steel, 0, .95, -.55, { rz: HALF }); p.plane(.24, .14, LM.scr.chart, -1.1, .38, -.345); p.box(2.9, .02, .02, acc, 0, .05, .64); } },
-      bioreactor: { fp: [.95, .7, 1.65], b(p, acc) { p.box(.95, .8, .66, LM.white, 0, .4, 0); p.cyl(.18, .18, .48, 24, LM.glass, -.18, 1.05, .05); p.cyl(.17, .17, .32, 24, LM.amberLiq, -.18, .97, .05); p.cyl(.2, .2, .04, 24, LM.steel, -.18, 1.31, .05); p.cyl(.06, .06, .14, 12, LM.dark, -.18, 1.4, .05); p.box(.32, .72, .38, LM.white, .27, 1.16, -.05); p.plane(.24, .16, LM.scr.chart, .27, 1.3, .142); p.box(.92, .02, .02, acc, 0, .78, .335); } },
-      fermenter: { fp: [1.1, .9, 2.0], b(p, acc) { [0, 1, 2].forEach((i) => { const a = i / 3 * Math.PI * 2 + .5; p.cyl(.03, .03, .55, 8, LM.steel, Math.cos(a) * .3, .27, Math.sin(a) * .3); }); p.cyl(.38, .38, 1.1, 30, LM.steel, -.1, 1.05, 0); p.cyl(.2, .38, .2, 30, LM.steel, -.1, 1.7, 0); p.cyl(.07, .07, .2, 12, LM.dark, -.1, 1.9, 0); p.plane(.1, .4, LM.amberLiq, -.1, 1.0, .385); p.box(.3, .9, .3, LM.white, .38, .9, -.2); p.plane(.2, .14, LM.scr.chart, .38, 1.1, -.045); p.box(.3, .02, .02, acc, .38, 1.36, -.045); } },
-      lyophilizer: { fp: [1.0, .75, 1.5], b(p, acc) { p.box(1.0, .9, .72, LM.white, 0, .45, 0); p.cyl(.3, .3, .46, 28, LM.glass, 0, 1.13, 0); [.98, 1.12, 1.26].forEach((y) => p.cyl(.27, .27, .015, 24, LM.steel, 0, y, 0)); p.cyl(.32, .32, .05, 28, LM.steel, 0, 1.38, 0); p.plane(.24, .12, LM.scr.status, .28, .72, .365); p.box(.98, .02, .02, acc, 0, .88, .365); } },
-      stereo: { fp: [.55, .5, .58], b(p, acc) { p.box(.32, .03, .36, LM.dark, 0, .015, 0); p.cyl(.02, .02, .5, 8, LM.steel, 0, .25, -.14); p.box(.12, .1, .18, LM.white, 0, .45, -.02); [-1, 1].forEach((k) => { p.cyl(.017, .02, .12, 10, LM.dark, k * .035, .53, .06, { rx: -.6 }); p.box(.08, .1, .12, LM.grey, k * .22, .06, .02); p.cyl(.006, .006, .16, 6, LM.steel, k * .16, .12, .04, { rz: k * 1.1 }); }); } },
+      ras: { fp: [3.0, 1.6, 1.3], b(p, acc) {
+        const tanks = [-1.0, 0, 1.0]; tanks.forEach((x, i) => { p.cyl(.48, .48, .8, 36, i === 1 ? LM.blue : LM.white, x, .4, .15); p.tor(.48, .02, LM.steel, x, .8, .15, { rx: HALF }); });
+        p.rbox(.5, .9, .45, .03, LM.grey, 1.2, 0, -.55); p.rbox(.7, .5, .4, .03, LM.dark, -1.1, 0, -.55); p.cyl(.04, .04, 2.6, 8, LM.steel, 0, .95, -.55, { rz: HALF }); p.plane(.24, .14, LM.scr.chart, -1.1, .38, -.345); p.box(2.9, .02, .02, acc, 0, .05, .64);
+        const g = p.group(); const water = new THREE.CylinderGeometry(.45, .45, .02, 36);
+        tanks.forEach((x) => { const w = mesh(water, LM.water, x, .77, .15, g); w.renderOrder = 2; });
+        const fishG = new THREE.SphereGeometry(.05, 8, 6); fishG.scale(1.9, .7, .6); const tail = new THREE.ConeGeometry(.035, .06, 4); tail.rotateZ(HALF); tail.translate(-.11, 0, 0);
+        const fg = A.mergeGeometries([fishG.toNonIndexed(), tail.toNonIndexed()]); const fm = keep(LM.fish || (LM.fish = stdMat({ color: 0xf08a3c, roughness: .35, metalness: .4, emissive: 0x3a1a05, emissiveIntensity: .5 })));
+        const N = 27, im = new THREE.InstancedMesh(fg, fm, N), info = []; for (let i = 0; i < N; i++) info.push({ c: tanks[i % 3], r: .14 + Math.random() * .22, s: (.5 + Math.random() * .7) * (Math.random() > .5 ? 1 : -1), ph: Math.random() * 6.3, y: .45 + Math.random() * .25 });
+        g.add(im); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+        ANIM.push((t) => { info.forEach((f, i) => { const a = f.ph + t * f.s; m4.compose(_lp.set(f.c + Math.cos(a) * f.r, f.y + Math.sin(t * 1.3 + f.ph) * .04, .15 + Math.sin(a) * f.r), q.setFromEuler(e.set(0, -a - (f.s > 0 ? HALF : -HALF), Math.sin(t * 9 + f.ph) * .15)), _ls.set(1, 1, 1)); im.setMatrixAt(i, m4); }); im.instanceMatrix.needsUpdate = true; });
+        tanks.forEach((x) => BUBBLES.push({ T: p.T, x, y: .1, z: .15, n: 14, dir: [0, .62, 0], spread: .3, life: 2.2, size: .035 }));
+      } },
+      bioreactor: { fp: [.95, .7, 1.65], b(p, acc) { p.rbox(.95, .8, .66, .04, LM.white, 0, 0, 0); p.cyl(.18, .18, .48, 28, LM.glass, -.18, 1.05, .05); p.cyl(.17, .17, .32, 28, LM.amberLiq, -.18, .97, .05); p.cyl(.2, .2, .04, 28, LM.steel, -.18, 1.31, .05); p.cyl(.06, .06, .14, 12, LM.dark, -.18, 1.4, .05); p.rbox(.32, .72, .38, .03, LM.white, .27, .8, -.05); p.plane(.24, .16, LM.scr.chart, .27, 1.3, .142); p.box(.92, .02, .02, acc, 0, .78, .335);
+        const g = p.group(-.18, 0, .05); const sh = mesh(new THREE.CylinderGeometry(.008, .008, .45, 6), LM.steel, 0, 1.07, 0, g); [.88, 1.0].forEach((y) => { for (let k = 0; k < 4; k++) { const bl = mesh(new THREE.BoxGeometry(.1, .025, .006), LM.steel, Math.cos(k * HALF) * .05, y - 1.07, Math.sin(k * HALF) * .05, sh); bl.rotation.y = -k * HALF; } }); spin(sh, 'y', 9);
+        BUBBLES.push({ T: p.T, x: -.18, y: .83, z: .05, n: 12, dir: [0, .27, 0], spread: .13, life: 1.6, size: .02 }); } },
+      fermenter: { fp: [1.1, .9, 2.0], b(p, acc) { [0, 1, 2].forEach((i) => { const a = i / 3 * Math.PI * 2 + .5; p.cyl(.03, .03, .55, 8, LM.steel, -.1 + Math.cos(a) * .3, .27, Math.sin(a) * .3); }); p.cyl(.38, .38, 1.1, 36, LM.steel, -.1, 1.05, 0); p.cyl(.2, .38, .2, 36, LM.steel, -.1, 1.7, 0); p.plane(.1, .4, LM.amberLiq, -.1, 1.0, .385); p.rbox(.3, .9, .3, .03, LM.white, .38, .45, -.2); p.plane(.2, .14, LM.scr.chart, .38, 1.1, -.045); p.box(.3, .02, .02, acc, .38, 1.36, -.045);
+        const g = p.group(-.1, 1.9, 0); const m = mesh(new THREE.CylinderGeometry(.07, .07, .2, 14), LM.dark, 0, 0, 0, g); mesh(new THREE.BoxGeometry(.2, .03, .03), LM.alu, 0, .11, 0, m); spin(m, 'y', 6);
+        BUBBLES.push({ T: p.T, x: -.1, y: .82, z: .38, n: 8, dir: [0, .36, 0], spread: .035, life: 1.4, size: .02 }); } },
+      lyophilizer: { fp: [1.0, .75, 1.5], b(p, acc) { p.rbox(1.0, .9, .72, .04, LM.white, 0, 0, 0); p.cyl(.3, .3, .46, 32, LM.glass, 0, 1.13, 0); [.98, 1.12, 1.26].forEach((y) => { p.cyl(.27, .27, .015, 28, LM.steel, 0, y, 0); for (let k = 0; k < 8; k++) p.cyl(.015, .015, .05, 8, LM.amberGlass, Math.cos(k * .785) * .18, y + .03, Math.sin(k * .785) * .18); }); p.cyl(.32, .32, .05, 32, LM.steel, 0, 1.38, 0); p.plane(.24, .12, LM.scr.status, .28, .72, .365); p.box(.98, .02, .02, acc, 0, .88, .365); } },
+      stereo: { fp: [.55, .5, .58], b(p, acc) { p.box(.32, .03, .36, LM.dark, 0, .015, 0); p.cyl(.02, .02, .5, 8, LM.steel, 0, .25, -.14); p.box(.12, .1, .18, LM.white, 0, .45, -.02); [-1, 1].forEach((k) => { p.cyl(.017, .02, .12, 10, LM.dark, k * .035, .53, .06, { rx: -.6 }); p.box(.08, .1, .12, LM.grey, k * .22, .06, .02); p.cyl(.006, .006, .16, 6, LM.steel, k * .16, .12, .04, { rz: k * 1.1 }); }); p.tor(.06, .008, LM.led, 0, .39, -.02, { rx: HALF }); } },
       plateReader: dev(.5, .52, .3, { screen: 'chart', extra: (p) => p.box(.2, .02, .14, LM.dark, -.08, .12, .27) }),
-      casa: { fp: [.95, .5, .6], b(p, acc) { scope(p, .9, false); p.box(.04, .3, .04, LM.dark, .36, .15, -.1); p.plane(.42, .26, LM.scr.cells, .36, .42, -.07); } },
+      casa: { fp: [.95, .5, .6], b(p, acc) { scope(p, .9, false); p.box(.04, .3, .04, LM.dark, .36, .15, -.1); p.plane(.42, .26, LM.scr.cells, .36, .42, -.07); p.box(.44, .28, .02, LM.black, .36, .42, -.085); } },
       nir: dev(.45, .45, .34, { screen: 'chart', extra: (p) => p.cyl(.07, .07, .03, 18, LM.steel, -.1, .35, 0) }),
-      nanopore: { fp: [.45, .3, .25], b(p, acc) { p.box(.11, .03, .2, LM.white, -.18, .015, 0); p.box(.07, .005, .08, acc, -.18, .033, .03); p.box(.3, .015, .2, LM.dark, .06, .008, .03); p.plane(.3, .19, LM.scr.seq, .06, .11, -.07, { rx: -.25 }); } },
-      isolator: { fp: [2.0, .9, 2.1], b(p, acc) { p.box(2.0, .8, .86, LM.grey, 0, .4, 0); p.box(1.92, .9, .82, LM.steel, 0, 1.25, 0); p.plane(1.8, .76, LM.glass, 0, 1.25, .415, { rx: -.1 }); [-.6, -.2, .2, .6].forEach((x) => { p.tor(.085, .018, LM.dark, x, 1.12, .44); p.cyl(.06, .05, .18, 10, LM.black, x, 1.12, .34, { rx: HALF }); }); p.box(1.9, .3, .8, LM.white, 0, 1.85, 0); p.plane(.26, .12, LM.scr.status, .7, 1.85, .405); p.box(1.96, .03, .02, acc, 0, 1.7, .42); } },
-      stackLC: { fp: [.95, .6, 1.5], b(p, acc) { p.box(.95, .7, .58, LM.grey, 0, .35, 0); [.85, 1.08, 1.31].forEach((y, i) => { p.box(.5, .2, .5, i === 1 ? LM.white : LM.grey, -.18, y, 0); p.box(.04, .04, .01, LM.cyan, -.38, y, .255); }); [.12, .22, .32].forEach((x) => p.cyl(.03, .03, .4, 12, LM.blueGlass, x, 1.0, .12)); p.box(.36, .1, .36, LM.white, .24, .75, .0); p.plane(.24, .16, LM.scr.chart, .26, 1.3, .1); p.box(.93, .02, .02, acc, 0, .68, .295); } },
-      msBox: { fp: [1.8, .85, 1.5], b(p, acc) { p.box(.45, .7, .55, LM.grey, -.62, .35, 0); [.82, 1.02, 1.22].forEach((y) => p.box(.42, .18, .5, LM.white, -.62, y, 0)); p.box(1.2, .95, .8, LM.white, .28, .475, 0); p.box(1.2, .1, .02, LM.blue, .28, .75, .405); p.plane(.24, .14, LM.scr.chart, .6, .55, .405); p.box(.42, .3, .5, LM.dark, .28, 1.1, -.1); p.box(1.15, .02, .02, acc, .28, .93, .405); } },
-      flowcyt: dev(.7, .6, .48, { screen: 'cells', extra: (p) => p.cyl(.02, .02, .08, 8, LM.steel, -.2, .52, .1) }),
-      confocal: { fp: [2.0, 1.2, 1.6], b(p, acc) { p.box(1.6, .06, 1.0, LM.dark, -.15, .78, 0); [-.85, .55].forEach((x) => [-.42, .42].forEach((z) => p.cyl(.06, .07, .75, 12, LM.grey, x, .375, z))); scopeAt(p, -.35, .81, 0); p.box(.5, .25, .4, LM.white, .3, .94, -.2); p.box(.5, .02, .02, acc, .3, 1.06, .0); p.box(.06, .4, .06, LM.dark, .82, .99, .2); p.plane(.5, .3, LM.scr.cells, .82, 1.32, .23, { ry: -.3 }); } },
+      nanopore: { fp: [.45, .3, .25], b(p, acc) { p.rbox(.11, .03, .2, .02, LM.white, -.18, 0, 0); p.box(.07, .005, .08, acc, -.18, .033, .03); p.box(.3, .015, .2, LM.dark, .06, .008, .03); p.plane(.3, .19, LM.scr.seq, .06, .11, -.07, { rx: -.25 }); p.box(.31, .2, .008, LM.dark, .06, .11, -.075, { rx: -.25 }); } },
+      isolator: { fp: [2.0, .9, 2.1], b(p, acc) { p.box(2.0, .8, .86, LM.grey, 0, .4, 0); p.box(1.92, .9, .82, LM.steel, 0, 1.25, 0); p.plane(1.8, .76, LM.glass, 0, 1.25, .415, { rx: -.1 }); [-.6, -.2, .2, .6].forEach((x) => { p.tor(.085, .018, LM.dark, x, 1.12, .44); p.cyl(.06, .05, .18, 10, LM.rubber, x, 1.12, .34, { rx: HALF }); }); p.box(1.9, .3, .8, LM.white, 0, 1.85, 0); p.plane(.26, .12, LM.scr.status, .7, 1.85, .405); p.box(1.96, .03, .02, acc, 0, 1.7, .42); p.box(1.7, .02, .03, LM.led, 0, 1.6, .2); } },
+      stackLC: { fp: [.95, .6, 1.5], b(p, acc) { p.box(.95, .7, .58, LM.grey, 0, .35, 0); [.85, 1.08, 1.31].forEach((y, i) => { p.rbox(.5, .2, .5, .02, i === 1 ? LM.white : LM.grey, -.18, y - .1, 0); p.box(.04, .04, .01, LM.blinkG, -.38, y, .255); }); [.12, .22, .32].forEach((x) => p.cyl(.03, .03, .4, 12, LM.blueGlass, x, 1.0, .12)); p.box(.36, .1, .36, LM.white, .24, .75, .0); p.plane(.24, .16, LM.scr.chart, .26, 1.3, .1); p.box(.93, .02, .02, acc, 0, .68, .295); } },
+      msBox: { fp: [1.8, .85, 1.5], b(p, acc) { p.box(.45, .7, .55, LM.grey, -.62, .35, 0); [.82, 1.02, 1.22].forEach((y) => p.rbox(.42, .18, .5, .02, LM.white, -.62, y - .09, 0)); p.rbox(1.2, .95, .8, .05, LM.white, .28, 0, 0); p.box(1.2, .1, .02, LM.blue, .28, .75, .405); p.plane(.24, .14, LM.scr.chart, .6, .55, .405); p.box(.42, .3, .5, LM.dark, .28, 1.1, -.1); p.box(1.15, .02, .02, acc, .28, .93, .405); p.box(.03, .03, .01, LM.blinkG, .0, .55, .405); } },
+      flowcyt: dev(.7, .6, .48, { screen: 'cells', extra: (p) => { p.cyl(.02, .02, .08, 8, LM.steel, -.2, .52, .1); p.box(.2, .004, .004, LM.red, -.05, .3, .302); } }),
+      confocal: { fp: [2.0, 1.2, 1.6], b(p, acc) { p.box(1.6, .06, 1.0, LM.dark, -.15, .78, 0); [-.85, .55].forEach((x) => [-.42, .42].forEach((z) => p.cyl(.06, .07, .75, 12, LM.grey, x, .375, z))); scopeAt(p, -.35, .81, 0); p.rbox(.5, .25, .4, .03, LM.white, .3, .81, -.2); p.box(.5, .02, .02, acc, .3, 1.06, .0); p.box(.06, .4, .06, LM.dark, .82, .99, .2); p.plane(.5, .3, LM.scr.cells, .82, 1.32, .23, { ry: -.3 }); const g = p.group(-.35, 1.06, .04); const s = makeGlowSprite(0x6cff9a, .18, .9); g.add(s); ANIM.push((t) => { s.material.color.setHSL((t * .05) % 1, 1, .6); s.material.opacity = .6 + .3 * Math.sin(t * 5); }); } },
       electroporator: dev(.36, .34, .2, { screen: 'status', extra: (p) => p.box(.08, .1, .08, LM.dark, -.1, .25, 0) }),
-      printer3d: { fp: [.62, .58, .68], b(p, acc) { p.box(.62, .08, .56, LM.dark, 0, .04, 0); p.box(.56, .54, .5, LM.glass, 0, .35, 0); [-1, 1].forEach((s) => p.box(.03, .58, .03, LM.steel, s * .28, .37, -.22)); p.box(.56, .04, .05, LM.steel, 0, .5, -.05); p.box(.07, .1, .07, LM.white, .05, .44, -.05); p.cyl(.05, .05, .01, 18, LM.cyan, .05, .1, .05); p.box(.62, .06, .56, LM.white, 0, .65, 0); } },
-      photobio: { fp: [2.4, .6, 2.1], b(p, acc) { [-1.15, 1.15].forEach((x) => p.box(.06, 2.0, .5, LM.steel, x, 1.0, 0)); p.plane(2.2, 1.8, LM.led, 0, 1.1, -.24); for (let i = 0; i < 9; i++) p.cyl(.055, .055, 2.25, 14, LM.algae, 0, .3 + i * .2, .03, { rz: HALF }); p.box(.4, .3, .4, LM.white, -.9, .15, .05); p.box(2.3, .03, .02, acc, 0, 2.02, .26); } },
-      icp: { fp: [1.4, .8, 1.25], b(p, acc) { p.box(1.4, .75, .76, LM.grey, 0, .375, 0); p.box(1.1, .55, .66, LM.white, -.1, 1.03, 0); p.plane(.2, .2, LM.violetGlow, .1, 1.05, .335); p.box(.24, .1, .3, LM.white, .55, .82, .1); for (let i = 0; i < 6; i++) p.cyl(.012, .012, .08, 6, LM.blueGlass, .45 + (i % 3) * .07, .91, .02 + Math.floor(i / 3) * .1); p.cyl(.1, .1, 2.8, 12, LM.steel, -.3, 2.95, -.1); p.plane(.22, .12, LM.scr.chart, -.35, 1.1, .335); p.box(1.08, .02, .02, acc, -.1, 1.3, .335); } },
+      printer3d: { fp: [.62, .58, .68], b(p, acc) { p.box(.62, .08, .56, LM.dark, 0, .04, 0); p.box(.56, .54, .5, LM.glass, 0, .35, 0); [-1, 1].forEach((s) => p.box(.03, .58, .03, LM.alu, s * .28, .37, -.22)); p.box(.62, .06, .56, LM.white, 0, .65, 0); p.cyl(.05, .05, .01, 18, LM.cyan, .05, .1, .05);
+        const g = p.group(0, .5, 0); const bar = mesh(new THREE.BoxGeometry(.56, .03, .04), LM.alu, 0, 0, 0, g); const head = mesh(new THREE.BoxGeometry(.07, .09, .07), LM.white, 0, -.05, 0, bar); mesh(new THREE.CylinderGeometry(.004, .01, .05, 6), LM.steel, 0, -.07, 0, head);
+        ANIM.push((t) => { bar.position.z = Math.sin(t * .9) * .12; head.position.x = Math.sin(t * 2.3) * .09 + .05; }); } },
+      photobio: { fp: [2.4, .6, 2.1], b(p, acc) { [-1.15, 1.15].forEach((x) => p.box(.06, 2.0, .5, LM.alu, x, 1.0, 0)); p.plane(2.2, 1.8, LM.led, 0, 1.1, -.24); for (let i = 0; i < 9; i++) { p.cyl(.055, .055, 2.25, 16, LM.algae, 0, .3 + i * .2, .03, { rz: HALF }); BUBBLES.push({ T: p.T, x: -1.05, y: .3 + i * .2, z: .03, n: 6, dir: [2.1, 0, 0], spread: .03, life: 3.2 + (i % 3) * .4, size: .025 }); } p.rbox(.4, .3, .4, .03, LM.white, -.9, 0, .05); p.box(2.3, .03, .02, acc, 0, 2.02, .26); } },
+      icp: { fp: [1.4, .8, 1.25], b(p, acc) { p.box(1.4, .75, .76, LM.grey, 0, .375, 0); p.rbox(1.1, .55, .66, .04, LM.white, -.1, .75, 0); p.plane(.2, .2, LM.violetGlow, .1, 1.05, .335); p.box(.24, .1, .3, LM.white, .55, .82, .1); for (let i = 0; i < 6; i++) p.cyl(.012, .012, .08, 6, LM.blueGlass, .45 + (i % 3) * .07, .91, .02 + Math.floor(i / 3) * .1); p.cyl(.1, .1, 2.8, 12, LM.steel, -.3, 2.95, -.1); p.plane(.22, .12, LM.scr.chart, -.35, 1.1, .335); p.box(1.08, .02, .02, acc, -.1, 1.3, .335); const g = p.group(.1, 1.05, .34); const s = makeGlowSprite(0xb48cff, .45, .8); g.add(s); ANIM.push((t) => { s.material.opacity = .55 + .25 * Math.sin(t * 17) * Math.sin(t * 3.1); }); } },
       toc: dev(.45, .5, .5, { screen: 'chart', extra: (p) => p.cyl(.16, .16, .04, 20, LM.grey, -.4, .02, 0) }),
       spectro: dev(.52, .42, .22, { slope: true, screen: 'chart' }),
-      respirometer: { fp: [.65, .42, .26], b(p, acc) { p.box(.62, .05, .4, LM.white, 0, .025, 0); for (let i = 0; i < 6; i++) { const x = -.25 + (i % 3) * .25, z = -.09 + Math.floor(i / 3) * .18; p.cyl(.05, .05, .16, 14, LM.amberGlass, x, .13, z); p.cyl(.03, .03, .05, 10, LM.dark, x, .235, z); } } },
-      sonde: { fp: [.6, .4, .2], b(p, acc) { p.box(.55, .12, .36, LM.yellow, 0, .06, 0); p.cyl(.035, .035, .48, 12, LM.dark, -.02, .14, -.05, { rz: HALF }); p.box(.12, .04, .2, LM.dark, .18, .145, .07); p.plane(.08, .1, LM.scr.status, .18, .166, .07, { rx: -HALF }); } },
+      respirometer: { fp: [.65, .42, .26], b(p, acc) { p.box(.62, .05, .4, LM.white, 0, .025, 0); for (let i = 0; i < 6; i++) { const x = -.25 + (i % 3) * .25, z = -.09 + Math.floor(i / 3) * .18; p.cyl(.05, .05, .16, 16, LM.amberGlass, x, .13, z); p.cyl(.03, .03, .05, 12, LM.dark, x, .235, z); } } },
+      sonde: { fp: [.6, .4, .2], b(p, acc) { p.rbox(.55, .12, .36, .03, LM.yellow, 0, 0, 0); p.cyl(.035, .035, .48, 12, LM.dark, -.02, .14, -.05, { rz: HALF }); p.box(.12, .04, .2, LM.dark, .18, .145, .07); p.plane(.08, .1, LM.scr.status, .18, .166, .07, { rx: -HALF }); } },
       thermomixer: dev(.32, .36, .24, { screen: 'status', extra: (p) => { for (let i = 0; i < 4; i++) p.cyl(.012, .01, .06, 8, LM.blueGlass, -.09 + i * .06, .27, .0); } }),
-      cryoem: { fp: [2.0, 2.0, 3.4], b(p, acc) { p.box(1.5, .9, 1.4, LM.white, 0, .45, 0); p.cyl(.36, .42, 1.9, 28, LM.white, 0, 1.85, 0); [1.2, 1.7, 2.3].forEach((y) => p.tor(.4, .03, LM.steel, 0, y, 0, { rx: HALF })); p.cyl(.24, .34, .4, 24, LM.grey, 0, 3.0, 0); p.box(.4, .5, .4, LM.dark, .65, 1.2, 0); p.box(1.48, .05, .02, acc, 0, .8, .71); p.plane(.3, .16, LM.scr.molecule, -.4, .6, .705); } },
-      nmr: { fp: [1.7, 1.7, 2.8], b(p, acc) { p.cyl(.82, .82, .05, 32, LM.dark, 0, .025, 0); [0, 1, 2].forEach((i) => { const a = i / 3 * Math.PI * 2; p.cyl(.05, .05, .45, 8, LM.steel, Math.cos(a) * .5, .25, Math.sin(a) * .5); }); p.cyl(.72, .72, 1.5, 36, LM.blue, 0, 1.2, 0); p.cyl(.74, .74, .08, 36, LM.white, 0, 1.96, 0); p.cyl(.74, .74, .08, 36, LM.white, 0, .46, 0); p.cyl(.12, .12, .7, 14, LM.steel, 0, 2.35, 0); p.cyl(.05, .05, .2, 10, LM.steel, .35, 2.1, .2); p.box(.6, .02, .02, acc, 0, 1.2, .725); } },
-      xray: { fp: [2.0, .95, 2.05], b(p, acc) { p.box(2.0, 1.95, .9, LM.white, 0, .975, 0); p.plane(1.0, .8, LM.glass, -.3, 1.25, .455); p.box(.96, .76, .02, LM.dark, -.3, 1.25, .1); p.cyl(.12, .12, .2, 18, LM.steel, -.3, 1.15, .25, { rx: HALF }); p.sph(.05, LM.amber, -.3, 1.32, .3); p.sph(.06, LM.red, .8, 2.0, 0); p.plane(.26, .14, LM.scr.molecule, .65, 1.4, .455); p.box(1.96, .03, .02, acc, 0, 1.9, .455); } },
-      liquidHandler: { fp: [1.35, .8, 1.75], b(p, acc) { p.box(1.35, .8, .78, LM.grey, 0, .4, 0); p.box(1.3, .04, .72, LM.dark, 0, .82, 0); [-.62, .62].forEach((x) => [-.34, .34].forEach((z) => p.box(.03, .9, .03, LM.steel, x, 1.29, z))); p.box(1.3, .04, .72, LM.white, 0, 1.75, 0); p.plane(1.24, .86, LM.glass, 0, 1.29, .36); for (let i = 0; i < 6; i++) p.box(.13, .03, .09, [LM.white, acc, LM.blueGlass][i % 3], -.45 + i * .18, .855, .05); p.box(1.24, .05, .06, LM.steel, 0, 1.5, -.05); p.box(.12, .16, .1, LM.dark, .1, 1.4, -.02); p.plane(.24, .14, LM.scr.status, .5, .6, .395); } },
+      cryoem: { fp: [2.0, 2.0, 3.4], b(p, acc) { p.rbox(1.5, .9, 1.4, .08, LM.white, 0, 0, 0); p.cyl(.36, .42, 1.9, 36, LM.white, 0, 1.85, 0); [1.2, 1.7, 2.3].forEach((y) => p.tor(.41, .025, LM.pulse, 0, y, 0, { rx: HALF })); p.cyl(.24, .34, .4, 28, LM.grey, 0, 3.0, 0); p.rbox(.4, .5, .4, .03, LM.dark, .65, .95, 0); p.box(1.48, .05, .02, acc, 0, .8, .71); p.plane(.3, .16, LM.scr.molecule, -.4, .6, .705); VAPOR.push({ T: p.T, x: .65, y: 1.5, z: 0, n: 8, rise: .4, spread: .15, life: 2.5, size: .25 }); } },
+      nmr: { fp: [1.7, 1.7, 2.8], b(p, acc) { p.cyl(.82, .82, .05, 40, LM.dark, 0, .025, 0); [0, 1, 2].forEach((i) => { const a = i / 3 * Math.PI * 2; p.cyl(.05, .05, .45, 8, LM.steel, Math.cos(a) * .5, .25, Math.sin(a) * .5); }); p.cyl(.72, .72, 1.5, 48, LM.blue, 0, 1.2, 0); p.cyl(.74, .74, .08, 48, LM.white, 0, 1.96, 0); p.cyl(.74, .74, .08, 48, LM.white, 0, .46, 0); p.cyl(.12, .12, .7, 16, LM.steel, 0, 2.35, 0); p.cyl(.05, .05, .2, 10, LM.steel, .35, 2.1, .2); p.box(.6, .02, .02, acc, 0, 1.2, .725); p.tor(.73, .012, LM.pulse, 0, 1.6, 0, { rx: HALF }); VAPOR.push({ T: p.T, x: .35, y: 2.22, z: .2, n: 10, rise: .6, spread: .12, life: 2.6, size: .22 }); } },
+      xray: { fp: [2.0, .95, 2.05], b(p, acc) { p.rbox(2.0, 1.95, .9, .05, LM.white, 0, 0, 0); p.plane(1.0, .8, LM.glass, -.3, 1.25, .455); p.box(.96, .76, .02, LM.dark, -.3, 1.25, .1); p.sph(.05, LM.amber, -.3, 1.32, .3); p.sph(.06, LM.blinkR, .8, 2.0, 0); p.plane(.26, .14, LM.scr.molecule, .65, 1.4, .455); p.box(1.96, .03, .02, acc, 0, 1.9, .455); const g = p.group(-.3, 1.15, .25); const gon = mesh(new THREE.TorusGeometry(.14, .02, 8, 32), LM.steel, 0, 0, 0, g); mesh(new THREE.CylinderGeometry(.05, .05, .12, 14), LM.alu, 0, 0, 0, gon).rotation.x = HALF; spin(gon, 'y', .8); } },
+      liquidHandler: { fp: [1.35, .8, 1.75], b(p, acc) { p.box(1.35, .8, .78, LM.grey, 0, .4, 0); p.box(1.3, .04, .72, LM.dark, 0, .82, 0); [-.62, .62].forEach((x) => [-.34, .34].forEach((z) => p.box(.03, .9, .03, LM.alu, x, 1.29, z))); p.box(1.3, .04, .72, LM.white, 0, 1.75, 0); p.plane(1.24, .86, LM.glass, 0, 1.29, .36); for (let i = 0; i < 6; i++) p.box(.13, .03, .09, [LM.white, acc, LM.blueGlass][i % 3], -.45 + i * .18, .855, .05); p.plane(.24, .14, LM.scr.status, .5, .6, .395); p.box(1.2, .02, .03, LM.led, 0, 1.7, .2);
+        const g = p.group(0, 1.5, 0); const bar = mesh(new THREE.BoxGeometry(1.24, .05, .06), LM.alu, 0, 0, 0, g); const head = mesh(new THREE.BoxGeometry(.12, .16, .1), LM.dark, 0, -.06, 0, bar); const tips = new THREE.Group(); head.add(tips); for (let k = 0; k < 8; k++) mesh(new THREE.CylinderGeometry(.004, .002, .14, 5), LM.white, -.035 + k * .01, -.14, 0, tips);
+        ANIM.push((t) => { const c = (t * .22) % 1, s = (k) => (1 - Math.cos(Math.min(1, Math.max(0, k)) * Math.PI)) / 2; const tx = -.45 + Math.floor(c * 6) * .18; head.position.x += (tx - head.position.x) * .08; bar.position.z = .05 + Math.sin(t * .6) * .03; tips.position.y = -s((c * 6 % 1 - .4) * 5) * .08 + s((c * 6 % 1 - .7) * 5) * .08; }); } },
       itc: dev(.4, .5, .5, { screen: 'chart', extra: (p) => p.cyl(.02, .02, .2, 8, LM.steel, -.1, .6, 0) }),
       spr: dev(.6, .55, .45, { screen: 'chart' }),
       dls: dev(.36, .44, .2, { screen: 'chart' }),
-      racks: { fp: [2.4, 1.1, 2.2], b(p, acc, store) { [-.8, 0, .8].forEach((x) => { p.box(.76, 2.15, 1.05, LM.black, x, 1.075, 0); p.plane(.66, 2.0, store ? LM.store : LM.rack, x, 1.08, .53); p.box(.7, .02, .01, acc, x, 2.12, .53); }); } },
+      racks: { fp: [2.4, 1.1, 2.2], b(p, acc, store) { [-.8, 0, .8].forEach((x) => { p.box(.76, 2.15, 1.05, LM.black, x, 1.075, 0); p.plane(.66, 2.0, store ? LM.store : LM.rack, x, 1.08, .53); p.box(.7, .02, .01, acc, x, 2.12, .53); p.box(.02, 2.0, .01, LM.alu, x - .34, 1.08, .531); }); p.box(2.4, .1, 1.1, LM.dark, 0, 2.2, 0); } },
       storage: { fp: [2.4, 1.1, 2.2], b(p, acc) { ARCH.racks.b(p, acc, true); } },
-      videowall: { fp: [3.6, .6, 2.6], b(p, acc) { p.box(3.6, 1.7, .08, LM.black, 0, 1.75, -.25); ['genome', 'molecule', 'ai', 'seq', 'chart', 'cells'].forEach((k, i) => p.plane(1.16, .8, LM.scr[k], -1.18 + (i % 3) * 1.18, 2.17 - Math.floor(i / 3) * .84, -.205)); p.box(3.4, .7, .45, LM.white, 0, .35, .02); p.box(3.4, .02, .02, acc, 0, .66, .25); } },
-      ngsBig: { fp: [1.6, .85, 1.9], b(p, acc) { p.box(1.6, .8, .82, LM.grey, 0, .4, 0); p.box(1.6, .95, .82, LM.white, 0, 1.3, 0); p.plane(.55, .34, LM.scr.seq, .4, 1.42, .415); p.plane(.5, .3, LM.black, -.4, 1.35, .415); p.box(1.56, .03, .02, LM.cyan, 0, .82, .42); p.box(1.56, .02, .02, acc, 0, 1.76, .42); } },
-      ngs: { fp: [1.2, .85, 1.9], b(p, acc) { p.box(1.15, 1.85, .8, LM.white, 0, .925, 0); p.plane(.4, .26, LM.scr.seq, .2, 1.45, .405); p.box(.04, 1.4, .02, LM.cyan, -.5, .95, .405); p.box(1.1, .02, .02, acc, 0, 1.8, .405); } },
+      videowall: { fp: [3.6, .6, 2.6], b(p, acc) { p.box(3.6, 1.7, .08, LM.black, 0, 1.75, -.25); ['genome', 'molecule', 'ai', 'seq', 'chart', 'cells'].forEach((k, i) => p.plane(1.16, .8, LM.scr[k], -1.18 + (i % 3) * 1.18, 2.17 - Math.floor(i / 3) * .84, -.205)); p.rbox(3.4, .7, .45, .05, LM.white, 0, 0, .02); p.box(3.4, .02, .02, acc, 0, .66, .25); } },
+      ngsBig: { fp: [1.6, .85, 1.9], b(p, acc) { p.box(1.6, .8, .82, LM.grey, 0, .4, 0); p.rbox(1.6, .95, .82, .05, LM.white, 0, .82, 0); p.plane(.55, .34, LM.scr.seq, .4, 1.42, .415); p.plane(.5, .3, LM.black, -.4, 1.35, .415); p.box(1.56, .03, .02, LM.cyan, 0, .82, .42); p.box(1.56, .02, .02, acc, 0, 1.76, .42); const g = p.group(-.4, 1.35, .42); const sc = mesh(new THREE.BoxGeometry(.5, .012, .006), LM.cyan, 0, 0, 0, g); ANIM.push((t) => { sc.position.y = Math.sin(t * 1.6) * .14; }); } },
+      ngs: { fp: [1.2, .85, 1.9], b(p, acc) { p.rbox(1.15, 1.85, .8, .05, LM.white, 0, 0, 0); p.plane(.4, .26, LM.scr.seq, .2, 1.45, .405); p.box(.04, 1.4, .02, LM.pulse, -.5, .95, .405); p.box(1.1, .02, .02, acc, 0, 1.8, .405); } },
       singlecell: dev(.42, .45, .36, { screen: 'cells', extra: (p) => p.box(.12, .02, .1, LM.blueGlass, -.1, .37, .1) }),
       fragment: dev(.36, .42, .3, { screen: 'chart' }),
       fluorometer: dev(.14, .22, .07, { screen: false, extra: (p) => p.plane(.08, .05, LM.scr.status, 0, .072, .02, { rx: -HALF }) }),
-      sonicator: dev(.36, .38, .5, { screen: 'status', extra: (p) => p.plane(.16, .18, LM.blueGlass, -.08, .3, .195) })
+      sonicator: dev(.36, .38, .5, { screen: 'status', extra: (p) => p.plane(.16, .18, LM.blueGlass, -.08, .3, .195) }),
+      robotCell: { fp: [2.4, 1.6, 2.2], b(p, acc) { buildRobotCell(p, acc); } }
     };
-    function scopeAt(p, x, y, z) { const T0 = p.T.clone().multiply(new THREE.Matrix4().makeTranslation(x, y, z)); scope(P(labBatch, T0), 1.2); }
 
-    let labBatch = null;
-    /* Coloca un objeto con su huella; devuelve matriz y registra colisión */
+    /* ---------- Célula robótica: brazo de 6 ejes que traslada microplacas ---------- */
+    function buildRobotCell(p, acc) {
+      [-1.1, 1.1].forEach((x) => [-.7, .7].forEach((z) => { p.box(.05, .85, .05, LM.alu, x, .425, z); p.box(.04, 1.3, .04, LM.alu, x, 1.5, z); }));
+      p.box(2.3, .05, 1.5, LM.epoxy, 0, .875, 0); p.box(2.24, .7, 1.44, LM.grey, 0, .45, 0); p.box(2.3, .05, 1.5, LM.alu, 0, 2.15, 0);
+      p.plane(2.2, 1.25, LM.glass, 0, 1.52, -.72); [-1, 1].forEach((s) => p.plane(1.4, 1.25, LM.glass, s * 1.12, 1.52, 0, { ry: HALF }));
+      p.box(2.2, .03, .03, acc, 0, 2.1, .74); p.box(2.1, .02, .04, LM.led, 0, 2.11, 0);
+      /* hotel de placas (izq.) y lector (der.) */
+      p.rbox(.36, .5, .42, .02, LM.white, -.78, .9, -.1); for (let i = 0; i < 5; i++) p.box(.3, .012, .36, LM.alu, -.78, 1.0 + i * .08, -.1);
+      p.rbox(.44, .26, .44, .03, LM.white, .78, .9, -.1); p.box(.2, .02, .16, LM.dark, .78, 1.1, .12); p.plane(.18, .1, LM.scr.chart, .9, 1.06, .121);
+      p.cyl(.15, .18, .08, 24, LM.dark, 0, .94, -.25); p.box(.24, .03, .5, LM.dark, -.42, .92, -.1); p.plane(.22, .14, LM.scr.status, -.8, 1.55, -.7);
+      const base = p.group(0, .98, -.25), turret = new THREE.Group(); base.add(turret);
+      const wM = LM.white, jM = LM.dark;
+      mesh(new THREE.CylinderGeometry(.11, .13, .14, 24), wM, 0, .07, 0, turret); mesh(new THREE.TorusGeometry(.12, .012, 8, 28), acc, 0, .13, 0, turret).rotation.x = HALF;
+      const sh = new THREE.Group(); sh.position.y = .2; turret.add(sh); mesh(new THREE.CylinderGeometry(.075, .075, .17, 20), jM, 0, 0, 0, sh).rotation.x = HALF;
+      const A1 = .5, A2 = .48, A3 = .16;
+      const up = new THREE.Mesh(new THREE.BoxGeometry(A1, .09, .1), wM); up.position.x = A1 / 2; sh.add(up);
+      const el = new THREE.Group(); el.position.x = A1; sh.add(el); mesh(new THREE.CylinderGeometry(.06, .06, .15, 20), jM, 0, 0, 0, el).rotation.x = HALF;
+      const fo = new THREE.Mesh(new THREE.BoxGeometry(A2, .07, .08), wM); fo.position.x = A2 / 2; el.add(fo); mesh(new THREE.BoxGeometry(A2 * .8, .012, .082), acc, A2 / 2, .03, 0, el);
+      const wr = new THREE.Group(); wr.position.x = A2; el.add(wr); mesh(new THREE.CylinderGeometry(.045, .045, .11, 16), jM, 0, 0, 0, wr).rotation.x = HALF;
+      const hand = new THREE.Group(); wr.add(hand); mesh(new THREE.BoxGeometry(A3 * .6, .06, .06), LM.alu, A3 * .3, 0, 0, hand);
+      const fl = mesh(new THREE.BoxGeometry(.06, .02, .02), jM, A3 * .8, 0, -.06, hand), fr = mesh(new THREE.BoxGeometry(.06, .02, .02), jM, A3 * .8, 0, .06, hand);
+      const cell = base.parent, plate = mesh(new THREE.BoxGeometry(.13, .018, .09), acc, 0, 0, 0, cell); const pw = mesh(new THREE.PlaneGeometry(.11, .07), LM.blueGlass, 0, .0095, 0, plate); pw.rotation.x = -HALF;
+      /* estaciones (en coordenadas de la célula) y poses [ángulo, alcance, altura de la punta, agarre] */
+      const HOT = new THREE.Vector3(-.78, 1.42, -.1), RDR = new THREE.Vector3(.78, 1.17, -.1), BP = new THREE.Vector3(0, .98, -.25);
+      const pol = (v) => [Math.atan2(-(BP.z - v.z) * -1, v.x - BP.x), Math.hypot(v.x - BP.x, v.z - BP.z), v.y - BP.y];
+      const [yH, rH, hH] = pol(HOT), [yR, rR, hR] = pol(RDR), HOME = [-HALF, .45, .62, 0];
+      const K = [HOME, [yH, rH, hH + .2, 0], [yH, rH, hH + .01, 0], [yH, rH, hH + .01, 1], [yH, rH, hH + .2, 1], [yR, rR, hR + .22, 1], [yR, rR, hR + .01, 1], [yR, rR, hR + .01, 0], [yR, rR, hR + .22, 0], HOME,
+        [yR, rR, hR + .22, 0], [yR, rR, hR + .01, 0], [yR, rR, hR + .01, 1], [yR, rR, hR + .22, 1], [yH, rH, hH + .2, 1], [yH, rH, hH + .01, 1], [yH, rH, hH + .01, 0], [yH, rH, hH + .2, 0]];
+      const D_ = [1.2, .7, .4, .6, 1.8, .7, .4, .6, 1.4, 1.2, .7, .4, .6, 1.8, .7, .4, .6, 1.4], TT = D_.reduce((x, y) => x + y, 0);
+      const ease = (k) => k * k * (3 - 2 * k), loc = new THREE.Vector3(); let at = 'hotel';
+      ANIM.push((t) => {
+        let tt = t % TT, i = 0; while (i < D_.length - 1 && tt > D_[i]) { tt -= D_[i]; i++; }
+        const a = K[i], b2 = K[(i + 1) % K.length], k = ease(Math.min(1, tt / D_[i]));
+        const yaw = a[0] + (b2[0] - a[0]) * k, r = a[1] + (b2[1] - a[1]) * k, h = a[2] + (b2[2] - a[2]) * k, grip = a[3] + (b2[3] - a[3]) * k;
+        turret.rotation.y = yaw;
+        const hw = h + A3 - .2, d = Math.min(A1 + A2 - .001, Math.max(.12, Math.hypot(r, hw)));
+        const al = Math.atan2(hw, r) + Math.acos(Math.max(-1, Math.min(1, (A1 * A1 + d * d - A2 * A2) / (2 * A1 * d))));
+        const ex = A1 * Math.cos(al), ey = A1 * Math.sin(al), be = Math.atan2(hw - ey, r - ex);
+        sh.rotation.z = al; el.rotation.z = be - al; wr.rotation.z = -HALF - be;
+        fl.position.z = -.06 + grip * .022; fr.position.z = .06 - grip * .022;
+        if (grip > .6) at = 'hand'; else if (at === 'hand') at = yaw > -HALF ? 'reader' : 'hotel';
+        if (at === 'hand') { hand.localToWorld(loc.set(A3 * .9, 0, 0)); cell.worldToLocal(loc); plate.position.copy(loc); plate.rotation.y = yaw; }
+        else { plate.position.copy(at === 'reader' ? RDR : HOT); plate.position.y += .01; plate.rotation.y = 0; }
+      });
+    }
+
+    let labBatch = null, HIT_MAT = null;
     function itemMatrix(F, u, v, y = 0, yaw = 0) { return F.clone().multiply(new THREE.Matrix4().makeTranslation(u, y, -v)).multiply(new THREE.Matrix4().makeRotationY(yaw)); }
     function footprintCollider(T, w, d, pad = .04) {
       let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
       [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]].forEach(([a, c]) => { _lv.set(a, 0, c).applyMatrix4(T); x0 = Math.min(x0, _lv.x); x1 = Math.max(x1, _lv.x); z0 = Math.min(z0, _lv.z); z1 = Math.max(z1, _lv.z); });
-      colliders.push({ box: [x0 - pad, x1 + pad, z0 - pad, z1 + pad] });
+      const c = { box: [x0 - pad, x1 + pad, z0 - pad, z1 + pad] }; colliders.push(c); return c;
     }
     function addHit(T, w, h, d, y0, data, label) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), HIT_MAT); m.visible = false; m.position.set(0, y0 + h / 2, 0); m.applyMatrix4(T);
       m.userData = { action: 'labInfo', data, label }; world.add(m); interactables.push(m); return m;
     }
-    let HIT_MAT = null;
     function placeItem(F, D, di, ii, u, v, yaw, y0 = 0, collide = true) {
       const it = D.items[ii], A_ = ARCH[it.arch], [w, d, h] = A_.fp, T = itemMatrix(F, u, v, y0, yaw);
       A_.b(P(labBatch, T), LM.acc[D.id]);
-      if (collide) footprintCollider(T, w, d);
+      if (collide) { footprintCollider(T, w, d); blob(T, w, d); }
       addHit(T, Math.max(.3, w), Math.max(.25, h), Math.max(.3, d), 0, { d: di, i: ii }, 'Conocer: ' + it.name);
+      return T;
     }
     function bench(F, D, u, v, len, yaw = 0) {
       const T = itemMatrix(F, u, v, 0, yaw), p = P(labBatch, T);
-      p.box(len, .85, 1.42, LM.grey, 0, .425, 0); p.box(len + .06, .04, 1.5, LM.epoxy, 0, .87, 0);
-      for (let i = 0; i < Math.floor(len / .9); i++) p.box(.006, .7, .006, LM.dark, -len / 2 + .9 * (i + 1), .45, .713);
+      p.box(len, .08, 1.36, LM.dark, 0, .04, 0); p.box(len, .77, 1.42, LM.grey, 0, .465, 0); p.box(len + .06, .04, 1.5, LM.epoxy, 0, .87, 0);
+      for (let i = 0; i < Math.floor(len / .9); i++) { p.box(.006, .66, .006, LM.dark, -len / 2 + .9 * (i + 1), .47, .713); p.box(.12, .015, .02, LM.steel, -len / 2 + .9 * (i + .5), .78, .72); p.box(.12, .015, .02, LM.steel, -len / 2 + .9 * (i + .5), .78, -.72); }
       [-len / 2 + .15, 0, len / 2 - .15].forEach((x) => p.cyl(.02, .02, 1.15, 8, LM.steel, x, 1.46, -.6));
-      [1.45, 1.95].forEach((y) => p.box(len - .1, .03, .3, LM.steel, 0, y, -.6)); p.box(len * .94, .02, .05, LM.led, 0, 1.42, -.5);
-      let seed = Math.floor(u * 13 + v * 7) + 99; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      for (let i = 0; i < Math.floor(len / .22); i++) { const x = -len / 2 + .2 + i * .22 + rnd() * .05, m = [LM.amberGlass, LM.blueGlass, LM.white, LM.glass][Math.floor(rnd() * 4)], hh = .14 + rnd() * .14; p.cyl(.045, .045, hh, 10, m, x, (i % 2 ? 1.465 : 1.965) + hh / 2, -.6); }
-      for (let i = 0; i < 3; i++) p.box(.1, .07, .03, LM.white, -len / 2 + .5 + i * (len - 1) / 2, .97, -.73);
-      footprintCollider(T, len + .06, 1.5);
+      [1.45, 1.95].forEach((y) => p.box(len - .1, .03, .3, LM.glass, 0, y, -.6)); p.box(len * .94, .02, .05, LM.led, 0, 1.42, -.5); p.box(len * .94, .02, .05, LM.led, 0, 1.92, -.5);
+      let seed = Math.floor(Math.abs(u * 13 + v * 7)) + 99; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < Math.floor(len / .22); i++) { const x = -len / 2 + .2 + i * .22 + rnd() * .05, m = [LM.amberGlass, LM.blueGlass, LM.white, LM.glass][Math.floor(rnd() * 4)], hh = .14 + rnd() * .14; p.cyl(.045, .045, hh, 12, m, x, (i % 2 ? 1.465 : 1.965) + hh / 2, -.6); }
+      for (let i = 0; i < 3; i++) { p.box(.1, .07, .03, LM.white, -len / 2 + .5 + i * (len - 1) / 2, .97, -.73); p.cyl(.012, .012, .12, 8, LM.yellow, -len / 2 + .7 + i * (len - 1) / 2, .96, -.68); }
+      footprintCollider(T, len + .06, 1.5); blob(T, len, 1.45, 1.15);
     }
     function desk(F, D, u, v, yaw = 0, kinds = ['genome', 'chart']) {
       const T = itemMatrix(F, u, v, 0, yaw), p = P(labBatch, T);
-      p.box(1.8, .04, .8, LM.white, 0, .74, 0); [-.85, .85].forEach((x) => p.box(.05, .72, .7, LM.grey, x, .36, 0));
-      [-.33, .33].forEach((x, i) => { p.plane(.6, .36, LM.scr[kinds[i]], x, 1.07, -.22, { ry: -x * .5 }); p.box(.62, .38, .03, LM.black, x, 1.07, -.24, { ry: -x * .5 }); p.cyl(.02, .02, .2, 8, LM.dark, x, .86, -.27); });
-      p.box(.45, .02, .15, LM.dark, 0, .77, .12); p.box(.08, .02, .12, LM.dark, .34, .77, .14); p.box(.2, .46, .44, LM.black, .7, .23, -.1);
-      p.box(.5, .08, .5, LM.chair, 0, .48, .72); p.box(.5, .55, .06, LM.chair, 0, .82, .96, { rx: -.12 }); p.cyl(.03, .03, .4, 8, LM.steel, 0, .24, .72); p.cyl(.26, .26, .03, 5, LM.dark, 0, .04, .72);
-      p.box(1.76, .02, .02, LM.acc[D.id], 0, .72, .405);
-      footprintCollider(T, 1.8, .8);
+      p.rbox(1.8, .04, .8, .06, LM.white, 0, .72, 0); [-.85, .85].forEach((x) => p.box(.05, .72, .7, LM.alu, x, .36, 0));
+      [-.33, .33].forEach((x, i) => { p.plane(.6, .36, LM.scr[kinds[i]], x, 1.07, -.22, { ry: -x * .5 }); p.box(.62, .38, .03, LM.black, x, 1.07, -.237, { ry: -x * .5 }); p.cyl(.02, .02, .2, 8, LM.dark, x, .86, -.27); p.box(.16, .01, .1, LM.dark, x, .745, -.27); });
+      p.box(.45, .02, .15, LM.dark, 0, .755, .12); p.box(.08, .02, .12, LM.dark, .34, .755, .14); p.box(.2, .46, .44, LM.black, .7, .23, -.1); p.box(.004, .3, .004, LM.cyan, .6, .28, .121);
+      p.box(.5, .08, .5, LM.chair, 0, .48, .72); p.box(.5, .55, .06, LM.chair, 0, .82, .96, { rx: -.12 }); p.cyl(.03, .03, .4, 8, LM.steel, 0, .24, .72); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; p.box(.26, .025, .04, LM.dark, Math.cos(a) * .13, .04, .72 + Math.sin(a) * .13, { ry: -a }); }
+      p.box(1.76, .02, .02, LM.acc[D.id], 0, .7, .405);
+      footprintCollider(T, 1.8, .8); blob(T, 1.8, .9);
       addHit(T, 1.8, 1.3, .8, 0, { d: LAB_DEPTS.indexOf(D), area: 'computo' }, 'Conocer: ' + LAB_AREAS.computo.name);
     }
     function sink(F, D, u, v, yaw) {
       const T = itemMatrix(F, u, v, 0, yaw), p = P(labBatch, T);
       p.box(2.4, .85, .7, LM.grey, 0, .425, 0); p.box(2.42, .04, .74, LM.epoxy, 0, .87, 0); p.box(.6, .02, .45, LM.steel, -.6, .895, 0);
-      p.cyl(.02, .02, .35, 8, LM.steel, -.6, 1.06, -.25); p.cyl(.015, .015, .2, 8, LM.steel, -.6, 1.23, -.16, { rx: HALF }); p.cyl(.09, .07, .06, 16, LM.yellow, .6, .93, 0);
-      p.box(.5, .8, .25, LM.white, .5, 1.75, -.22); footprintCollider(T, 2.42, .74);
+      p.cyl(.02, .02, .35, 8, LM.steel, -.6, 1.06, -.25); p.cyl(.015, .015, .2, 8, LM.steel, -.6, 1.23, -.16, { rx: HALF }); p.cyl(.09, .07, .06, 16, LM.yellow, .6, .93, 0); p.cyl(.015, .015, .25, 8, LM.steel, .6, 1.05, -.2);
+      p.rbox(.5, .8, .25, .02, LM.white, .5, 1.35, -.22); p.plane(.36, .45, LM.bio, -.6, 1.6, -.35);
+      footprintCollider(T, 2.42, .74); blob(T, 2.4, .7);
     }
     function areaSign(F, D, key, u, v) {
       const T = itemMatrix(F, u, v, 3.38, 0), m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .38), LM.area[D.id + key]); m.applyMatrix4(T); world.add(m);
-      const p = P(labBatch, T); [-1.1, 1.1].forEach((x) => p.cyl(.008, .008, .9, 4, LM.steel, x, .64, 0)); p.box(2.64, .42, .02, LM.dark, 0, 0, -.015);
+      const p = P(labBatch, T); [-1.1, 1.1].forEach((x) => p.cyl(.008, .008, .9, 4, LM.steel, x, .64, 0)); p.box(2.64, .42, .02, LM.dark, 0, 0, -.015); p.box(2.64, .015, .03, LM.acc[D.id], 0, -.215, 0);
       const T2 = T.clone().multiply(new THREE.Matrix4().makeRotationY(Math.PI)), m2 = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .38), LM.area[D.id + key]); m2.applyMatrix4(T2); m2.translateZ(.032); world.add(m2);
       m.userData = { action: 'labInfo', data: { d: LAB_DEPTS.indexOf(D), area: key }, label: 'Conocer: ' + LAB_AREAS[key].name }; interactables.push(m);
     }
 
+    /* ---------- Hologramas de cada departamento ---------- */
+    function holoSubject(id, g, col) {
+      const hm = holoMat(col, .85), hm2 = holoMat(0xffffff, .5), add = (geo, m, x = 0, y = 0, z = 0) => mesh(geo, m, x, y, z, g);
+      if (id === 'est') { const pts = []; for (let i = 0; i < 160; i++) { const t = i / 160, a = t * Math.PI * 14; const seg = Math.floor(t * 4); pts.push(new THREE.Vector3(Math.cos(a) * .12 + Math.sin(seg * 2.1) * .18, (t - .5) * .9, Math.sin(a) * .12 + Math.cos(seg * 1.7) * .18)); } add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, .022, 6, false), hm); for (let i = 0; i < 30; i++) add(new THREE.IcosahedronGeometry(.025, 0), hm2, (Math.random() - .5) * .6, (Math.random() - .5) * .9, (Math.random() - .5) * .6); }
+      else if (id === 'gen') { const ptsA = [], ptsB = []; for (let i = 0; i <= 80; i++) { const t = i / 80, a = t * Math.PI * 5; ptsA.push(new THREE.Vector3(Math.cos(a) * .16, (t - .5) * .9, Math.sin(a) * .16)); ptsB.push(new THREE.Vector3(Math.cos(a + Math.PI) * .16, (t - .5) * .9, Math.sin(a + Math.PI) * .16)); if (i % 4 === 0) { const r = add(new THREE.CylinderGeometry(.008, .008, .32, 4), hm2, 0, (t - .5) * .9, 0); r.rotation.z = HALF; r.rotation.y = -a; } } [ptsA, ptsB].forEach((pp) => add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pp), 160, .016, 5, false), hm)); const ring = add(new THREE.TorusGeometry(.42, .006, 4, 64), hm2); ring.rotation.x = HALF; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; add(new THREE.IcosahedronGeometry(.018, 0), hm, Math.cos(a) * .42, Math.sin(i * 1.7) * .06, Math.sin(a) * .42); } }
+      else if (id === 'med') { const Y = (rx, ry, x, y) => { const c = add(new THREE.CapsuleGeometry(.045, .3, 4, 8), hm, x, y, 0); c.rotation.z = rx; return c; }; Y(0, 0, 0, -.2); Y(.6, 0, -.13, .14); Y(-.6, 0, .13, .14); Y(.6, 0, -.24, .33).scale.setScalar(.8); Y(-.6, 0, .24, .33).scale.setScalar(.8); add(new THREE.SphereGeometry(.05, 10, 8), hm2, 0, -.03, 0); }
+      else if (id === 'amb') { add(new THREE.IcosahedronGeometry(.34, 2), keep(holoMat(col, .35))).material.wireframe = false; const w = add(new THREE.IcosahedronGeometry(.35, 2), hm2); w.material = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(1.6), wireframe: true, transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false })); for (let i = 0; i < 18; i++) { const o = add(new THREE.SphereGeometry(.02, 6, 4), hm2); o.userData.orb = [Math.random() * 6.3, .42 + Math.random() * .12, (Math.random() - .5) * 1.2]; } }
+      else if (id === 'agro') { const s = new THREE.Shape(); s.moveTo(0, -.4); s.bezierCurveTo(.3, -.2, .28, .25, 0, .45); s.bezierCurveTo(-.28, .25, -.3, -.2, 0, -.4); const lg = new THREE.ShapeGeometry(s, 16); add(lg, hm); add(new THREE.CylinderGeometry(.006, .006, .85, 4), hm2); for (let i = 0; i < 6; i++) { const v = add(new THREE.CylinderGeometry(.004, .004, .22, 4), hm2, (i % 2 ? .1 : -.1), -.25 + i * .12, .005); v.rotation.z = i % 2 ? -.9 : .9; } }
+      else { add(new THREE.SphereGeometry(.36, 24, 16), keep(holoMat(col, .3))); add(new THREE.SphereGeometry(.13, 16, 12), hm, .05, 0, 0); for (let i = 0; i < 10; i++) add(new THREE.CapsuleGeometry(.025, .06, 3, 6), hm2, (Math.random() - .5) * .45, (Math.random() - .5) * .45, (Math.random() - .5) * .45).rotation.set(Math.random() * 3, Math.random() * 3, 0); }
+    }
+    function holoStation(F, D, u, v) {
+      const T = itemMatrix(F, u, v), p = P(labBatch, T);
+      p.cyl(.42, .5, .9, 32, LM.white, 0, .45, 0); p.cyl(.44, .44, .04, 32, LM.dark, 0, .92, 0); p.tor(.43, .012, LM.acc[D.id], 0, .94, 0, { rx: HALF }); p.cyl(.3, .3, .01, 32, LM.cyan, 0, .945, 0);
+      footprintCollider(T, .9, .9); blob(T, 1, 1);
+      const g = p.group(0, 1.55, 0); holoSubject(D.id, g, D.color);
+      const beam = makeBeam(.32, .1, .62, D.color, .22); beam.position.y = 1.26; g.parent.add(beam);
+      const rings = []; for (let k = 0; k < 2; k++) { const r = mesh(new THREE.TorusGeometry(.48 - k * .08, .006, 4, 64), holoMat(0x9fe8ff, .7), 0, 0, 0, g.parent); r.rotation.x = HALF; rings.push(r); }
+      const lab_ = new THREE.Sprite(new THREE.SpriteMaterial({ map: holoLabel(D), transparent: true, depthWrite: false, opacity: .9 })); lab_.scale.set(1.1, .2, 1); lab_.position.y = 2.25; g.parent.add(lab_);
+      ANIM.push((t) => { g.rotation.y = t * .55; g.position.y = 1.55 + Math.sin(t * 1.2) * .03; rings[0].position.y = 1.15 + (Math.sin(t * .9) * .5 + .5) * .85; rings[1].position.y = 1.15 + (Math.sin(t * .9 + Math.PI) * .5 + .5) * .85;
+        g.children.forEach((c) => { if (c.userData.orb) { const [ph, rr, yy] = c.userData.orb; c.position.set(Math.cos(ph + t * .8) * rr, yy * .5 + Math.sin(t + ph) * .05, Math.sin(ph + t * .8) * rr); } }); });
+      addHit(T, 1, 2.2, 1, 0, { d: LAB_DEPTS.indexOf(D), area: 'investigacion' }, 'Holograma de investigación · ' + D.name);
+    }
+    function holoLabel(D) { const c = makeCanvas(512, 92), x = c.getContext('2d'); x.textAlign = 'center'; x.font = '600 34px Manrope, Arial'; x.fillStyle = D.hex; x.shadowColor = D.hex; x.shadowBlur = 14; x.fillText({ agro: 'BIOTECNOLOGÍA VEGETAL', med: 'ANTICUERPO MONOCLONAL', amb: 'CICLOS BIOGEOQUÍMICOS', est: 'PLEGAMIENTO DE PROTEÍNAS', gen: 'GENÓMICA E IA', core: 'CÉLULA EUCARIOTA' }[D.id] || '', 256, 58); return canvasTex(c, true, false); }
+
+    /* ---------- Puertas corredizas automáticas ---------- */
+    function slidingDoor(F, D) {
+      const g = new THREE.Group(); g.applyMatrix4(F); world.add(g);
+      const leaves = [-1, 1].map((s) => { const L = new THREE.Group(); g.add(L); mesh(new THREE.PlaneGeometry(1.1, 2.9), LM.glass, 0, 1.47, 0, L); mesh(new THREE.BoxGeometry(1.14, .05, .06), LM.alu, 0, .03, 0, L); mesh(new THREE.BoxGeometry(1.14, .05, .06), LM.alu, 0, 2.93, 0, L); mesh(new THREE.BoxGeometry(.05, 2.95, .06), LM.alu, -s * .55, 1.47, 0, L); mesh(new THREE.BoxGeometry(.03, .5, .05), LM.steel, -s * .5, 1.1, .05, L); mesh(new THREE.PlaneGeometry(1.06, .07), LM.frost, 0, 1.25, .004, L).material = LM.frost; L.userData.s = s; return L; });
+      const sensor = mesh(new THREE.BoxGeometry(.3, .06, .08), LM.dark, 0, 3.05, -.03, g); mesh(new THREE.BoxGeometry(.05, .02, .01), LM.blinkG, 0, 3.05, .015, g);
+      const center = new THREE.Vector3(0, 0, 0).applyMatrix4(F), col = footprintCollider(itemMatrix(F, 0, 0), 2.3, .14, 0), box0 = col.box.slice();
+      const door = { open: 0, target: 0, leaves, col, box0, center, played: false };
+      DOORS.push(door); return door;
+    }
+    function updateDoors(dt) {
+      const p = camera.position; DOORS.forEach((d) => {
+        const near = Math.hypot(p.x - d.center.x, p.z - d.center.z) < 3.1;
+        d.target = near ? 1 : 0; const prev = d.open; d.open += Math.sign(d.target - d.open) * Math.min(Math.abs(d.target - d.open), dt / .55);
+        if (prev === 0 && d.open > 0) sfxWhoosh(); const e = d.open * d.open * (3 - 2 * d.open);
+        d.leaves.forEach((L) => { L.position.x = L.userData.s * (.56 + e * 1.08); L.position.z = -.07; });
+        d.col.box = d.open > .7 ? [1e5, 1e5, 1e5, 1e5] : d.box0;
+      });
+    }
+
+    /* ---------- Robot móvil autónomo (AMR) del pasillo ---------- */
+    function buildAMR(ii) {
+      const g = new THREE.Group(), body = new THREE.Group(); g.add(body); world.add(g);
+      const b = new Batch(), I = new THREE.Matrix4(), p = P(b, I);
+      p.rbox(.95, .32, .66, .14, LM.white, 0, .1, 0); p.box(.97, .06, .68, LM.rubber, 0, .1, 0); p.rbox(.7, .04, .5, .1, LM.dark, 0, .42, 0);
+      [-1, 1].forEach((s) => [-.3, .3].forEach((x) => p.cyl(.07, .07, .05, 18, LM.rubber, x, .08, s * .33, { rx: HALF })));
+      p.rbox(.5, .22, .34, .03, LM.grey, -.08, .44, 0); for (let i = 0; i < 12; i++) p.cyl(.012, .012, .12, 8, [LM.amberGlass, LM.blueGlass, LM.white][i % 3], -.26 + (i % 6) * .07, .72, -.06 + Math.floor(i / 6) * .12);
+      p.box(.02, .1, .4, LM.cyan, .48, .26, 0); p.plane(.16, .08, LM.scr.status, .3, .48, .175);
+      b.build(body);
+      const ring = mesh(new THREE.TorusGeometry(.42, .012, 6, 48), LM.pulse, 0, .32, 0, body); ring.rotation.x = HALF; ring.scale.set(1.2, .82, 1);
+      const lidar = mesh(new THREE.CylinderGeometry(.06, .07, .08, 18), LM.dark, .26, .5, 0, body); mesh(new THREE.BoxGeometry(.04, .03, .01), LM.red, .065, 0, 0, lidar);
+      const beacon = mesh(new THREE.SphereGeometry(.035, 10, 8), LM.blinkG, .26, .57, 0, body);
+      const glow = makeGlowSprite(0x58d6ee, 1.6, .3); glow.position.set(0, .05, 0); g.add(glow);
+      const arc = mesh(new THREE.RingGeometry(.5, .56, 32, 1, -.6, 1.2), keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, 1.4, 1.8), transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })), 0, .012, 0, g); arc.rotation.x = -HALF;
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(1, .8, .7), HIT_MAT); hit.visible = false; hit.position.y = .4; g.add(hit); hit.userData = { action: 'labInfo', data: { d: 0, i: ii }, label: 'Conocer: ' + LAB_DEPTS[0].items[ii].name }; interactables.push(hit);
+      const col = { x: 0, z: 0, r: .72 }; colliders.push(col);
+      const path = [[-19, -.85], [19, -.85], [19, .85], [-19, .85]]; let seg = 0;
+      const R = { g, body, col, x: path[0][0], z: path[0][1], yaw: 0, wait: 0, stopped: false, beep: 0 };
+      g.position.set(R.x, 0, R.z);
+      const ang = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+      ANIM.push((t, dt) => {
+        lidar.rotation.y += dt * 14; ring.material = LM.pulse;
+        const [tx, tz] = path[(seg + 1) % path.length], dx = tx - R.x, dz = tz - R.z, dist = Math.hypot(dx, dz), want = Math.atan2(-dz, dx), dyaw = ang(want - R.yaw);
+        const cp = camera.position, fx = Math.cos(R.yaw), fz = -Math.sin(R.yaw), rx = cp.x - R.x, rz = cp.z - R.z, ahead = rx * fx + rz * fz, side = Math.abs(-rx * fz + rz * fx);
+        const block = ahead > 0 && ahead < 2.1 && side < .9;
+        if (block && !R.stopped) { R.stopped = true; R.beep = t; if (currentZone === 'lab') tone([1320, 990], 'square', .09, .02); }
+        if (!block) R.stopped = false;
+        if (Math.abs(dyaw) > .02) R.yaw += Math.sign(dyaw) * Math.min(Math.abs(dyaw), dt * 1.6);
+        else if (!R.stopped) { const sp = Math.min(dist, dt * .85); R.x += Math.cos(R.yaw) * sp; R.z -= Math.sin(R.yaw) * sp; if (dist < .03) { seg = (seg + 1) % path.length; } }
+        g.position.set(R.x, 0, R.z); g.rotation.y = R.yaw; body.position.y = Math.sin(t * 9) * .003;
+        col.x = R.x; col.z = R.z; arc.material.opacity = R.stopped ? .15 + .35 * (Math.sin(t * 10) * .5 + .5) : .5;
+        arc.material.color.setRGB(R.stopped ? 1.9 : .3, R.stopped ? 1.0 : 1.4, R.stopped ? .1 : 1.8); beacon.material = R.stopped ? LM.blinkA : LM.blinkG;
+      });
+      return R;
+    }
+
+    /* ---------- Partículas: vapor de nitrógeno y burbujas ---------- */
+    function particles(list, o) {
+      let n = 0; list.forEach((s) => { n += s.n; }); if (!n) return;
+      const pos = new Float32Array(n * 3), dir = new Float32Array(n * 3), sd = new Float32Array(n * 3); let k = 0;
+      list.forEach((s) => { const c = new THREE.Vector3(s.x, s.y, s.z).applyMatrix4(s.T), dv = new THREE.Vector3(...(s.dir || [0, s.rise, 0])).transformDirection(s.T).multiplyScalar(new THREE.Vector3(...(s.dir || [0, s.rise, 0])).length()); for (let i = 0; i < s.n; i++, k++) { pos.set([c.x, c.y, c.z], k * 3); dir.set([dv.x, dv.y, dv.z], k * 3); sd.set([Math.random(), s.spread, s.life], k * 3); } });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aDir', new THREE.BufferAttribute(dir, 3)); g.setAttribute('aSd', new THREE.BufferAttribute(sd, 3));
+      const m = new THREE.ShaderMaterial({
+        uniforms: { uT: timeU, uPx: pxU, uSize: { value: o.size }, uCol: { value: new THREE.Color(o.color) }, uA: { value: o.alpha }, uVap: { value: o.vapor ? 1 : 0 } }, transparent: true, depthWrite: false, blending: o.vapor ? THREE.NormalBlending : THREE.AdditiveBlending, fog: false,
+        vertexShader: `attribute vec3 aDir, aSd; uniform float uT, uPx, uSize, uVap; varying float vA;
+          void main(){ float t = fract(uT / aSd.z + aSd.x); float ph = aSd.x * 61.0;
+            vec3 j = vec3(sin(ph + t * 3.0), 0., cos(ph * 1.3 + t * 2.0)) * aSd.y * (uVap > .5 ? t : .5) + vec3(sin(ph), 0., cos(ph)) * aSd.y * (uVap > .5 ? .2 : .6);
+            vec3 p = position + aDir * t + j; vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
+            vA = uVap > .5 ? smoothstep(0., .15, t) * (1. - t) : smoothstep(0., .1, t) * smoothstep(1., .85, t);
+            gl_PointSize = max(1., uSize * (uVap > .5 ? (.4 + t * 1.6) : 1.) * uPx / max(-mv.z, .4)); }`,
+        fragmentShader: 'uniform vec3 uCol; uniform float uA, uVap; varying float vA; void main(){ float d = length(gl_PointCoord - .5); float a = uVap > .5 ? (1. - smoothstep(.0, .5, d)) : (smoothstep(.5, .35, d) * (.35 + smoothstep(.2, .45, d))); gl_FragColor = vec4(uCol, a * vA * uA); }'
+      });
+      const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 8; world.add(pts);
+    }
+
+    /* ---------- Ambiente sonoro del laboratorio ---------- */
+    const SND = { nodes: null, timer: 0 };
+    function ambience(on) {
+      if (!audioCtx || !ambientBus) return;
+      try {
+        if (!SND.nodes && on) {
+          const c = audioCtx, g = c.createGain(); g.gain.value = 0; g.connect(ambientBus);
+          const n = c.createBufferSource(); n.buffer = noiseBuf; n.loop = true; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; const ng = c.createGain(); ng.gain.value = .2; n.connect(lp); lp.connect(ng); ng.connect(g); n.start();
+          const o = c.createOscillator(); o.frequency.value = 120; const og = c.createGain(); og.gain.value = .008; o.connect(og); og.connect(g); o.start();
+          const o2 = c.createOscillator(); o2.frequency.value = 3150; const og2 = c.createGain(); og2.gain.value = .0012; o2.connect(og2); og2.connect(g); o2.start();
+          SND.nodes = { g };
+        }
+        if (SND.nodes) SND.nodes.g.gain.setTargetAtTime(on ? 1 : 0, audioCtx.currentTime, .6);
+        clearInterval(SND.timer);
+        if (on) SND.timer = setInterval(() => { if (currentZone !== 'lab' || !ambientOn || audioCtx.state !== 'running' || Math.random() > .35) return; const f = [1760, 2093, 1568, 2637][Math.floor(Math.random() * 4)], now = audioCtx.currentTime, o = audioCtx.createOscillator(), gg = audioCtx.createGain(); o.type = 'sine'; o.frequency.value = f; gg.gain.setValueAtTime(.0001, now); gg.gain.exponentialRampToValueAtTime(.012, now + .01); gg.gain.exponentialRampToValueAtTime(.0001, now + .14); o.connect(gg); gg.connect(ambientBus); o.start(now); o.stop(now + .16); if (Math.random() > .5) { const o3 = audioCtx.createOscillator(), g3 = audioCtx.createGain(); o3.frequency.value = f; g3.gain.setValueAtTime(.0001, now + .2); g3.gain.exponentialRampToValueAtTime(.01, now + .21); g3.gain.exponentialRampToValueAtTime(.0001, now + .34); o3.connect(g3); g3.connect(ambientBus); o3.start(now + .2); o3.stop(now + .36); } }, 1400);
+      } catch (e) {}
+    }
+    function sfxWhoosh() { if (!audioCtx || !sfxBus || !noiseBuf || currentZone !== 'lab') return; try { const c = audioCtx, now = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuf; s.playbackRate.value = 1.6; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(500, now); bp.frequency.exponentialRampToValueAtTime(1600, now + .45); const g = c.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.09, now + .12); g.gain.exponentialRampToValueAtTime(.0001, now + .55); s.connect(bp); bp.connect(g); g.connect(sfxBus); s.start(now, Math.random(), .6); } catch (e) {} }
+    function sfxClack(v = .05) { if (!audioCtx || !sfxBus) return; try { const c = audioCtx, now = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.setValueAtTime(180, now); o.frequency.exponentialRampToValueAtTime(60, now + .05); g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(.0001, now + .08); o.connect(g); g.connect(sfxBus); o.start(now); o.stop(now + .09); } catch (e) {} }
+
+    /* ---------- Departamentos ---------- */
     function buildDept(di, cx, north, opts = {}) {
       const D = LAB_DEPTS[di], F = new THREE.Matrix4().makeRotationY(north ? 0 : Math.PI).setPosition(cx, 0, north ? -2 : 2), p = P(labBatch, F);
       const acc = LM.acc[D.id];
-      /* fachada de vidrio hacia el pasillo con puerta */
       if (!opts.open) {
         [[-8, -1.15], [1.15, 8]].forEach(([a, b]) => {
-          const w = b - a, c = (a + b) / 2; p.plane(w, 3.0, LM.glass, c, 1.5, 0); p.box(w, .06, .1, LM.steel, c, .03, 0); p.box(w, .05, .08, LM.steel, c, 3.0, 0); p.box(w, .3, .02, LM.glass, c, 1.05, .0);
-          for (let x = a; x <= b + .01; x += w / Math.max(1, Math.round(w / 2.3))) p.box(.07, 3.0, .1, LM.steel, x, 1.5, 0);
-          const T = itemMatrix(F, c, 0); footprintCollider(T, w, .14, 0);
+          const w = b - a, c = (a + b) / 2; p.plane(w, 3.0, LM.glass, c, 1.5, 0); p.box(w, .08, .1, LM.alu, c, .04, 0); p.box(w, .06, .1, LM.alu, c, 3.0, 0);
+          const fg = new THREE.PlaneGeometry(w, .2); scaleUV(fg, w / 3.2, 1); p.add(fg, LM.frost, c, 1.25, .006);
+          for (let x = a; x <= b + .01; x += w / Math.max(1, Math.round(w / 2.3))) p.box(.07, 3.0, .1, LM.alu, x, 1.5, 0);
+          footprintCollider(itemMatrix(F, c, 0), w, .14, 0);
         });
         p.box(16, 1.4, .16, LM.white, 0, 3.7, 0); p.box(2.3, .07, .14, acc, 0, 2.98, .0);
-        [-1.15, 1.15].forEach((x) => p.box(.09, 3.0, .14, acc, x, 1.5, 0));
+        [-1.15, 1.15].forEach((x) => { p.box(.09, 3.0, .14, LM.alu, x, 1.5, 0); p.box(.03, 2.9, .15, acc, x, 1.5, 0); });
         const s1 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, .78), LM.dept[D.id]); s1.applyMatrix4(itemMatrix(F, 0, -.09, 3.7)); world.add(s1);
         const s2 = new THREE.Mesh(new THREE.PlaneGeometry(4.6, .58), LM.dept[D.id]); s2.applyMatrix4(itemMatrix(F, 0, .09, 3.7, Math.PI)); world.add(s2);
-        p.box(2.2, .012, 1.2, acc, 0, .006, -.6);
+        p.plane(.32, .4, LM.bio, 1.7, 1.75, .06); p.box(2.2, .012, 1.2, acc, 0, .006, -.6);
+        for (let k = 0; k < 3; k++) p.box(.6, .01, .1, acc, 0, .008, .6 + k * .35, { ry: 0 });
+        slidingDoor(F, D);
       } else {
         const s1 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, .78), LM.dept[D.id]); s1.applyMatrix4(itemMatrix(F, 0, .4, 3.55)); world.add(s1);
         const s2 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, .78), LM.dept[D.id]); s2.applyMatrix4(itemMatrix(F, 0, .44, 3.55, Math.PI)); world.add(s2);
         p.box(6.3, .86, .02, LM.dark, 0, 3.55, -.42); [-2.6, 2.6].forEach((x) => p.cyl(.01, .01, .5, 4, LM.steel, x, 4.15, -.4));
       }
-      /* título en el muro del fondo y franja luminosa */
       const bt = new THREE.Mesh(new THREE.PlaneGeometry(6.4, .8), LM.dept[D.id]); bt.applyMatrix4(itemMatrix(F, opts.titleU || 0, 15.96, 3.5)); world.add(bt);
-      p.box(15.8, .05, .03, acc, 0, 2.95, -15.97);
+      p.box(15.8, .05, .03, acc, 0, 2.95, -15.97); p.box(15.8, .04, .05, acc, 0, 4.36, -15.95);
       const wall = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'wall'), benchI = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'bench'), floorI = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'floor');
-      /* fila de equipos junto al muro del fondo */
       const segs = opts.split ? [[-7.7, -2.0], [2.0, 7.7]] : [[-7.7, 7.7]]; let si = 0, u = null;
       const per = opts.split ? Math.ceil(wall.length / 2) : wall.length;
       wall.forEach((o, k) => {
@@ -4556,7 +4871,6 @@ renderLyrics();
         if (k === 0 || (opts.split && k === per)) { const seg = segs[si], items = opts.split ? (si ? wall.slice(per) : wall.slice(0, per)) : wall, tot = items.reduce((s, q) => s + ARCH[q.it.arch].fp[0], 0) + (items.length - 1) * .4; u = (seg[0] + seg[1]) / 2 - tot / 2; }
         placeItem(F, D, di, o.i, u + fp[0] / 2, 15.92 - fp[1] / 2, 0); u += fp[0] + .4;
       });
-      /* islas de trabajo experimental */
       const islands = opts.islands || [[-3.3, 7.3, 7.0], [-3.3, 10.8, 7.0]];
       islands.forEach(([bu, bv, len]) => bench(F, D, bu, bv, len));
       const nI = islands.length, per2 = Math.ceil(benchI.length / nI);
@@ -4564,72 +4878,131 @@ renderLyrics();
         const list = benchI.slice(k * per2, (k + 1) * per2), [bu, bv, len] = islands[k];
         list.forEach((o, j) => { const uu = bu - len / 2 + (j + .5) * len / list.length; placeItem(F, D, di, o.i, uu, bv - .18, 0, .89, false); });
       }
-      /* área de investigación: equipos de piso */
       const spots = [[5.5, 8.6], [5.5, 12.1]];
       floorI.forEach((o, k) => { const [su, sv] = spots[k] || [5.5, 8.6]; placeItem(F, D, di, o.i, su, sv, 0); });
-      /* área de cómputo */
       const scr = D.id === 'est' ? [['molecule', 'chart'], ['molecule', 'genome']] : D.id === 'gen' ? [['genome', 'ai'], ['seq', 'ai']] : [['genome', 'chart'], ['cells', 'chart']];
       (opts.desks || [[3.3, 3.2], [5.6, 3.2]]).forEach(([du, dv], k) => desk(F, D, du, dv, 0, scr[k % 2]));
       if (D.id === 'est' || D.id === 'gen') { desk(F, D, -3.3, 3.2, 0, scr[1]); desk(F, D, -5.6, 3.2, 0, scr[0]); }
       else if (!opts.noSink) sink(F, D, -7.45, 2.9, HALF);
-      /* rótulos de áreas */
+      holoStation(F, D, opts.holo ? opts.holo[0] : 7.1, opts.holo ? opts.holo[1] : 5.6);
       areaSign(F, D, 'trabajo', opts.signWork ? opts.signWork[0] : -3.3, opts.signWork ? opts.signWork[1] : 9.05);
       areaSign(F, D, 'investigacion', opts.signRes ? opts.signRes[0] : 5.5, opts.signRes ? opts.signRes[1] : 10.4);
       areaSign(F, D, 'computo', 4.45, 3.2);
-      /* luz cenital */
-      const lp = new THREE.Vector3(0, 3.9, -8).applyMatrix4(F); addEmitter(lp, 0xeef4ff, 26, 17, 0);
-      const ap = new THREE.Vector3(0, 2.4, -15).applyMatrix4(F); addEmitter(ap, D.color, 8, 9, 0);
+      /* extintor y estación de emergencia */
+      const ex = itemMatrix(F, -7.75, .6), pe = P(labBatch, ex); pe.cyl(.09, .09, .5, 16, LM.redPaint, 0, .55, 0); pe.cyl(.03, .03, .08, 8, LM.dark, 0, .84, 0); pe.box(.3, .3, .02, LM.redPaint, 0, 1.25, -.1);
+      const lp = new THREE.Vector3(0, 2.4, -8).applyMatrix4(F); EMITS.push(addEmitter(lp, 0xf2f6ff, 17, 17, 0));
+      const ap = new THREE.Vector3(0, 2.4, -14.6).applyMatrix4(F); EMITS.push(addEmitter(ap, D.color, 10, 9, 0));
     }
 
     function buildLab() {
       currentZone = 'lab'; activeCollection = null; returnPortal = null; $('touch-controls').classList.add('active');
-      newWorld('interior', 0x18212b, .0105); initLabMats();
+      newWorld('interior', 0x0f151d, .011); initLabMats(); ANIM.length = 0; DOORS = []; AMR = null; BLOBS = []; VAPOR = []; BUBBLES = []; EMITS = [];
       if (!HIT_MAT) HIT_MAT = keep(new THREE.MeshBasicMaterial({ visible: false }));
-      reflection = null; aoU.uAOCeil.value = 999;
-      hemi.color.set(0xe9f0fa); hemi.groundColor.set(0x3c434c); hemi.intensity = .95; fill.intensity = .38; fill.color.set(0xdfe9ff);
-      renderer.toneMappingExposure = .98; if (bloomPass) bloomPass.strength = .3;
+      scene.environment = labEnv; scene.environmentIntensity = .7; envMaterials.forEach((m) => { m.envMap = labEnv; });
+      aoU.uAOCeil.value = 4.4; aoU.uAOFloorK.value = .75; aoU.uAOCeilK.value = .45;
+      hemi.color.set(0xdfe8f5); hemi.groundColor.set(0x262b32); hemi.intensity = .4; fill.intensity = .22; fill.color.set(0xdfe9ff);
+      renderer.toneMappingExposure = .98; if (bloomPass) bloomPass.strength = .5;
       const W = 48, Dz = 36, H = 4.4; labBatch = new Batch();
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, Dz), LM.floor); fl.rotation.x = -HALF; fl.receiveShadow = true; world.add(fl);
-      const cor = new THREE.Mesh(new THREE.PlaneGeometry(W, 4), LM.corridor); cor.rotation.x = -HALF; cor.position.y = .004; world.add(cor);
+      const cor = new THREE.Mesh(new THREE.PlaneGeometry(W - .4, 3.6), LM.corridor); cor.rotation.x = -HALF; cor.position.y = .003; world.add(cor);
+      if (reflFloor) { reflFloor.hide = [fl, cor]; reflection = reflFloor; reflection.y = 0; } else reflection = null;
       const ce = new THREE.Mesh(new THREE.PlaneGeometry(W, Dz), LM.ceil); ce.rotation.x = HALF; ce.position.y = H; world.add(ce);
       const b = labBatch, I = new THREE.Matrix4(), p = P(b, I);
-      /* muros perimetrales */
-      p.box(W + .4, H, .2, LM.wall, 0, H / 2, -Dz / 2 - .1, { tile: 2 }); p.box(W + .4, H, .2, LM.wall, 0, H / 2, Dz / 2 + .1, { tile: 2 });
-      p.box(.2, H, Dz, LM.wall, -W / 2 - .1, H / 2, 0, { tile: 2 }); p.box(.2, H, Dz, LM.wall, W / 2 + .1, H / 2, 0, { tile: 2 });
-      [-1, 1].forEach((s) => { p.box(.1, .12, Dz, LM.dark, s * (W / 2 - .05), .06, 0); p.box(W, .12, .1, LM.dark, 0, .06, s * (Dz / 2 - .05)); });
-      /* muros entre departamentos */
-      [-8, 8].forEach((x) => [[-18, -2], [2, 18]].forEach(([z0, z1]) => { p.box(.2, H, z1 - z0, LM.wall, x, H / 2, (z0 + z1) / 2, { tile: 2 }); colliders.push({ box: [x - .14, x + .14, z0, z1] }); }));
-      /* pasillo: franja dorada, paneles LED */
-      p.box(W - .4, .006, .06, LM.amber, 0, .008, 0);
-      for (let x = -22.5; x <= 22.6; x += 3) for (let z = -16.5; z <= 16.6; z += 3) p.box(1.2, .04, .6, LM.led, x, H - .02, z);
+      /* muros perimetrales con zócalo y pilastras */
+      p.box(W + .4, H, .2, LM.wall, 0, H / 2, -Dz / 2 - .1, { tile: 2.4 }); p.box(W + .4, H, .2, LM.wall, 0, H / 2, Dz / 2 + .1, { tile: 2.4 });
+      p.box(.2, H, Dz, LM.wall, -W / 2 - .1, H / 2, 0, { tile: 2.4 }); p.box(.2, H, Dz, LM.wall, W / 2 + .1, H / 2, 0, { tile: 2.4 });
+      [-1, 1].forEach((s) => { p.box(.06, .14, Dz, LM.dark, s * (W / 2 - .03), .07, 0); p.box(W, .14, .06, LM.dark, 0, .07, s * (Dz / 2 - .03)); p.box(.04, .04, Dz, LM.led, s * (W / 2 - .06), H - .1, 0); p.box(W, .04, .04, LM.led, 0, H - .1, s * (Dz / 2 - .06)); });
+      for (let x = -16; x <= 16; x += 8) [-1, 1].forEach((s) => p.box(.5, H, .14, LM.white, x, H / 2, s * (Dz / 2 - .07)));
+      [-1, 1].forEach((s) => { p.box(W, 1.1, .04, LM.wains, 0, .55, s * (Dz / 2 - .02)); p.box(.04, 1.1, Dz, LM.wains, s * (W / 2 - .02), .55, 0); p.box(W, .03, .05, LM.steel, 0, 1.11, s * (Dz / 2 - .03)); p.box(.05, .03, Dz, LM.steel, s * (W / 2 - .03), 1.11, 0); });
+      [-8, 8].forEach((x) => [[-18, -2], [2, 18]].forEach(([z0, z1]) => { p.box(.2, H, z1 - z0, LM.wall, x, H / 2, (z0 + z1) / 2, { tile: 2.4 }); p.box(.26, 1.1, z1 - z0, LM.wains, x, .55, (z0 + z1) / 2); p.box(.28, .03, z1 - z0, LM.steel, x, 1.11, (z0 + z1) / 2); colliders.push({ box: [x - .14, x + .14, z0, z1] }); }));
+      /* techo: vigas, ductos, charolas de cable y rociadores */
+      for (let x = -16; x <= 16; x += 8) p.box(.4, .42, Dz, LM.white, x, H - .21, 0);
+      p.cyl(.28, .28, W - .6, 20, LM.alu, 0, H - .5, -1.25, { rz: HALF }); for (let x = -22; x <= 22; x += 4) { p.box(.04, .3, .04, LM.steel, x, H - .15, -1.25); p.tor(.29, .02, LM.steel, x, H - .5, -1.25, { ry: HALF }); }
+      p.box(W - .6, .04, .4, LM.steel, 0, H - .35, 1.3); [-1, 1].forEach((s) => p.box(W - .6, .08, .02, LM.steel, 0, H - .3, 1.3 + s * .2)); for (let x = -22; x <= 22; x += 2) p.box(.02, .35, .02, LM.steel, x, H - .17, 1.5);
+      for (let i = 0; i < 6; i++) p.cyl(.02, .02, W - .8, 6, [LM.blue, LM.yellow, LM.dark, LM.redPaint, LM.dark, LM.blue][i], 0, H - .3, 1.15 + i * .06, { rz: HALF });
+      for (let x = -21; x <= 21; x += 6) for (let z = -15; z <= 15; z += 6) { p.cyl(.015, .02, .06, 8, LM.steel, x + 1.5, H - .03, z + 1.5); p.cyl(.06, .06, .02, 14, LM.white, x - 1.5, H - .01, z - 1.5); }
+      /* pasillo: incrustaciones, emblema y señalización */
+      p.box(W - .6, .006, .05, LM.amber, 0, .008, -1.78); p.box(W - .6, .006, .05, LM.amber, 0, .008, 1.78);
+      for (let x = -23; x <= 23; x += 1.5) [-1, 1].forEach((s) => p.box(.06, .01, .06, LM.cyan, x, .01, s * 1.6));
+      const emb = makeEmblemPlane(2.2, 2.3, .9); emb.rotation.x = -HALF; emb.position.set(0, .012, 0); world.add(emb); const er = mesh(new THREE.TorusGeometry(1.35, .025, 6, 64), M.gold, 0, .014, 0); er.rotation.x = HALF; er.scale.z = .2; world.add(er);
       [-1, 1].forEach((s) => { const t = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.11), LM.title); t.position.set(s * (W / 2 - .02), 2.45, 0); t.rotation.y = -s * HALF; world.add(t); });
+      /* paneles LED instanciados (encendido escalonado en la llegada) */
+      const panelPos = []; for (let x = -22.5; x <= 22.6; x += 3) for (let z = -16.5; z <= 16.6; z += 3) if (Math.abs(((x + 16) % 8 + 8) % 8) > .6) panelPos.push([x, z]);
+      const pg = new THREE.BoxGeometry(1.2, .04, .6), pmat = keep(LM.panelMat || (LM.panelMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.5, 1.58) })));
+      const pim = new THREE.InstancedMesh(pg, pmat, panelPos.length), m4 = new THREE.Matrix4(); panelPos.forEach(([x, z], i) => { m4.makeTranslation(x, H - .02, z); pim.setMatrixAt(i, m4); pim.setColorAt(i, new THREE.Color(1, 1, 1)); }); world.add(pim);
+      PANELS = { im: pim, pos: panelPos, on: new Float32Array(panelPos.length).fill(1) };
+      /* rayos de luz y polvo en suspensión */
+      if (Q.level >= 2) for (let x = -18; x <= 18; x += 6) { const bm = makeBeam(.55, 1.25, 4.2, 0xe6f0ff, .022); bm.position.set(x + 1.5, 2.1, 0); world.add(bm); }
+      world.add(makeMotes(Math.floor(260 * Q.fx[Q.level]), new THREE.Vector3(-23, .3, -17), new THREE.Vector3(23, 4, 17), { seed: 31, size: .03, amp: .5, speed: .12, colA: 0xffffff, colB: 0x9fe8ff, gain: 1.1, fade: 22 }));
       /* departamentos */
       buildDept(1, -16, true); buildDept(2, 0, true); buildDept(3, 16, true);
       buildDept(4, -16, false); buildDept(5, 16, false);
-      buildDept(0, 0, false, { open: true, split: true, titleU: -4.85, islands: [[-4.5, 8.4, 5.4], [4.5, 8.4, 5.4]], desks: [[4.3, 3.0], [6.4, 3.0]], signWork: [-4.5, 9.9], signRes: [4.85, 14.4], noSink: false });
+      buildDept(0, 0, false, { open: true, split: true, titleU: -4.85, islands: [[-4.5, 8.4, 5.4], [4.5, 8.4, 5.4]], desks: [[4.3, 3.0], [6.4, 3.0]], signWork: [-4.5, 9.9], signRes: [4.85, 14.4], holo: [7.0, 5.5] });
       /* escalera de llegada (al vestíbulo) */
       const SF = new THREE.Matrix4().setPosition(0, 0, 2), sp = P(b, SF);
-      for (let i = 0; i < 12; i++) sp.box(3.0, .37 * (i + 1), .236, LM.grey, 0, .37 * (i + 1) / 2, 13.25 + i * .236 + .118);
-      for (let i = 0; i < 12; i++) sp.box(2.96, .015, .03, LM.cyan, 0, .37 * (i + 1) + .008, 13.25 + i * .236 + .02);
-      [-1, 1].forEach((s) => { sp.box(.16, H, 2.9, LM.wall, s * 1.6, H / 2, 14.65, { tile: 2 }); sp.cyl(.025, .025, 4.0, 8, LM.steel, s * 1.45, 2.6, 14.4, { rx: Math.atan2(2.84, 4.44) }); });
+      for (let i = 0; i < 12; i++) { sp.box(3.0, .37 * (i + 1), .236, LM.grey, 0, .37 * (i + 1) / 2, 13.25 + i * .236 + .118); sp.box(3.0, .02, .24, LM.epoxy, 0, .37 * (i + 1) + .01, 13.25 + i * .236 + .118); sp.box(2.96, .015, .03, LM.cyan, 0, .37 * (i + 1) + .021, 13.25 + i * .236 + .02); }
+      [-1, 1].forEach((s) => { sp.box(.16, H, 2.9, LM.wall, s * 1.6, H / 2, 14.65, { tile: 2.4 }); sp.plane(2.7, 4.4, LM.glass, s * 1.5, 2.6, 14.6, { ry: HALF, rx: 0 }); sp.cyl(.025, .025, 4.0, 8, LM.steel, s * 1.45, 2.6, 14.4, { rx: Math.atan2(2.84, 4.44) }); });
       sp.box(3.4, .06, .08, LM.cyan, 0, H - .05, 13.22);
       colliders.push({ box: [-1.72, 1.72, 15.1, 18] });
       const upHit = new THREE.Mesh(new THREE.BoxGeometry(3, 2.4, .6), HIT_MAT); upHit.visible = false; upHit.position.set(0, 1.2, 15.6); upHit.userData = { action: 'back', label: 'Subir al Vestíbulo central' }; world.add(upHit); interactables.push(upHit);
-      addEmitter(new THREE.Vector3(0, 3.6, 16.2), 0x58d6ee, 14, 10, 0);
+      EMITS.push(addEmitter(new THREE.Vector3(0, 3.6, 16.2), 0x58d6ee, 14, 10, 0));
       /* directorio */
-      const dirT = new THREE.Matrix4().makeTranslation(-2.7, 0, 12.2);
-      const dp = P(b, dirT); dp.box(1.3, 2.1, .16, LM.dark, 0, 1.05, 0); dp.box(1.36, .04, .2, LM.acc.core, 0, 2.12, 0);
-      const dirTex = directoryTexture(), dm = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.9), keep(new THREE.MeshBasicMaterial({ map: dirTex, color: new THREE.Color(1.15, 1.15, 1.15) }))); dm.applyMatrix4(dirT.clone().multiply(new THREE.Matrix4().makeTranslation(0, 1.07, .085))); world.add(dm);
-      dm.userData = { action: 'labInfo', data: { dir: true }, label: 'Consultar el directorio del Sótano 01' }; interactables.push(dm); footprintCollider(dirT, 1.3, .2);
-      labBatch.build(world); labBatch = null;
-      world.traverse((o) => { if (o.isMesh) { o.castShadow = false; } });
-      addEmitter(new THREE.Vector3(-16, 3.9, 0), 0xeef4ff, 16, 14, 0); addEmitter(new THREE.Vector3(16, 3.9, 0), 0xeef4ff, 16, 14, 0);
+      const dirT = new THREE.Matrix4().makeTranslation(-2.7, 0, 12.2), dp = P(b, dirT); dp.rbox(1.3, 2.1, .16, .04, LM.dark, 0, 0, 0); dp.box(1.36, .04, .2, LM.acc.core, 0, 2.12, 0);
+      const dm = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.9), keep(LM.dirMat || (LM.dirMat = new THREE.MeshBasicMaterial({ map: directoryTexture(), color: new THREE.Color(1.15, 1.15, 1.15) })))); dm.applyMatrix4(dirT.clone().multiply(new THREE.Matrix4().makeTranslation(0, 1.07, .085))); world.add(dm);
+      dm.userData = { action: 'labInfo', data: { dir: true }, label: 'Consultar el directorio del Sótano 01' }; interactables.push(dm); footprintCollider(dirT, 1.3, .2); blob(dirT, 1.3, .3);
+      /* robot móvil del pasillo */
+      const amrI = LAB_DEPTS[0].items.findIndex((it) => it.arch === 'amr'); if (amrI >= 0) AMR = buildAMR(amrI);
+      labBatch.build(world); labBatch = null; flushBlobs();
+      particles(VAPOR, { size: .55, color: 0xdfefff, alpha: .16, vapor: true }); particles(BUBBLES, { size: .06, color: 0xcff6ff, alpha: .8, vapor: false });
+      world.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+      EMITS.push(addEmitter(new THREE.Vector3(-16, 3.2, 0), 0xeef4ff, 14, 13, 0), addEmitter(new THREE.Vector3(16, 3.2, 0), 0xeef4ff, 14, 13, 0), addEmitter(new THREE.Vector3(0, 3.2, 0), 0xeef4ff, 14, 13, 0));
+      EMITS.forEach((e) => { e.base = e.intensity; });
       zoneBounds = { minX: -23.6, maxX: 23.6, minZ: -17.6, maxZ: 17.6 };
-      setCamera(0, BASE_EYE, 14.2, 0, -.04);
       zoneTitle.textContent = 'Sótano 01 · Laboratorio de Biotecnología Genómica';
-      setCaption('Bienvenido al <strong>Ala Académica</strong>: cinco departamentos de biotecnología con áreas de trabajo, investigación y cómputo. Acércate a cualquier equipo y selecciónalo para conocer su ficha. La escalera a tu espalda regresa al vestíbulo.');
       $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
+      /* parpadeo de LEDs de estado */
+      ANIM.push((t, dt) => {
+        const on = labOnU.value; LM.blinkG.color.setRGB(.2, 1.6 * (Math.sin(t * 2.2) > -.6 ? 1 : .15) * on, .5 * on); LM.blinkA.color.setRGB(1.8 * on * (Math.sin(t * 3.3) > 0 ? 1 : .2), on, .1); LM.blinkR.color.setRGB(1.9 * on * (Math.sin(t * 5) > .2 ? 1 : .1), .2, .15);
+        const pu = .55 + .45 * Math.sin(t * 2); LM.pulse.color.setRGB(.3 * pu * on, 1.4 * pu * on, 1.8 * pu * on);
+        updateDoors(dt);
+      });
+      updaters.push((t, dt) => { for (let i = 0; i < ANIM.length; i++) ANIM[i](t, dt); });
+      startIntro();
     }
+
+    /* ---------- Llegada cinematográfica: descenso por la escalera y encendido escalonado ---------- */
+    function startIntro() {
+      const full = !introDone; introDone = true;
+      const dur = full ? 3.6 : 0;
+      const setLights = (k, el = 99) => {
+        PANELS.pos.forEach(([x, z], i) => { const d = Math.hypot(x, z - 16), st = d * .045 + .25; let v = k >= 1 ? 1 : el < st ? 0 : el < st + .08 ? 1 : el < st + .16 ? .1 : el < st + .22 ? 1 : 1; if (k < 1 && el < st + .3 && el > st + .2) v = .8 + Math.random() * .2; if (v !== PANELS.on[i]) { if (v === 1 && PANELS.on[i] === 0 && i % 9 === 0) sfxClack(.025); PANELS.on[i] = v; PANELS.im.setColorAt(i, _c3.setScalar(v)); } });
+        PANELS.im.instanceColor.needsUpdate = true;
+        EMITS.forEach((e) => { const d = Math.hypot(e.pos.x, e.pos.z - 16), on = k >= 1 || el > d * .045 + .35 ? 1 : 0; e.intensity = e.base * on; });
+        labOnU.value = k >= 1 ? 1 : Math.max(0, Math.min(1, (el - 1.2) / 1.4)); hemi.intensity = .08 + .32 * (k >= 1 ? 1 : Math.min(1, el / 2.6));
+      };
+      if (!full) { setLights(1); setCamera(0, BASE_EYE, 14.2, 0, -.04); captionLab(); return; }
+      INTRO = { el: 0, last: 0 };
+      document.body.classList.add('lab-intro'); initSFX(); setLights(0, 0); window.addEventListener('pointerdown', () => endIntro(), { once: true });
+      setCamera(0, 3.55, 17.35, 0, -.3);
+      updaters.push(() => {
+        if (!INTRO) return; const now = performance.now(); if (INTRO.last) INTRO.el += Math.min(.08, (now - INTRO.last) / 1000); INTRO.last = now;
+        const el = INTRO.el, k = Math.min(1, el / dur), e = k * k * (3 - 2 * k);
+        setLights(k, el);
+        const z = 17.35 + (14.2 - 17.35) * e, y = Math.max(BASE_EYE, 3.55 + (BASE_EYE - 3.55) * Math.min(1, e * 1.15)) + Math.sin(e * Math.PI * 9) * .02 * (1 - e);
+        camera.position.set(0, y, z); camera.rotation.set(-.3 + .26 * e, Math.sin(e * Math.PI) * .12, 0);
+        if (k >= 1) endIntro();
+      });
+      setCaption('<strong>Sótano 01 · Ala Académica</strong> — el laboratorio despierta a tu llegada…');
+    }
+    const _c3 = new THREE.Color();
+    function endIntro() {
+      if (!INTRO) return; INTRO = null; document.body.classList.remove('lab-intro');
+      PANELS.pos.forEach((_, i) => { PANELS.on[i] = 1; PANELS.im.setColorAt(i, _c3.setScalar(1)); }); PANELS.im.instanceColor.needsUpdate = true;
+      EMITS.forEach((e) => { e.intensity = e.base; }); labOnU.value = 1; hemi.intensity = .4;
+      setCamera(0, BASE_EYE, 14.2, 0, -.04); captionLab();
+    }
+    function captionLab() { setCaption('Bienvenido al <strong>Ala Académica</strong>: cinco departamentos de biotecnología con áreas de trabajo, investigación y cómputo. Las puertas se abren al acercarte; selecciona cualquier equipo, holograma o robot para conocer su ficha. La escalera a tu espalda regresa al vestíbulo.'); }
+
     function directoryTexture() {
       const c = makeCanvas(600, 950), x = c.getContext('2d'); x.fillStyle = '#0a121c'; x.fillRect(0, 0, 600, 950); x.strokeStyle = '#c79a55'; x.lineWidth = 8; x.strokeRect(8, 8, 584, 934);
       x.textAlign = 'center'; x.fillStyle = '#ead2a0'; x.font = '600 44px Cinzel, Georgia, serif'; x.fillText('DIRECTORIO', 300, 80); x.fillStyle = '#8fd5e1'; x.font = '500 24px Manrope, Arial'; x.fillText('Sótano 01 · Ala Académica', 300, 120);
@@ -4645,11 +5018,13 @@ renderLyrics();
 
     /* ---------- API ---------- */
     function onAction(action, data) {
+      if (INTRO) { endIntro(); return; }
       if (action === 'dnaPuzzle') { initSFX(); playPortalSFX(); openPuzzle(); }
       else if (action === 'labDescend') descend();
       else if (action === 'labInfo') showInfo(data);
     }
     function onKey(e) {
+      if (INTRO) { e.preventDefault(); endIntro(); return true; }
       if (PZ.open) { if (e.key === 'Escape' && PZ.phase === 'play') { e.preventDefault(); closePuzzle(); } return true; }
       if (INFO.root && INFO.root.classList.contains('open')) { if (e.key === 'Escape') { e.preventDefault(); closeInfo(); } return true; }
       return false;
@@ -4664,14 +5039,14 @@ renderLyrics();
       tryPlace(letter, kind, i, side) { const L = PZ.ladders.find((q) => q.kind === kind), slot = L.slots.find((q) => q.i === i && q.side === side), p = PZ.pieces.find((q) => q.letter === letter && q.state !== 'placed' && q.state !== 'snap'); tryPlace(p, slot); return { status: PZ.statusEl.textContent, placed: !!slot.piece }; },
       state: () => ({ solved, hatch: hatch.state, phase: PZ.phase, open: PZ.open, complete: PZ.ladders.map((L) => L.complete) }),
       openHatch: () => openHatch(), reset: () => { solved = false; try { localStorage.removeItem(STORE); } catch (e) {} },
-      count: () => LAB_DEPTS.reduce((s, D) => s + D.items.length, 0),
+      count: () => LAB_DEPTS.reduce((s, D) => s + D.items.length, 0), intro: () => !!INTRO, skipIntro: () => endIntro(), amr: () => AMR && { x: AMR.x, z: AMR.z, stopped: AMR.stopped }, doors: () => DOORS.map((d) => +d.open.toFixed(2)),
       screen(letter, kind, i, side) {
         const r = PZ.canvas.getBoundingClientRect(), v = new THREE.Vector3(), proj = (o) => { o.getWorldPosition(v); v.project(PZ.camera); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; };
         const pc = PZ.pieces.find((q) => q.letter === letter && q.state === 'float'), sl = PZ.ladders.find((q) => q.kind === kind).slots.find((q) => q.i === i && q.side === side);
         return { piece: pc ? proj(pc.g) : null, slot: proj(sl.ghost) };
       }
     };
-    return { HOLE, addGallerySign, addDNASculpture, addSecretHatch, floorWithHole, carpetWithHole, buildLab, onAction, onKey, debug };
+    return { HOLE, addGallerySign, addDNASculpture, addSecretHatch, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
   })();
 
   /* ==================================================================
