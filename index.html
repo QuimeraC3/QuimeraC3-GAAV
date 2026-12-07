@@ -3181,15 +3181,23 @@ renderLyrics();
     const runKey = () => (coarse ? '' : ' Mantén pulsada <strong>Mayús</strong> para correr.');
 
     /* ---------- carga de los modelos (una sola vez) ---------- */
+    /* niveles de detalle: LOD0 de cerca, LOD1 a media distancia, LOD2 a lo lejos (comparten esqueleto y materiales) */
+    function setLOD(root, level) {
+      if (!root || root.userData.lodLevel === level) return; root.userData.lodLevel = level;
+      root.traverse((o) => { if (o.isMesh && o.userData.lodOf !== undefined) o.visible = o.userData.lodOf === level; });
+    }
+    function lodFor(dist) { const lv = dist < 20 ? 0 : dist < 48 ? 1 : 2; return Q.level === 0 ? Math.max(1, lv) : lv; }
     function prepare(root) {
       root.traverse((o) => {
         if (o.isMesh) {
+          const m = /_LOD(\d)$/.exec(o.name); o.userData.lodOf = m ? +m[1] : undefined;
           o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
           if (o.geometry) o.geometry.userData.keep = true;
           const mats = Array.isArray(o.material) ? o.material : [o.material];
           mats.forEach((m) => { m.userData.keep = true; ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap'].forEach((k) => { if (m[k]) m[k].userData.keep = true; }); envMat(m, .9); });
         }
       });
+      root.userData.lodLevel = -1; setLOD(root, 0);
       return root;
     }
     function load() {
@@ -3546,6 +3554,8 @@ renderLyrics();
 
       // transformar el modelo y actualizar el esqueleto
       S.beast.position.set(S.pos.x, .004, S.pos.z); S.beast.rotation.set(0, S.yaw, 0);
+      setLOD(S.beast, lodFor(d));
+      if (S.hero && S.hero.visible) setLOD(S.hero, lodFor(S.hero.position.distanceTo(camera.position)));
       S.mixer.update(dt);
       const lookAmt = ['DETECTING', 'ALERT', 'OBSERVING', 'GREETING', 'INTERACTING', 'APPROACHING', 'ALERT_CHASE', 'CHASING', 'RESTING'].includes(S.state) ? (S.state === 'RESTING' ? .35 : 1) : 0;
       lookAtPlayer(dt, lookAmt);
