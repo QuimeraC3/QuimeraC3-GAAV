@@ -1,4 +1,4 @@
-# Ala de Investigación · Laboratorio de Biotecnología Genómica
+# Área de Investigación · Laboratorio de Biotecnología Genómica
 
 Inventario de equipamiento por departamento. Es una síntesis curada del equipamiento habitual en laboratorios de biología celular, biología molecular, biotecnología y biotecnología genómica; no es un metaanálisis estadístico formal.
 

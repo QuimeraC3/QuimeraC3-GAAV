@@ -1,0 +1,2 @@
+Videos del Área Formativa (mp4, H.264 + AAC). Nombres exactos en Area_Formativa_Archivos.md/.csv.
+Incluye un tráiler por sala: FOR_A01_MCS_TRAILER.mp4, etc.

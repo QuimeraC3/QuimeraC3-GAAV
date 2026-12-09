@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#070b14">
-  <meta name="description" content="Galería de Arte Audiovisual del Ecosistema Quimera: un recorrido inmersivo por sus colecciones sonoras y visuales.">
-  <title>Galería de Arte Audiovisual · Ecosistema Quimera</title>
+  <meta name="description" content="Instituto Quimera: un recorrido inmersivo por su Galería de Arte, sus áreas Académica, de Investigación y Formativa.">
+  <title>Instituto Quimera · Ecosistema Quimera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -335,7 +335,7 @@
     @media (max-width: 760px), (pointer: coarse) { #touch-controls { bottom: calc(var(--cap-h, 55px) + 22px); } #prompt { bottom: calc(var(--cap-h, 55px) + 22px + 89px + 10px); } #scene-caption { text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 3px 12px #000, 0 0 22px rgba(0,0,0,.85); } }
     @media (pointer: coarse) { #touch-controls.active { display: grid; } }
     @media (pointer: coarse) { #controls-hint { display: none; } }
-    /* ===== Ala Académica: acertijo ADN/ARN y fichas del laboratorio ===== */
+    /* ===== Área Académica: acertijo ADN/ARN y fichas del laboratorio ===== */
     #dna-puzzle { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: auto 1fr auto; background: radial-gradient(ellipse at 50% 42%, rgba(18,34,56,.97) 0%, rgba(4,8,15,.985) 72%); color: var(--white); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
     #dna-puzzle.open { opacity: 1; visibility: visible; }
     #dna-puzzle::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(114,201,216,.035) 0 1px, transparent 1px 4px); }
@@ -418,7 +418,43 @@
     .lab-dna-key { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: .7rem; } .lab-dna-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; background: var(--k); vertical-align: -1px; }
     .acad-nav button.narr-on::after { content: ' 🔊'; font-size: .8em; }
     @media (max-width: 760px) { #narr { bottom: 92px; padding: 6px 8px 6px 12px; font-size: .72rem; } }
-    /* ===== Ala Académica: estaciones, cuestionarios, libros y catálogo ===== */
+
+    /* ===== v8 · Misión de los seis cristales ===== */
+    #quest-hud { position: fixed; z-index: 30; top: 78px; right: 14px; display: none; flex-direction: column; align-items: flex-end; gap: 4px; padding: 8px 12px; border: 1px solid rgba(127,230,246,.45); border-radius: 12px; background: rgba(4,10,20,.72); color: #dff6ff; font: 600 .72rem/1.2 var(--sans, Manrope, Arial); cursor: pointer; backdrop-filter: blur(6px); }
+    #quest-hud.on { display: flex; }
+    #quest-hud .qh-t b { color: #8ff0ff; font-size: .85rem; }
+    #quest-hud .qh-r { display: flex; gap: 5px; } #quest-hud .qh-r i { font-style: normal; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(234,210,160,.35); color: rgba(234,210,160,.45); font-size: .8rem; }
+    #quest-hud .qh-r i.held { border-color: #8ff0ff; color: #8ff0ff; box-shadow: 0 0 10px rgba(143,240,255,.6); animation: narrPulse 1.2s ease-in-out infinite; }
+    #quest-hud .qh-r i.placed { border-color: #8ff0ff; background: rgba(143,240,255,.25); color: #fff; box-shadow: 0 0 12px rgba(143,240,255,.8); }
+    #quest-hud .qh-h { color: #ffd27a; font-weight: 500; font-size: .66rem; }
+    body.cine-on #crosshair, body.cine-on .crosshair, body.cine-on #controls-hint { opacity: 0 !important; }
+    @media (max-width: 760px) { #quest-hud { top: 64px; right: 8px; padding: 6px 9px; } }
+
+    /* ===== v8 · Área Formativa: programa de la sala de cine ===== */
+    :is(#cine-ui, #f1-ui) { position: fixed; z-index: 45; top: 0; right: 0; bottom: 0; width: min(430px, 100vw); display: flex; padding: 74px 12px 14px; pointer-events: none; opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .3s; }
+    :is(#cine-ui, #f1-ui).open { opacity: 1; transform: none; pointer-events: auto; }
+    :is(#cine-ui, #f1-ui) .cine-card { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--area, #c79a55); border-radius: 14px; background: rgba(8,8,12,.9); box-shadow: 0 0 40px rgba(0,0,0,.6); color: #efe6d6; font: 400 .84rem/1.45 var(--sans, Manrope, Arial); overflow: hidden; }
+    :is(#cine-ui, #f1-ui) .cine-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #fff; font-size: 1.2rem; cursor: pointer; }
+    :is(#cine-ui, #f1-ui) .cine-head { padding: 16px 52px 8px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    :is(#cine-ui, #f1-ui) .cine-k { margin: 0; color: var(--area, #c79a55); font: 700 .66rem/1.3 var(--sans, Arial); letter-spacing: .12em; text-transform: uppercase; }
+    :is(#cine-ui, #f1-ui) h3 { margin: 4px 0 6px; font: 600 1.15rem/1.2 Cinzel, Georgia, serif; color: #fff4dc; } :is(#cine-ui, #f1-ui) .cine-intro { margin: 0 0 6px; color: #cdbfa6; font-size: .78rem; }
+    :is(#cine-ui, #f1-ui) .cine-now { padding: 10px 18px; background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.08); }
+    :is(#cine-ui, #f1-ui) .cine-now h4 { margin: 2px 0 4px; color: #fff; font: 700 .98rem/1.25 var(--sans, Arial); } :is(#cine-ui, #f1-ui) .cine-now p { margin: 0 0 6px; }
+    :is(#cine-ui, #f1-ui) .cine-hint { color: #bfb39c; font-style: italic; } :is(#cine-ui, #f1-ui) .cine-miss { color: #ffd27a; font-size: .74rem; } :is(#cine-ui, #f1-ui) code { font-size: .7rem; word-break: break-all; }
+    :is(#cine-ui, #f1-ui) .cine-btns { display: flex; gap: 6px; flex-wrap: wrap; } :is(#cine-ui, #f1-ui) .cine-btns button { padding: 7px 12px; border: 1px solid var(--area, #c79a55); border-radius: 8px; background: rgba(255,255,255,.05); color: #fff; font: 600 .74rem/1 var(--sans, Arial); cursor: pointer; } :is(#cine-ui, #f1-ui) .cine-btns button:disabled { opacity: .4; cursor: default; }
+    :is(#cine-ui, #f1-ui) .cine-mods { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 16px; overscroll-behavior: contain; }
+    :is(#cine-ui, #f1-ui) .cine-mh { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 9px 10px; border: 0; border-radius: 8px; background: rgba(255,255,255,.04); color: #fff4dc; font: 600 .86rem/1.3 var(--sans, Arial); text-align: left; cursor: pointer; }
+    :is(#cine-ui, #f1-ui) .cine-mh span { color: var(--area, #c79a55); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; } :is(#cine-ui, #f1-ui) .cine-mh em { margin-left: auto; color: #a99c86; font-style: normal; font-size: .7rem; }
+    :is(#cine-ui, #f1-ui) .cine-mod { margin-bottom: 6px; } :is(#cine-ui, #f1-ui) .cine-mod ol, :is(#cine-ui, #f1-ui) .cine-mod .cine-doc { display: none; } :is(#cine-ui, #f1-ui) .cine-mod.open ol { display: block; } :is(#cine-ui, #f1-ui) .cine-mod.open .cine-doc { display: inline-block; }
+    :is(#cine-ui, #f1-ui) ol { margin: 4px 0 4px; padding-left: 0; list-style: none; counter-reset: l; }
+    :is(#cine-ui, #f1-ui) ol button { width: 100%; display: flex; flex-direction: column; gap: 1px; padding: 7px 10px 7px 30px; border: 0; border-left: 2px solid transparent; background: none; color: #efe6d6; text-align: left; cursor: pointer; position: relative; font: 600 .8rem/1.3 var(--sans, Arial); }
+    :is(#cine-ui, #f1-ui) ol button::before { counter-increment: l; content: counter(l); position: absolute; left: 8px; top: 8px; color: var(--area, #c79a55); font-size: .72rem; }
+    :is(#cine-ui, #f1-ui) ol button small { color: #a99c86; font-weight: 400; font-size: .72rem; } :is(#cine-ui, #f1-ui) ol button:hover, :is(#cine-ui, #f1-ui) ol button:focus-visible { background: rgba(255,255,255,.05); outline: none; } :is(#cine-ui, #f1-ui) ol button.on { border-left-color: var(--area, #c79a55); background: rgba(255,255,255,.08); }
+    :is(#cine-ui, #f1-ui) .cine-doc { margin: 2px 0 8px 30px; color: #8fd5e1; font-size: .74rem; }
+    @media (max-width: 760px) { :is(#cine-ui, #f1-ui) { top: auto; height: 62vh; width: 100vw; padding: 0 6px 6px; } }
+    body.lab-ui-open #quest-hud { display: none; }
+    #f1-ui .f1-list { margin: 6px 0; padding-left: 22px; } #f1-ui .f1-list li { margin: 6px 0; color: #efe6d6; } #f1-ui .cine-miss { margin-top: 6px; }
+    /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
     .acad-card { --paper: #f6eedb; position: relative; width: min(1060px, 100%); max-height: 100%; display: grid; grid-template-rows: auto 1fr auto; background: linear-gradient(180deg, #fbf4e4, #efe2c6); color: #2e1c0e; border: 1px solid #c9a15a; border-top: 8px solid var(--area, #c79a55); box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 60px rgba(150,110,60,.18); transform: translateY(14px) scale(.985); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
@@ -556,13 +592,13 @@
   <!-- Capa independiente de fundido Blanco a Negro -->
   <div id="flash-overlay" aria-hidden="true"></div>
 
-  <canvas id="world" aria-label="Recorrido tridimensional por la Galería de Arte Audiovisual del Ecosistema Quimera"></canvas>
+  <canvas id="world" aria-label="Recorrido tridimensional por el Instituto Quimera"></canvas>
   
 
 
   <section id="gate-cta" aria-label="Acceso a la Galería">
     <div class="gate-cta-card">
-      <span>INSTITUTO QUIMERA · GALERÍA DE ARTE AUDIOVISUAL</span>
+      <span>INSTITUTO QUIMERA</span>
       <button class="intro-button" id="enter-gallery">Atravesar el umbral</button>
     </div>
   </section>
@@ -574,7 +610,7 @@
 
   <header id="topbar" aria-live="polite">
     <div class="topbar-brand">
-      <span class="topbar-overline">Galería de Arte Audiovisual · Quimera</span>
+      <span class="topbar-overline">Instituto Quimera</span>
       <div id="zone-title">Vestíbulo central</div>
     </div>
     <div class="topbar-actions">
@@ -674,7 +710,7 @@
   <div id="loader" role="status" aria-live="polite">
     <div class="loader-card">
       <div class="loader-rune" aria-hidden="true"></div>
-      <h1 class="loader-title">Galería de Arte Audiovisual</h1>
+      <h1 class="loader-title">Instituto Quimera</h1>
       <p class="loader-sub">Instituto Quimera</p>
       <div class="loader-bar"><i id="loader-fill"></i></div>
       <p id="loader-msg">Invocando el motor gráfico…</p>
@@ -686,7 +722,7 @@
 
 <script type="module">
 /* =====================================================================
-   GALERÍA DE ARTE AUDIOVISUAL · ECOSISTEMA QUIMERA  ·  Edición «Reino de Cristal»
+   INSTITUTO QUIMERA · ECOSISTEMA QUIMERA  ·  Edición «Reino de Cristal»
    Motor gráfico: Three.js r170 · PBR · HDR · bloom · reflejos planares · fuego volumétrico
    ===================================================================== */
 const $ = (id) => document.getElementById(id);
@@ -1460,7 +1496,6 @@ function drawSpectrumLoop() {
     g.strokeStyle = 'rgba(114,201,216,.9)'; g.lineWidth = 2.5;
     for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; g.save(); g.rotate(a); drawGlyph(g, 0, -305, 14, rnd); g.restore(); }
     g.strokeStyle = 'rgba(234,210,160,.8)'; g.lineWidth = 3;
-    for (const k of [0, 1]) { g.beginPath(); for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + k * Math.PI / 3 - Math.PI / 2; const px = Math.cos(a) * 358, py = Math.sin(a) * 358; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); g.stroke(); }
     for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.fillStyle = 'rgba(234,210,160,.95)'; g.beginPath(); g.arc(Math.cos(a) * 486, Math.sin(a) * 486, 8, 0, 7); g.fill(); }
     return canvasTex(c, true, false);
   }
@@ -2373,12 +2408,12 @@ function drawSpectrumLoop() {
   }
 
   function buildCauseway() {
-    const b = new Batch(), zA = 76, zB = -49, len = zA - zB, zc = (zA + zB) / 2;
+    const b = new Batch(), zA = 76, zB = -49, len = zA - zB, zc = (zA + zB) / 2, zR = EXTERIOR_EMBLEM_Z - 9.15, lenR = zR - zB, zcR = (zR + zB) / 2;
     b.box(10.8, 3.4, len, M.stoneDark, 0, -1.7, zc, { tile: 3, cast: true });             // cuerpo de la calzada
-    const top = new THREE.PlaneGeometry(8.6, len); scaleUV(top, 8.6 / 3.2, len / 3.2);
-    const roadMesh = new THREE.Mesh(top, M.cobble); roadMesh.rotation.x = -Math.PI / 2; roadMesh.position.set(0, .004, zc); roadMesh.receiveShadow = true; world.add(roadMesh);
+    const top = new THREE.PlaneGeometry(8.6, lenR); scaleUV(top, 8.6 / 3.2, lenR / 3.2);
+    const roadMesh = new THREE.Mesh(top, M.cobble); roadMesh.rotation.x = -Math.PI / 2; roadMesh.position.set(0, .004, zcR); roadMesh.receiveShadow = true; world.add(roadMesh);
     [-1, 1].forEach((s) => {
-      b.box(1.1, .12, len, M.stoneLight, s * 4.85, .03, zc, { tile: 1.2 });                // bordillos
+      b.box(1.1, .12, lenR, M.stoneLight, s * 4.85, .03, zcR, { tile: 1.2 });                // bordillos
       b.box(.62, 1.05, 104, M.stoneDark, s * 5.05, .52, 6, { tile: 2, cast: true });         // parapetos
       b.box(.8, .14, 104, M.stoneLight, s * 5.05, 1.1, 6, { tile: 1.5, cast: true });
     });
@@ -2392,8 +2427,8 @@ function drawSpectrumLoop() {
     }
     b.build(world);
     /* Guía de gemas sobre el camino */
-    const gem = new THREE.OctahedronGeometry(.11, 0), n = 40, im = new THREE.InstancedMesh(gem, keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 1.7, 2.1) })), n);
-    for (let i = 0; i < n; i++) { _m4.compose(_p3.set(0, .09, 62 - i * 3.1), _qt.identity(), _s3.set(1, .5, 1.6)); im.setMatrixAt(i, _m4); }
+    const gem = new THREE.OctahedronGeometry(.11, 0), n = 34, im = new THREE.InstancedMesh(gem, keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 1.7, 2.1) })), n);
+    for (let i = 0; i < n; i++) { _m4.compose(_p3.set(0, .09, 55.6 - i * 3.1), _qt.identity(), _s3.set(1, .5, 1.6)); im.setMatrixAt(i, _m4); }
     world.add(im); updaters.push((t) => { im.material.color.setRGB(.5, 1.5 + Math.sin(t * 2) * .3, 1.9 + Math.sin(t * 2) * .3); });
   }
 
@@ -2456,10 +2491,11 @@ function drawSpectrumLoop() {
     exteriorJourney = journey; currentZone = 'exterior'; activeCollection = null; returnPortal = null; exteriorGatePortal = null;
     $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
     newWorld('exterior', 0x0b1830, .0092);
-    buildTerrain(); buildLake(); buildCauseway(); buildPlaza(); buildCastle(); buildForest(); buildAtmosphere();
+    buildTerrain(); buildLake(); buildCauseway(); questBuildPlaza(); buildCastle(); buildForest(); buildAtmosphere();
     flushFire(world);
     quimeraEncounter.attach(journey);
-    zoneBounds = { minX: -3.9, maxX: 3.9, minZ: -55.7, maxZ: journey === 'return' ? 68.5 : 60 };
+    zoneBounds = { minX: -3.9, maxX: 3.9, minZ: -55.7, maxZ: 68.6 };
+    questHUD();
     // Regreso desde el vestíbulo → aparecer cerca del Emblema del Instituto Quimera,
 // mirando hacia el sendero (hacia el castillo, -z). El emblema queda detrás.
 if (journey === 'return') setCamera(0, 1.72, -51, Math.PI, 0);
@@ -2487,7 +2523,7 @@ else setCamera(0, 1.72, 60, 0, 0);
 }
     const distance = Math.abs(camera.position.z - GATE_Z);
     if (distance < 11.5) { gateCTA.classList.add('visible'); setCaption('Has llegado a la fachada del Instituto Quimera. Observa el emblema y el anuncio monumental; pulsa <strong>ATRAVESAR EL UMBRAL</strong> o haz clic en las puertas.'); }
-    else { gateCTA.classList.remove('visible'); setCaption('El sendero emerge gradualmente de la oscuridad. Frente a ti, aproximadamente <strong>cien pasos</strong> conducen a la Galería de Arte. El <strong>Emblema giratorio</strong> a tu espalda abre el portal del Ecosistema Quimera.'); }
+    else { gateCTA.classList.remove('visible'); setCaption(questGateOpen() ? 'El sendero conduce, en unos <strong>cien pasos</strong>, al <strong>Instituto Quimera</strong>. A tu espalda, el <strong>portal</strong> espera sus seis cristales de cuarzo.' : 'Para entrar al <strong>Instituto Quimera</strong> primero debes <strong>derrotar a Quimera</strong> en el sendero. A tu espalda, el <strong>portal</strong> espera sus seis cristales de cuarzo.'); }
   }
 
   function updateExteriorLighting() {
@@ -2670,7 +2706,11 @@ else setCamera(0, 1.72, 60, 0, 0);
     for (let i = gp.length - 1; i >= 0; i--) gable.lineTo(gp[i][0], wallH + gp[i][1]);
     gable.lineTo(-a - .24, wallH); gable.lineTo(-a - .24, 0);
     const gg = new THREE.ExtrudeGeometry(gable, { depth: .5, bevelEnabled: false, curveSegments: 1 }); projectUV(gg, 3.6);
-    b.add(gg, M.stone, 0, 0, -L / 2 - .25); b.add(gg, M.stone, 0, 0, L / 2 - .25); gg.dispose();
+    if (o.endHoles) {                              // vanos de puertas en el testero del fondo
+      const gb = gable.clone(); gb.holes = o.endHoles.map(([hx, hw, hh]) => { const p = new THREE.Path(); p.moveTo(hx - hw / 2, 0); p.lineTo(hx - hw / 2, hh); p.lineTo(hx + hw / 2, hh); p.lineTo(hx + hw / 2, 0); p.lineTo(hx - hw / 2, 0); return p; });
+      const g2 = new THREE.ExtrudeGeometry(gb, { depth: .5, bevelEnabled: false, curveSegments: 1 }); projectUV(g2, 3.6); b.add(g2, M.stone, 0, 0, -L / 2 - .25); g2.dispose();
+    } else b.add(gg, M.stone, 0, 0, -L / 2 - .25);
+    b.add(gg, M.stone, 0, 0, L / 2 - .25); gg.dispose();
     /* Zócalo dorado y friso */
     [-1, 1].forEach((s) => { segZ.forEach(([z0, z1]) => { b.box(.1, .16, z1 - z0, M.gold, s * (W / 2 - .26), .1, (z0 + z1) / 2); b.box(.14, .5, z1 - z0, M.stoneLight, s * (W / 2 - .28), .55, (z0 + z1) / 2, { tile: 1.2 }); }); b.box(.12, .1, L, M.gold, s * (W / 2 - .26), wallH - .1, 0); });
     b.box(W - .5, .035, .05, M.silver, 0, .03, -L / 2 + .34);
@@ -2793,15 +2833,13 @@ else setCamera(0, 1.72, 60, 0, 0);
   opts = opts || {};
   currentZone = 'atrium'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
   newWorld('interior', 0x0a1224, .0066);
-  buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 0, chandStep: 1, endEmblem: false, floorEmblemZ: 0, skipWin: [1], sideDoor: 3.4, sideDoorH: 4.7 });
+  buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 0, chandStep: 1, endEmblem: false, floorEmblemZ: 4.7, skipWin: [1, 2], sideDoor: 3.4, sideDoorH: 4.7, endHoles: [[-5.0, 3.4, 4.7], [5.0, 3.4, 4.7]] });
     returnPortal = addReturnPortal(21, 22, 'Regresar al sendero');
-    createPortal({ x: -4.1, z: -10.74, title: 'Ala de Audio', subtitle: 'Banda Sonora', action: 'audio', accent: 0x72c9d8, width: 3.0, height: 4.2, label: 'Entrar al Ala de Audio' });
-    createPortal({ x: 4.1, z: -10.74, title: 'Ala Visual', subtitle: 'Ocho colecciones', action: 'visual', accent: 0xc79a55, width: 3.0, height: 4.2, label: 'Entrar al Ala Visual' });
     const em = makeEmblemPlane(3.2, 3.35, .95); em.position.set(0, 4.3, -10.49); world.add(em);
     const rg = new THREE.Mesh(new THREE.TorusGeometry(2.0, .06, 10, 64), M.gold); rg.position.set(0, 4.3, -10.47); world.add(rg);
-    labWing.addGallerySign();
     labWing.addDNASculpture(0, -3.6);
     labWing.addWingDoors();
+    QE.addAtriumElevators();
     const bb = new Batch(); [-1, 1].forEach((s) => { bb.box(.5, 1.2, .5, M.stoneLight, s * 8.0, .6, -9.6, { tile: 1.2 }); addBrazier(bb, s * 8.0, 1.2, -9.6, .95, { intensity: 34, range: 16 }); }); bb.build(world);
     flushFire(world);
     zoneBounds = { minX: -8.5, maxX: 8.5, minZ: -9.0, maxZ: 9.0 };
@@ -2810,7 +2848,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   const spawnYaw = opts.spawnYaw !== undefined ? opts.spawnYaw : 0;
   setCamera(spawnX, 1.72, spawnZ, spawnYaw, 0);
   zoneTitle.textContent = 'Vestíbulo central';
-    setCaption('Desplázate usando <strong>W/A/S/D</strong> o las <strong>flechas</strong>. Arrastra con el ratón para observar a tu alrededor. Las puertas del fondo abren el Ala de Audio y el Ala Visual; a los lados, el <strong>Ala Académica</strong> (izquierda) y el <strong>Ala de Investigación</strong> (derecha) se desbloquean al resolver el acertijo de la escultura de ADN. La puerta a tu espalda devuelve al sendero.');
+    setCaption('Desplázate usando <strong>W/A/S/D</strong> o las <strong>flechas</strong>. Arrastra con el ratón para observar a tu alrededor. Las <strong>cuatro puertas</strong> del vestíbulo —a los lados, el <strong>Área Académica</strong> (izquierda) y el <strong>Área de Investigación</strong> (derecha); al fondo, la <strong>Galería de Arte</strong> y el <strong>Área Formativa</strong>— se desbloquean al resolver el acertijo de la escultura de ADN. La puerta a tu espalda devuelve al sendero.');
     $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'visible';
   }
 
@@ -2986,7 +3024,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (overlayOpen() || transitionBusy) { setTarget(null); return; }
     let best = null, bestScore = 1e9; camera.getWorldDirection(_dir2);
     for (const o of interactables) {
-      if (!o.userData.action) continue; o.getWorldPosition(_p3); const d = _p3.distanceTo(camera.position), maxD = o.userData.action === 'wingDoor' ? 7.5 : o.userData.action === 'dnaPuzzle' ? 7.5 : o.userData.action === 'labDescend' ? 6.5 : o.userData.action === 'quimeraLink' ? 7.8 : o.userData.action === 'quimeraBell' ? 19 : o.userData.action === 'quimeraBeast' ? 9 : o.userData.action === 'quimeraRune' ? 4.2 : (o.userData.action === 'atrium' && currentZone === 'exterior' ? 11.5 : 6.2);
+      if (!o.userData.action) continue; o.getWorldPosition(_p3); const d = _p3.distanceTo(camera.position), maxD = o.userData.action === 'formScreen' ? 17 : o.userData.action === 'questPillar' ? 9.5 : o.userData.action === 'quimeraLink' ? 9.5 : o.userData.action === 'wingDoor' ? 7.5 : o.userData.action === 'dnaPuzzle' ? 7.5 : o.userData.action === 'labDescend' ? 6.5 : o.userData.action === 'quimeraLink' ? 7.8 : o.userData.action === 'quimeraBell' ? 19 : o.userData.action === 'quimeraBeast' ? 9 : o.userData.action === 'quimeraRune' ? 4.2 : (o.userData.action === 'atrium' && currentZone === 'exterior' ? 11.5 : 6.2);
       if (d > maxD) continue; _v1.subVectors(_p3, camera.position).normalize(); const dot = _v1.dot(_dir2); if (dot < .2) continue;
       const score = d * (2 - dot); if (score < bestScore) { bestScore = score; best = o; }
     }
@@ -3078,7 +3116,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     lastZoneChange = performance.now(); hintHidden = true; $('controls-hint').classList.remove('show');
     try { renderer.compile(scene, camera); } catch (e) { /* sin precompilación */ }
   }
-  function runBuild(fn) { fn(); afterBuild(); }
+  function runBuild(fn) { cineStop(true); if (currentZone === 'cinema') QF.onLeave(); fn(); afterBuild(); questAfterBuild(); }
 
   function doorTransition(portal, destination) {
     if (transitionBusy) return;
@@ -3123,24 +3161,41 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (action === 'audio') enterAudio(portal);
     else if (action === 'visual') enterVisual(portal);
     else if (action === 'collection') enterCollection(data, portal);
-    else if (action === 'atrium') doorTransition(portal, () => { zoneStack.push(currentZone); buildAtrium(); });
+    else if (action === 'atrium') { if (currentZone === 'exterior' && !questGateOpen()) { questGateDenied(); return; } doorTransition(portal, () => { zoneStack.push(currentZone); buildAtrium(); }); }
+    else if (action === 'questPillar') questPillar(data.i);
+    else if (action === 'formCinema') QF.enterCinema(data.a, portal);
+    else if (action === 'elevator') QE.onElevator(data);
+    else if (action === 'f1Door') QE.enterKind(data.k, portal);
+    else if (action === 'f1Area') QE.openArea(data.k, data.a);
+    else if (action === 'formScreen') QF.openProgram();
     else if (action === 'back') goBack();
     else if (action === 'openAudio') { initSFX(); playPortalSFX(); openAudioPlayer(); }
     else if (action === 'artwork') openArtwork(data.collection, data.index);
     else if (action === 'quimeraRune' || action === 'quimeraBell' || action === 'quimeraBeast') quimeraEncounter.onAction(action, data || {});
     else if (action === 'dnaPuzzle' || action === 'labDescend' || action === 'labInfo' || action === 'wingDoor' || action === 'acadInfo' || action === 'acadQuiz' || action === 'acadBook' || action === 'acadJournal' || action === 'acadSearch' || action === 'acadDNA' || action === 'acadArea') labWing.onAction(action, data || {});
-    else if (action === 'quimeraLink') { const url = data && data.url ? data.url : QUIMERA_PORTAL_URL; window.open(url, '_blank', 'noopener,noreferrer'); }
+    else if (action === 'quimeraLink') { if (!QUEST.active) { questPortalLocked(); return; } const url = data && data.url ? data.url : QUIMERA_PORTAL_URL; window.open(url, '_blank', 'noopener,noreferrer'); }
   }
 
   function buildZone(zone, fromZone) {
   if (zone === 'exterior') buildExterior('return');
   else if (zone === 'lab') labWing.buildLab();
+  else if (zone === 'artgallery') labWing.buildArtGallery(fromZone === 'audio' ? { x: -5.0, z: -7.4, yaw: Math.PI } : fromZone === 'visualHub' ? { x: 5.0, z: -7.4, yaw: Math.PI } : {});
+  else if (zone === 'formative') QF.buildFormative({ from: fromZone });
+  else if (zone === 'cinema') QF.buildCinema(0);
+  else if (zone === 'floor1') QE.buildFloor1({ from: fromZone });
+  else if (zone === 'f1room') QE.buildF1Room(QE.kind());
   else if (zone === 'academic') labWing.buildAcademic();
   else if (zone === 'atrium') {
     if (fromZone === 'lab') {
       buildAtrium({ spawnX: 7.7, spawnZ: 0, spawnYaw: Math.PI / 2 });
     } else if (fromZone === 'academic') {
       buildAtrium({ spawnX: -7.7, spawnZ: 0, spawnYaw: -Math.PI / 2 });
+    } else if (fromZone === 'floor1') {
+      buildAtrium({ spawnX: QE.side() * 7.66, spawnZ: 6.6, spawnYaw: QE.side() < 0 ? -Math.PI / 2 : Math.PI / 2 });
+    } else if (fromZone === 'artgallery') {
+      buildAtrium({ spawnX: -5.0, spawnZ: -7.4, spawnYaw: Math.PI });
+    } else if (fromZone === 'formative') {
+      buildAtrium({ spawnX: 5.0, spawnZ: -7.4, spawnYaw: Math.PI });
     } else if (fromZone === 'audio') {
       buildAtrium({ spawnX: -4.1, spawnZ: -7.4, spawnYaw: Math.PI });
     } else if (fromZone === 'visualHub') {
@@ -3171,6 +3226,7 @@ else setCamera(0, 1.72, 60, 0, 0);
 
   function enterGallery() {
     if (currentZone !== 'exterior' || !exteriorGatePortal) return;
+    if (!questGateOpen()) { questGateDenied(); return; }
     doorTransition(exteriorGatePortal, () => { zoneStack.push('exterior'); buildAtrium(); });
   }
 
@@ -3533,7 +3589,7 @@ renderLyrics();
       const faceStart = S.journey === 'return' ? Math.PI : 0;
       S.pos.set(S.journey === 'return' ? -LAIR.x : LAIR.x, 0, LAIR.z); S.yaw = faceStart; S.speed = 0;
       S.beast.visible = !S.defeated; S.fade = 0; setOpacity(S.mats, 0);
-      if (S.defeated) { S.state = 'DEFEATED'; S.collider.r = 0; }
+      if (S.defeated) { S.state = 'DEFEATED'; S.collider.r = 0; S.runeObjs.forEach((r) => { r.mesh.visible = false; r.glow.visible = false; }); }
       else if (S.trial) { S.fade = 1; setOpacity(S.mats, 1); setState('CHASING'); S.cooldown = 3; }
       else setState('HIDDEN');
       play(S.trial ? 'OBSERVATION' : 'RESTING', 0);
@@ -3675,8 +3731,9 @@ renderLyrics();
     }
     function defeatBeast() {
       if (S.state === 'DEFEATING' || S.state === 'DEFEATED') return;
-      setState('DEFEATING'); play('DEFEAT', .25, { once: true, restart: true });
-      say('La lanza de <strong>Belerofonte</strong> atraviesa la bruma: <strong>Quimera</strong> cae vencida. El sendero queda en paz y las puertas de la Galería te esperan.', 14);
+      setState('DEFEATING'); play('DEFEAT', .25, { once: true, restart: true }); questOnDefeat();
+      setTimeout(() => S.runeObjs.forEach((r) => { r.mesh.visible = false; r.glow.visible = false; }), 5200);
+      say('La lanza de <strong>Belerofonte</strong> atraviesa la bruma: <strong>Quimera</strong> cae vencida. El sendero queda en paz y las puertas del Instituto Quimera se abren para ti.', 9);
     }
     function makeEmbers(origin) {
       const n = 380, g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), vel = [];
@@ -3809,12 +3866,821 @@ renderLyrics();
       if (S.t >= S.captionUntil && S.captionUntil > 0) { S.captionUntil = 0; updateExteriorApproach(); }
     }
 
-    return { load, attach, onAction, captionActive, state: () => ({ state: S.state, tolls: S.tolls, charges: S.charges, runes: S.runesUsed.slice(), trial: S.trial, defeated: S.defeated, pos: S.pos.toArray().map((v) => +v.toFixed(2)), loaded: !!S.beast, hero: !!S.hero, clip: S.currentName }),
+    return { load, attach, onAction, captionActive, state: () => ({ state: S.state, tolls: S.tolls, charges: S.charges, runes: S.runesUsed.slice(), trial: S.trial, defeated: S.defeated, failed: S.failed, pos: S.pos.toArray().map((v) => +v.toFixed(2)), loaded: !!S.beast, hero: !!S.hero, clip: S.currentName }),
       _S: S, _step: (n, dt = .05) => { for (let i = 0; i < n; i++) { update(0, dt); } return S.state; } };
   })();
 
   /* ==================================================================
-     ALA DE INVESTIGACIÓN · LABORATORIO DE BIOTECNOLOGÍA GENÓMICA
+     INSTITUTO QUIMERA · MISIÓN DE LOS SEIS CRISTALES Y CINEMÁTICAS DE ENTRADA
+     · El portal de acceso pierde sus seis cristales de cuarzo al llegar el visitante: salen disparados
+       hacia el castillo. Cada actividad completada devuelve un cristal con su runa; al colocarlo en el
+       pilar de la misma runa se iluminan seis runas de las 36 minicolumnas del sendero.
+     · Con los seis cristales en su sitio el portal se reactiva (runas del piso, emblema y aurora).
+     · Estado solo en memoria (al recargar la página la misión vuelve a empezar, como Quimera y el acertijo).
+     ================================================================== */
+  const QRUNES = [
+    { name: 'Fehu', lines: [[0, -1, 0, 1], [0, .05, .62, .55], [0, .5, .62, 1]] },
+    { name: 'Uruz', lines: [[-.45, -1, -.45, 1], [-.45, 1, .5, .5], [.5, .5, .5, -1]] },
+    { name: 'Ansuz', lines: [[-.3, -1, -.3, 1], [-.3, 1, .4, .55], [-.3, .45, .4, 0]] },
+    { name: 'Raidho', lines: [[-.4, -1, -.4, 1], [-.4, 1, .42, .58], [.42, .58, -.4, .12], [-.4, .12, .45, -1]] },
+    { name: 'Kenaz', lines: [[.45, .85, -.35, 0], [-.35, 0, .45, -.85]] },
+    { name: 'Algiz', lines: [[0, -1, 0, 1], [0, .25, -.62, 1], [0, .25, .62, 1]] }
+  ];
+  const QACTS = ['Derrotar a Quimera en el sendero', 'Actividad 2 · próximamente', 'Actividad 3 · próximamente', 'Actividad 4 · próximamente', 'Actividad 5 · próximamente', 'Actividad 6 · próximamente'];
+  const PILLAR_RUNE = [2, 5, 0, 3, 1, 4];           // runa inscrita en cada pilar (pilar i a las 3, 1, 11, 9, 7 y 5 h)
+  const QUEST = { launched: false, cineDone: false, held: [], won: [false, false, false, false, false, false], placed: [false, false, false, false, false, false], path: [], active: false, gift: false };
+  const qN = () => QUEST.placed.filter(Boolean).length;
+  const QP = { built: false };                       // objetos del portal en el mundo actual
+
+  /* ---------- texturas de runa (trazo blanco; el material las tiñe) ---------- */
+  const runeTexCache = [];
+  function qRuneTex(i) {
+    if (runeTexCache[i]) return runeTexCache[i];
+    const S = 256, c = makeCanvas(S, S), g = c.getContext('2d'); g.translate(S / 2, S / 2); g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = '#fff'; g.shadowBlur = 10;
+    g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 112, 0, 7); g.stroke(); g.lineWidth = 2.5; g.beginPath(); g.arc(0, 0, 98, 0, 7); g.stroke();
+    g.lineWidth = 15; g.beginPath(); QRUNES[i].lines.forEach(([a, b, c2, d]) => { g.moveTo(a * 62, -b * 62); g.lineTo(c2 * 62, -d * 62); }); g.stroke();
+    const t = canvasTex(c, true, false); t.userData.keep = true; return (runeTexCache[i] = t);
+  }
+
+  /* ---------- aurora boreal alrededor del círculo ---------- */
+  function auroraMat() {
+    return new THREE.ShaderMaterial({
+      uniforms: { uT: { value: 0 }, uK: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+      vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform float uT, uK; varying vec2 vU; float h(float x){ return fract(sin(x * 127.1) * 43758.5); } float n(float x){ float i = floor(x), f = fract(x); return mix(h(i), h(i + 1.0), f * f * (3.0 - 2.0 * f)); }\n' +
+        'void main(){ float a = vU.x * 40.0; float band = n(a + uT * .6) * .6 + n(a * 2.3 - uT * .9) * .4; float curtain = pow(band, 2.2); float fall = smoothstep(0.0, .18, vU.y) * (1.0 - smoothstep(.35, 1.0, vU.y)); float rays = .65 + .35 * sin(vU.x * 520.0 + n(a * 4.0 + uT) * 6.0);\n' +
+        'vec3 c = mix(vec3(.15, 1.0, .55), vec3(.25, .75, 1.2), n(a * .7 + uT * .3)); c = mix(c, vec3(.75, .35, 1.1), smoothstep(.45, .95, vU.y)); gl_FragColor = vec4(c * curtain * fall * rays * 1.6 * uK, curtain * fall * uK); }'
+    });
+  }
+
+  /* ---------- plaza del portal (sustituye a la plaza original) ---------- */
+  function questBuildPlaza() {
+    const b = new Batch(), cz = EXTERIOR_EMBLEM_Z, PR = 9.1, RP = 8.4;
+    b.cyl(PR, PR + .4, 1.6, 64, M.stoneDark, 0, -.8, cz, { cast: true }); b.cyl(PR - .1, PR - .1, .1, 64, M.stoneLight, 0, -.04, cz);
+    const ringG = new THREE.TorusGeometry(PR - .1, .09, 8, 96); b.add(ringG, M.gold, 0, .02, cz, { rx: Math.PI / 2 }); ringG.dispose();
+    const pillars = [];
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a), x = dx * RP, z = cz + dz * RP, ry = -a;
+      b.box(1.1, 3.6, 1.1, M.stoneLight, x, 1.8, z, { tile: 1.5, cast: true, ry }); b.box(1.5, .25, 1.5, M.gold, x, 3.7, z, { ry }); b.box(1.36, .3, 1.36, M.stoneLight, x, .15, z, { tile: 1.2, ry });
+      pillars.push({ i, a, x, z, dx, dz, rune: PILLAR_RUNE[i] });
+    }
+    b.build(world);
+    pillars.forEach((P) => {
+      /* runa a media altura, en la cara que mira al centro del círculo */
+      const rm = new THREE.MeshBasicMaterial({ map: qRuneTex(P.rune), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(.55, .42, .22) });
+      const rune = new THREE.Mesh(new THREE.PlaneGeometry(.82, .82), rm); rune.position.set(P.x - P.dx * .565, 1.8, P.z - P.dz * .565); rune.rotation.y = Math.atan2(-P.dx, -P.dz); world.add(rune);
+      const rg = makeGlowSprite(0x7fe6f6, 1.9, 0); rg.position.set(P.x - P.dx * .75, 1.8, P.z - P.dz * .75); world.add(rg);
+      /* cristal de cuarzo */
+      const cm = M.crystal.clone(); keep(cm);
+      const cr = new THREE.Mesh(new THREE.OctahedronGeometry(.34, 0), cm); cr.scale.set(1, 1.6, 1); cr.position.set(P.x, 4.5, P.z); world.add(cr);
+      const gs = makeGlowSprite(0x6fd8ee, 1.8, .55); gs.position.set(P.x, 4.5, P.z); world.add(gs);
+      const em = addEmitter(new THREE.Vector3(P.x, 4.5, P.z), 0x6fd8ee, 16, 14, .5);
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(1.6, 5, 1.6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(P.x, 2.5, P.z);
+      hit.userData = { action: 'questPillar', data: { i: P.i }, label: `Pilar de la runa ${QRUNES[P.rune].name}` }; world.add(hit); interactables.push(hit);
+      colliders.push({ x: P.x, z: P.z, r: .95 });
+      Object.assign(P, { rune3: rune, rg, cr, gs, em, hit, k: 0, lit: 0 });
+    });
+    /* círculo de runas del piso (sin la estrella) */
+    const circle = new THREE.Mesh(new THREE.PlaneGeometry(15.4, 15.4), new THREE.MeshBasicMaterial({ map: TEX.runes, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(1.3, 1.2, 1.1) }));
+    circle.rotation.x = -Math.PI / 2; circle.position.set(0, .05, cz); circle.renderOrder = 3; world.add(circle);
+    /* emblema flotante */
+    const floating = new THREE.Group(); floating.position.set(0, 3.15, cz);
+    const emblemCoin = makeEmblemCoin(1.92, .26); emblemCoin.position.z = .035; floating.add(emblemCoin);
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(2.28, .04, 10, 80), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.05, .45), transparent: true, opacity: .85, side: THREE.DoubleSide })); halo.position.z = .08; floating.add(halo);
+    const inner = new THREE.Mesh(new THREE.TorusGeometry(2.02, .014, 8, 80), new THREE.MeshBasicMaterial({ color: new THREE.Color(.25, 1.1, 1.3), transparent: true, opacity: .75, side: THREE.DoubleSide })); inner.position.z = .1; floating.add(inner);
+    const gl = makeGlowSprite(0xffc070, 8.0, .26); gl.position.z = -.2; floating.add(gl);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(4.9, 5.1, 1.1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+    hit.position.z = .12; hit.userData = { action: 'quimeraLink', data: { url: QUIMERA_PORTAL_URL }, title: 'Instituto Quimera', portalGroup: floating, label: 'Portal al Ecosistema Quimera' };
+    floating.add(hit); interactables.push(hit); world.add(floating);
+    const emE = addEmitter(new THREE.Vector3(0, 3.4, cz + 1.4), 0xffc27a, 60, 22, .3); emE.boost = 2.5;
+    /* aurora boreal (solo con el portal activo) */
+    const aur = new THREE.Mesh(new THREE.CylinderGeometry(PR + .15, PR + .15, 7.5, 96, 1, true), auroraMat()); aur.position.set(0, 3.7, cz); aur.renderOrder = 4; world.add(aur);
+    const aurE = addEmitter(new THREE.Vector3(0, 5, cz), 0x4dffa6, 0, 26, .2);
+    world.add(makeMotes(160, new THREE.Vector3(-5, .4, cz - 6), new THREE.Vector3(5, 6, cz + 6), { seed: 11, size: .09, amp: 1.4, speed: .5, colA: 0xffd48a, colB: 0x7fe6f6, gain: 3.6, fade: 60 }));
+    /* runas de las 36 minicolumnas del sendero (18 por lado) */
+    const posts = [];
+    for (let p = 0; p < 36; p++) {
+      const side = p < 18 ? -1 : 1, i = p % 18, z = 56 - i * 6.2, x = side * 4.47, gi = (p * 7 + 3) % 6;
+      const m = new THREE.MeshBasicMaterial({ map: qRuneTex(gi), transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(.5, .4, .25), side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(.7, .7), m); mesh.position.set(x, .95, z); mesh.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; world.add(mesh);
+      const glow = makeGlowSprite(0x7fe6f6, 1.7, 0); glow.position.set(x - side * .12, .95, z); world.add(glow);
+      posts.push({ mesh, glow, k: QUEST.path.includes(p) ? 1 : 0, delay: 0 });
+    }
+    Object.assign(QP, { built: true, pillars, circle, floating, halo, inner, gl, emE, aur, aurE, posts, spinK: 1, lightK: 1, auroraK: 0, flights: null, gift: null });
+    const portalOn = !QUEST.launched || QUEST.active;
+    QP.spinK = QP.lightK = portalOn ? 1 : 0; QP.auroraK = QUEST.active ? 1 : 0; QP.spinT = QP.spinK; QP.lightT = QP.lightK; QP.auroraT = QP.auroraK;
+    pillars.forEach((P) => { P.k = P.kT = P.lit = P.litT = (!QUEST.launched || QUEST.placed[P.i]) ? 1 : 0; });
+    updaters.push((t, dt) => questPlazaUpdate(t, dt));
+  }
+  function questPlazaUpdate(t, dt) {
+    dt *= (DEBUG && window.__QSPEED) || 1;
+    if (!QP.built || currentZone !== 'exterior') return;
+    if (exteriorJourney !== 'return' && !QUEST.cineDone && !QP.arrStarted && appReady && document.getElementById('loader').classList.contains('done')) { QP.arrStarted = true; setTimeout(questArrival, 900); }
+    const ap = (v, tgt, rate) => v + Math.sign(tgt - v) * Math.min(Math.abs(tgt - v), dt * rate);
+    QP.spinK = ap(QP.spinK, QP.spinT, .45); QP.lightK = ap(QP.lightK, QP.lightT, .6); QP.auroraK = ap(QP.auroraK, QP.auroraT, .35);
+    QP.circle.rotation.z += dt * .06 * QP.spinK; QP.circle.material.opacity = (.25 + .55 * QP.lightK) * (.82 + Math.sin(t * 1.4) * .18) + .1;
+    QP.floating.rotation.y += dt * .58 * QP.spinK; QP.floating.position.y = 3.15 + Math.sin(t * .9) * .12 * Math.max(.25, QP.spinK); QP.inner.rotation.z -= dt * .5 * QP.spinK;
+    QP.gl.material.opacity = .26 * QP.lightK; QP.halo.material.opacity = .2 + .65 * QP.lightK; QP.inner.material.opacity = .15 + .6 * QP.lightK; QP.emE.intensity = 60 * QP.lightK;
+    QP.aur.material.uniforms.uT.value = t; QP.aur.material.uniforms.uK.value = QP.auroraK; QP.aur.visible = QP.auroraK > .005; QP.aurE.intensity = 30 * QP.auroraK;
+    QP.pillars.forEach((P) => {
+      P.k = ap(P.k, P.kT, 1.6); P.lit = ap(P.lit, P.litT, 1.2);
+      P.cr.visible = P.k > .02 && !P.flying; P.cr.rotation.y += dt * .7; P.cr.position.y = 4.5 + Math.sin(t * 1.3 + P.i) * .06; P.cr.material.emissiveIntensity = 1.6 * P.k;
+      P.gs.material.opacity = .55 * P.k * (P.flying ? 0 : 1); P.em.intensity = 16 * P.k * (P.flying ? 0 : 1);
+      P.rune3.material.color.setRGB(.55 + (.45 * 1.0 - .55) * P.lit + .0, .42 + 1.25 * P.lit, .22 + 1.68 * P.lit); P.rg.material.opacity = .5 * P.lit * (.85 + .15 * Math.sin(t * 2 + P.i));
+    });
+    QP.posts.forEach((q, i) => { const on = QUEST.path.includes(i) ? 1 : 0; if (q.delay > 0) { q.delay -= dt; } else q.k = ap(q.k, on, 1.5); q.mesh.material.opacity = .1 + .85 * q.k; q.mesh.material.color.setRGB(.5 - .0 * q.k, .4 + 1.2 * q.k, .25 + 1.65 * q.k); q.glow.material.opacity = .45 * q.k * (.85 + .15 * Math.sin(t * 2.3 + i)); });
+    if (QP.flights) questFlightUpdate(dt);
+    if (QP.gift) questGiftUpdate(dt);
+  }
+
+  /* ---------- vuelo de los cristales hacia el castillo ---------- */
+  const _qa = new THREE.Vector3(), _qb = new THREE.Vector3();
+  function questLaunch(instant) {
+    QUEST.launched = true; if (!QP.built) return;
+    QP.pillars.forEach((P) => { P.litT = 0; });
+    if (instant) { QP.pillars.forEach((P) => { P.kT = P.k = 0; P.lit = 0; P.flying = false; }); if (QP.flights) { QP.flights.list.forEach((f) => { world.remove(f.m); world.remove(f.s); }); QP.flights.em.intensity = 0; } QP.flights = null; return; }
+    initSFX(); if (gradePass) gradePass.uniforms.uFlash.value = .3;
+    QP.flights = { t: 0, list: QP.pillars.map((P, j) => {
+      const m = new THREE.Mesh(P.cr.geometry, P.cr.material); m.scale.copy(P.cr.scale); world.add(m); const s = makeGlowSprite(0x8ff0ff, 2.6, .9); world.add(s);
+      const p0 = new THREE.Vector3(P.x, 4.5, P.z), p1 = new THREE.Vector3(P.x * .5 + 9, 12, P.z - 4), p2 = new THREE.Vector3(16 + j * .6, 21, 18), p3 = new THREE.Vector3((j - 2.5) * 1.4, 17, -70);
+      P.flying = true; P.kT = 0; return { m, s, p0, p1, p2, p3, delay: j * .13, P };
+    }), em: addEmitter(new THREE.Vector3(), 0x8ff0ff, 30, 30, .2) };
+    playPortalSFX();
+  }
+  function questFlightPos(f, u, out) { const v = 1 - u; return out.set(0, 0, 0).addScaledVector(f.p0, v * v * v).addScaledVector(f.p1, 3 * v * v * u).addScaledVector(f.p2, 3 * v * u * u).addScaledVector(f.p3, u * u * u); }
+  function questFlightUpdate(dt) {
+    const F = QP.flights; F.t += dt; let alive = 0; _qb.set(0, 0, 0);
+    F.list.forEach((f) => {
+      const u = Math.max(0, Math.min(1, (F.t - f.delay) / 4.6)), e = u * u * (2.2 - 1.2 * u);
+      questFlightPos(f, Math.min(1, e), _qa); f.m.position.copy(_qa); f.s.position.copy(_qa); f.m.rotation.y += dt * 6;
+      const gone = _qa.z < -58.5; f.m.visible = f.s.visible = !gone && u < 1; if (f.m.visible) { alive++; _qb.add(_qa); }
+    });
+    if (alive) { _qb.multiplyScalar(1 / alive); F.em.pos.copy(_qb); F.em.intensity = 30; F.center = _qb.clone(); } else { F.em.intensity = 0; }
+    if (F.t > 6) { F.list.forEach((f) => { world.remove(f.m); world.remove(f.s); f.P.flying = false; }); QP.flights = null; }
+  }
+  const questFlightCenter = () => (QP.flights && QP.flights.center) ? QP.flights.center : new THREE.Vector3(0, 16, -62);
+
+  /* ---------- HUD de la misión ---------- */
+  function questHUD() {
+    let el = document.getElementById('quest-hud');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'quest-hud'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el);
+      el.addEventListener('click', () => questShowStatus());
+    }
+    if (!QUEST.launched) { el.classList.remove('on'); return; }
+    el.classList.add('on');
+    el.innerHTML = `<span class="qh-t">Cristales de cuarzo <b>${qN()}/6</b></span><span class="qh-r">${QRUNES.map((R, k) => `<i class="${QUEST.placed[PILLAR_RUNE.indexOf(k)] ? 'placed' : QUEST.held.includes(k) ? 'held' : ''}" title="Runa ${R.name}">${'ᚠᚢᚨᚱᚲᛉ'[k]}</i>`).join('')}</span>${QUEST.held.length ? '<span class="qh-h">Llevas un cristal: colócalo en su pilar del portal</span>' : ''}`;
+  }
+  function questShowStatus() {
+    const lines = QACTS.map((a, k) => `${QUEST.placed[PILLAR_RUNE.indexOf(k)] ? '✔' : QUEST.won[k] ? '◆' : '○'} ${k + 1}. ${a} — runa ${QRUNES[k].name}`);
+    showToast(lines.join(' · '));
+  }
+
+  /* ---------- cinemáticas ---------- */
+  const CINE = { on: false };
+  const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  function cineAngles(px, pz, at) { const p = typeof at === 'function' ? at() : at; const dx = p.x - px, dz = p.z - pz; return [Math.atan2(-dx, -dz), Math.max(-1.2, Math.min(1.2, Math.atan2(p.y - BASE_EYE, Math.hypot(dx, dz))))]; }
+  function cinePlay(keys, opts = {}) {
+    cineStop(true);
+    CINE.on = true; CINE.keys = keys; CINE.t = 0; CINE.opts = opts; CINE.events = (opts.events || []).map((e) => ({ ...e, fired: false })); CINE.lastStep = null; CINE.world = world;
+    document.body.classList.add('lab-intro', 'cine-on');
+    const skip = (e) => { if (!CINE.on || (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key))) return; if (CINE.t < .35) return; cineFinish(true); };
+    CINE.skip = skip; setTimeout(() => { window.addEventListener('pointerdown', skip); window.addEventListener('keydown', skip); }, 60);
+    updaters.push((t, dt) => cineUpdate(dt));
+    cineApply(0);
+  }
+  function cineEval(T) {
+    const K = CINE.keys; let k = 0; while (k < K.length - 2 && T >= K[k + 1].t) k++;
+    const A = K[k], B = K[Math.min(k + 1, K.length - 1)], span = Math.max(1e-4, B.t - A.t), u0 = Math.max(0, Math.min(1, (T - A.t) / span)), u = u0 * u0 * (3 - 2 * u0);
+    const ax = A.x ?? CINE.px, az = A.z ?? CINE.pz, bx = B.x ?? ax, bz = B.z ?? az; B.x = bx; B.z = bz;
+    const x = ax + (bx - ax) * u, z = az + (bz - az) * u;
+    const [ya, pa] = A.at ? cineAngles(x, z, A.at) : [A.yaw, A.pitch ?? 0], [yb, pb] = B.at ? cineAngles(x, z, B.at) : [B.yaw ?? ya, B.pitch ?? pa];
+    return { x, z, yaw: ya + wrapA(yb - ya) * u, pitch: pa + (pb - pa) * u };
+  }
+  function cineApply(T) {
+    const s = cineEval(T); CINE.px = s.x; CINE.pz = s.z;
+    camera.position.x = s.x; camera.position.z = s.z; yaw = targetYaw = s.yaw; pitch = targetPitch = s.pitch;
+    if (!CINE.lastStep) CINE.lastStep = { x: s.x, z: s.z };
+    if (Math.hypot(s.x - CINE.lastStep.x, s.z - CINE.lastStep.z) > .62) { CINE.lastStep = { x: s.x, z: s.z }; playFootstepSFX(false); }
+  }
+  function cineUpdate(dt) {
+    if (!CINE.on || CINE.world !== world) return;
+    CINE.t += Math.min(dt, .1) * ((DEBUG && window.__QSPEED) || 1); const end = CINE.keys[CINE.keys.length - 1].t;
+    CINE.events.forEach((e) => { if (!e.fired && CINE.t >= e.t) { e.fired = true; e.fn(false); } });
+    if (CINE.t >= end) { cineFinish(false); return; }
+    cineApply(CINE.t);
+  }
+  function cineFinish(skipped) {
+    if (!CINE.on) return; const end = CINE.keys[CINE.keys.length - 1].t;
+    CINE.events.forEach((e) => { if (!e.fired) { e.fired = true; e.fn(true); } });
+    const s = cineEval(end); cineStop(false);
+    setCamera(s.x, BASE_EYE, s.z, s.yaw, s.pitch);
+    if (CINE.opts.done) CINE.opts.done(skipped);
+  }
+  function cineStop(silent) {
+    if (CINE.skip) { window.removeEventListener('pointerdown', CINE.skip); window.removeEventListener('keydown', CINE.skip); CINE.skip = null; }
+    if (CINE.on) { CINE.on = false; document.body.classList.remove('cine-on'); if (!document.querySelector('.lab-intro-keep')) document.body.classList.remove('lab-intro'); }
+  }
+  function cineSkip() { if (CINE.on) cineFinish(true); }
+  /* entrada genérica por una puerta principal: unos pasos, mirada alrededor y mirada al centro */
+  function cineEntry(center, opts = {}) {
+    const c = camera.position, Y = yaw, fx = -Math.sin(Y), fz = -Math.cos(Y), back = opts.back ?? 2.4;
+    const ex = c.x, ez = c.z, sx = ex - fx * back, sz = ez - fz * back;
+    const look = center || new THREE.Vector3(ex + fx * 10, 1.7, ez + fz * 10);
+    cinePlay([
+      { t: 0, x: sx, z: sz, yaw: Y, pitch: -.02 },
+      { t: 1.9, x: ex, z: ez, yaw: Y, pitch: -.02 },
+      { t: 3.0, yaw: Y + .78, pitch: .1 },
+      { t: 4.5, yaw: Y - .78, pitch: .12 },
+      { t: 5.7, at: look }
+    ], opts);
+  }
+  const CINE_CENTER = {
+    atrium: () => new THREE.Vector3(0, 2.6, -3.6), artgallery: () => new THREE.Vector3(0, 2.8, -3.0), audio: () => null, visualHub: () => null, collection: () => null,
+    exterior: () => exteriorJourney === 'return' ? new THREE.Vector3(0, 3.2, EXTERIOR_EMBLEM_Z) : null, formative: () => null
+  };
+  function questAfterBuild() {
+    const z = currentZone; if (z === 'lab' || z === 'academic' || z === 'cinema') return;
+    if (z === 'exterior' && exteriorJourney !== 'return') return;
+    if (z === 'formative' && typeof QF !== 'undefined' && QF.noCine && QF.noCine()) return;
+    const f = CINE_CENTER[z]; cineEntry(f ? f() : null);
+  }
+
+  /* ---------- llegada por el portal (primera vez de cada visita) ---------- */
+  function questArrival() {
+    if (QUEST.cineDone || !QP.built) return;
+    const cz = EXTERIOR_EMBLEM_Z, EMB = new THREE.Vector3(0, 3.5, cz), CASTLE = new THREE.Vector3(0, 15, -60), PATH = new THREE.Vector3(0, 1.6, 20);
+    setCamera(0, BASE_EYE, cz - 1.25, 0, 0);
+    setCaption('El portal del <strong>Ecosistema Quimera</strong> te deposita en el sendero…');
+    cinePlay([
+      { t: 0, x: 0, z: cz - 1.25, yaw: 0, pitch: 0 },
+      { t: 2.3, x: 0, z: cz - 4.9, yaw: 0, pitch: 0 },
+      { t: 3.7, at: EMB },
+      { t: 4.3, at: EMB },
+      { t: 5.0, at: questFlightCenter }, { t: 9.0, at: questFlightCenter },
+      { t: 9.9, at: CASTLE }, { t: 10.9, at: CASTLE },
+      { t: 12.0, at: EMB }, { t: 15.2, at: EMB },
+      { t: 16.6, at: PATH }
+    ], {
+      events: [
+        { t: 4.2, fn: (sk) => { questLaunch(sk); if (!sk) setCaption('¡Los <strong>seis cristales de cuarzo</strong> se desprenden del portal y salen disparados hacia el castillo!'); } },
+        { t: 9.6, fn: (sk) => { if (!sk) setCaption('Los cristales desaparecen dentro del <strong>Instituto Quimera</strong>…'); } },
+        { t: 12.3, fn: (sk) => { QP.spinT = 0; QP.lightT = 0; if (sk) { QP.spinK = 0; QP.lightK = 0; } else { labWing.tone([392, 262, 131], 'sine', 1.2, .05); setCaption('Sin sus cristales, la luz del <strong>emblema</strong> se apaga, el emblema deja de girar y el <strong>círculo de runas</strong> se detiene.'); } } }
+      ],
+      done: () => { QUEST.cineDone = true; questHUD(); questMissionMsg(); }
+    });
+  }
+  function questMissionMsg() {
+    setCaption('Para reactivar el portal debes completar la búsqueda de los <strong>seis cristales de cuarzo</strong>. Cada cristal se gana al completar una actividad del <strong>Instituto Quimera</strong>. La primera: <strong>derrotar a Quimera</strong> en el sendero. Las puertas del castillo permanecerán selladas hasta lograrlo.');
+    showToast('Misión: reúne los seis cristales de cuarzo · 1.ª actividad: derrota a Quimera en el sendero');
+    labWing.narrPlay('PORTAL_01_MISION.mp3', 'La misión de los seis cristales');
+  }
+
+  /* ---------- Quimera vencida: Belerofonte entrega el primer cristal ---------- */
+  function questOnDefeat() { if (QUEST.won[0]) return; setTimeout(() => questAward(0, { from: 'hero' }), 7200); }
+  function questAward(k, o = {}) {
+    if (QUEST.won[k]) return; QUEST.won[k] = true;
+    if (o.from === 'hero' && currentZone === 'exterior' && QP.built) {
+      const cm = M.crystal.clone(); keep(cm); const m = new THREE.Mesh(new THREE.OctahedronGeometry(.3, 0), cm); m.scale.set(1, 1.6, 1);
+      const s = makeGlowSprite(0x8ff0ff, 2.4, .9); const start = camera.position.clone().add(new THREE.Vector3(-Math.sin(yaw) * 9, 7, -Math.cos(yaw) * 9));
+      m.position.copy(start); s.position.copy(start); world.add(m, s); QP.gift = { m, s, t: 0, start, k };
+      initSFX(); playChimeSFX();
+      setCaption('Desde lo alto, <strong>Belerofonte</strong> deja caer un destello: un <strong>cristal de cuarzo</strong> desciende hacia ti…');
+    } else questReceive(k);
+  }
+  function questGiftUpdate(dt) {
+    const G = QP.gift; G.t += dt; const u = Math.min(1, G.t / 2.6), e = u * u * (3 - 2 * u);
+    const end = camera.position.clone().add(new THREE.Vector3(-Math.sin(yaw) * 1.4, -.25, -Math.cos(yaw) * 1.4));
+    G.m.position.lerpVectors(G.start, end, e); G.s.position.copy(G.m.position); G.m.rotation.y += dt * 5; G.m.scale.setScalar(1 - .5 * Math.max(0, (u - .8) / .2)).multiply(new THREE.Vector3(1, 1.6, 1));
+    if (u >= 1) { world.remove(G.m); world.remove(G.s); QP.gift = null; questReceive(G.k); }
+  }
+  function questReceive(k) {
+    if (!QUEST.held.includes(k) && !QUEST.placed[PILLAR_RUNE.indexOf(k)]) QUEST.held.push(k);
+    questHUD(); initSFX(); playChimeSFX(); if (gradePass) gradePass.uniforms.uFlash.value = .25;
+    const nm = QRUNES[k].name, ord = ['primero', 'segundo', 'tercero', 'cuarto', 'quinto', 'sexto'][k];
+    if (k === 0) {
+      setCaption(`¡Por tu <strong>valentía e inteligencia</strong> al derrotar a Quimera, ganaste el <strong>primero de seis cristales</strong>! Lleva inscrita la runa <strong>${nm}</strong>. Regresa al portal y colócalo en el pilar que tenga la misma runa a media altura. Las puertas del Instituto Quimera ya están abiertas.`);
+      labWing.narrPlay('PORTAL_02_QUIMERA_VENCIDA.mp3', 'Primer cristal de cuarzo');
+    } else { setCaption(`¡Ganaste el <strong>${ord} cristal de cuarzo</strong> (runa <strong>${nm}</strong>)! Llévalo al portal y colócalo en su pilar.`); labWing.narrPlay(`PORTAL_0${k + 2}_CRISTAL_${k + 1}_GANADO.mp3`, `Cristal ${k + 1} de 6`); }
+    showToast(`Cristal de cuarzo · runa ${nm} · ${qN()}/6 colocados`);
+  }
+
+  /* ---------- colocar un cristal en su pilar ---------- */
+  function questPillar(i) {
+    const P = QP.pillars && QP.pillars[i]; if (!P) return; initSFX();
+    const r = P.rune, nm = QRUNES[r].name;
+    if (QUEST.placed[i]) { showToast(`Pilar de la runa ${nm}: su cristal ya brilla en lo alto`); return; }
+    if (!QUEST.launched) return;
+    if (QUEST.held.includes(r)) {
+      QUEST.held.splice(QUEST.held.indexOf(r), 1); QUEST.placed[i] = true; P.kT = 1; P.k = .01; P.litT = 1; P.cr.position.y = 2.2;
+      const free = []; for (let p = 0; p < 36; p++) if (!QUEST.path.includes(p)) free.push(p);
+      for (let n = 0; n < 6 && free.length; n++) { const p = free.splice(Math.floor(Math.random() * free.length), 1)[0]; QUEST.path.push(p); if (QP.posts[p]) { QP.posts[p].delay = .6 + n * .45; QP.posts[p].k = 0; } }
+      playChimeSFX(); setTimeout(() => playPortalSFX(), 500); if (gradePass) gradePass.uniforms.uFlash.value = .3;
+      const n = qN(); questHUD();
+      if (n >= 6) { setTimeout(questActivate, 2600); setCaption('¡El <strong>sexto cristal</strong> ocupa su lugar y todo el sendero se ilumina con las runas!'); }
+      else {
+        setCaption(`El cristal de la runa <strong>${nm}</strong> se ilumina en lo alto del pilar y su runa despierta. En el sendero se encienden <strong>seis runas</strong> más. Cristales colocados: <strong>${n}/6</strong>.`);
+        labWing.narrPlay(`PORTAL_08_CRISTAL_${n}_COLOCADO.mp3`, `Cristal ${n} de 6 colocado`);
+      }
+    } else if (QUEST.held.length) {
+      labWing.tone([196, 147], 'sawtooth', .3, .035); showToast(`Este pilar lleva la runa ${nm}; tu cristal lleva la runa ${QUEST.held.map((h) => QRUNES[h].name).join(', ')}. Busca el pilar con la misma runa.`);
+    } else {
+      showToast(`Pilar de la runa ${nm}: su cristal se gana con la actividad ${r + 1} · ${QACTS[r]}`);
+    }
+  }
+  function questActivate() {
+    QUEST.active = true; QP.spinT = 1; QP.lightT = 1; QP.auroraT = 1; initSFX(); playPortalSFX(); setTimeout(() => playChimeSFX(), 700); if (gradePass) gradePass.uniforms.uFlash.value = .5;
+    setCaption('¡El <strong>portal se ha reactivado</strong>! Las runas del piso vuelven a girar, el <strong>emblema</strong> gira de nuevo y una <strong>aurora boreal</strong> rodea el círculo. Ya puedes regresar al <strong>Ecosistema Quimera</strong>.');
+    labWing.narrPlay('PORTAL_09_PORTAL_ACTIVO.mp3', 'El portal se ha reactivado'); questHUD();
+  }
+  function questPortalLocked() {
+    initSFX(); labWing.tone([220, 165], 'sine', .4, .035);
+    showToast(`El portal está inactivo: faltan ${6 - qN()} cristales de cuarzo`);
+    setCaption(`El <strong>portal al Ecosistema Quimera</strong> está apagado. Reúne y coloca los <strong>seis cristales de cuarzo</strong> en sus pilares (${qN()}/6) para reactivarlo.`);
+    labWing.narrPlay('PORTAL_10_PORTAL_INACTIVO.mp3', 'Portal inactivo');
+  }
+  const questGateOpen = () => { const s = quimeraEncounter.state(); return s.defeated || s.failed; };
+  function questGateDenied() {
+    initSFX(); labWing.tone([155, 110], 'sawtooth', .35, .04); showToast('Las puertas del Instituto Quimera están selladas: derrota primero a Quimera');
+    setCaption('Las puertas del <strong>Instituto Quimera</strong> permanecen <strong>selladas</strong>. Completa la primera actividad: <strong>derrota a Quimera</strong> en el sendero.');
+    labWing.narrPlay('PORTAL_11_PUERTAS_SELLADAS.mp3', 'Puertas selladas');
+  }
+  /* guiones de los mp3 de la misión (también se exportan en el listado) */
+  const QUEST_AUDIO = [
+    ['PORTAL_01_MISION.mp3', 'Al terminar la cinemática de llegada', 'Los seis cristales de cuarzo que mantenían vivo el portal han huido hacia el castillo, y el portal se ha apagado. Para reactivarlo y volver al Ecosistema Quimera, debes completar la búsqueda de los seis cristales. Cada uno se gana al completar una actividad dentro del Instituto Quimera. La primera actividad es derrotar a Quimera en el sendero. Las puertas del castillo permanecerán selladas hasta que lo logres.'],
+    ['PORTAL_02_QUIMERA_VENCIDA.mp3', 'Al recibir el cristal de Belerofonte', 'Por tu valentía e inteligencia al derrotar a Quimera, Belerofonte te entrega el primero de los seis cristales de cuarzo. Lleva inscrita la runa Fehu. Regresa al portal y colócalo en el pilar que tenga la misma runa grabada a media altura. Las puertas del Instituto Quimera ya están abiertas.'],
+    ...[1, 2, 3, 4, 5].map((n) => [`PORTAL_0${n + 2}_CRISTAL_${n + 1}_GANADO.mp3`, `Al ganar el cristal ${n + 1} (actividad ${n + 1}, futura)`, `¡Felicidades! Has ganado el ${['segundo', 'tercero', 'cuarto', 'quinto', 'sexto'][n - 1]} cristal de cuarzo, con la runa ${QRUNES[n].name}. Llévalo al portal y colócalo en el pilar que tenga la misma runa.`]),
+    ...[1, 2, 3, 4, 5].map((n) => [`PORTAL_08_CRISTAL_${n}_COLOCADO.mp3`, `Al colocar el cristal ${n} de 6`, `Has colocado ${['el primer', 'el segundo', 'el tercer', 'el cuarto', 'el quinto'][n - 1]} cristal. Su runa despierta en el pilar y seis nuevas runas se encienden a lo largo del sendero. ${n === 1 ? 'Te faltan cinco cristales.' : n === 5 ? 'Solo te falta un cristal para reactivar el portal.' : `Te faltan ${['', '', 'cuatro', 'tres', 'dos'][n]} cristales.`}`]),
+    ['PORTAL_09_PORTAL_ACTIVO.mp3', 'Al colocar el sexto cristal', 'Los seis cristales de cuarzo están de nuevo en su sitio y todas las runas del sendero brillan. El portal se ha reactivado: las runas del piso vuelven a girar, el emblema del Instituto Quimera gira otra vez y una aurora boreal rodea el círculo. Ya puedes regresar al Ecosistema Quimera.'],
+    ['PORTAL_10_PORTAL_INACTIVO.mp3', 'Al tocar el emblema con el portal apagado', 'El portal está apagado. Reúne y coloca los seis cristales de cuarzo en sus pilares para reactivarlo.'],
+    ['PORTAL_11_PUERTAS_SELLADAS.mp3', 'Al intentar entrar al castillo antes de vencer a Quimera', 'Las puertas del Instituto Quimera permanecen selladas. Completa la primera actividad: derrota a Quimera en el sendero.']
+  ];
+  if (DEBUG) window.__QUEST = { state: () => JSON.parse(JSON.stringify(QUEST)), award: (k) => questAward(k), place: (i) => questPillar(i), skip: () => cineSkip(), cine: () => CINE.on, audio: QUEST_AUDIO };
+  /* ==================================================================
+     ÁREA FORMATIVA · programa audiovisual de las diez salas de cine (una por área del conocimiento)
+     Formato: { id, intro, mods: [[título del módulo, [[título de la lección, contenidos clave], …]], …] }
+     Archivos por lección: video FOR_Axx_ID_Mxx_Lxx.mp4 y audio FOR_Axx_ID_Mxx_Lxx.mp3 (carpeta video/ y audio/).
+     Por módulo: lectura FOR_Axx_ID_Mxx.pdf (carpeta docs/). Por sala: tráiler FOR_Axx_ID_TRAILER.mp4 (carpeta video/).
+     ================================================================== */
+  const FORM_DATA = [
+    { id: 'mcs', intro: 'De la anatomía general a las especialidades: un recorrido completo por la formación médica, de las ciencias básicas a la práctica clínica.', mods: [
+      ['Anatomía humana', [['Introducción a la anatomía', 'posición anatómica, planos, ejes y terminología anatómica internacional'], ['Aparato locomotor', 'huesos, articulaciones y músculos de tronco y extremidades'], ['Tórax y abdomen', 'pared torácica, mediastino, cavidad abdominal y peritoneo'], ['Cabeza y cuello', 'cráneo, cara, pares craneales y regiones del cuello'], ['Neuroanatomía', 'médula espinal, tronco encefálico, cerebelo, hemisferios y vías'], ['Anatomía por imagen', 'radiografía, tomografía, resonancia y ultrasonido para reconocer estructuras']]],
+      ['Histología, embriología y genética', [['La célula y los tejidos básicos', 'epitelial, conectivo, muscular y nervioso'], ['Histología de órganos y sistemas', 'organización microscópica de los aparatos y sistemas'], ['Desarrollo embrionario', 'gametogénesis, fecundación, gastrulación y organogénesis'], ['Genética médica', 'herencia mendeliana, cromosomopatías y asesoramiento genético']]],
+      ['Bioquímica y fisiología', [['Bioquímica y biología molecular', 'biomoléculas, enzimas, metabolismo y expresión génica'], ['Fisiología celular y de membrana', 'transporte, potenciales de acción y señalización'], ['Fisiología cardiovascular y respiratoria', 'ciclo cardiaco, presión arterial, ventilación e intercambio gaseoso'], ['Fisiología renal, digestiva y endocrina', 'filtración, equilibrio ácido-base, digestión y hormonas'], ['Neurofisiología', 'sinapsis, sistemas sensoriales, motores y autónomo']]],
+      ['Microbiología, inmunología y patología', [['Microbiología y parasitología', 'bacterias, virus, hongos y parásitos de importancia médica'], ['Inmunología', 'inmunidad innata y adaptativa, hipersensibilidad e inmunodeficiencias'], ['Patología general', 'lesión celular, inflamación, reparación y neoplasia'], ['Fisiopatología', 'mecanismos de enfermedad por aparatos y sistemas']]],
+      ['Farmacología', [['Farmacocinética y farmacodinamia', 'absorción, distribución, metabolismo, excreción y receptores'], ['Farmacología del sistema nervioso', 'autónomo, analgesia, anestesia y psicofármacos'], ['Antimicrobianos', 'mecanismos, espectro, resistencia y uso racional'], ['Farmacología cardiovascular y metabólica', 'antihipertensivos, antiarrítmicos, hipolipemiantes y antidiabéticos'], ['Seguridad del medicamento', 'interacciones, reacciones adversas y farmacovigilancia']]],
+      ['Propedéutica y semiología', [['La historia clínica', 'entrevista, anamnesis, antecedentes y relación médico-paciente'], ['Exploración física general', 'signos vitales, inspección, palpación, percusión y auscultación'], ['Exploración por aparatos y sistemas', 'cardiopulmonar, abdominal, neurológica y osteomuscular'], ['Estudios de laboratorio y gabinete', 'interpretación básica de biometría, química, electrocardiograma e imagen']]],
+      ['Especialidades médicas I', [['Cardiología', 'cardiopatía isquémica, insuficiencia cardiaca, arritmias e hipertensión'], ['Neumología', 'asma, EPOC, neumonías, tuberculosis y pruebas de función respiratoria'], ['Gastroenterología y hepatología', 'enfermedad ácido-péptica, hepatopatías, enfermedad inflamatoria intestinal'], ['Nefrología', 'lesión renal aguda, enfermedad renal crónica, electrolitos y diálisis'], ['Endocrinología', 'diabetes mellitus, tiroides, suprarrenales y obesidad']]],
+      ['Especialidades médicas II', [['Neurología', 'enfermedad vascular cerebral, epilepsia, cefaleas, demencias y neuropatías'], ['Hematología y oncología', 'anemias, leucemias, linfomas y principios de la terapia oncológica'], ['Infectología', 'VIH, infecciones nosocomiales, sepsis y enfermedades emergentes'], ['Reumatología e inmunología clínica', 'artritis reumatoide, lupus, vasculitis y gota'], ['Dermatología', 'lesiones elementales, dermatitis, infecciones cutáneas y cáncer de piel']]],
+      ['Cirugía y especialidades quirúrgicas', [['Principios de cirugía', 'asepsia, cicatrización, manejo de heridas y periodo perioperatorio'], ['Cirugía general', 'abdomen agudo, hernias, vías biliares y cirugía de mínima invasión'], ['Traumatología y ortopedia', 'fracturas, luxaciones, lesiones deportivas y columna'], ['Urología', 'litiasis, hiperplasia prostática, infecciones urinarias y cáncer urológico'], ['Oftalmología y otorrinolaringología', 'ojo rojo, glaucoma, catarata, otitis, sinusitis e hipoacusia'], ['Anestesiología', 'evaluación preanestésica, anestesia general y regional, manejo del dolor']]],
+      ['Salud materno-infantil', [['Ginecología', 'ciclo menstrual, infecciones, patología benigna y cáncer ginecológico'], ['Obstetricia', 'control prenatal, parto, puerperio y emergencias obstétricas'], ['Pediatría', 'crecimiento y desarrollo, vacunación, nutrición e infecciones de la infancia'], ['Neonatología', 'reanimación neonatal, ictericia, prematurez y tamiz neonatal']]],
+      ['Salud mental y ciclo de vida', [['Psiquiatría', 'depresión, ansiedad, psicosis, adicciones y riesgo suicida'], ['Psicología médica', 'comunicación difícil, duelo, adherencia y conducta en salud'], ['Geriatría', 'síndromes geriátricos, polifarmacia, fragilidad y cuidados paliativos'], ['Medicina de rehabilitación', 'discapacidad, rehabilitación física y funcionalidad']]],
+      ['Urgencias y medicina crítica', [['Soporte vital básico y avanzado', 'reanimación cardiopulmonar y algoritmos de paro cardiaco'], ['Atención inicial del trauma', 'evaluación primaria y secundaria, choque y control de daños'], ['Urgencias médicas', 'dolor torácico, disnea, alteración del estado de conciencia e intoxicaciones'], ['Medicina crítica', 'ventilación mecánica, sepsis grave y monitorización del paciente crítico']]],
+      ['Salud pública y medicina familiar', [['Epidemiología clínica', 'medidas de frecuencia y asociación, tamizaje y brotes'], ['Medicina preventiva', 'promoción de la salud, prevención primaria, secundaria y terciaria'], ['Medicina familiar y atención primaria', 'continuidad, enfoque familiar y enfermedades crónicas'], ['Medicina legal y ética clínica', 'consentimiento informado, expediente clínico y responsabilidad profesional']]]
+    ] },
+    { id: 'mgb', intro: 'Del ADN a la clínica: genética humana, tecnologías ómicas, biotecnología y medicina de precisión.', mods: [
+      ['Genética y genómica humana', [['Estructura del genoma', 'genes, regiones reguladoras, ADN repetitivo y variación'], ['Herencia y genética de poblaciones', 'patrones mendelianos, penetrancia, equilibrio de Hardy-Weinberg'], ['Epigenética', 'metilación, histonas, ARN no codificante e impronta genómica'], ['Citogenética', 'cariotipo, FISH, microarreglos y anomalías cromosómicas']]],
+      ['Tecnologías moleculares y de secuenciación', [['Técnicas de biología molecular', 'PCR, qPCR, electroforesis, clonación y Western blot'], ['Secuenciación de nueva generación', 'química, plataformas, paneles, exomas y genomas'], ['Secuenciación de lectura larga', 'variantes estructurales, ensamblaje y transcritos completos'], ['Transcriptómica y célula única', 'RNA-seq, análisis de expresión y scRNA-seq']]],
+      ['Bioinformática', [['Flujo de análisis de secuenciación', 'control de calidad, alineamiento y llamado de variantes'], ['Bases de datos genómicas', 'gnomAD, ClinVar, OMIM, Ensembl y navegadores genómicos'], ['Programación para biología', 'línea de comandos, Python y R aplicados a datos ómicos'], ['Análisis de datos multiómicos', 'integración de genómica, proteómica y metabolómica']]],
+      ['Diagnóstico genómico', [['Interpretación de variantes', 'criterios ACMG/AMP y clasificación de patogenicidad'], ['Enfermedades raras', 'odisea diagnóstica, fenotipado y análisis de trío'], ['Genómica del cáncer', 'variantes somáticas, biopsia líquida y biomarcadores'], ['Diagnóstico prenatal y reproductivo', 'ADN fetal libre, diagnóstico preimplantacional y tamiz de portadores']]],
+      ['Farmacogenómica', [['Principios de farmacogenómica', 'metabolizadores, transportadores y dianas farmacológicas'], ['Guías de implementación', 'CPIC, DPWG y etiquetado farmacogenómico'], ['Casos clínicos', 'clopidogrel, warfarina, tiopurinas y antidepresivos'], ['Implementación en la práctica', 'pruebas preventivas, alertas clínicas y costo-efectividad']]],
+      ['Biotecnología y terapias avanzadas', [['Proteínas recombinantes y anticuerpos', 'producción, purificación y biosimilares'], ['Terapia génica', 'vectores virales, administración y seguridad'], ['Edición génica', 'CRISPR-Cas, editores de bases y editores prime'], ['Terapias celulares', 'CAR-T, células madre y medicina regenerativa'], ['Vacunas de ARN mensajero', 'diseño, nanopartículas lipídicas y aplicaciones']]],
+      ['Medicina de precisión y ética', [['Medicina de precisión', 'estratificación, biomarcadores y ensayos guiados por biomarcadores'], ['Asesoramiento genético', 'comunicación del riesgo, hallazgos incidentales y familia'], ['Ética y regulación genómica', 'consentimiento, privacidad, biobancos y equidad'], ['Genómica poblacional', 'diversidad, ancestría y programas nacionales de genómica']]]
+    ] },
+    { id: 'mbe', intro: 'Aprende a convertir la mejor evidencia disponible en decisiones clínicas, junto con la experiencia del clínico y los valores del paciente.', mods: [
+      ['Fundamentos de la MBE', [['Historia y principios', 'de Sackett a la toma de decisiones compartida'], ['Los cinco pasos', 'preguntar, buscar, valorar, aplicar y evaluar'], ['Jerarquía de la evidencia', 'pirámide de evidencia y sus límites'], ['Sesgos cognitivos en la clínica', 'heurísticas, anclaje y error diagnóstico']]],
+      ['Pregunta clínica y búsqueda', [['La pregunta PICO', 'paciente, intervención, comparación y desenlace'], ['Fuentes de información', 'PubMed, Cochrane, Epistemonikos, UpToDate y guías'], ['Estrategias de búsqueda', 'términos MeSH, operadores booleanos y filtros'], ['Gestión de referencias', 'Zotero, Mendeley y alertas bibliográficas']]],
+      ['Diseños de investigación', [['Ensayos clínicos aleatorizados', 'aleatorización, ocultamiento, cegamiento y análisis por intención de tratar'], ['Estudios observacionales', 'cohortes, casos y controles, transversales'], ['Revisiones sistemáticas y metaanálisis', 'protocolo, heterogeneidad y gráfico de bosque'], ['Evidencia del mundo real', 'registros, bases administrativas y sus sesgos']]],
+      ['Lectura crítica', [['Validez interna', 'sesgos de selección, información y confusión'], ['Herramientas de evaluación', 'CASPe, RoB 2, ROBINS-I y AMSTAR 2'], ['Evaluación de estudios de pronóstico', 'cohortes de inicio, seguimiento y predicción'], ['Taller de lectura crítica', 'análisis guiado de artículos reales']]],
+      ['Medidas de efecto y diagnóstico', [['Riesgo relativo y absoluto', 'RR, RRA, NNT y NNH'], ['Razones de momios y de riesgos', 'OR, HR e intervalos de confianza'], ['Pruebas diagnósticas', 'sensibilidad, especificidad, valores predictivos y razones de verosimilitud'], ['Probabilidad pre y posprueba', 'teorema de Bayes y nomograma de Fagan']]],
+      ['Guías y aplicación', [['Sistema GRADE', 'certeza de la evidencia y fuerza de las recomendaciones'], ['Guías de práctica clínica', 'elaboración, evaluación AGREE II y adaptación'], ['Decisiones compartidas', 'herramientas de ayuda a la decisión y comunicación del riesgo'], ['Implementación y calidad', 'ciencia de la implementación y auditoría clínica']]]
+    ] },
+    { id: 'bmi', intro: 'De la idea a la publicación: diseño, análisis estadístico y comunicación responsable de la investigación.', mods: [
+      ['Planteamiento de la investigación', [['Del problema a la pregunta', 'criterios FINER y justificación'], ['Marco teórico y revisión de la literatura', 'estado del arte y vacío de conocimiento'], ['Hipótesis y objetivos', 'variables, operacionalización y escalas de medición'], ['El protocolo de investigación', 'estructura, cronograma y presupuesto']]],
+      ['Diseño y muestreo', [['Tipos de diseño', 'experimentales, cuasiexperimentales y observacionales'], ['Muestreo', 'probabilístico y no probabilístico'], ['Tamaño de muestra y poder', 'error alfa, beta y magnitud del efecto'], ['Instrumentos y calidad de datos', 'validez, confiabilidad y captura electrónica']]],
+      ['Estadística descriptiva y probabilidad', [['Medidas de tendencia central y dispersión', 'media, mediana, desviación estándar y rangos'], ['Visualización de datos', 'histogramas, diagramas de caja y gráficos honestos'], ['Probabilidad', 'reglas, probabilidad condicional y teorema de Bayes'], ['Distribuciones', 'normal, binomial y de Poisson']]],
+      ['Inferencia estadística', [['Estimación e intervalos de confianza', 'error estándar e interpretación'], ['Pruebas de hipótesis', 'valor p, errores tipo I y II, significancia clínica'], ['Comparación de grupos', 't de Student, ANOVA y pruebas no paramétricas'], ['Datos categóricos', 'ji cuadrada, prueba exacta de Fisher y McNemar']]],
+      ['Modelos estadísticos', [['Correlación y regresión lineal', 'supuestos, diagnóstico e interpretación'], ['Regresión logística', 'razones de momios ajustadas y confusión'], ['Análisis de supervivencia', 'Kaplan-Meier, log-rank y regresión de Cox'], ['Introducción a modelos avanzados', 'modelos mixtos, bayesianos y aprendizaje automático']]],
+      ['Software, ética y ciencia abierta', [['Análisis con R y Python', 'importación, limpieza y análisis reproducible'], ['Ética de la investigación', 'comités de ética, consentimiento y buenas prácticas clínicas'], ['Guías de reporte', 'CONSORT, STROBE, PRISMA y STARD'], ['Ciencia abierta', 'preregistro, datos abiertos y reproducibilidad']]]
+    ] },
+    { id: 'maf', intro: 'La función científica de la industria farmacéutica: estrategia médica, MSL, evidencia, información médica y cumplimiento.', mods: [
+      ['Fundamentos de Medical Affairs', [['¿Qué es Medical Affairs?', 'misión, estructura y relación con investigación y comercial'], ['Desarrollo de medicamentos', 'fases clínicas, registro sanitario y ciclo de vida'], ['Plan médico y estrategia', 'brechas de conocimiento, objetivos y tácticas médicas'], ['Entorno regulatorio', 'COFEPRIS, FDA, EMA y normas de promoción']]],
+      ['El Medical Science Liaison', [['Rol y competencias del MSL', 'perfil científico, comunicación y ética'], ['Mapeo y relación con líderes de opinión', 'identificación, planes de vinculación e intercambio científico'], ['Insights médicos', 'captura, análisis y conversión en acciones'], ['Presentaciones científicas', 'comunicación con evidencia y manejo de preguntas difíciles']]],
+      ['Generación de evidencia', [['Estrategia integrada de evidencia', 'brechas y planeación'], ['Estudios patrocinados e iniciados por investigador', 'IIS, procesos y gobernanza'], ['Evidencia del mundo real', 'registros, estudios observacionales y bases de datos'], ['Economía de la salud', 'valor, costo-efectividad y acceso']]],
+      ['Información médica y farmacovigilancia', [['Centro de información médica', 'respuestas a consultas y documentos de respuesta estándar'], ['Farmacovigilancia', 'notificación de eventos adversos y gestión de riesgos'], ['Revisión de materiales', 'revisión médico-legal-regulatoria'], ['Calidad de la información', 'trazabilidad y uso de literatura']]],
+      ['Comunicación y educación médica', [['Planes de publicación', 'buenas prácticas GPP y autoría'], ['Congresos y simposios', 'presencia científica y reuniones de asesores'], ['Educación médica continua', 'diseño de programas independientes'], ['Comunicación digital', 'canales, contenidos y métricas']]],
+      ['Gobernanza, ética y métricas', [['Cumplimiento y códigos', 'transparencia, interacción con profesionales de la salud'], ['Ética en la industria', 'conflictos de interés y prácticas responsables'], ['Métricas de impacto', 'indicadores de calidad y valor de Medical Affairs'], ['Liderazgo y carrera', 'trayectorias, habilidades y desarrollo profesional']]]
+    ] },
+    { id: 'emc', intro: 'Escribe con claridad, rigor y ética: del artículo científico a los documentos regulatorios y la divulgación.', mods: [
+      ['Fundamentos de la escritura médica', [['El oficio del redactor médico', 'campos de trabajo y competencias'], ['Terminología y estilo', 'claridad, concisión y precisión'], ['Gramática y puntuación científica', 'errores frecuentes en español e inglés'], ['Estructura del texto', 'párrafo, cohesión y argumentación']]],
+      ['El artículo científico', [['Formato IMRyD', 'introducción, métodos, resultados y discusión'], ['Resumen, título y palabras clave', 'visibilidad e indexación'], ['Tablas y figuras', 'diseño, leyendas y buenas prácticas'], ['Elección de revista y envío', 'factor de impacto, revistas depredadoras y carta al editor']]],
+      ['Escritura regulatoria', [['Documentos del desarrollo clínico', 'protocolo, manual del investigador y consentimiento'], ['Informe de estudio clínico', 'estructura ICH E3'], ['Dossier y documento técnico común', 'módulos del CTD y resúmenes clínicos'], ['Lenguaje claro para pacientes', 'resúmenes de resultados y legibilidad']]],
+      ['Ética y publicación', [['Autoría y contribución', 'criterios ICMJE y taxonomía CRediT'], ['Integridad científica', 'plagio, duplicación y fabricación'], ['Conflictos de interés', 'declaración y transparencia'], ['Inteligencia artificial en la escritura', 'usos aceptables y declaración']]],
+      ['Revisión por pares y proceso editorial', [['Cómo funciona la revisión por pares', 'modelos y criterios'], ['Responder a los revisores', 'carta de respuesta y revisión'], ['Ser revisor', 'cómo evaluar un manuscrito'], ['Después de la publicación', 'erratas, retractaciones y métricas']]],
+      ['Divulgación y comunicación', [['Divulgación científica', 'narrativa, metáforas y público general'], ['Comunicación en medios y redes', 'entrevistas, notas de prensa y redes sociales'], ['Presentaciones orales y pósteres', 'diseño visual y oratoria'], ['Comunicación de riesgos', 'incertidumbre y crisis sanitarias']]]
+    ] },
+    { id: 'imd', intro: 'Formación para intérpretes en el ámbito sanitario: ética, técnica, terminología y protocolo del encuentro clínico.', mods: [
+      ['Fundamentos de la interpretación sanitaria', [['El intérprete en salud', 'roles, ámbitos y modalidades'], ['Modos de interpretación', 'consecutiva, simultánea y traducción a la vista'], ['Interpretación remota', 'telefónica y por video'], ['Sistemas de salud', 'niveles de atención y servicios']]],
+      ['Ética y estándares de práctica', [['Códigos de ética', 'confidencialidad, imparcialidad y exactitud'], ['Estándares de práctica', 'IMIA, NCIHC y CHIA'], ['Dilemas éticos', 'casos y toma de decisiones'], ['Marco legal', 'derechos lingüísticos y privacidad del paciente']]],
+      ['Terminología médica', [['Raíces, prefijos y sufijos', 'formación de términos médicos'], ['Anatomía para intérpretes', 'aparatos y sistemas'], ['Enfermedades frecuentes', 'signos, síntomas y tratamientos'], ['Procedimientos y estudios', 'cirugías, imagen y laboratorio']]],
+      ['Técnicas del intérprete', [['Memoria y toma de notas', 'técnicas para la consecutiva'], ['Escucha activa y análisis del mensaje', 'comprensión y reformulación'], ['Traducción a la vista', 'consentimientos, recetas e indicaciones'], ['Práctica guiada', 'juegos de rol con escenarios clínicos']]],
+      ['Protocolo del encuentro clínico', [['Presentación y posicionamiento', 'sesión previa y disposición espacial'], ['Gestión del flujo de la comunicación', 'intervenciones y aclaraciones'], ['Mediación cultural', 'competencia cultural y creencias en salud'], ['Situaciones sensibles', 'malas noticias, salud mental y violencia']]],
+      ['Calidad, certificación y autocuidado', [['Calidad y seguridad del paciente', 'errores de interpretación y consecuencias'], ['Certificación profesional', 'CCHI, NBCMI y requisitos'], ['Desarrollo profesional', 'glosarios, práctica deliberada y formación continua'], ['Autocuidado', 'trauma vicario, estrés y resiliencia']]]
+    ] },
+    { id: 'tmc', intro: 'Traducción especializada en medicina y ciencia: terminología, documentación, calidad, regulación y tecnología.', mods: [
+      ['El campo de la traducción médica', [['Panorama profesional', 'tipos de textos, clientes y especialización'], ['Competencia traductora', 'competencias lingüística, temática, cultural y tecnológica'], ['Normas de calidad', 'ISO 17100 y ISO 18587'], ['El encargo de traducción', 'análisis del texto, destinatario y finalidad']]],
+      ['Terminología y documentación', [['Recursos terminológicos', 'MeSH, SNOMED CT, CIE-11 y diccionarios especializados'], ['Gestión terminológica', 'glosarios, bases terminológicas y consistencia'], ['Documentación', 'textos paralelos y búsqueda de fuentes fiables'], ['Neologismos y siglas', 'tratamiento de términos nuevos']]],
+      ['Dificultades de la traducción médica', [['Falsos amigos', 'errores frecuentes inglés-español'], ['Anglicismos y calcos', 'naturalidad del español médico'], ['Unidades, cifras y abreviaturas', 'convenciones y normalización'], ['Variación regional', 'español de México, España y otras variantes']]],
+      ['Proceso y calidad', [['Flujo de trabajo', 'traducción, revisión, corrección y entrega'], ['Revisión y control de calidad', 'métricas de error y listas de verificación'], ['Gestión de proyectos', 'presupuestos, plazos y clientes'], ['Ética profesional', 'confidencialidad y responsabilidad']]],
+      ['Traducción regulatoria y validación lingüística', [['Documentos regulatorios', 'fichas técnicas, prospectos y etiquetado'], ['Ensayos clínicos', 'protocolos, consentimientos y comunicaciones'], ['Dispositivos médicos', 'instrucciones de uso y requisitos regulatorios'], ['Validación lingüística', 'traducción inversa y entrevistas cognitivas de instrumentos']]],
+      ['Tecnología y traducción', [['Herramientas TAO', 'memorias de traducción y gestores terminológicos'], ['Traducción automática neuronal', 'funcionamiento, alcances y límites'], ['Posedición', 'niveles, criterios y productividad'], ['IA generativa en traducción', 'usos responsables, confidencialidad y calidad']]]
+    ] },
+    { id: 'edp', intro: 'Para quienes enseñan y aprenden en salud: teorías, competencias, metodologías activas, evaluación y desarrollo profesional.', mods: [
+      ['Teorías del aprendizaje', [['Conductismo, cognitivismo y constructivismo', 'bases para enseñar'], ['Aprendizaje del adulto', 'andragogía y motivación'], ['Aprendizaje experiencial y reflexivo', 'ciclo de Kolb y práctica reflexiva'], ['Ciencia cognitiva del aprendizaje', 'práctica espaciada, recuperación y carga cognitiva']]],
+      ['Educación basada en competencias', [['Marcos de competencias', 'CanMEDS, ACGME y perfiles de egreso'], ['Actividades profesionales confiables', 'EPA y supervisión progresiva'], ['Diseño curricular', 'alineación constructiva y mapas curriculares'], ['Objetivos de aprendizaje', 'taxonomía de Bloom y redacción de objetivos']]],
+      ['Metodologías activas', [['Aprendizaje basado en problemas', 'diseño de casos y tutoría'], ['Aula invertida y aprendizaje en equipos', 'flipped classroom y TBL'], ['Simulación clínica', 'escenarios, debriefing y seguridad psicológica'], ['Educación digital', 'e-learning, microaprendizaje y gamificación']]],
+      ['Evaluación del aprendizaje', [['Principios de evaluación', 'validez, confiabilidad y evaluación para el aprendizaje'], ['Exámenes escritos', 'reactivos de opción múltiple y análisis psicométrico'], ['Evaluación clínica', 'ECOE/OSCE, mini-CEX y portafolios'], ['Retroalimentación', 'modelos efectivos y cultura de mejora']]],
+      ['Desarrollo profesional continuo', [['Aprendizaje a lo largo de la vida', 'autoevaluación y planes de desarrollo'], ['Educación médica continua', 'diseño, acreditación e impacto'], ['Mentoría y tutoría', 'relaciones formativas'], ['Investigación en educación', 'preguntas, métodos y publicación']]],
+      ['Bienestar, liderazgo y trabajo en equipo', [['Bienestar y agotamiento profesional', 'prevención del burnout'], ['Liderazgo en salud', 'estilos y gestión del cambio'], ['Trabajo en equipo interprofesional', 'comunicación, roles y conflictos'], ['Comunicación efectiva', 'SBAR, entrega de guardia y escucha']]]
+    ] },
+    { id: 'iat', intro: 'Inteligencia artificial y tecnología al servicio del conocimiento y la salud: fundamentos, aplicaciones, datos, validación, ética y gestión del conocimiento.', mods: [
+      ['Fundamentos de la inteligencia artificial', [['¿Qué es la IA?', 'historia, tipos y conceptos clave'], ['Aprendizaje automático', 'supervisado, no supervisado y por refuerzo'], ['Aprendizaje profundo', 'redes neuronales, visión y lenguaje'], ['IA generativa y modelos de lenguaje', 'transformadores, indicaciones y limitaciones']]],
+      ['IA en la práctica clínica y la investigación', [['Imagen médica', 'detección y clasificación asistida'], ['Apoyo a la decisión clínica', 'predicción de riesgo y alertas'], ['IA en el descubrimiento de fármacos', 'cribado virtual y predicción de estructuras'], ['IA en la investigación', 'revisión de literatura y análisis de datos']]],
+      ['Datos de salud e interoperabilidad', [['Expediente clínico electrónico', 'estructura y calidad de datos'], ['Estándares de interoperabilidad', 'HL7 FHIR, DICOM y terminologías'], ['Gobierno de datos', 'calidad, linaje y ciclo de vida'], ['Privacidad y seguridad', 'anonimización, ciberseguridad y protección de datos']]],
+      ['Evaluación y validación de modelos', [['Métricas de desempeño', 'sensibilidad, AUC, calibración y utilidad clínica'], ['Validación externa y sesgos', 'deriva de datos y equidad'], ['Guías de reporte', 'TRIPOD+AI, CONSORT-AI y DECIDE-AI'], ['Monitoreo posimplementación', 'vigilancia y mejora continua']]],
+      ['Ética, regulación y gobernanza', [['Ética de la IA', 'transparencia, responsabilidad y autonomía'], ['Regulación', 'software como dispositivo médico, Ley de IA de la UE y FDA'], ['IA responsable en las organizaciones', 'comités, políticas y auditoría'], ['Impacto social', 'empleo, educación y brecha digital']]],
+      ['Gestión del conocimiento con tecnología', [['Gestión del conocimiento', 'captura, organización y transferencia'], ['Búsqueda y síntesis asistida', 'herramientas y verificación de fuentes'], ['Automatización del trabajo académico', 'flujos, asistentes y productividad'], ['Proyecto integrador', 'diseño de una solución con IA en salud']]]
+    ] }
+  ];
+  /* ==================================================================
+     ÁREA FORMATIVA · corredor con diez salas de cine (una por área del conocimiento)
+     · Cada sala: butacas, telón, cabina de proyección y pantalla grande. Al tocar la pantalla se abre el
+       programa formativo (módulos y lecciones); el video de cada lección se proyecta en la pantalla 3D.
+     · Archivos esperados (junto a index.html): video/*.mp4, audio/*.mp3, docs/*.pdf, img/*.webp.
+       Si un archivo aún no existe, la sala muestra un cartel «en producción» y todo sigue funcionando.
+     ================================================================== */
+  const QF = (() => {
+    const DOOR_Z = [16.72, 8.36, 0, -8.36, -16.72];
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const AREA = (a) => ACAD[a], FD = (a) => FORM_DATA[a];
+    const fileBase = (a) => `FOR_A${pad2(a + 1)}_${FD(a).id.toUpperCase()}`;
+    const lessonFile = (a, m, l, ext) => `${fileBase(a)}_M${pad2(m + 1)}_L${pad2(l + 1)}.${ext}`;
+    const moduleDoc = (a, m) => `${fileBase(a)}_M${pad2(m + 1)}.pdf`;
+    const S = { lastA: 0, fromCinema: false, a: -1, screen: null, poster: null, video: null, vtex: null, ui: null, cur: null };
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    /* ---------- texturas ---------- */
+    function marqueeTex(a) {
+      const A = AREA(a), c = makeCanvas(1024, 300), x = c.getContext('2d');
+      x.fillStyle = '#120709'; x.fillRect(0, 0, 1024, 300); x.strokeStyle = '#d9b46a'; x.lineWidth = 10; x.strokeRect(10, 10, 1004, 280);
+      for (let i = 0; i < 34; i++) { const px = 30 + i * 28.8; [26, 274].forEach((py) => { x.fillStyle = '#fff2c2'; x.shadowColor = '#ffcf6a'; x.shadowBlur = 14; x.beginPath(); x.arc(px, py, 6, 0, 7); x.fill(); }); }
+      for (let i = 0; i < 8; i++) { const py = 50 + i * 28.6; [26, 998].forEach((px) => { x.beginPath(); x.arc(px, py, 6, 0, 7); x.fill(); }); }
+      x.shadowBlur = 0; x.textAlign = 'center'; x.fillStyle = A.hex; x.font = '700 46px Cinzel, Georgia, serif'; x.fillText('SALA ' + pad2(a + 1), 512, 98);
+      x.fillStyle = '#ffe8b8'; x.shadowColor = A.hex; x.shadowBlur = 18; x.font = '700 62px Cinzel, Georgia, serif'; x.fillText(A.short.toUpperCase(), 512, 178, 900);
+      x.shadowBlur = 0; x.fillStyle = '#d8c39a'; x.font = '500 30px Manrope, Arial'; x.fillText(`${FD(a).mods.length} módulos · ${FD(a).mods.reduce((s, m) => s + m[1].length, 0)} lecciones`, 512, 236);
+      return canvasTex(c, true, false);
+    }
+    function posterTex(a, lesson) {
+      const A = AREA(a), D = FD(a), c = makeCanvas(1600, 704), x = c.getContext('2d');
+      const g = x.createLinearGradient(0, 0, 1600, 704); g.addColorStop(0, '#07090f'); g.addColorStop(1, '#101624'); x.fillStyle = g; x.fillRect(0, 0, 1600, 704);
+      const rg = x.createRadialGradient(800, 330, 20, 800, 330, 760); rg.addColorStop(0, A.hex + '55'); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, 1600, 704);
+      x.strokeStyle = A.hex; x.lineWidth = 6; x.strokeRect(24, 24, 1552, 656);
+      x.textAlign = 'center'; x.fillStyle = '#c9b48a'; x.font = '600 34px Manrope, Arial'; x.fillText('INSTITUTO QUIMERA · ÁREA FORMATIVA · SALA ' + pad2(a + 1), 800, 96);
+      x.fillStyle = '#fff4dc'; x.shadowColor = A.hex; x.shadowBlur = 30; x.font = '700 76px Cinzel, Georgia, serif'; x.fillText(A.name, 800, 200, 1480); x.shadowBlur = 0;
+      if (lesson) {
+        x.fillStyle = A.hex; x.font = '700 40px Manrope, Arial'; x.fillText(lesson.mod, 800, 300, 1450);
+        x.fillStyle = '#ffffff'; x.font = '700 64px Manrope, Arial'; x.fillText(lesson.title, 800, 392, 1450);
+        x.fillStyle = '#cfd8e6'; x.font = '500 36px Manrope, Arial'; wrap(x, lesson.k, 1300, 46, 800, 462, 3);
+        x.fillStyle = '#ffd27a'; x.font = '600 30px Manrope, Arial'; x.fillText(lesson.missing ? `Video en producción · video/${lesson.file}` : 'Cargando proyección…', 800, 630);
+      } else {
+        x.fillStyle = '#d6deea'; x.font = '500 38px Manrope, Arial'; wrap(x, D.intro, 1340, 50, 800, 300, 3);
+        x.fillStyle = A.hex; x.font = '700 36px Manrope, Arial'; x.fillText(`${D.mods.length} MÓDULOS · ${D.mods.reduce((s, m) => s + m[1].length, 0)} LECCIONES EN VIDEO, AUDIO Y TEXTO`, 800, 500);
+        x.fillStyle = '#ffd27a'; x.font = '600 34px Manrope, Arial'; x.fillText('▶  Toca la pantalla para abrir el programa formativo', 800, 600);
+      }
+      return canvasTex(c, true, false);
+    }
+    function wrap(x, text, maxW, lh, cx, y, maxLines) {
+      const words = String(text).split(' '); let line = '', n = 0;
+      for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, cx, y + n * lh); line = w; if (++n >= maxLines) return; } else line = t; }
+      if (line) x.fillText(line, cx, y + n * lh);
+    }
+    function hallScreenTex() {
+      const c = makeCanvas(1600, 700), x = c.getContext('2d'); x.fillStyle = '#05070c'; x.fillRect(0, 0, 1600, 700);
+      const rg = x.createRadialGradient(800, 350, 30, 800, 350, 800); rg.addColorStop(0, 'rgba(120,200,255,.35)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, 1600, 700);
+      x.textAlign = 'center'; x.fillStyle = '#ffe8b8'; x.shadowColor = '#7fd8ff'; x.shadowBlur = 30; x.font = '700 120px Cinzel, Georgia, serif'; x.fillText('ÁREA FORMATIVA', 800, 290);
+      x.shadowBlur = 0; x.fillStyle = '#bfe8ff'; x.font = '500 44px Manrope, Arial'; x.fillText('Diez salas de cine · una por cada área del conocimiento', 800, 390);
+      x.fillStyle = '#d8c39a'; x.font = '500 34px Manrope, Arial'; x.fillText('Izquierda: salas 01–05 · Derecha: salas 06–10', 800, 470);
+      return canvasTex(c, true, false);
+    }
+
+    /* ---------- corredor del Área Formativa ---------- */
+    function buildFormative(o = {}) {
+      currentZone = 'formative'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
+      newWorld('interior', 0x07080e, .0058);
+      const W = 24, L = 44;
+      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 5, pal: 3, chandStep: 1, floorEmblemZ: 6, windows: false, endEmblem: false });
+      returnPortal = addReturnPortal(W, L, 'Regresar al vestíbulo central');
+      ACAD.forEach((A, a) => {
+        const side = a < 5 ? -1 : 1, z = DOOR_Z[a % 5], x = side * (W / 2 - .24);
+        createPortal({ x, z, rotationY: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: A.short, subtitle: `Sala ${pad2(a + 1)} · cine`, action: 'formCinema', data: { a }, accent: parseInt(A.hex.slice(1), 16), width: 2.35, height: 3.6, label: 'Entrar a la sala de cine · ' + A.name });
+        const mq = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.0), new THREE.MeshBasicMaterial({ map: marqueeTex(a), color: new THREE.Color(1.2, 1.2, 1.2) }));
+        mq.position.set(x - side * .3, 5.55, z); mq.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; world.add(mq);
+        addEmitter(new THREE.Vector3(x - side * 1.4, 5.4, z), 0xffcf7a, 10, 7, .1);
+      });
+      /* pantalla monumental al fondo y proyector antiguo al centro */
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(13, 5.7), new THREE.MeshBasicMaterial({ map: hallScreenTex(), color: new THREE.Color(1.15, 1.15, 1.15) })); scr.position.set(0, 4.4, -L / 2 + .32); world.add(scr);
+      const fb = new Batch(); fb.box(13.5, .2, .2, M.gold, 0, 7.35, -L / 2 + .36); fb.box(13.5, .2, .2, M.gold, 0, 1.45, -L / 2 + .36); fb.box(.2, 6.1, .2, M.gold, -6.7, 4.4, -L / 2 + .36); fb.box(.2, 6.1, .2, M.gold, 6.7, 4.4, -L / 2 + .36);
+      fb.cyl(.9, 1.1, .9, 16, M.stoneDark, 0, .45, -6); fb.box(1.3, .9, 2.0, M.bronze, 0, 1.4, -6); fb.cyl(.18, .24, .8, 18, M.gold, 0, 1.45, -7.3, { rx: Math.PI / 2 });
+      fb.build(world);
+      const reels = [-1, 1].map((k) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .12, 28), M.gold); r.rotation.z = Math.PI / 2; r.position.set(0, 2.55, -6 + k * .55); world.add(r); return r; });
+      const beam = makeBeam(.12, 3.2, 14.5, 0xbfe8ff, .5); beam.position.set(0, 2.9, -14.5); beam.rotation.x = Math.PI / 2 + .1; world.add(beam);
+      colliders.push({ x: 0, z: -6, r: 1.4 });
+      addEmitter(new THREE.Vector3(0, 4.4, -L / 2 + 2), 0x7fd8ff, 22, 16, .2);
+      updaters.push((t) => { reels.forEach((r, i) => { r.rotation.x = t * (i ? 1.6 : -1.6); }); beam.material.opacity = .35 + .08 * Math.sin(t * 23) * Math.sin(t * 7); });
+      flushFire(world);
+      zoneBounds = { minX: -9.9, maxX: 9.9, minZ: -L / 2 + 1.4, maxZ: L / 2 - 2 };
+      if (o.from === 'cinema') { const a = S.lastA, side = a < 5 ? -1 : 1; setCamera(side * (W / 2 - 3.6), 1.72, DOOR_Z[a % 5], side < 0 ? -Math.PI / 2 : Math.PI / 2, 0); }
+      else setCamera(0, 1.72, L / 2 - 3.2, 0, 0);
+      S.fromCinema = o.from === 'cinema';
+      zoneTitle.textContent = 'Área Formativa';
+      setCaption('Bienvenido al <strong>Área Formativa</strong>: diez <strong>salas de cine</strong>, una por cada área del conocimiento (izquierda 01–05, derecha 06–10). Entra a cualquier sala para ver su programa en video, audio y texto. La puerta a tu espalda regresa al vestíbulo central.');
+      $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
+    }
+    function enterCinema(a, portal) { S.lastA = a; doorTransition(portal, () => { zoneStack.push('formative'); buildCinema(a); }); }
+
+    /* ---------- sala de cine ---------- */
+    function buildCinema(a) {
+      currentZone = 'cinema'; S.a = a; S.lastA = a; activeCollection = null; $('touch-controls').classList.add('active');
+      newWorld('interior', 0x040407, .004);
+      const A = AREA(a), W = 14, L = 18, H = 7, hex = parseInt(A.hex.slice(1), 16);
+      const velvet = keep(M.cineVelvet || (M.cineVelvet = new THREE.MeshStandardMaterial({ color: 0x4a0d14, roughness: .92, metalness: 0 })));
+      const seatM = keep(M.cineSeat || (M.cineSeat = new THREE.MeshStandardMaterial({ color: 0x7a1420, roughness: .75, metalness: .05 })));
+      const darkM = keep(M.cineDark || (M.cineDark = new THREE.MeshStandardMaterial({ color: 0x0c0c12, roughness: .8, metalness: .2 })));
+      const b = new Batch();
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, L), M.carpet); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.add(floor);
+      b.box(W, .3, L, darkM, 0, H + .15, 0);                                              // techo
+      [-1, 1].forEach((s) => { b.box(.3, H, L, velvet, s * (W / 2 + .15), H / 2, 0); b.box(.06, .12, L, M.gold, s * (W / 2 - .03), 1.1, 0); b.box(.06, .12, L, M.gold, s * (W / 2 - .03), 5.6, 0); });
+      b.box(W, H, .3, velvet, 0, H / 2, -L / 2 - .15); b.box(W, H, .3, velvet, 0, H / 2, L / 2 + .15);
+      /* escenario, marco de la pantalla y telones */
+      b.box(W - .4, .5, 1.6, darkM, 0, .25, -L / 2 + .8); b.box(W - .4, .05, .06, M.gold, 0, .52, -L / 2 + 1.6);
+      b.box(11.0, .16, .16, M.gold, 0, 6.05, -L / 2 + .55); b.box(11.0, .16, .16, M.gold, 0, 1.15, -L / 2 + .55); b.box(.16, 5.06, .16, M.gold, -5.45, 3.6, -L / 2 + .55); b.box(.16, 5.06, .16, M.gold, 5.45, 3.6, -L / 2 + .55);
+      [-1, 1].forEach((s) => { for (let i = 0; i < 9; i++) b.cyl(.14, .14, H - .6, 8, velvet, s * (5.75 + i * .16), (H - .6) / 2 + .3, -L / 2 + .45 + (i % 2) * .08); });
+      b.box(W - .4, .9, .3, velvet, 0, H - .45, -L / 2 + .5);
+      /* butacas: dos bloques con pasillo central */
+      const rows = 7, perSide = 5;
+      for (let r = 0; r < rows; r++) { const z = -3.2 + r * 1.35; [-1, 1].forEach((s) => { for (let k = 0; k < perSide; k++) { const x = s * (1.25 + k * .82); b.box(.62, .14, .55, seatM, x, .48, z); b.box(.62, .72, .12, seatM, x, .86, z + .3, { rx: -.12 }); b.box(.07, .6, .5, darkM, x - .34, .45, z); } b.box(.07, .6, .5, darkM, s * (1.25 + (perSide - 1) * .82) + s * .34, .45, z); }); }
+      /* cabina de proyección */
+      b.box(3.2, 1.6, .5, darkM, 0, 5.5, L / 2 - .25); b.box(.8, .5, .2, M.gold, 0, 5.5, L / 2 - .5);
+      b.build(world);
+      /* luces de pasillo */
+      for (let r = 0; r < rows; r++) [-1, 1].forEach((s) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.08, .04, .2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.1, .5) })); l.position.set(s * .78, .05, -3.2 + r * 1.35); world.add(l); });
+      [-1, 1].forEach((s) => [-5, 0, 5].forEach((z) => { const sc = makeGlowSprite(0xffb35c, 1.2, .35); sc.position.set(s * (W / 2 - .1), 4.2, z); world.add(sc); addEmitter(new THREE.Vector3(s * (W / 2 - .6), 4.2, z), 0xffb35c, 8, 7, 0); }));
+      /* pantalla */
+      S.poster = posterTex(a, null);
+      const sm = new THREE.MeshBasicMaterial({ map: S.poster, color: new THREE.Color(1.1, 1.1, 1.1), toneMapped: false });
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(10.6, 4.66), sm); screen.position.set(0, 3.6, -L / 2 + .62); world.add(screen); S.screen = screen;
+      screen.userData = { action: 'formScreen', data: { a }, label: 'Abrir el programa formativo · ' + A.name }; interactables.push(screen);
+      const sg = makeGlowSprite(hex, 14, .14); sg.position.set(0, 3.6, -L / 2 + 1.6); world.add(sg);
+      const beam = makeBeam(.08, 2.6, L - 1.4, 0xdff2ff, .5); beam.position.set(0, 4.55, -.1); beam.rotation.x = -Math.PI / 2 + .06; world.add(beam);
+      addEmitter(new THREE.Vector3(0, 3.6, -L / 2 + 2.4), hex, 26, 14, .1);
+      updaters.push((t) => { beam.material.opacity = .22 + .05 * Math.sin(t * 24) * Math.sin(t * 5); sg.material.opacity = .1 + .04 * Math.sin(t * 1.7); });
+      returnPortal = createPortal({ x: 4.8, z: L / 2 - .2, rotationY: Math.PI, title: 'Salida', subtitle: 'Regresar al Área Formativa', action: 'back', accent: 0x72c9d8, width: 2.0, height: 3.2, showPlaque: true, label: 'Salir de la sala' });
+      colliders.push({ box: [-6.6, -.85, -3.55, 5.1] }, { box: [.85, 6.6, -3.55, 5.1] }, { box: [-7, 7, -L / 2, -L / 2 + 1.7] });
+      flushFire(world);
+      zoneBounds = { minX: -6.6, maxX: 6.6, minZ: -L / 2 + 1.8, maxZ: L / 2 - .8 };
+      setCamera(0, 1.72, 6.6, 0, .05);
+      zoneTitle.textContent = `Sala ${pad2(a + 1)} · ${A.short}`;
+      setCaption(`<strong>Sala ${pad2(a + 1)} · ${esc(A.name)}</strong>. ${esc(FD(a).intro)} Toca la <strong>pantalla</strong> para abrir el programa formativo; cada lección se proyecta aquí, con su audio y su lectura.`);
+      $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
+      setTimeout(() => { if (currentZone === 'cinema' && S.a === a) trailer(a); }, 900);
+    }
+
+    /* ---------- proyección ---------- */
+    function ensureVideo() {
+      if (S.video) return S.video;
+      const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous'; v.setAttribute('webkit-playsinline', ''); S.video = v;
+      v.addEventListener('error', () => { if (!S.cur) return; S.cur.missing = true; showPoster(S.cur); uiNow(); });
+      v.addEventListener('playing', () => { if (!S.screen) return; if (!S.vtex) { S.vtex = new THREE.VideoTexture(v); S.vtex.colorSpace = THREE.SRGBColorSpace; } S.screen.material.map = S.vtex; S.screen.material.needsUpdate = true; uiNow(); });
+      v.addEventListener('ended', () => { uiNow(); next(); });
+      v.addEventListener('pause', uiNow);
+      return v;
+    }
+    function showPoster(lesson) { if (!S.screen) return; const t = posterTex(S.a, lesson); S.screen.material.map = t; S.screen.material.needsUpdate = true; }
+    function trailer(a) { const v = ensureVideo(); S.cur = null; v.muted = true; v.loop = true; v.src = 'video/' + fileBase(a) + '_TRAILER.mp4'; v.play().catch(() => {}); v.onerror = () => {}; }
+    function stopVideo() { const v = S.video; if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } if (S.screen && S.poster) { S.screen.material.map = S.poster; S.screen.material.needsUpdate = true; } }
+    function playLesson(m, l) {
+      const a = S.a, D = FD(a), mod = D.mods[m], L = mod[1][l]; labWing.narrStop();
+      S.cur = { m, l, title: L[0], k: L[1], mod: `Módulo ${m + 1} · ${mod[0]}`, file: lessonFile(a, m, l, 'mp4'), missing: false };
+      showPoster(S.cur); const v = ensureVideo(); v.loop = false; v.muted = false; v.src = 'video/' + S.cur.file; v.play().catch(() => {}); uiNow(true);
+      setCamera(0, 1.72, 2.4, 0, .1);
+    }
+    function next() { if (!S.cur) return; const D = FD(S.a); let { m, l } = S.cur; l++; if (l >= D.mods[m][1].length) { m++; l = 0; } if (m < D.mods.length) playLesson(m, l); }
+
+    /* ---------- programa formativo (panel) ---------- */
+    function buildUI() {
+      const r = document.createElement('aside'); r.id = 'cine-ui'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'false'); r.setAttribute('aria-labelledby', 'cine-title');
+      r.innerHTML = '<div class="cine-card"><button type="button" class="cine-x" aria-label="Cerrar el programa">×</button><div class="cine-head"></div><div class="cine-now" aria-live="polite"></div><div class="cine-mods"></div></div>';
+      document.body.appendChild(r); S.ui = r;
+      r.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-l]'); if (t) { playLesson(+t.dataset.m, +t.dataset.l); return; }
+        const mh = e.target.closest('[data-mh]'); if (mh) { mh.parentElement.classList.toggle('open'); mh.setAttribute('aria-expanded', mh.parentElement.classList.contains('open')); return; }
+        const b = e.target.closest('[data-do]'); if (!b) { if (e.target.closest('.cine-x')) closeUI(); return; }
+        const v = S.video, d = b.dataset.do;
+        if (d === 'pp' && v && S.cur && !S.cur.missing) { if (v.paused) v.play().catch(() => {}); else v.pause(); }
+        else if (d === 'audio' && S.cur) { if (v) v.pause(); labWing.narrPlay(lessonFile(S.a, S.cur.m, S.cur.l, 'mp3'), S.cur.title); }
+        else if (d === 'next') next();
+      });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.ui && S.ui.classList.contains('open')) { e.stopPropagation(); closeUI(); } }, true);
+    }
+    function openProgram() {
+      if (currentZone !== 'cinema') return; if (!S.ui) buildUI(); initSFX();
+      const a = S.a, A = AREA(a), D = FD(a), r = S.ui; r.style.setProperty('--area', A.hex);
+      stopVideo();
+      r.querySelector('.cine-head').innerHTML = `<p class="cine-k">Área Formativa · Sala ${pad2(a + 1)}</p><h3 id="cine-title">${esc(A.name)}</h3><p class="cine-intro">${esc(D.intro)}</p>`;
+      r.querySelector('.cine-mods').innerHTML = D.mods.map((M_, m) => `<section class="cine-mod${m === 0 ? ' open' : ''}"><button type="button" class="cine-mh" data-mh aria-expanded="${m === 0}"><span>Módulo ${m + 1}</span>${esc(M_[0])}<em>${M_[1].length} lecciones</em></button><ol>${M_[1].map((L_, l) => `<li><button type="button" data-m="${m}" data-l="${l}"><b>${esc(L_[0])}</b><small>${esc(L_[1])}</small></button></li>`).join('')}</ol><a class="cine-doc" href="docs/${moduleDoc(a, m)}" target="_blank" rel="noopener">📄 Lectura del módulo (PDF)</a></section>`).join('');
+      S.cur = null; uiNow(); r.classList.add('open'); document.body.classList.add('lab-ui-open'); setCamera(0, 1.72, 2.4, 0, .1);
+      setTimeout(() => r.querySelector('.cine-x').focus({ preventScroll: true }), 40);
+    }
+    function uiNow(scroll) {
+      if (!S.ui) return; const n = S.ui.querySelector('.cine-now'), c = S.cur, v = S.video;
+      S.ui.querySelectorAll('[data-l]').forEach((b) => b.classList.toggle('on', !!c && +b.dataset.m === c.m && +b.dataset.l === c.l));
+      if (!c) { n.innerHTML = '<p class="cine-hint">Elige una lección: el video se proyecta en la pantalla de la sala.</p>'; return; }
+      const playing = v && !v.paused && !c.missing;
+      n.innerHTML = `<p class="cine-k">${esc(c.mod)}</p><h4>${esc(c.title)}</h4><p>${esc(c.k)}.</p>${c.missing ? `<p class="cine-miss">Video en producción: <code>video/${esc(c.file)}</code></p>` : ''}<div class="cine-btns"><button type="button" data-do="pp" ${c.missing ? 'disabled' : ''}>${playing ? '❚❚ Pausa' : '▶ Video'}</button><button type="button" data-do="audio">🔊 Audio</button><button type="button" data-do="next">Siguiente ›</button></div>`;
+      if (scroll) { const on = S.ui.querySelector('[data-l].on'); if (on) { on.closest('.cine-mod').classList.add('open'); on.scrollIntoView({ block: 'nearest' }); } }
+    }
+    function closeUI() { if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); labWing.narrStop(); stopVideo(); S.cur = null; }
+    function onLeave() { if (S.ui && S.ui.classList.contains('open')) closeUI(); else stopVideo(); S.screen = null; S.vtex = null; }
+
+    /* ---------- listado de archivos a producir ---------- */
+    function manifest() {
+      const rows = [];
+      ACAD.forEach((A, a) => {
+        const D = FD(a), base = fileBase(a);
+        rows.push([A.name, `video/${base}_TRAILER.mp4`, 'Tráiler de la sala (se proyecta en silencio al entrar)', `Tráiler de 30–60 s: ${D.intro}`]);
+        D.mods.forEach((M_, m) => {
+          rows.push([A.name, `docs/${moduleDoc(a, m)}`, `Módulo ${m + 1} · ${M_[0]}`, `Lectura del módulo: ${M_[1].map((L_) => L_[0]).join('; ')}.`]);
+          M_[1].forEach((L_, l) => {
+            rows.push([A.name, `video/${lessonFile(a, m, l, 'mp4')}`, `M${m + 1} · L${l + 1} · ${L_[0]}`, `Video de la lección: ${L_[1]}.`]);
+            rows.push([A.name, `audio/${lessonFile(a, m, l, 'mp3')}`, `M${m + 1} · L${l + 1} · ${L_[0]}`, `Versión en audio de la lección: ${L_[1]}.`]);
+          });
+        });
+      });
+      return rows;
+    }
+    return { buildFormative, buildCinema, enterCinema, openProgram, onLeave, manifest, noCine: () => S.fromCinema, isOpen: () => !!(S.ui && S.ui.classList.contains('open')) };
+  })();
+  if (DEBUG) window.__QF = QF;
+  /* ==================================================================
+     ELEVADORES Y PRIMER PISO · seis puertas (Cursos, Seminarios, Talleres, Certificación, Simulación y
+     Servicios), cada una con las diez áreas del conocimiento. Los contenidos de cada catálogo se irán
+     incorporando; por ahora cada área muestra una propuesta inicial basada en su programa formativo.
+     ================================================================== */
+  const QE = (() => {
+    const KINDS = [
+      { id: 'CURSOS', name: 'Cursos', hex: '#c79a55', desc: 'Programas estructurados por módulos, con evaluación y constancia de participación.', pre: 'Curso' },
+      { id: 'SEMINARIOS', name: 'Seminarios', hex: '#72c9d8', desc: 'Sesiones de análisis y discusión con expertos, a partir de casos y lecturas.', pre: 'Seminario' },
+      { id: 'TALLERES', name: 'Talleres', hex: '#d0a23a', desc: 'Práctica guiada con productos concretos: aprender haciendo.', pre: 'Taller práctico' },
+      { id: 'CERTIFICACIÓN', name: 'Certificación', hex: '#9c4f86', desc: 'Evaluación de competencias para obtener credenciales del Instituto Quimera.', pre: 'Certificación en' },
+      { id: 'SIMULACIÓN', name: 'Simulación', hex: '#4a86c8', desc: 'Escenarios y casos simulados para entrenar decisiones en un entorno seguro.', pre: 'Simulación' },
+      { id: 'SERVICIOS', name: 'Servicios', hex: '#2f9e8f', desc: 'Asesoría, consultoría y servicios profesionales del Instituto para personas e instituciones.', pre: 'Asesoría en' }
+    ];
+    const F1_Z = [-9.27, 0, 9.27];
+    const S = { side: -1, kind: 0, area: 0, ui: null, elev: [] };
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    /* ---------- elevador (puertas corredizas, indicador de piso y botón de llamada) ---------- */
+    function indicatorTex(txt) {
+      const c = makeCanvas(256, 96), x = c.getContext('2d'); x.fillStyle = '#050608'; x.fillRect(0, 0, 256, 96); x.strokeStyle = '#c79a55'; x.lineWidth = 4; x.strokeRect(3, 3, 250, 90);
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ffb347'; x.shadowColor = '#ff8a1e'; x.shadowBlur = 14; x.font = '700 52px "Orbitron", Consolas, monospace'; x.fillText(txt, 128, 52); return canvasTex(c, true, false);
+    }
+    function cabinTex() {
+      const c = makeCanvas(256, 384), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 384); g.addColorStop(0, '#f6e3b4'); g.addColorStop(1, '#7a5a2e'); x.fillStyle = g; x.fillRect(0, 0, 256, 384);
+      x.fillStyle = 'rgba(60,40,20,.35)'; x.fillRect(30, 40, 196, 300); x.strokeStyle = 'rgba(255,240,200,.8)'; x.lineWidth = 3; x.strokeRect(30, 40, 196, 300);
+      x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(40, 10, 176, 10); x.fillStyle = '#3a2a16'; x.fillRect(0, 340, 256, 44); return canvasTex(c, true, false);
+    }
+    function addElevator(x, z, ry, data, label, floorTxt) {
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.add(g);
+      const b = new Batch(), EW = 2.3, EH = 3.1, steel = keep(M.steel || (M.steel = new THREE.MeshStandardMaterial({ color: 0xb9c0c8, roughness: .28, metalness: .95 })));
+      [-1, 1].forEach((k) => b.box(.32, EH + .3, .36, M.stoneLight, k * (EW / 2 + .16), (EH + .3) / 2, .1, { tile: 1.2 }));
+      b.box(EW + .96, .45, .4, M.stoneLight, 0, EH + .38, .12, { tile: 1.2 }); b.box(EW + .1, .06, .1, M.gold, 0, EH + .04, .3); [-1, 1].forEach((k) => b.box(.06, EH, .1, M.gold, k * (EW / 2 + .02), EH / 2, .3));
+      b.box(.34, .6, .06, M.bronze, EW / 2 + .55, 1.3, .06);
+      b.build(g);
+      const cab = new THREE.Mesh(new THREE.PlaneGeometry(EW, EH), new THREE.MeshBasicMaterial({ map: cabinTex() })); cab.position.set(0, EH / 2, .02); g.add(cab);
+      const leaves = [-1, 1].map((k) => { const L = new THREE.Mesh(new THREE.BoxGeometry(EW / 2, EH, .05), steel); L.position.set(k * EW / 4, EH / 2, .08); g.add(L);
+        const em = makeEmblemPlane(.42, .44, .8); em.position.set(-k * (EW / 4 - .24), 1.75, .031); L.add(em); return L; });
+      const ind = new THREE.Mesh(new THREE.PlaneGeometry(.62, .23), new THREE.MeshBasicMaterial({ map: indicatorTex(floorTxt), toneMapped: false })); ind.position.set(0, EH + .38, .33); g.add(ind);
+      const btn = new THREE.Mesh(new THREE.CircleGeometry(.07, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.1, .35), toneMapped: false })); btn.position.set(EW / 2 + .55, 1.36, .1); g.add(btn);
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(EW + .6, EH, .6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(.15, EH / 2, .35); g.add(hit);
+      hit.userData = { action: 'elevator', data, label }; interactables.push(hit);
+      const E = { g, leaves, btn, open: 0, target: 0, EW, data }; S.elev.push(E);
+      [-1, 1].forEach((k) => { const q = new THREE.Vector3(k * (EW / 2 + .3), 0, .35).applyMatrix4(g.matrixWorld.compose(g.position, g.quaternion, g.scale)); colliders.push({ x: q.x, z: q.z, r: .3 }); });
+      return E;
+    }
+    function elevUpdate(t, dt) {
+      S.elev.forEach((E) => { E.open += Math.sign(E.target - E.open) * Math.min(Math.abs(E.target - E.open), dt / .9); const e = E.open * E.open * (3 - 2 * E.open);
+        E.leaves.forEach((L, i) => { L.position.x = (i ? 1 : -1) * (E.EW / 4 + e * (E.EW / 2 - .06)); }); E.btn.material.color.setRGB(1.6, 1.1 + .4 * E.target, .35 + 1.2 * E.target * (Math.sin(t * 6) * .5 + .5)); });
+    }
+    function ding() { initSFX(); labWing.tone([1318, 1046], 'sine', .9, .05); }
+    function onElevator(data) {
+      if (transitionBusy) return; const E = S.elev.find((q) => q.data === data) || S.elev[0]; if (E) E.target = 1; ding();
+      setTimeout(() => {
+        if (data.to === 'floor1') { S.side = data.side; const from = currentZone; fadeTransition(() => { zoneStack.push(from); buildFloor1(); }); }
+        else goBack();
+      }, 1100);
+    }
+    function addAtriumElevators() {
+      S.elev = [];
+      [-1, 1].forEach((side) => addElevator(side * 10.26, 6.6, side < 0 ? Math.PI / 2 : -Math.PI / 2, { to: 'floor1', side }, 'Tomar el elevador al primer piso', 'PB'));
+      updaters.push((t, dt) => elevUpdate(t, dt));
+    }
+
+    /* ---------- primer piso ---------- */
+    function signTex(K, n) {
+      const c = makeCanvas(900, 260), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 900, 260); g.addColorStop(0, '#13223a'); g.addColorStop(1, '#08101c'); x.fillStyle = g; x.fillRect(0, 0, 900, 260);
+      x.strokeStyle = '#c79a55'; x.lineWidth = 8; x.strokeRect(8, 8, 884, 244); x.fillStyle = K.hex; x.fillRect(8, 8, 18, 244);
+      x.textAlign = 'center'; x.fillStyle = '#f3dcaa'; x.shadowColor = 'rgba(199,154,85,.6)'; x.shadowBlur = 20; x.font = '700 92px Cinzel, Georgia, serif'; x.fillText(K.id, 460, 130, 820);
+      x.shadowBlur = 0; x.fillStyle = '#8fd5e1'; x.font = '500 30px Manrope, Arial'; x.fillText(`Puerta ${n} · diez áreas del conocimiento`, 460, 200); return canvasTex(c, true, false);
+    }
+    function directoryTex() {
+      const c = makeCanvas(1200, 700), x = c.getContext('2d'); x.fillStyle = '#05070c'; x.fillRect(0, 0, 1200, 700); x.strokeStyle = '#38b6ff'; x.lineWidth = 4; x.strokeRect(10, 10, 1180, 680);
+      x.textAlign = 'center'; x.fillStyle = '#bfe8ff'; x.shadowColor = '#38b6ff'; x.shadowBlur = 24; x.font = '700 84px Cinzel, Georgia, serif'; x.fillText('PRIMER PISO', 600, 120); x.shadowBlur = 0;
+      KINDS.forEach((K, i) => { const col = i < 3 ? 0 : 1, row = i % 3, px = col ? 860 : 340, py = 250 + row * 140; x.fillStyle = K.hex; x.font = '700 50px Cinzel, Georgia, serif'; x.fillText(K.id, px, py); x.fillStyle = '#9fb8cc'; x.font = '500 26px Manrope, Arial'; x.fillText(col ? 'derecha' : 'izquierda', px, py + 38); });
+      return canvasTex(c, true, false);
+    }
+    function buildFloor1(o = {}) {
+      currentZone = 'floor1'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
+      newWorld('interior', 0x0a1020, .0062); S.elev = [];
+      const W = 22, L = 30;
+      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 0, windows: false, endEmblem: false });
+      returnPortal = null;
+      KINDS.forEach((K, i) => {
+        const side = i < 3 ? -1 : 1, z = F1_Z[i % 3], x = side * (W / 2 - .24), ry = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+        createPortal({ x, z, rotationY: ry, title: K.name, subtitle: 'Diez áreas del conocimiento', action: 'f1Door', data: { k: i }, accent: parseInt(K.hex.slice(1), 16), width: 2.6, height: 3.8, label: 'Entrar a ' + K.name });
+        const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.4, .98), new THREE.MeshBasicMaterial({ map: signTex(K, i + 1), color: new THREE.Color(1.12, 1.12, 1.12) })); sg.position.set(x - side * .3, 6.15, z); sg.rotation.y = ry; world.add(sg);
+      });
+      const dir = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 3.85), new THREE.MeshBasicMaterial({ map: directoryTex(), color: new THREE.Color(1.1, 1.1, 1.1), toneMapped: false })); dir.position.set(0, 4.3, -L / 2 + .32); world.add(dir);
+      addHoloClockSafe(new THREE.Matrix4().makeTranslation(0, 1.6, -L / 2 + .32), 2.9);
+      addElevator(0, L / 2 - .25, Math.PI, { to: 'down' }, 'Tomar el elevador a la planta baja', '1');
+      updaters.push((t, dt) => elevUpdate(t, dt));
+      flushFire(world);
+      zoneBounds = { minX: -8.9, maxX: 8.9, minZ: -L / 2 + 1.5, maxZ: L / 2 - 1.2 };
+      if (o.from === 'f1room') { const k = S.kind, side = k < 3 ? -1 : 1; setCamera(side * (W / 2 - 3.6), 1.72, F1_Z[k % 3], side < 0 ? -Math.PI / 2 : Math.PI / 2, 0); }
+      else setCamera(0, 1.72, L / 2 - 2.6, 0, 0);
+      zoneTitle.textContent = 'Primer piso';
+      setCaption('<strong>Primer piso</strong> del Instituto Quimera: a la izquierda <strong>Cursos</strong>, <strong>Seminarios</strong> y <strong>Talleres</strong>; a la derecha <strong>Certificación</strong>, <strong>Simulación</strong> y <strong>Servicios</strong>. Cada puerta reúne las diez áreas del conocimiento. El elevador a tu espalda regresa a la planta baja.');
+      $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
+    }
+    function addHoloClockSafe(T, w) { try { labWing.addHoloClock(T, w); } catch (e) {} }
+    function enterKind(k, portal) { S.kind = k; doorTransition(portal, () => { zoneStack.push('floor1'); buildF1Room(k); }); }
+
+    /* ---------- sala de cada puerta: diez quioscos, uno por área ---------- */
+    function kioskTex(K, A, a) {
+      const c = makeCanvas(512, 700), x = c.getContext('2d'); x.fillStyle = 'rgba(4,10,18,.92)'; x.fillRect(0, 0, 512, 700); x.strokeStyle = A.hex; x.lineWidth = 8; x.strokeRect(6, 6, 500, 688);
+      x.textAlign = 'center'; x.fillStyle = A.hex; x.font = '700 30px Manrope, Arial'; x.fillText(`${K.id} · ÁREA ${String(a + 1).padStart(2, '0')}`, 256, 70);
+      x.fillStyle = '#fff4dc'; x.font = '700 46px Cinzel, Georgia, serif'; const words = A.name.split(' '); let line = '', y = 170; for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > 440 && line) { x.fillText(line, 256, y); y += 54; line = w; } else line = t; } x.fillText(line, 256, y);
+      x.fillStyle = '#bfe8ff'; x.font = '500 28px Manrope, Arial'; x.fillText('Toca para ver el catálogo', 256, 620); return canvasTex(c, true, false);
+    }
+    function buildF1Room(k) {
+      const K = KINDS[k]; currentZone = 'f1room'; S.kind = k; activeCollection = null; $('touch-controls').classList.add('active');
+      newWorld('interior', 0x0a101c, .0064); S.elev = [];
+      const W = 20, L = 28;
+      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 5, pal: k, chandStep: 1, floorEmblemZ: 0, windows: true });
+      returnPortal = addReturnPortal(W, L, 'Regresar al primer piso');
+      const zs = [-9.6, -4.8, 0, 4.8, 9.6];
+      ACAD.forEach((A, a) => {
+        const side = a < 5 ? -1 : 1, z = zs[a % 5], x = side * 7.4, hex = parseInt(A.hex.slice(1), 16), g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; world.add(g);
+        const b = new Batch(); b.cyl(.55, .7, .3, 12, M.stoneDark, 0, .15, 0); b.cyl(.16, .22, 1.1, 10, M.gold, 0, .8, 0); b.box(1.5, .06, .3, M.gold, 0, 1.38, 0); b.build(g);
+        const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.92), new THREE.MeshBasicMaterial({ map: kioskTex(K, A, a), transparent: true, opacity: .95, side: THREE.DoubleSide, toneMapped: false })); pm.position.set(0, 2.45, 0); g.add(pm);
+        const gl = makeGlowSprite(hex, 3.2, .22); gl.position.set(0, 2.45, -.1); g.add(gl);
+        pm.userData = { action: 'f1Area', data: { k, a }, label: `${K.name} · ${A.name}` }; interactables.push(pm);
+        colliders.push({ x, z, r: .8 }); addEmitter(new THREE.Vector3(x - side * .8, 2.4, z), hex, 9, 6, .1);
+        updaters.push((t) => { pm.position.y = 2.45 + Math.sin(t * 1.1 + a) * .04; gl.material.opacity = .18 + .05 * Math.sin(t * 1.6 + a); });
+      });
+      flushFire(world);
+      zoneBounds = { minX: -6.4, maxX: 6.4, minZ: -L / 2 + 2, maxZ: L / 2 - 2 };
+      setCamera(0, 1.72, L / 2 - 3.6, 0, 0);
+      zoneTitle.textContent = 'Primer piso · ' + K.name;
+      setCaption(`<strong>${K.name}</strong>: ${K.desc} Diez quioscos, uno por área del conocimiento (izquierda 01–05, derecha 06–10). Toca cualquiera para ver su catálogo.`);
+      $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
+    }
+    function openArea(k, a) {
+      const K = KINDS[k], A = ACAD[a], D = FORM_DATA[a];
+      if (!S.ui) { const r = document.createElement('aside'); r.id = 'f1-ui'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-labelledby', 'f1-title'); r.innerHTML = '<div class="cine-card"><button type="button" class="cine-x" aria-label="Cerrar">×</button><div class="cine-head"></div><div class="cine-mods"></div></div>'; document.body.appendChild(r); S.ui = r;
+        r.querySelector('.cine-x').addEventListener('click', closeArea); window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.ui.classList.contains('open')) { e.stopPropagation(); closeArea(); } }, true); }
+      const items = K.id === 'SEMINARIOS' ? D.mods.map((m) => `${K.pre}: ${m[1][0][0]}`) : K.id === 'CERTIFICACIÓN' ? D.mods.slice(0, 4).map((m) => `${K.pre} ${m[0].toLowerCase()}`) : D.mods.map((m) => `${K.pre}${K.id === 'SERVICIOS' ? ' ' + m[0].toLowerCase() : ': ' + m[0]}`);
+      S.ui.style.setProperty('--area', A.hex);
+      S.ui.querySelector('.cine-head').innerHTML = `<p class="cine-k">Primer piso · ${esc(K.name)}</p><h3 id="f1-title">${esc(A.name)}</h3><p class="cine-intro">${esc(K.desc)}</p><p class="cine-miss">Catálogo en preparación · propuesta inicial basada en el programa del Área Formativa</p>`;
+      S.ui.querySelector('.cine-mods').innerHTML = `<ol class="f1-list">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`;
+      S.ui.classList.add('open'); document.body.classList.add('lab-ui-open'); initSFX(); playChimeSFX();
+    }
+    function closeArea() { if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); }
+    function manifest() { const rows = []; KINDS.forEach((K) => ACAD.forEach((A) => rows.push([K.name, A.name]))); return rows; }
+    return { addAtriumElevators, onElevator, buildFloor1, buildF1Room, enterKind, openArea, closeArea, KINDS, side: () => S.side, kind: () => S.kind };
+  })();
+  if (DEBUG) window.__QE = QE;
+  /* ==================================================================
+     ÁREA DE INVESTIGACIÓN · LABORATORIO DE BIOTECNOLOGÍA GENÓMICA
      Inventario de equipamiento por departamento (síntesis de revisión de equipamiento típico de
      laboratorios de biología celular, biología molecular, biotecnología y biotecnología genómica).
      arch = arquetipo 3D · slot = wall (junto al muro), bench (sobre mesa), floor (equipo de piso), desk (cómputo)
@@ -3935,7 +4801,7 @@ renderLyrics();
   const LAB_DESC = {
     core: {
       audio: 'INV_01_SERVICIOS_COMUNES.mp3',
-      que: 'La Unidad de Servicios Comunes es el núcleo compartido del Ala de Investigación. Concentra el equipamiento de biología celular y molecular que utilizan todos los departamentos: cultivo celular, extracción y cuantificación de ácidos nucleicos, PCR, electroforesis, microscopía, centrifugación, esterilización y almacenamiento a ultrabaja temperatura, todo operado con protocolos y controles de calidad comunes.',
+      que: 'La Unidad de Servicios Comunes es el núcleo compartido del Área de Investigación. Concentra el equipamiento de biología celular y molecular que utilizan todos los departamentos: cultivo celular, extracción y cuantificación de ácidos nucleicos, PCR, electroforesis, microscopía, centrifugación, esterilización y almacenamiento a ultrabaja temperatura, todo operado con protocolos y controles de calidad comunes.',
       para: 'Existe para que ningún proyecto tenga que duplicar equipos costosos y para que todos trabajen con los mismos estándares de calidad, bioseguridad y trazabilidad de muestras. Es el punto de partida de casi cualquier experimento: aquí se preparan, procesan y resguardan las muestras antes de pasar a los departamentos especializados.',
       areas: ['Biología celular y cultivo de células y tejidos', 'Biología molecular: extracción de ácidos nucleicos, PCR, PCR en tiempo real y electroforesis', 'Microscopía y análisis de imágenes', 'Bioseguridad, esterilización y manejo de residuos', 'Biobanco y gestión de muestras', 'Control de calidad y metrología de laboratorio'],
       perfiles: ['Químicos farmacéuticos biólogos, biólogos, biotecnólogos y químicos clínicos', 'Técnicos laboratoristas y técnicos en biotecnología', 'Ingenieros bioquímicos', 'Médicos y profesionales de la salud interesados en la investigación básica', 'Responsables de calidad y de bioseguridad']
@@ -3989,7 +4855,7 @@ renderLyrics();
     ]
   };
   /* ==================================================================
-     ALA ACADÉMICA · BASE DE CONOCIMIENTO (1/3)
+     ÁREA ACADÉMICA · BASE DE CONOCIMIENTO (1/3)
      Cada área: estaciones interactivas (t título, k entrada, s secciones [encabezado, párrafo, viñetas],
      g glosario, r para profundizar), cuestionario, revistas (hemeroteca) y obras de referencia.
      ================================================================== */
@@ -4206,7 +5072,7 @@ renderLyrics();
     journals: [['Statistics in Medicine', 'Wiley', 'Métodos estadísticos aplicados a la medicina.'], ['Biostatistics', 'Oxford University Press', 'Metodología bioestadística.'], ['Trials', 'BMC · Springer Nature', 'Diseño, protocolos y resultados de ensayos clínicos.'], ['BMC Medical Research Methodology', 'BMC · Springer Nature', 'Metodología de investigación en salud.']],
     classics: ['Altman. Practical Statistics for Medical Research.', 'Hulley et al. Designing Clinical Research.', 'Rothman, Greenland y Lash. Modern Epidemiology.', 'Hernán y Robins. Causal Inference: What If.']
   });
-  /* ALA ACADÉMICA · BASE DE CONOCIMIENTO (2/3) */
+  /* ÁREA ACADÉMICA · BASE DE CONOCIMIENTO (2/3) */
   ACAD.push({
     id: 'maf', name: 'Medical Affairs (Agentes de Asuntos Médicos)', short: 'Medical Affairs', hex: '#b5843f',
     intro: 'El puente científico entre la industria de la salud, los profesionales sanitarios y los pacientes: evidencia, información y comunicación no promocional.',
@@ -4360,7 +5226,7 @@ renderLyrics();
     journals: [['Interpreting', 'John Benjamins', 'Investigación y práctica de la interpretación.'], ['The Interpreters\' Newsletter', 'EUT Edizioni Università di Trieste', 'Estudios de interpretación.'], ['Translation & Interpreting', 'Western Sydney University', 'Investigación en traducción e interpretación, acceso abierto.'], ['Patient Education and Counseling', 'Elsevier', 'Comunicación clínica y educación al paciente.']],
     classics: ['Pöchhacker. Introducing Interpreting Studies.', 'Bancroft. The Community Interpreter.', 'NCIHC. National Code of Ethics for Interpreters in Health Care.']
   });
-  /* ALA ACADÉMICA · BASE DE CONOCIMIENTO (3/3) */
+  /* ÁREA ACADÉMICA · BASE DE CONOCIMIENTO (3/3) */
   ACAD.push({
     id: 'tmc', name: 'Traducción Médica y Científica', short: 'Traducción', hex: '#4f8a3a',
     intro: 'Trasladar con exactitud textos médicos y científicos entre idiomas: terminología, documentación, calidad y tecnología.',
@@ -4516,7 +5382,7 @@ renderLyrics();
     classics: ['Topol. Deep Medicine.', 'Russell y Norvig. Inteligencia artificial: un enfoque moderno.', 'Goodfellow, Bengio y Courville. Deep Learning.']
   });
   /* ==================================================================
-     ALA ACADÉMICA: anuncio del vestíbulo, escultura holográfica de ADN, acertijo ADN/ARN,
+     ÁREA ACADÉMICA: anuncio del vestíbulo, escultura holográfica de ADN, acertijo ADN/ARN,
      escotilla corrediza y Sótano 01 (Laboratorio de Biotecnología Genómica)
      ================================================================== */
   const labWing = (() => {
@@ -4704,7 +5570,7 @@ renderLyrics();
       x.strokeStyle = '#c79a55'; x.lineWidth = 12; x.strokeRect(10, 10, 492, 720); x.lineWidth = 3; x.strokeRect(34, 34, 444, 672);
       x.lineWidth = 5; for (let k = 0; k < 2; k++) { x.beginPath(); for (let i = 0; i <= 120; i++) { const t = i / 120, y = 110 + t * 520, xx = 256 + Math.sin(t * Math.PI * 4 + k * Math.PI) * 110; i ? x.lineTo(xx, y) : x.moveTo(xx, y); } x.stroke(); }
       x.lineWidth = 3; for (let i = 0; i < 17; i++) { const t = (i + .5) / 17, y = 110 + t * 520, a = Math.sin(t * Math.PI * 4) * 110; x.strokeStyle = i % 2 ? 'rgba(143,213,225,.8)' : 'rgba(234,210,160,.8)'; x.beginPath(); x.moveTo(256 + a, y); x.lineTo(256 - a, y); x.stroke(); }
-      x.fillStyle = '#ead2a0'; x.textAlign = 'center'; x.font = '600 34px Cinzel, Georgia, serif'; x.fillText('ALA ACADÉMICA', 256, 82); x.font = '500 24px Manrope, Arial, sans-serif'; x.fillStyle = '#8fd5e1'; x.fillText('SÓTANO 01', 256, 690);
+      x.fillStyle = '#ead2a0'; x.textAlign = 'center'; x.font = '600 34px Cinzel, Georgia, serif'; x.fillText('ÁREA ACADÉMICA', 256, 82); x.font = '500 24px Manrope, Arial, sans-serif'; x.fillStyle = '#8fd5e1'; x.fillText('SÓTANO 01', 256, 690);
       return canvasTex(c, true, false);
     }
     function floorWithHole(w, L, h) {
@@ -4750,7 +5616,7 @@ renderLyrics();
       /* rótulo holográfico (aparece al abrir) */
       const c = makeCanvas(820, 210), x = c.getContext('2d'); x.textAlign = 'center';
       x.fillStyle = 'rgba(6,14,24,.0)'; x.fillRect(0, 0, 820, 210); x.strokeStyle = 'rgba(143,213,225,.9)'; x.lineWidth = 4; x.strokeRect(8, 8, 804, 194);
-      x.fillStyle = '#bff3ff'; x.font = '600 52px Cinzel, Georgia, serif'; x.fillText('SÓTANO 01 · ALA ACADÉMICA', 410, 88);
+      x.fillStyle = '#bff3ff'; x.font = '600 52px Cinzel, Georgia, serif'; x.fillText('SÓTANO 01 · ÁREA ACADÉMICA', 410, 88);
       x.fillStyle = '#ead2a0'; x.font = '500 30px Manrope, Arial, sans-serif'; x.fillText('Laboratorio de Biotecnología Genómica', 410, 150);
       const st = canvasTex(c, true, false); st.userData.keep = false;
       const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.9, .74), new THREE.MeshBasicMaterial({ map: st, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(1.3, 1.3, 1.3) }));
@@ -4778,24 +5644,31 @@ renderLyrics();
     function addDescendHit() {
       if (hatch.hit || currentZone !== 'atrium') return;
       const hit = new THREE.Mesh(new THREE.BoxGeometry(HOLE.x1 - HOLE.x0, 1.2, HOLE.z1 - HOLE.z0), new THREE.MeshBasicMaterial({ visible: false }));
-      hit.position.set(hatch.cx, .3, hatch.cz); hit.userData = { action: 'labDescend', label: 'Descender al Sótano 01 · Ala Académica' }; world.add(hit); interactables.push(hit); hatch.hit = hit;
+      hit.position.set(hatch.cx, .3, hatch.cz); hit.userData = { action: 'labDescend', label: 'Descender al Sótano 01 · Área Académica' }; world.add(hit); interactables.push(hit); hatch.hit = hit;
     }
     function openHatch() {
       if (currentZone !== 'atrium' || !hatch.panel || hatch.state >= 1 || hatch.anim >= 0) return;
       hatch.anim = 0; hatch.start = performance.now(); initSFX(); rumble(2.7); setTimeout(() => playPortalSFX(), 2300);
       if (gradePass) { gradePass.uniforms.uFlash.value = .35; }
-      setCaption('Las bases encontraron a sus parejas: <strong>se abre un pasaje secreto</strong> hacia el <strong>Sótano 01 · Ala Académica</strong>. Camina hacia la escalera o selecciónala para descender.');
+      setCaption('Las bases encontraron a sus parejas: <strong>se abre un pasaje secreto</strong> hacia el <strong>Sótano 01 · Área Académica</strong>. Camina hacia la escalera o selecciónala para descender.');
     }
     function descend() {
       if (transitionBusy) return; initSFX(); playPortalSFX();
       fadeTransition(() => { zoneStack.push('atrium'); buildLab(); });
     }
 
-    /* ---------- Puertas de las alas en el vestíbulo: LED rojo = sellada · LED verde = abierta ---------- */
+    /* ---------- Puertas de cristal corredizas (vestíbulo central y Galería de Arte) ----------
+       LED rojo = sellada (acertijo del ADN/ARN pendiente) · LED verde = abierta. Cada puerta: { key, x, z, ry, title, sub, warm, locked(), enter() } */
     const WINGS = [];
     const WING_INFO = {
-      academic: { side: -1, title: 'ALA ACADÉMICA', sub: 'Diez áreas del conocimiento · Biblioteca General', warm: true },
-      research: { side: 1, title: 'ALA DE INVESTIGACIÓN', sub: 'Laboratorio de Biotecnología Genómica', warm: false }
+      academic: { name: 'Área Académica', title: 'ÁREA ACADÉMICA', sub: 'Diez áreas del conocimiento · Biblioteca General', warm: true, x: -10.26, z: 0, ry: Math.PI / 2, enter: () => buildAcademic() },
+      research: { name: 'Área de Investigación', title: 'ÁREA DE INVESTIGACIÓN', sub: 'Laboratorio de Biotecnología Genómica', warm: false, x: 10.26, z: 0, ry: -Math.PI / 2, enter: () => buildLab() },
+      gallery: { name: 'Galería de Arte', title: 'GALERÍA DE ARTE', sub: 'Ala de Audio · Ala Visual', warm: true, x: -5.0, z: -10.75, ry: 0, enter: () => buildArtGallery() },
+      formative: { name: 'Área Formativa', title: 'ÁREA FORMATIVA', sub: 'Diez salas de cine · formación audiovisual', warm: false, x: 5.0, z: -10.75, ry: 0, enter: () => QF.buildFormative() }
+    };
+    const ART_DOORS = {
+      audio: { name: 'Ala de Audio', title: 'ALA DE AUDIO', sub: 'Banda sonora · la rockola arcana', warm: false, x: -5.0, z: -10.75, ry: 0, open: true, enter: () => buildAudioWing() },
+      visual: { name: 'Ala Visual', title: 'ALA VISUAL', sub: 'Ocho colecciones', warm: true, x: 5.0, z: -10.75, ry: 0, open: true, enter: () => buildVisualHub() }
     };
     const RED = new THREE.Color(2.2, .16, .12), GREEN = new THREE.Color(.18, 2.1, .55);
     function wingSignTex(title, sub) {
@@ -4823,12 +5696,13 @@ renderLyrics();
       const rg = x.createRadialGradient(vx, by + bh, 5, vx, by + bh, 300); rg.addColorStop(0, warm ? 'rgba(255,200,120,.35)' : 'rgba(150,230,255,.3)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, W_, H_);
       return canvasTex(c, true, false);
     }
-    function addWingDoors() {
+    const doorUnlocked = (w) => w.I.open || solved;
+    function addGlassDoors(set) {
       WINGS.length = 0;
-      Object.entries(WING_INFO).forEach(([key, I]) => {
-        const s = I.side, g = new THREE.Group(); g.position.set(s * 10.26, 0, 0); g.rotation.y = -s * HALF; world.add(g);
+      Object.entries(set).forEach(([key, I]) => {
+        const unl = I.open || solved, g = new THREE.Group(); g.position.set(I.x, 0, I.z); g.rotation.y = I.ry; world.add(g);
         const b = new Batch(), OW = 3.4, OH = 4.7;
-        /* túnel y vista del ala */
+        /* túnel y vista del área */
         b.box(OW, .04, 3.2, I.warm ? M.wood || M.bronze : M.stoneDark, 0, -.02, -1.6); b.box(.2, OH, 3.2, M.stoneDark, -OW / 2 - .1, OH / 2, -1.6, { tile: 2 }); b.box(.2, OH, 3.2, M.stoneDark, OW / 2 + .1, OH / 2, -1.6, { tile: 2 }); b.box(OW + .4, .2, 3.2, M.stoneDark, 0, OH + .1, -1.6, { tile: 2 });
         /* marco: jambas, dintel, clave y molduras doradas */
         [-1, 1].forEach((k) => { b.box(.36, OH + .2, .7, M.stoneLight, k * (OW / 2 + .18), (OH + .2) / 2, .1, { tile: 1.4 }); b.box(.06, OH + .2, .06, M.gold, k * (OW / 2 + .02), (OH + .2) / 2, .44); b.box(.5, .3, .8, M.stoneLight, k * (OW / 2 + .18), .15, .12, { tile: 1.2 }); });
@@ -4836,10 +5710,9 @@ renderLyrics();
         b.box(5.0, 1.22, .12, M.gold, 0, OH + 1.18, .18);
         b.build(g);
         const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 1.03), new THREE.MeshBasicMaterial({ map: wingSignTex(I.title, I.sub), color: new THREE.Color(1.15, 1.15, 1.15) })); sign.position.set(0, OH + 1.18, .25); g.add(sign);
-        const em = makeEmblemPlane(.7, .73, .95); em.position.set(0, OH + .25, .49); g.add(em);
         const view = new THREE.Mesh(new THREE.PlaneGeometry(OW, OH), new THREE.MeshBasicMaterial({ map: corridorTex(I.warm), color: new THREE.Color(1.1, 1.1, 1.1) })); view.position.set(0, OH / 2, -3.15); g.add(view);
-        /* hojas de cristal corredizas (se guardan dentro del muro) */
-        const ledMat = new THREE.MeshBasicMaterial({ color: (solved ? GREEN : RED).clone() });
+        /* hojas de cristal corredizas (se guardan dentro del muro), cada una con el emblema del Instituto */
+        const ledMat = new THREE.MeshBasicMaterial({ color: (unl ? GREEN : RED).clone() });
         const glassM = new THREE.MeshStandardMaterial({ color: 0xcfe7ff, roughness: .03, metalness: .1, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.4 });
         const frameM = M.gold, leaves = [-1, 1].map((k) => {
           const L = new THREE.Group(); L.position.set(k * OW / 4, 0, -.18); g.add(L);
@@ -4849,27 +5722,29 @@ renderLyrics();
           const edge = new THREE.Mesh(new THREE.BoxGeometry(.035, OH - .2, .09), ledMat); edge.position.set(-k * (OW / 4 - .02), OH / 2, 0); L.add(edge);
           const band = new THREE.Mesh(new THREE.PlaneGeometry(OW / 2 - .1, .16), new THREE.MeshBasicMaterial({ color: 0xead2a0, transparent: true, opacity: .35 })); band.position.set(0, 1.45, .04); L.add(band);
           const handle = new THREE.Mesh(new THREE.BoxGeometry(.04, .7, .05), M.silver || frameM); handle.position.set(-k * (OW / 4 - .18), 1.15, .06); L.add(handle);
+          [1, -1].forEach((f) => { const em = makeEmblemPlane(.7, .73, .95); em.position.set(0, 2.75, f * .012); if (f < 0) em.rotation.y = Math.PI; L.add(em); });
           return L;
         });
         /* tira LED perimetral del vano */
         [[-OW / 2 + .03, OH / 2, .06, OH], [OW / 2 - .03, OH / 2, .06, OH]].forEach(([xx, yy, w, h]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .06), ledMat); m.position.set(xx, yy, .03); g.add(m); });
         const top = new THREE.Mesh(new THREE.BoxGeometry(OW, .06, .06), ledMat); top.position.set(0, OH - .03, .03); g.add(top);
         const sill = new THREE.Mesh(new THREE.BoxGeometry(OW, .012, .12), ledMat); sill.position.set(0, .008, .3); g.add(sill);
-        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex || (makeGlowSprite(0xffffff, 1), glowTex), color: (solved ? GREEN : RED).clone().multiplyScalar(.5), transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false })); halo.scale.set(5.5, 6.5, 1); halo.position.set(0, OH / 2, .2); g.add(halo);
-        const ep = new THREE.Vector3(s * 9.4, 2.6, 0), emit = addEmitter(ep, solved ? 0x3dff7a : 0xff3322, 9, 7, 0);
-        const inner = addEmitter(new THREE.Vector3(s * 12.2, 2.4, 0), I.warm ? 0xffb45e : 0x6fd8ee, 14, 6, 0);
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex || (makeGlowSprite(0xffffff, 1), glowTex), color: (unl ? GREEN : RED).clone().multiplyScalar(.5), transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false })); halo.scale.set(5.5, 6.5, 1); halo.position.set(0, OH / 2, .4); g.add(halo);
+        const ep = new THREE.Vector3(0, 2.6, .85).applyMatrix4(g.matrixWorld.compose(g.position, g.quaternion, g.scale)), emit = addEmitter(ep, unl ? 0x3dff7a : 0xff3322, 9, 7, 0);
+        const ip = new THREE.Vector3(0, 2.4, -1.9).applyMatrix4(g.matrixWorld), inner = addEmitter(ip, I.warm ? 0xffb45e : 0x6fd8ee, 14, 6, 0);
         const hit = new THREE.Mesh(new THREE.BoxGeometry(OW, OH, .7), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, OH / 2, .25); g.add(hit);
-        const W_ = { key, side: s, I, g, leaves, ledMat, halo, emit, inner, hit, open: 0, unlockT: -1, flash: 0, warned: false, led: solved ? 'green' : 'red', OW };
+        const W_ = { key, I, g, leaves, ledMat, halo, emit, inner, hit, open: 0, unlockT: -1, flash: 0, warned: false, led: unl ? 'green' : 'red', OW, inv: new THREE.Matrix4().copy(g.matrixWorld).invert() };
         hit.userData = { action: 'wingDoor', data: { wing: key }, label: wingLabel(W_) }; interactables.push(hit);
+        /* postes del vano (colisiones) */
+        [-1, 1].forEach((k) => { const q = new THREE.Vector3(k * 1.95, 0, .35).applyMatrix4(g.matrixWorld); colliders.push({ x: q.x, z: q.z, r: .35 }); });
         WINGS.push(W_);
       });
-      colliders.push({ x: -9.9, z: 1.95, r: .35 }, { x: -9.9, z: -1.95, r: .35 }, { x: 9.9, z: 1.95, r: .35 }, { x: 9.9, z: -1.95, r: .35 });
       updaters.push((t, dt) => updateWings(t, dt));
     }
-    const wingLabel = (w) => solved ? 'Entrar al ' + (w.key === 'academic' ? 'Ala Académica' : 'Ala de Investigación') : 'Puerta sellada · resuelve el acertijo del ADN/ARN';
-    const _wc = new THREE.Color();
+    function addWingDoors() { addGlassDoors(WING_INFO); }
+    const wingLabel = (w) => doorUnlocked(w) ? 'Entrar a ' + (/^Ala/.test(w.I.name) ? 'el ' : '') + w.I.name : 'Puerta sellada · resuelve el acertijo del ADN/ARN';
+    const _wc = new THREE.Color(), _wl = new THREE.Vector3();
     function updateWings(t, dt) {
-      const p = camera.position;
       WINGS.forEach((w) => {
         let col;
         if (w.unlockT >= 0) {
@@ -4881,14 +5756,14 @@ renderLyrics();
         const pulse = w.led === 'green' ? .82 + .18 * Math.sin(t * 2.2) : .7 + .3 * Math.sin(t * 3.1) + w.flash * (Math.sin(t * 30) > 0 ? 1.2 : -.4);
         w.ledMat.color.copy(col).multiplyScalar(Math.max(.15, pulse)); w.halo.material.color.copy(col).multiplyScalar(.28 * Math.max(.2, pulse));
         w.emit.color.copy(col).multiplyScalar(.45); w.emit.intensity = 7 + 5 * pulse;
-        const dx = p.x - w.side * 9.6, d = Math.hypot(dx, p.z);
-        if (!solved) {
-          if (d < 2.6 && !w.warned && !overlayOpen()) { w.warned = true; denyWing(w); }
+        _wl.copy(camera.position).applyMatrix4(w.inv); const d = Math.hypot(_wl.x, _wl.z - .8);
+        if (!doorUnlocked(w)) {
+          if (d < 2.6 && !w.warned && !overlayOpen() && !document.body.classList.contains('lab-intro')) { w.warned = true; denyWing(w); }
           if (d > 3.6) w.warned = false;
         } else if (w.unlockT < 0 && w.led === 'green') {
           const target = d < 3.8 ? 1 : 0, prev = w.open; w.open += Math.sign(target - w.open) * Math.min(Math.abs(target - w.open), dt / .7);
           if (prev === 0 && w.open > 0) { tone([392, 523], 'sine', .35, .025); rumble(.8); }
-          if (w.open > .85 && Math.sign(p.x) === w.side && Math.abs(p.x) > 8.15 && Math.abs(p.z) < 1.35 && !transitionBusy && !overlayOpen()) enterWing(w.key);
+          if (w.open > .85 && _wl.z < 2.1 && Math.abs(_wl.x) < 1.35 && !transitionBusy && !overlayOpen() && !document.body.classList.contains('lab-intro')) enterWing(w.key);
         }
         const e = w.open * w.open * (3 - 2 * w.open);
         w.leaves.forEach((L, i) => { const k = i ? 1 : -1; L.position.x = k * (w.OW / 4 + e * (w.OW / 2 - .05)); });
@@ -4897,17 +5772,36 @@ renderLyrics();
     function denyWing(w) {
       w.flash = 1; initSFX(); tone([155, 110], 'sawtooth', .35, .04);
       showToast('Puerta sellada: resuelve el acertijo del ADN/ARN en la escultura holográfica');
-      setCaption('Las puertas de las alas permanecen <strong>selladas</strong> (LED rojo). Toca la <strong>escultura holográfica de ADN</strong> y resuelve el acertijo para que se iluminen en <strong>verde</strong>.');
+      setCaption('Las cuatro puertas del vestíbulo permanecen <strong>selladas</strong> (LED rojo). Toca la <strong>escultura holográfica de ADN</strong> y resuelve el acertijo para que se iluminen en <strong>verde</strong>.');
     }
     function enterWing(key) {
-      if (transitionBusy) return; initSFX(); playPortalSFX();
-      fadeTransition(() => { zoneStack.push('atrium'); if (key === 'academic') buildAcademic(); else buildLab(); });
+      if (transitionBusy) return; const w = WINGS.find((q) => q.key === key); if (!w) return; initSFX(); playPortalSFX();
+      const from = currentZone; fadeTransition(() => { zoneStack.push(from); w.I.enter(); });
     }
     function unlockWings() {
       initSFX(); playChimeSFX(); setTimeout(() => playPortalSFX(), 600);
-      WINGS.forEach((w) => { w.unlockT = 0; }); if (gradePass) gradePass.uniforms.uFlash.value = .3;
-      showToast('¡Puertas desbloqueadas! Ala Académica (izquierda) · Ala de Investigación (derecha)');
-      setCaption('¡ADN y ARN completos! Las tiras LED de las puertas laterales cambian a <strong>verde</strong>: a tu izquierda el <strong>Ala Académica</strong> y a tu derecha el <strong>Ala de Investigación</strong>. Acércate y se abrirán solas.');
+      WINGS.forEach((w) => { if (!w.I.open) w.unlockT = 0; }); if (gradePass) gradePass.uniforms.uFlash.value = .3;
+      showToast('¡Puertas desbloqueadas! Área Académica · Área de Investigación · Galería de Arte · Área Formativa');
+      setCaption('¡ADN y ARN completos! Las tiras LED de las <strong>cuatro puertas</strong> cambian a <strong>verde</strong>: a los lados, el <strong>Área Académica</strong> (izquierda) y el <strong>Área de Investigación</strong> (derecha); al fondo, la <strong>Galería de Arte</strong> y el <strong>Área Formativa</strong>. Acércate y se abrirán solas.');
+    }
+    /* ---------- Galería de Arte: antesala de las alas de Audio y Visual ---------- */
+    function buildArtGallery(opts) {
+      opts = opts || {};
+      currentZone = 'artgallery'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
+      newWorld('interior', 0x0a1224, .0066);
+      buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 2, chandStep: 1, endEmblem: false, floorEmblemZ: 3.2, endHoles: [[-5.0, 3.4, 4.7], [5.0, 3.4, 4.7]] });
+      returnPortal = addReturnPortal(21, 22, 'Regresar al vestíbulo central');
+      const em = makeEmblemPlane(2.6, 2.72, .95); em.position.set(0, 4.3, -10.49); world.add(em);
+      const rg = new THREE.Mesh(new THREE.TorusGeometry(1.62, .05, 10, 64), M.gold); rg.position.set(0, 4.3, -10.47); world.add(rg);
+      addCrystalCentrepiece(0, -3.0); colliders.push({ x: 0, z: -3.0, r: 1.8 });
+      addGlassDoors(ART_DOORS);
+      const bb = new Batch(); [-1, 1].forEach((s) => { bb.box(.5, 1.2, .5, M.stoneLight, s * 8.4, .6, -9.4, { tile: 1.2 }); addBrazier(bb, s * 8.4, 1.2, -9.4, .95, { intensity: 34, range: 16 }); }); bb.build(world);
+      flushFire(world);
+      zoneBounds = { minX: -8.5, maxX: 8.5, minZ: -9.0, maxZ: 9.0 };
+      setCamera(opts.x ?? 0, 1.72, opts.z ?? 6.8, opts.yaw ?? 0, 0);
+      zoneTitle.textContent = 'Galería de Arte';
+      setCaption('Bienvenido a la <strong>Galería de Arte</strong>. Al fondo, a la izquierda, el <strong>Ala de Audio</strong>; a la derecha, el <strong>Ala Visual</strong> con sus ocho colecciones. La puerta a tu espalda regresa al vestíbulo central.');
+      $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
     }
 
     /* ==================================================================
@@ -5258,7 +6152,7 @@ renderLyrics();
       if (INFO.onClose && !data.dna) { const f = INFO.onClose; INFO.onClose = null; f(); }
       if (data.dept !== undefined) {
         const D = LAB_DEPTS[data.dept], X = LAB_DESC[D.id]; color = D.hex;
-        html = `<p class="lab-kicker">Ala de Investigación · Holograma del departamento</p><h3 id="lab-info-title">${esc(D.name)}</h3><p class="lab-chip">${esc(D.sub)}</p>
+        html = `<p class="lab-kicker">Área de Investigación · Holograma del departamento</p><h3 id="lab-info-title">${esc(D.name)}</h3><p class="lab-chip">${esc(D.sub)}</p>
           <button type="button" class="lab-listen" data-narr="${X.audio}">🔊 Escuchar de nuevo</button>
           <h4>¿Qué es?</h4><p>${esc(X.que)}</p><h4>¿Para qué existe?</h4><p>${esc(X.para)}</p>
           <h4>¿Qué áreas de investigación abarca?</h4><ul class="lab-list">${X.areas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
@@ -5273,7 +6167,7 @@ renderLyrics();
         narr = [DNA_INFO.audio, DNA_INFO.title];
       } else if (data.dir) {
         const total = LAB_DEPTS.reduce((s, D) => s + D.items.length, 0);
-        html = `<p class="lab-kicker">Ala de Investigación</p><h3 id="lab-info-title">Laboratorio de Biotecnología Genómica</h3>
+        html = `<p class="lab-kicker">Área de Investigación</p><h3 id="lab-info-title">Laboratorio de Biotecnología Genómica</h3>
           <p>Cinco departamentos con áreas de <b>trabajo experimental</b>, de <b>investigación</b> y de <b>cómputo y análisis</b>, más una Unidad de Servicios Comunes. Equipamiento de biología celular, biología molecular, biotecnología y biotecnología genómica: <b>${total} equipos</b> catalogados.</p>
           <ul class="lab-dir">${LAB_DEPTS.map((D, d) => `<li style="--c:${D.hex}"><button type="button" data-item="${d}:0"><b>${esc(D.name)}</b><small>${esc(D.sub)} · ${D.items.length} equipos</small></button></li>`).join('')}</ul>
           <p class="lab-note">Próximamente: actividades didácticas interactivas en cada departamento.</p>`;
@@ -5292,7 +6186,7 @@ renderLyrics();
     function closeInfo() { if (!INFO.root) return; narrStop(); if (INFO.onClose) { const f = INFO.onClose; INFO.onClose = null; f(); } INFO.stack = []; INFO.cur = null; INFO.root.classList.remove('open'); if (!PZ.open) document.body.classList.remove('lab-ui-open'); }
 
     /* ==================================================================
-       ALA DE INVESTIGACIÓN · LABORATORIO — motor visual "AAA": IBL propio, suelo epóxico con reflejo planar,
+       ÁREA DE INVESTIGACIÓN · LABORATORIO — motor visual "AAA": IBL propio, suelo epóxico con reflejo planar,
        materiales PBR procedurales, sombras de contacto, encendido cinematográfico, puertas automáticas,
        robots animados, equipos vivos, hologramas, partículas y ambiente sonoro
        ================================================================== */
@@ -5341,7 +6235,7 @@ renderLyrics();
     function frostTex() {
       const c = makeCanvas(1024, 64), x = c.getContext('2d'); x.fillStyle = 'rgba(235,243,250,.3)'; x.fillRect(0, 0, 1024, 64);
       x.fillStyle = 'rgba(255,255,255,.0)'; x.globalCompositeOperation = 'destination-out'; x.font = '600 34px Cinzel, Georgia, serif'; x.textAlign = 'center';
-      x.fillStyle = 'rgba(0,0,0,.55)'; x.fillText('INSTITUTO QUIMERA · ALA DE INVESTIGACIÓN ·', 512, 45); x.globalCompositeOperation = 'source-over';
+      x.fillStyle = 'rgba(0,0,0,.55)'; x.fillText('INSTITUTO QUIMERA · ÁREA DE INVESTIGACIÓN ·', 512, 45); x.globalCompositeOperation = 'source-over';
       const t = canvasTex(c, true, true); return t;
     }
     function signBio() {
@@ -5458,7 +6352,7 @@ renderLyrics();
       LM.dept = {}; LAB_DEPTS.forEach((D) => { LM.dept[D.id] = keep(new THREE.MeshBasicMaterial({ map: signTex(D, D.name, D.id === 'core' ? 'Biología celular · Biología molecular · Bioseguridad' : D.sub), color: new THREE.Color(1.15, 1.15, 1.15) })); });
       LM.area = {}; LAB_DEPTS.forEach((D) => Object.keys(LAB_AREAS).forEach((k) => { LM.area[D.id + k] = keep(new THREE.MeshBasicMaterial({ map: signTex(D, LAB_AREAS[k].name, '', 1024, 150), color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide })); }));
       const tc = makeCanvas(1400, 420), tx = tc.getContext('2d'); tx.fillStyle = '#0a121c'; tx.fillRect(0, 0, 1400, 420); tx.strokeStyle = '#c79a55'; tx.lineWidth = 10; tx.strokeRect(12, 12, 1376, 396);
-      tx.textAlign = 'center'; tx.fillStyle = '#ead2a0'; tx.font = '600 92px Cinzel, Georgia, serif'; tx.fillText('ALA DE INVESTIGACIÓN', 700, 150);
+      tx.textAlign = 'center'; tx.fillStyle = '#ead2a0'; tx.font = '600 92px Cinzel, Georgia, serif'; tx.fillText('ÁREA DE INVESTIGACIÓN', 700, 150);
       tx.fillStyle = '#8fd5e1'; tx.font = '600 56px Manrope, Arial'; tx.fillText('Laboratorio de Biotecnología Genómica', 700, 250);
       tx.fillStyle = '#e0e5ec'; tx.font = '500 34px Manrope, Arial'; tx.fillText('Instituto Quimera · Investigación · Docencia · Servicio · Divulgación', 700, 340);
       LM.title = keep(new THREE.MeshBasicMaterial({ map: canvasTex(tc, true, false), color: new THREE.Color(1.15, 1.15, 1.15) }));
@@ -5821,7 +6715,7 @@ renderLyrics();
     function sfxClack(v = .05) { if (!audioCtx || !sfxBus) return; try { const c = audioCtx, now = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.setValueAtTime(180, now); o.frequency.exponentialRampToValueAtTime(60, now + .05); g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(.0001, now + .08); o.connect(g); g.connect(sfxBus); o.start(now); o.stop(now + .09); } catch (e) {} }
 
     /* ---------- Departamentos ---------- */
-    /* emblema del Instituto sobre medallón (muros del Ala de Investigación) */
+    /* emblema del Instituto sobre medallón (muros del Área de Investigación) */
     function wallEmblem(T, r) {
       const q = P(labBatch, T); q.cyl(r, r, .03, 48, LM.dark, 0, 0, .015, { rx: HALF }); q.tor(r, .022, M.gold, 0, 0, .03);
       const e = makeEmblemPlane(r * 1.74, r * 1.81, .98); e.applyMatrix4(T); e.translateZ(.034); world.add(e);
@@ -5949,7 +6843,7 @@ renderLyrics();
       /* directorio */
       const dirT = new THREE.Matrix4().makeTranslation(-2.7, 0, 12.2), dp = P(b, dirT); dp.rbox(1.3, 2.1, .16, .04, LM.dark, 0, 0, 0); dp.box(1.36, .04, .2, LM.acc.core, 0, 2.12, 0);
       const dm = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.9), keep(LM.dirMat || (LM.dirMat = new THREE.MeshBasicMaterial({ map: directoryTexture(), color: new THREE.Color(1.15, 1.15, 1.15) })))); dm.applyMatrix4(dirT.clone().multiply(new THREE.Matrix4().makeTranslation(0, 1.07, .085))); world.add(dm);
-      dm.userData = { action: 'labInfo', data: { dir: true }, label: 'Consultar el directorio del Ala de Investigación' }; interactables.push(dm); footprintCollider(dirT, 1.3, .2); blob(dirT, 1.3, .3);
+      dm.userData = { action: 'labInfo', data: { dir: true }, label: 'Consultar el directorio del Área de Investigación' }; interactables.push(dm); footprintCollider(dirT, 1.3, .2); blob(dirT, 1.3, .3);
       /* robot móvil del pasillo */
       const amrI = LAB_DEPTS[0].items.findIndex((it) => it.arch === 'amr'); if (amrI >= 0) AMR = buildAMR(amrI);
       labBatch.build(world); labBatch = null; flushBlobs();
@@ -5958,7 +6852,7 @@ renderLyrics();
       EMITS.push(addEmitter(new THREE.Vector3(-16, 3.2, 0), 0xeef4ff, 14, 13, 0), addEmitter(new THREE.Vector3(16, 3.2, 0), 0xeef4ff, 14, 13, 0), addEmitter(new THREE.Vector3(0, 3.2, 0), 0xeef4ff, 14, 13, 0));
       EMITS.forEach((e) => { e.base = e.intensity; });
       zoneBounds = { minX: -23.6, maxX: 23.6, minZ: -17.6, maxZ: 17.6 };
-      zoneTitle.textContent = 'Ala de Investigación · Laboratorio de Biotecnología Genómica';
+      zoneTitle.textContent = 'Área de Investigación · Laboratorio de Biotecnología Genómica';
       $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
       /* parpadeo de LEDs de estado */
       ANIM.push((t, dt) => {
@@ -5972,7 +6866,7 @@ renderLyrics();
 
     /* ---------- Llegada cinematográfica: entrada por la puerta y encendido escalonado ---------- */
     function startIntro() {
-      const full = !introDone; introDone = true;
+      const full = true; introDone = true;   // v8: la cinemática se repite en cada ingreso
       const dur = full ? 3.6 : 0;
       const setLights = (k, el = 99) => {
         PANELS.pos.forEach(([x, z], i) => { const d = Math.hypot(x, z - 16), st = d * .045 + .25; let v = k >= 1 ? 1 : el < st ? 0 : el < st + .08 ? 1 : el < st + .16 ? .1 : el < st + .22 ? 1 : 1; if (k < 1 && el < st + .3 && el > st + .2) v = .8 + Math.random() * .2; if (v !== PANELS.on[i]) { if (v === 1 && PANELS.on[i] === 0 && i % 9 === 0) sfxClack(.025); PANELS.on[i] = v; PANELS.im.setColorAt(i, _c3.setScalar(v)); } });
@@ -5992,7 +6886,7 @@ renderLyrics();
         camera.position.set(0, y, z); camera.rotation.set(-.06 + .02 * e, Math.sin(e * Math.PI * 2) * .1, 0);
         if (k >= 1) endIntro();
       });
-      setCaption('<strong>Ala de Investigación</strong> — el laboratorio despierta a tu llegada…');
+      setCaption('<strong>Área de Investigación</strong> — el laboratorio despierta a tu llegada…');
     }
     const _c3 = new THREE.Color();
     function endIntro() {
@@ -6001,11 +6895,11 @@ renderLyrics();
       EMITS.forEach((e) => { e.intensity = e.base; }); labOnU.value = 1; hemi.intensity = .4;
       setCamera(0, BASE_EYE, 14.2, 0, -.04); captionLab();
     }
-    function captionLab() { setCaption('Bienvenido al <strong>Ala de Investigación</strong>: cinco departamentos de biotecnología con áreas de trabajo, investigación y cómputo. Las puertas se abren al acercarte; selecciona cualquier equipo, holograma o robot para conocer su ficha. La puerta a tu espalda regresa al vestíbulo central.'); }
+    function captionLab() { setCaption('Bienvenido al <strong>Área de Investigación</strong>: cinco departamentos de biotecnología con áreas de trabajo, investigación y cómputo. Las puertas se abren al acercarte; selecciona cualquier equipo, holograma o robot para conocer su ficha. La puerta a tu espalda regresa al vestíbulo central.'); }
 
     function directoryTexture() {
       const c = makeCanvas(600, 950), x = c.getContext('2d'); x.fillStyle = '#0a121c'; x.fillRect(0, 0, 600, 950); x.strokeStyle = '#c79a55'; x.lineWidth = 8; x.strokeRect(8, 8, 584, 934);
-      x.textAlign = 'center'; x.fillStyle = '#ead2a0'; x.font = '600 44px Cinzel, Georgia, serif'; x.fillText('DIRECTORIO', 300, 80); x.fillStyle = '#8fd5e1'; x.font = '500 24px Manrope, Arial'; x.fillText('Ala de Investigación', 300, 120);
+      x.textAlign = 'center'; x.fillStyle = '#ead2a0'; x.font = '600 44px Cinzel, Georgia, serif'; x.fillText('DIRECTORIO', 300, 80); x.fillStyle = '#8fd5e1'; x.font = '500 24px Manrope, Arial'; x.fillText('Área de Investigación', 300, 120);
       const pos = { agro: 'Noroeste', med: 'Norte', amb: 'Noreste', est: 'Suroeste', gen: 'Sureste', core: 'Sur · llegada' };
       LAB_DEPTS.forEach((D, i) => {
         const y = 180 + i * 122; x.fillStyle = D.hex; x.fillRect(40, y - 26, 12, 92); x.textAlign = 'left'; x.fillStyle = '#f5f1e9'; x.font = '600 25px Manrope, Arial';
@@ -6017,7 +6911,7 @@ renderLyrics();
     }
 
     /* ==================================================================
-       ALA ACADÉMICA — diez áreas del conocimiento y Biblioteca General
+       ÁREA ACADÉMICA — diez áreas del conocimiento y Biblioteca General
        Ambiente cálido de estudio: madera, latón, alfombras, lámparas de banquero, candelabros,
        luz dorada de atardecer y polvo en suspensión. Estaciones interactivas, cuestionarios,
        libros hojeables, hemeroteca y catálogo de búsqueda.
@@ -6125,7 +7019,7 @@ renderLyrics();
       g.addColorStop(0, '#2a180c'); g.addColorStop(.5, '#3a2414'); g.addColorStop(1, '#2a180c'); x.fillStyle = g; x.fillRect(0, 0, w, h);
       x.strokeStyle = '#d9b46a'; x.lineWidth = 6; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = A.hex; x.fillRect(20, h - 28, w - 40, 6);
       x.textAlign = 'center'; x.fillStyle = '#f3dcaa'; let fs = 48; x.font = `600 ${fs}px Cinzel, Georgia, serif`; while (x.measureText(A.name).width > w - 80 && fs > 22) { fs -= 2; x.font = `600 ${fs}px Cinzel, Georgia, serif`; }
-      x.fillText(A.name, w / 2, h * .52); x.font = '500 20px Manrope, Arial'; x.fillStyle = '#e8d2a8'; x.fillText('ALA ACADÉMICA · INSTITUTO QUIMERA', w / 2, h * .8);
+      x.fillText(A.name, w / 2, h * .52); x.font = '500 20px Manrope, Arial'; x.fillStyle = '#e8d2a8'; x.fillText('ÁREA ACADÉMICA · INSTITUTO QUIMERA', w / 2, h * .8);
       return canvasTex(c, true, false);
     }
     function opacTex() {
@@ -6169,7 +7063,7 @@ renderLyrics();
       AM.bulb = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.7, .95) })); AM.strip = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, .8, .45) })); AM.warmPanel = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.45, .85) }));
       AM.paper = sm({ color: 0xf1e6cf, roughness: .9, metalness: 0 }); AM.pot = sm({ color: 0x8a4a2a, roughness: .7, metalness: 0 }); AM.leaf = sm({ color: 0x3f7a35, roughness: .6, metalness: 0, side: THREE.DoubleSide });
       AM.glass = keep(new THREE.MeshStandardMaterial({ color: 0xffeed8, roughness: .04, metalness: .1, transparent: true, opacity: .12, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.2 }));
-      AM.frost = keep(new THREE.MeshBasicMaterial({ map: (() => { const c = makeCanvas(1024, 64), x = c.getContext('2d'); x.fillStyle = 'rgba(255,240,215,.3)'; x.fillRect(0, 0, 1024, 64); x.globalCompositeOperation = 'destination-out'; x.font = '600 34px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.fillStyle = 'rgba(0,0,0,.55)'; x.fillText('INSTITUTO QUIMERA · ALA ACADÉMICA ·', 512, 45); return canvasTex(c, true, true); })(), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+      AM.frost = keep(new THREE.MeshBasicMaterial({ map: (() => { const c = makeCanvas(1024, 64), x = c.getContext('2d'); x.fillStyle = 'rgba(255,240,215,.3)'; x.fillRect(0, 0, 1024, 64); x.globalCompositeOperation = 'destination-out'; x.font = '600 34px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.fillStyle = 'rgba(0,0,0,.55)'; x.fillText('INSTITUTO QUIMERA · ÁREA ACADÉMICA ·', 512, 45); return canvasTex(c, true, true); })(), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
       AM.filler = keep(new THREE.MeshStandardMaterial({ map: fillerSpines(3), roughness: .75, metalness: 0 })); AM.filler2 = keep(new THREE.MeshStandardMaterial({ map: fillerSpines(8), roughness: .75, metalness: 0 }));
       AM.opac = keep(new THREE.MeshBasicMaterial({ map: opacTex(), color: new THREE.Color(1.25, 1.25, 1.25) })); AM.quiz = keep(new THREE.MeshBasicMaterial({ map: quizTex(), color: new THREE.Color(1.2, 1.2, 1.2) }));
       AM.area = ACAD.map((A, i) => ({
@@ -6182,14 +7076,14 @@ renderLyrics();
         leather: sm({ color: new THREE.Color(A.hex).multiplyScalar(.45), roughness: .5, metalness: 0 }),
         accent: keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(A.hex).multiplyScalar(1.4) }))
       }));
-      /* anuncio: «INSTITUTO QUIMERA» (tamaño que tenía «BIBLIOTECA GENERAL», 104 px) · «BIBLIOTECA GENERAL» (−20 %, 83 px) · «ALA ACADÉMICA» (38 px, sin cambio) */
+      /* anuncio: «INSTITUTO QUIMERA» (tamaño que tenía «BIBLIOTECA GENERAL», 104 px) · «BIBLIOTECA GENERAL» (−20 %, 83 px) · «ÁREA ACADÉMICA» (38 px, sin cambio) */
       const tc = makeCanvas(1400, 410), tx = tc.getContext('2d'), tg = tx.createLinearGradient(0, 0, 0, 410); tg.addColorStop(0, '#2e1a0d'); tg.addColorStop(1, '#22130a'); tx.fillStyle = tg; tx.fillRect(0, 0, 1400, 410);
       tx.strokeStyle = '#d9b46a'; tx.lineWidth = 10; tx.strokeRect(12, 12, 1376, 386); tx.strokeStyle = 'rgba(217,180,106,.45)'; tx.lineWidth = 2; tx.strokeRect(30, 30, 1340, 350);
       tx.textAlign = 'center'; tx.textBaseline = 'alphabetic'; tx.shadowColor = 'rgba(0,0,0,.55)'; tx.shadowBlur = 6;
       tx.fillStyle = '#f3dcaa'; tx.font = '600 104px Cinzel, Georgia, serif'; tx.fillText('INSTITUTO QUIMERA', 700, 148, 1300);
       tx.fillStyle = '#ecd3a2'; tx.font = '600 83px Cinzel, Georgia, serif'; tx.fillText('BIBLIOTECA GENERAL', 700, 262, 1300);
       tx.fillStyle = '#d9b46a'; tx.fillRect(520, 291, 360, 2);
-      tx.fillStyle = '#e8d2a8'; tx.font = '500 38px Manrope, Arial'; tx.fillText('ALA ACADÉMICA', 700, 350);
+      tx.fillStyle = '#e8d2a8'; tx.font = '500 38px Manrope, Arial'; tx.fillText('ÁREA ACADÉMICA', 700, 350);
       AM.vitral = keep(new THREE.MeshBasicMaterial({ map: stainedGlassTex(), color: new THREE.Color(1.55, 1.5, 1.42), toneMapped: true }));
       AM.crystal = keep(new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .02, metalness: 0, transparent: true, opacity: .14, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.6, depthWrite: false, side: THREE.FrontSide }));
       AM.crystalRim = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uC: { value: new THREE.Color(0xbfe9ff) } },
@@ -6199,7 +7093,7 @@ renderLyrics();
       AM.dnaB = keep(new THREE.MeshStandardMaterial({ color: 0x6fd6ea, metalness: .4, roughness: .3, emissive: 0x1d6a7a, emissiveIntensity: .7 }));
       AM.dnaBase = [0xff6b6b, 0x5ad07a, 0x5aa0ff, 0xffd34d].map((c) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .4, metalness: .1, emissive: c, emissiveIntensity: .35 })));
       AM.libTitle = keep(new THREE.MeshBasicMaterial({ map: canvasTex(tc, true, false), color: new THREE.Color(1.15, 1.15, 1.15) }));
-      AM.wingTitle = keep(new THREE.MeshBasicMaterial({ map: wingSignTex('ALA ACADÉMICA', 'Diez áreas del conocimiento · Biblioteca General'), color: new THREE.Color(1.15, 1.15, 1.15) }));
+      AM.wingTitle = keep(new THREE.MeshBasicMaterial({ map: wingSignTex('ÁREA ACADÉMICA', 'Diez áreas del conocimiento · Biblioteca General'), color: new THREE.Color(1.15, 1.15, 1.15) }));
       acadEnv = buildAcadEnv();
     }
 
@@ -6523,7 +7417,7 @@ renderLyrics();
       const wt = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.2), AM.wingTitle); wt.position.set(0, 3.7, 28.2); world.add(wt);
       const dT = new THREE.Matrix4().makeTranslation(2.3, 0, 30.6).multiply(new THREE.Matrix4().makeRotationY(-.6)), dq = P(b, dT); dq.rbox(1.2, 1.9, .14, .04, AM.woodDark, 0, 0, 0); dq.box(1.26, .05, .18, AM.brass, 0, 1.92, 0);
       const dm = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 1.7), keep(AM.dirMat || (AM.dirMat = new THREE.MeshBasicMaterial({ map: acadDirectoryTex(), color: new THREE.Color(1.12, 1.12, 1.12) })))); dm.applyMatrix4(dT.clone().multiply(new THREE.Matrix4().makeTranslation(0, .98, .075))); world.add(dm);
-      dm.userData = { action: 'acadArea', data: { dir: true }, label: 'Directorio del Ala Académica' }; interactables.push(dm); footprintCollider(dT, 1.2, .3); blob(dT, 1.3, .4);
+      dm.userData = { action: 'acadArea', data: { dir: true }, label: 'Directorio del Área Académica' }; interactables.push(dm); footprintCollider(dT, 1.2, .3); blob(dT, 1.3, .4);
       const emb = makeEmblemPlane(2.0, 2.1, .9); emb.rotation.x = -HALF; emb.position.set(0, .013, 31); world.add(emb);
       plant(p, -2.5, 33.3, 1.2); plant(p, 2.6, 33.3, 1.2); EMITS.push(addEmitter(new THREE.Vector3(0, 2.6, 32.9), 0x3dff7a, 6, 5, 0), addEmitter(new THREE.Vector3(0, 3.6, 30.5), 0xffc27a, 22, 12, .05));
       /* las diez áreas */
@@ -6534,7 +7428,7 @@ renderLyrics();
       world.traverse((o) => { if (o.isMesh) o.castShadow = false; });
       EMITS.forEach((e) => { e.base = e.intensity; });
       zoneBounds = { minX: -16.4, maxX: 16.4, minZ: -51.4, maxZ: ZE - .4 };
-      zoneTitle.textContent = 'Ala Académica · Diez áreas del conocimiento';
+      zoneTitle.textContent = 'Área Académica · Diez áreas del conocimiento';
       $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
       let cf = 0; ANIM.push(() => { if (++cf % 6) return; const c = camera.position; CULL.forEach((k) => { k.o.visible = Math.hypot(c.x - k.x, c.z - k.z) < k.r; }); });
       ANIM.push((t, dt) => {
@@ -6546,18 +7440,18 @@ renderLyrics();
     }
     function acadDirectoryTex() {
       const c = makeCanvas(560, 880), x = c.getContext('2d'); x.fillStyle = '#24160b'; x.fillRect(0, 0, 560, 880); x.strokeStyle = '#d9b46a'; x.lineWidth = 8; x.strokeRect(8, 8, 544, 864);
-      x.textAlign = 'center'; x.fillStyle = '#f3dcaa'; x.font = '600 40px Cinzel, Georgia, serif'; x.fillText('DIRECTORIO', 280, 70); x.fillStyle = '#e8d2a8'; x.font = '500 20px Manrope, Arial'; x.fillText('Ala Académica', 280, 102);
+      x.textAlign = 'center'; x.fillStyle = '#f3dcaa'; x.font = '600 40px Cinzel, Georgia, serif'; x.fillText('DIRECTORIO', 280, 70); x.fillStyle = '#e8d2a8'; x.font = '500 20px Manrope, Arial'; x.fillText('Área Académica', 280, 102);
       ACAD.forEach((A, i) => { const y = 150 + i * 66; x.textAlign = 'left'; x.fillStyle = A.hex; x.fillRect(30, y - 20, 10, 46); x.fillStyle = '#f5ecd8'; x.font = '600 19px Manrope, Arial'; wrapText(x, A.name, 470, 22, 52, y, 2); x.fillStyle = '#c9b08a'; x.font = '500 14px Manrope, Arial'; x.fillText((i < 5 ? 'Izquierda · sala ' : 'Derecha · sala ') + (i % 5 + 1), 52, y + 40); });
       x.textAlign = 'center'; x.fillStyle = '#f3dcaa'; x.font = '600 22px Cinzel, Georgia'; x.fillText('Al fondo: Biblioteca General', 280, 838);
       return canvasTex(c, true, false);
     }
     function startAcadIntro() {
-      const full = !acadIntroDone; acadIntroDone = true;
+      const full = true; acadIntroDone = true;   // v8: la cinemática se repite en cada ingreso
       const done = () => { ACAD_INTRO = null; document.body.classList.remove('lab-intro'); EMITS.forEach((e) => { e.intensity = e.base; }); hemi.intensity = .6; setCamera(0, BASE_EYE, 31.2, 0, -.02); acadCaption(); };
       if (!full) { done(); return; }
       ACAD_INTRO = { el: 0, last: 0, done }; document.body.classList.add('lab-intro'); initSFX(); setCamera(0, BASE_EYE, 33.4, 0, -.02);
       window.addEventListener('pointerdown', () => { if (ACAD_INTRO) ACAD_INTRO.done(); }, { once: true });
-      setCaption('<strong>Ala Académica</strong> — un espacio cálido para estudiar, leer y aprender…');
+      setCaption('<strong>Área Académica</strong> — un espacio cálido para estudiar, leer y aprender…');
       updaters.push(() => {
         if (!ACAD_INTRO) return; const now = performance.now(); if (ACAD_INTRO.last) ACAD_INTRO.el += Math.min(.08, (now - ACAD_INTRO.last) / 1000); ACAD_INTRO.last = now;
         const k = Math.min(1, ACAD_INTRO.el / 3.2), e = k * k * (3 - 2 * k);
@@ -6566,13 +7460,13 @@ renderLyrics();
         if (k >= 1) ACAD_INTRO.done();
       });
     }
-    function acadCaption() { setCaption('Bienvenido al <strong>Ala Académica</strong>: cinco áreas a cada lado y, al fondo, la <strong>Biblioteca General</strong>. Las puertas se abren al acercarte; toca cualquier panel, mesa o libro para estudiar. La puerta a tu espalda regresa al vestíbulo central.'); }
+    function acadCaption() { setCaption('Bienvenido al <strong>Área Académica</strong>: cinco áreas a cada lado y, al fondo, la <strong>Biblioteca General</strong>. Las puertas se abren al acercarte; toca cualquier panel, mesa o libro para estudiar. La puerta a tu espalda regresa al vestíbulo central.'); }
     function locateBay(a) {
       const B = BAYS[a]; if (!B || !BEACON) return; BEACON.beam.position.set(B.pos.x, 3.5, B.pos.z); BEACON.glow.position.set(B.pos.x, 1.4, B.pos.z); BEACON.t = 0;
       setCaption(`El faro dorado señala la sección <strong>${esc(ACAD[a].name)}</strong> de la Biblioteca General (${a < 5 ? 'muro izquierdo' : 'muro derecho'}, sección ${a % 5 + 1}).`);
     }
     /* ==================================================================
-       ALA ACADÉMICA · INTERFAZ: estaciones, áreas, cuestionarios, libros hojeables,
+       ÁREA ACADÉMICA · INTERFAZ: estaciones, áreas, cuestionarios, libros hojeables,
        hemeroteca y catálogo de búsqueda (OPAC)
        ================================================================== */
     const AUI = { panel: null, book: null, opac: null, quiz: null, bk: null, idx: null, filter: -1, stack: [], cur: null, backing: false };
@@ -6666,11 +7560,11 @@ renderLyrics();
       main += `<h3>En la Biblioteca General</h3><p class="acad-small">${bayWhere(a)}</p><div class="acad-cols"><div><h4>Libros</h4><ul class="acad-links">${A.stations.map((S, s) => `<li><button type="button" data-go="book" data-a="${a}" data-b="${s}">${esc(S.t)}</button></li>`).join('')}<li><button type="button" data-go="book" data-a="${a}" data-b="6"><b>Compendio de ${esc(A.name)}</b></button></li></ul></div>`;
       main += `<div><h4>Hemeroteca</h4><ul class="acad-links">${A.journals.map((j, k) => `<li><button type="button" data-go="journal" data-a="${a}" data-j="${k}">${esc(j[0])}</button><small>${esc(j[1])}</small></li>`).join('')}</ul><h4>Obras de referencia</h4><ul class="acad-plain">${A.classics.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div></div>`;
       const foot = `${btn('dir', '‹ Directorio')}<div class="acad-mid">${btn('quiz', 'Pon a prueba tus conocimientos', `data-a="${a}"`, 'gold')}${btn('locate', 'Ubicar en la biblioteca', `data-a="${a}"`)}</div>${btn('station', 'Comenzar ›', `data-a="${a}" data-s="0"`)}`;
-      panel(A.hex, `Ala Académica · ${roomWhere(a)}`, A.name, '', '', main, foot);
+      panel(A.hex, `Área Académica · ${roomWhere(a)}`, A.name, '', '', main, foot);
     }
     function showDir() {
       track({ k: 'dir' }); const main = `<p class="acad-intro">Diez áreas del conocimiento, cinco a cada lado del pasillo, y al fondo la <b>Biblioteca General</b>, con una sección bibliohemerográfica por área y un catálogo de búsqueda. Cada sala tiene seis estaciones interactivas, una mesa holográfica y un cuestionario.</p><div class="acad-grid two">${ACAD.map((A, a) => `<button type="button" class="acad-tile" style="--c:${A.hex}" data-go="area" data-a="${a}"><b>${a + 1}</b><span>${esc(A.name)}</span><small>${roomWhere(a)}</small></button>`).join('')}</div>`;
-      panel('#c79a55', 'Ala Académica · Instituto Quimera', 'Directorio', '', '', main, `<span></span><div class="acad-mid">${btn('opac', 'Abrir el catálogo de la biblioteca', '', 'gold')}</div><span></span>`);
+      panel('#c79a55', 'Área Académica · Instituto Quimera', 'Directorio', '', '', main, `<span></span><div class="acad-mid">${btn('opac', 'Abrir el catálogo de la biblioteca', '', 'gold')}</div><span></span>`);
     }
     function showJournal(a, j) {
       track({ k: 'journal', a, j }); const A = ACAD[a], J = A.journals[j];
@@ -6719,7 +7613,7 @@ renderLyrics();
         P_('break', '', 0); P_('h2', '<h2>Hemeroteca</h2>', 160); A.journals.forEach((j) => P_('p', `<p class="gl"><b>${esc(j[0])}</b> — ${esc(j[1])}. ${esc(j[2])}</p>`, 80 + j[2].length));
         P_('h3', '<h3>Obras de referencia</h3>', 90); A.classics.forEach((c) => P_('p', `<p class="ref">${esc(c)}</p>`, 50 + c.length));
       }
-      P_('break', '', 0); P_('p', `<div class="colophon"><p>Biblioteca General · Ala Académica</p><p><b>Instituto Quimera</b></p><p class="copy">©${new Date().getFullYear()} Dr.C. César Cerezo Camacho. Todos los derechos reservados.</p><p>Contenido educativo de divulgación. No sustituye la formación profesional, las normas vigentes ni la consulta con especialistas.</p></div>`, 400);
+      P_('break', '', 0); P_('p', `<div class="colophon"><p>Biblioteca General · Área Académica</p><p><b>Instituto Quimera</b></p><p class="copy">©${new Date().getFullYear()} Dr.C. César Cerezo Camacho. Todos los derechos reservados.</p><p>Contenido educativo de divulgación. No sustituye la formación profesional, las normas vigentes ni la consulta con especialistas.</p></div>`, 400);
       return out;
     }
     function paginate(blocks, cap) {
@@ -6862,7 +7756,7 @@ renderLyrics();
       if (action === 'dnaPuzzle') { initSFX(); playPortalSFX(); openPuzzle(); }
       else if (action === 'labDescend') descend();
       else if (action === 'labInfo') showInfo(data, { fresh: true });
-      else if (action === 'wingDoor') { const w = WINGS.find((q) => q.key === data.wing); if (!solved) { if (w) denyWing(w); } else enterWing(data.wing); }
+      else if (action === 'wingDoor') { const w = WINGS.find((q) => q.key === data.wing); if (!w) return; if (!doorUnlocked(w)) denyWing(w); else enterWing(data.wing); }
       else if (action.startsWith('acad')) acadAction(action, data);
     }
     function onKey(e) {
@@ -6881,15 +7775,15 @@ renderLyrics();
       },
       tryPlace(letter, kind, i, side) { const L = PZ.ladders.find((q) => q.kind === kind), slot = L.slots.find((q) => q.i === i && q.side === side), p = PZ.pieces.find((q) => q.letter === letter && q.state !== 'placed' && q.state !== 'snap'); tryPlace(p, slot); return { status: PZ.statusEl.textContent, placed: !!slot.piece }; },
       state: () => ({ solved, hatch: hatch.state, phase: PZ.phase, open: PZ.open, complete: PZ.ladders.map((L) => L.complete) }),
-      openHatch: () => openHatch(), reset: () => { solved = false; }, unlock: () => { solved = true; unlockWings(); }, wings: () => WINGS.map((w) => ({ side: w.side, open: +w.open.toFixed(2), led: w.led })),
-      count: () => LAB_DEPTS.reduce((s, D) => s + D.items.length, 0), intro: () => !!INTRO || !!ACAD_INTRO, skipIntro: () => { if (INTRO) endIntro(); if (ACAD_INTRO) ACAD_INTRO.done(); }, acad: { station: (a, s) => showStation(a, s), area: (a) => showArea(a), quiz: (a) => showQuiz(a), answer: (i) => answerQuiz(i), book: (a, b) => openBook(a, b), turn: (d) => turn(d), opac: (q) => { openOpac(); if (q !== undefined) { AUI.opac.querySelector('input').value = q; runSearch(); } return AUI.opac.querySelector('.opac-count').textContent; }, locate: (a) => locateBay(a), close: () => [AUI.panel, AUI.book, AUI.opac].forEach(uiClose), pages: () => AUI.bk && AUI.bk.pages.length }, amr: () => AMR && { x: AMR.x, z: AMR.z, stopped: AMR.stopped }, doors: () => DOORS.map((d) => +d.open.toFixed(2)),
+      openHatch: () => openHatch(), reset: () => { solved = false; }, unlock: () => { solved = true; unlockWings(); }, wings: () => WINGS.map((w) => ({ key: w.key, open: +w.open.toFixed(2), led: w.led })),
+      count: () => LAB_DEPTS.reduce((s, D) => s + D.items.length, 0), intro: () => !!INTRO || !!ACAD_INTRO, skipIntro: () => { if (INTRO) endIntro(); if (ACAD_INTRO) ACAD_INTRO.done(); cineSkip(); }, acad: { station: (a, s) => showStation(a, s), area: (a) => showArea(a), quiz: (a) => showQuiz(a), answer: (i) => answerQuiz(i), book: (a, b) => openBook(a, b), turn: (d) => turn(d), opac: (q) => { openOpac(); if (q !== undefined) { AUI.opac.querySelector('input').value = q; runSearch(); } return AUI.opac.querySelector('.opac-count').textContent; }, locate: (a) => locateBay(a), close: () => [AUI.panel, AUI.book, AUI.opac].forEach(uiClose), pages: () => AUI.bk && AUI.bk.pages.length }, amr: () => AMR && { x: AMR.x, z: AMR.z, stopped: AMR.stopped }, doors: () => DOORS.map((d) => +d.open.toFixed(2)),
       screen(letter, kind, i, side) {
         const r = PZ.canvas.getBoundingClientRect(), v = new THREE.Vector3(), proj = (o) => { o.getWorldPosition(v); v.project(PZ.camera); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; };
         const pc = PZ.pieces.find((q) => q.letter === letter && q.state === 'float'), sl = PZ.ladders.find((q) => q.kind === kind).slots.find((q) => q.i === i && q.side === side);
         return { piece: pc ? proj(pc.g) : null, slot: proj(sl.ghost) };
       }
     };
-    return { HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
+    return { tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
   })();
 
   /* ==================================================================

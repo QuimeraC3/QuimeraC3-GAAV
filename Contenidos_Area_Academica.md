@@ -1,4 +1,4 @@
-# Ala Académica · Contenidos
+# Área Académica · Contenidos
 
 Diez áreas del conocimiento y la Biblioteca General del Instituto Quimera. Contenido educativo de divulgación; no sustituye la formación profesional ni las normas vigentes.
 
