@@ -431,29 +431,35 @@
     @media (max-width: 760px) { #quest-hud { top: 64px; right: 8px; padding: 6px 9px; } }
 
     /* ===== v8 · Área Formativa: programa de la sala de cine ===== */
-    :is(#cine-ui, #f1-ui) { position: fixed; z-index: 45; top: 0; right: 0; bottom: 0; width: min(430px, 100vw); display: flex; padding: 74px 12px 14px; pointer-events: none; opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .3s; }
-    :is(#cine-ui, #f1-ui).open { opacity: 1; transform: none; pointer-events: auto; }
-    :is(#cine-ui, #f1-ui) .cine-card { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--area, #c79a55); border-radius: 14px; background: rgba(8,8,12,.9); box-shadow: 0 0 40px rgba(0,0,0,.6); color: #efe6d6; font: 400 .84rem/1.45 var(--sans, Manrope, Arial); overflow: hidden; }
-    :is(#cine-ui, #f1-ui) .cine-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #fff; font-size: 1.2rem; cursor: pointer; }
-    :is(#cine-ui, #f1-ui) .cine-head { padding: 16px 52px 8px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
-    :is(#cine-ui, #f1-ui) .cine-k { margin: 0; color: var(--area, #c79a55); font: 700 .66rem/1.3 var(--sans, Arial); letter-spacing: .12em; text-transform: uppercase; }
-    :is(#cine-ui, #f1-ui) h3 { margin: 4px 0 6px; font: 600 1.15rem/1.2 Cinzel, Georgia, serif; color: #fff4dc; } :is(#cine-ui, #f1-ui) .cine-intro { margin: 0 0 6px; color: #cdbfa6; font-size: .78rem; }
-    :is(#cine-ui, #f1-ui) .cine-now { padding: 10px 18px; background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.08); }
-    :is(#cine-ui, #f1-ui) .cine-now h4 { margin: 2px 0 4px; color: #fff; font: 700 .98rem/1.25 var(--sans, Arial); } :is(#cine-ui, #f1-ui) .cine-now p { margin: 0 0 6px; }
-    :is(#cine-ui, #f1-ui) .cine-hint { color: #bfb39c; font-style: italic; } :is(#cine-ui, #f1-ui) .cine-miss { color: #ffd27a; font-size: .74rem; } :is(#cine-ui, #f1-ui) code { font-size: .7rem; word-break: break-all; }
-    :is(#cine-ui, #f1-ui) .cine-btns { display: flex; gap: 6px; flex-wrap: wrap; } :is(#cine-ui, #f1-ui) .cine-btns button { padding: 7px 12px; border: 1px solid var(--area, #c79a55); border-radius: 8px; background: rgba(255,255,255,.05); color: #fff; font: 600 .74rem/1 var(--sans, Arial); cursor: pointer; } :is(#cine-ui, #f1-ui) .cine-btns button:disabled { opacity: .4; cursor: default; }
-    :is(#cine-ui, #f1-ui) .cine-mods { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 16px; overscroll-behavior: contain; }
-    :is(#cine-ui, #f1-ui) .cine-mh { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 9px 10px; border: 0; border-radius: 8px; background: rgba(255,255,255,.04); color: #fff4dc; font: 600 .86rem/1.3 var(--sans, Arial); text-align: left; cursor: pointer; }
-    :is(#cine-ui, #f1-ui) .cine-mh span { color: var(--area, #c79a55); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; } :is(#cine-ui, #f1-ui) .cine-mh em { margin-left: auto; color: #a99c86; font-style: normal; font-size: .7rem; }
-    :is(#cine-ui, #f1-ui) .cine-mod { margin-bottom: 6px; } :is(#cine-ui, #f1-ui) .cine-mod ol, :is(#cine-ui, #f1-ui) .cine-mod .cine-doc { display: none; } :is(#cine-ui, #f1-ui) .cine-mod.open ol { display: block; } :is(#cine-ui, #f1-ui) .cine-mod.open .cine-doc { display: inline-block; }
-    :is(#cine-ui, #f1-ui) ol { margin: 4px 0 4px; padding-left: 0; list-style: none; counter-reset: l; }
-    :is(#cine-ui, #f1-ui) ol button { width: 100%; display: flex; flex-direction: column; gap: 1px; padding: 7px 10px 7px 30px; border: 0; border-left: 2px solid transparent; background: none; color: #efe6d6; text-align: left; cursor: pointer; position: relative; font: 600 .8rem/1.3 var(--sans, Arial); }
-    :is(#cine-ui, #f1-ui) ol button::before { counter-increment: l; content: counter(l); position: absolute; left: 8px; top: 8px; color: var(--area, #c79a55); font-size: .72rem; }
-    :is(#cine-ui, #f1-ui) ol button small { color: #a99c86; font-weight: 400; font-size: .72rem; } :is(#cine-ui, #f1-ui) ol button:hover, :is(#cine-ui, #f1-ui) ol button:focus-visible { background: rgba(255,255,255,.05); outline: none; } :is(#cine-ui, #f1-ui) ol button.on { border-left-color: var(--area, #c79a55); background: rgba(255,255,255,.08); }
-    :is(#cine-ui, #f1-ui) .cine-doc { margin: 2px 0 8px 30px; color: #8fd5e1; font-size: .74rem; }
-    @media (max-width: 760px) { :is(#cine-ui, #f1-ui) { top: auto; height: 62vh; width: 100vw; padding: 0 6px 6px; } }
+    :is(#cine-ui, #f1-ui, #q-ui) { position: fixed; z-index: 45; top: 0; right: 0; bottom: 0; width: min(430px, 100vw); display: flex; padding: 74px 12px 14px; pointer-events: none; opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .3s; }
+    :is(#cine-ui, #f1-ui, #q-ui).open { opacity: 1; transform: none; pointer-events: auto; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-card { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--area, #c79a55); border-radius: 14px; background: rgba(8,8,12,.9); box-shadow: 0 0 40px rgba(0,0,0,.6); color: #efe6d6; font: 400 .84rem/1.45 var(--sans, Manrope, Arial); overflow: hidden; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #fff; font-size: 1.2rem; cursor: pointer; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-head { padding: 16px 52px 8px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-k { margin: 0; color: var(--area, #c79a55); font: 700 .66rem/1.3 var(--sans, Arial); letter-spacing: .12em; text-transform: uppercase; }
+    :is(#cine-ui, #f1-ui, #q-ui) h3 { margin: 4px 0 6px; font: 600 1.15rem/1.2 Cinzel, Georgia, serif; color: #fff4dc; } :is(#cine-ui, #f1-ui, #q-ui) .cine-intro { margin: 0 0 6px; color: #cdbfa6; font-size: .78rem; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-now { padding: 10px 18px; background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.08); }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-now h4 { margin: 2px 0 4px; color: #fff; font: 700 .98rem/1.25 var(--sans, Arial); } :is(#cine-ui, #f1-ui, #q-ui) .cine-now p { margin: 0 0 6px; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-hint { color: #bfb39c; font-style: italic; } :is(#cine-ui, #f1-ui, #q-ui) .cine-miss { color: #ffd27a; font-size: .74rem; } :is(#cine-ui, #f1-ui, #q-ui) code { font-size: .7rem; word-break: break-all; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-btns { display: flex; gap: 6px; flex-wrap: wrap; } :is(#cine-ui, #f1-ui, #q-ui) .cine-btns button { padding: 7px 12px; border: 1px solid var(--area, #c79a55); border-radius: 8px; background: rgba(255,255,255,.05); color: #fff; font: 600 .74rem/1 var(--sans, Arial); cursor: pointer; } :is(#cine-ui, #f1-ui, #q-ui) .cine-btns button:disabled { opacity: .4; cursor: default; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-mods { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 16px; overscroll-behavior: contain; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-mh { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 9px 10px; border: 0; border-radius: 8px; background: rgba(255,255,255,.04); color: #fff4dc; font: 600 .86rem/1.3 var(--sans, Arial); text-align: left; cursor: pointer; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-mh span { color: var(--area, #c79a55); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; } :is(#cine-ui, #f1-ui, #q-ui) .cine-mh em { margin-left: auto; color: #a99c86; font-style: normal; font-size: .7rem; }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-mod { margin-bottom: 6px; } :is(#cine-ui, #f1-ui, #q-ui) .cine-mod ol, :is(#cine-ui, #f1-ui, #q-ui) .cine-mod .cine-doc { display: none; } :is(#cine-ui, #f1-ui, #q-ui) .cine-mod.open ol { display: block; } :is(#cine-ui, #f1-ui, #q-ui) .cine-mod.open .cine-doc { display: inline-block; }
+    :is(#cine-ui, #f1-ui, #q-ui) ol { margin: 4px 0 4px; padding-left: 0; list-style: none; counter-reset: l; }
+    :is(#cine-ui, #f1-ui, #q-ui) ol button { width: 100%; display: flex; flex-direction: column; gap: 1px; padding: 7px 10px 7px 30px; border: 0; border-left: 2px solid transparent; background: none; color: #efe6d6; text-align: left; cursor: pointer; position: relative; font: 600 .8rem/1.3 var(--sans, Arial); }
+    :is(#cine-ui, #f1-ui, #q-ui) ol button::before { counter-increment: l; content: counter(l); position: absolute; left: 8px; top: 8px; color: var(--area, #c79a55); font-size: .72rem; }
+    :is(#cine-ui, #f1-ui, #q-ui) ol button small { color: #a99c86; font-weight: 400; font-size: .72rem; } :is(#cine-ui, #f1-ui, #q-ui) ol button:hover, :is(#cine-ui, #f1-ui, #q-ui) ol button:focus-visible { background: rgba(255,255,255,.05); outline: none; } :is(#cine-ui, #f1-ui, #q-ui) ol button.on { border-left-color: var(--area, #c79a55); background: rgba(255,255,255,.08); }
+    :is(#cine-ui, #f1-ui, #q-ui) .cine-doc { margin: 2px 0 8px 30px; color: #8fd5e1; font-size: .74rem; }
+    @media (max-width: 760px) { :is(#cine-ui, #f1-ui, #q-ui) { top: auto; height: 62vh; width: 100vw; padding: 0 6px 6px; } }
     body.lab-ui-open #quest-hud { display: none; }
     #f1-ui .f1-list { margin: 6px 0; padding-left: 22px; } #f1-ui .f1-list li { margin: 6px 0; color: #efe6d6; } #f1-ui .cine-miss { margin-top: 6px; }
+    #q-ui { position: fixed; z-index: 46; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); display: flex; padding: 74px 12px 14px; pointer-events: none; opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .3s; --area: #8ff0ff; }
+    #q-ui.open { opacity: 1; transform: none; pointer-events: auto; }
+    #q-ui .cine-mod ol { display: none; } #q-ui .cine-mod.open ol { display: block; }
+    #q-ui .q-sub { margin: 4px 0 8px; padding: 0 6px 0 16px; list-style: none; font-size: .76rem; } #q-ui .q-sub li { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+    #q-ui .q-bar { flex: 1 1 60px; min-width: 50px; height: 6px; margin-left: auto; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; } #q-ui .q-bar i { display: block; height: 100%; background: linear-gradient(90deg, #4dd9ff, #8ff0ff); }
+    #q-ui em { color: #a9c7d4; font-style: normal; font-size: .7rem; min-width: 52px; text-align: right; } #q-ui .q-tot { display: flex; align-items: center; gap: 8px; margin: 4px 10px; }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -2510,7 +2516,7 @@ else setCamera(0, 1.72, 60, 0, 0);
 
   function updateExteriorApproach() {
     if (currentZone !== 'exterior' || !camera) { gateCTA.classList.remove('visible'); return; }
-    if (quimeraEncounter.captionActive()) { if (exteriorJourney !== 'return') gateCTA.classList.toggle('visible', Math.abs(camera.position.z - GATE_Z) < 11.5); return; }
+    if (quimeraEncounter.captionActive()) { if (exteriorJourney !== 'return') gateCTA.classList.toggle('visible', questGateOpen() && Math.abs(camera.position.z - GATE_Z) < 11.5); return; }
     if (exteriorJourney === 'return') {
   gateCTA.classList.remove('visible');
   const emblemDistance = Math.abs(camera.position.z - EXTERIOR_EMBLEM_Z);
@@ -2522,7 +2528,8 @@ else setCamera(0, 1.72, 60, 0, 0);
   return;
 }
     const distance = Math.abs(camera.position.z - GATE_Z);
-    if (distance < 11.5) { gateCTA.classList.add('visible'); setCaption('Has llegado a la fachada del Instituto Quimera. Observa el emblema y el anuncio monumental; pulsa <strong>ATRAVESAR EL UMBRAL</strong> o haz clic en las puertas.'); }
+    if (distance < 11.5 && !questGateOpen()) { gateCTA.classList.remove('visible'); setCaption(QUEST.held.length ? 'Llevas un <strong>cristal</strong>: colócalo primero en su pilar del <strong>portal</strong>, al inicio del sendero.' : 'Las puertas del <strong>Instituto Quimera</strong> se abrirán cuando derrotes a <strong>Quimera</strong> y coloques su cristal en el <strong>portal</strong>.'); }
+    else if (distance < 11.5) { gateCTA.classList.add('visible'); setCaption('Has llegado a la fachada del Instituto Quimera. Observa el emblema y el anuncio monumental; pulsa <strong>ATRAVESAR EL UMBRAL</strong> o haz clic en las puertas.'); }
     else { gateCTA.classList.remove('visible'); setCaption(questGateOpen() ? 'El sendero conduce, en unos <strong>cien pasos</strong>, al <strong>Instituto Quimera</strong>. A tu espalda, el <strong>portal</strong> espera sus seis cristales de cuarzo.' : 'Para entrar al <strong>Instituto Quimera</strong> primero debes <strong>derrotar a Quimera</strong> en el sendero. A tu espalda, el <strong>portal</strong> espera sus seis cristales de cuarzo.'); }
   }
 
@@ -2793,6 +2800,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   }
 
   function addReturnPortal(width, length, title) {
+    if (currentZone !== 'atrium') return labWing.glassDoor({ x: 0, z: length / 2 - .25, ry: Math.PI, title: 'REGRESAR', sub: title, warm: true, action: 'back', label: title || 'Regresar', w: 3.2, h: 4.7, signW: 4.4 });
     return createPortal({ x: 0, z: length / 2 - .25, rotationY: Math.PI, title, subtitle: 'PASO ANTERIOR · REGRESAR', action: 'back', accent: 0x72c9d8, width: 4.25, height: 4.5, showPlaque: true, label: 'Regresar' });
   }
 
@@ -2915,12 +2923,12 @@ else setCamera(0, 1.72, 60, 0, 0);
   function buildVisualHub(returnedCollectionIndex) {
   currentZone = 'visualHub'; activeCollection = null; $('touch-controls').classList.add('active');
   newWorld('interior', 0x100d0f, .0064);
-  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.1, winH: 3.5, sconces: true });
+  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.1, winH: 3.5, sconces: true, windows: false });
   returnPortal = addReturnPortal(26, 32, 'Regresar al vestíbulo');
   const zPositions = [10.2, 3.4, -3.4, -10.2];
   collections.forEach((collection, index) => {
     const side = index < 4 ? -1 : 1, position = zPositions[index % 4];
-    createPortal({ x: side * 12.76, z: position, rotationY: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: collection.title, subtitle: `${String(index + 1).padStart(2, '0')} · ${collection.images.length} obras`, action: 'collection', data: collection, accent: index % 2 === 0 ? 0xc79a55 : 0x72c9d8, width: 2.35, height: 3.6, label: 'Entrar a ' + collection.title });
+    labWing.glassDoor({ x: side * 12.76, z: position, ry: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: collection.title.toUpperCase(), sub: `${String(index + 1).padStart(2, '0')} · ${collection.images.length} obras`, warm: index % 2 === 0, action: 'collection', data: collection, label: 'Entrar a ' + collection.title, w: 2.6, h: 4.2, signW: 3.8 });
   });
   flushFire(world);
   zoneBounds = { minX: -10.6, maxX: 10.6, minZ: -13.7, maxZ: 13.7 };
@@ -3116,7 +3124,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     lastZoneChange = performance.now(); hintHidden = true; $('controls-hint').classList.remove('show');
     try { renderer.compile(scene, camera); } catch (e) { /* sin precompilación */ }
   }
-  function runBuild(fn) { cineStop(true); if (currentZone === 'cinema') QF.onLeave(); fn(); afterBuild(); questAfterBuild(); }
+  function runBuild(fn) { cineStop(true); if (currentZone === 'cinema') QF.onLeave(); if (currentZone === 'elevcab') QE.musicStop(); fn(); afterBuild(); questAfterBuild(); }
 
   function doorTransition(portal, destination) {
     if (transitionBusy) return;
@@ -3158,6 +3166,9 @@ else setCamera(0, 1.72, 60, 0, 0);
 
   function handleAction(action, data, portal) {
     if (!action || transitionBusy) return;
+    { const _ql = questLockFor(action, data); if (_ql) { questDeny(_ql); return; } }
+    if (action === 'questTake') { questTake(data.k); return; }
+    if (action === 'elevBtn') { QE.cabPress(data.to); return; }
     if (action === 'audio') enterAudio(portal);
     else if (action === 'visual') enterVisual(portal);
     else if (action === 'collection') enterCollection(data, portal);
@@ -3235,6 +3246,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     activeCollection = collection; activeArtworkIndex = index; updateArtworkViewer(); imageOverlay.classList.add('open'); setTarget(null);
   }
   function updateArtworkViewer() {
+    if (activeCollection) questSee(`g:art:${collections.indexOf(activeCollection)}:${activeArtworkIndex}`);
     if (!activeCollection) return;
     const filename = activeCollection.images[activeArtworkIndex], image = $('viewer-image');
     image.classList.remove('missing');
@@ -3285,7 +3297,7 @@ if (miniTitle) miniTitle.textContent = track ? track.title : 'Selecciona una com
     renderPlaylist($('track-search').value); applyAmbientZone();
   }
   async function selectTrack(index, autoplay) {
-  currentTrackIndex = (index + soundTracks.length) % soundTracks.length;
+  currentTrackIndex = (index + soundTracks.length) % soundTracks.length; questSee('g:trk:' + currentTrackIndex);
   const track = soundTracks[currentTrackIndex];
   audio.pause();
   audio.src = track.file;
@@ -3886,9 +3898,10 @@ renderLyrics();
     { name: 'Kenaz', lines: [[.45, .85, -.35, 0], [-.35, 0, .45, -.85]] },
     { name: 'Algiz', lines: [[0, -1, 0, 1], [0, .25, -.62, 1], [0, .25, .62, 1]] }
   ];
-  const QACTS = ['Derrotar a Quimera en el sendero', 'Actividad 2 · próximamente', 'Actividad 3 · próximamente', 'Actividad 4 · próximamente', 'Actividad 5 · próximamente', 'Actividad 6 · próximamente'];
+  const QACTS = ['Derrotar a Quimera en el sendero', 'Explorar por completo el Área Académica', 'Explorar por completo el Área de Investigación', 'Explorar por completo el Área Formativa', 'Explorar por completo la Galería de Arte (Ala de Audio y Ala Visual)', 'Subir al primer piso y recibir el cuarzo de la escultura'];
   const PILLAR_RUNE = [2, 5, 0, 3, 1, 4];           // runa inscrita en cada pilar (pilar i a las 3, 1, 11, 9, 7 y 5 h)
-  const QUEST = { launched: false, cineDone: false, held: [], won: [false, false, false, false, false, false], placed: [false, false, false, false, false, false], path: [], active: false, gift: false };
+  const QUEST = { launched: false, cineDone: false, held: [], won: [false, false, false, false, false, false], placed: [false, false, false, false, false, false], active: false, gift: false, seen: new Set(), repo: [], elevOn: false, pending: null };
+  const qRunePlaced = (r) => QUEST.placed[PILLAR_RUNE.indexOf(r)];
   const qN = () => QUEST.placed.filter(Boolean).length;
   const QP = { built: false };                       // objetos del portal en el mundo actual
 
@@ -3964,7 +3977,7 @@ renderLyrics();
       const m = new THREE.MeshBasicMaterial({ map: qRuneTex(gi), transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(.5, .4, .25), side: THREE.DoubleSide });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(.7, .7), m); mesh.position.set(x, .95, z); mesh.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; world.add(mesh);
       const glow = makeGlowSprite(0x7fe6f6, 1.7, 0); glow.position.set(x - side * .12, .95, z); world.add(glow);
-      posts.push({ mesh, glow, k: QUEST.path.includes(p) ? 1 : 0, delay: 0 });
+      posts.push({ mesh, glow, gi, k: qRunePlaced(gi) ? 1 : 0, delay: 0 });
     }
     Object.assign(QP, { built: true, pillars, circle, floating, halo, inner, gl, emE, aur, aurE, posts, spinK: 1, lightK: 1, auroraK: 0, flights: null, gift: null });
     const portalOn = !QUEST.launched || QUEST.active;
@@ -3988,7 +4001,7 @@ renderLyrics();
       P.gs.material.opacity = .55 * P.k * (P.flying ? 0 : 1); P.em.intensity = 16 * P.k * (P.flying ? 0 : 1);
       P.rune3.material.color.setRGB(.55 + (.45 * 1.0 - .55) * P.lit + .0, .42 + 1.25 * P.lit, .22 + 1.68 * P.lit); P.rg.material.opacity = .5 * P.lit * (.85 + .15 * Math.sin(t * 2 + P.i));
     });
-    QP.posts.forEach((q, i) => { const on = QUEST.path.includes(i) ? 1 : 0; if (q.delay > 0) { q.delay -= dt; } else q.k = ap(q.k, on, 1.5); q.mesh.material.opacity = .1 + .85 * q.k; q.mesh.material.color.setRGB(.5 - .0 * q.k, .4 + 1.2 * q.k, .25 + 1.65 * q.k); q.glow.material.opacity = .45 * q.k * (.85 + .15 * Math.sin(t * 2.3 + i)); });
+    QP.posts.forEach((q, i) => { const on = qRunePlaced(q.gi) ? 1 : 0; if (q.delay > 0) { q.delay -= dt; } else q.k = ap(q.k, on, 1.5); q.mesh.material.opacity = .1 + .85 * q.k; q.mesh.material.color.setRGB(.5 - .0 * q.k, .4 + 1.2 * q.k, .25 + 1.65 * q.k); q.glow.material.opacity = .45 * q.k * (.85 + .15 * Math.sin(t * 2.3 + i)); });
     if (QP.flights) questFlightUpdate(dt);
     if (QP.gift) questGiftUpdate(dt);
   }
@@ -4030,10 +4043,6 @@ renderLyrics();
     if (!QUEST.launched) { el.classList.remove('on'); return; }
     el.classList.add('on');
     el.innerHTML = `<span class="qh-t">Cristales de cuarzo <b>${qN()}/6</b></span><span class="qh-r">${QRUNES.map((R, k) => `<i class="${QUEST.placed[PILLAR_RUNE.indexOf(k)] ? 'placed' : QUEST.held.includes(k) ? 'held' : ''}" title="Runa ${R.name}">${'ᚠᚢᚨᚱᚲᛉ'[k]}</i>`).join('')}</span>${QUEST.held.length ? '<span class="qh-h">Llevas un cristal: colócalo en su pilar del portal</span>' : ''}`;
-  }
-  function questShowStatus() {
-    const lines = QACTS.map((a, k) => `${QUEST.placed[PILLAR_RUNE.indexOf(k)] ? '✔' : QUEST.won[k] ? '◆' : '○'} ${k + 1}. ${a} — runa ${QRUNES[k].name}`);
-    showToast(lines.join(' · '));
   }
 
   /* ---------- cinemáticas ---------- */
@@ -4100,7 +4109,10 @@ renderLyrics();
     exterior: () => exteriorJourney === 'return' ? new THREE.Vector3(0, 3.2, EXTERIOR_EMBLEM_Z) : null, formative: () => null
   };
   function questAfterBuild() {
-    const z = currentZone; if (z === 'lab' || z === 'academic' || z === 'cinema') return;
+    const z = currentZone; questRepoSpawn(z); questHUD();
+    if (z === 'atrium' && [0, 1, 2, 3, 4].every(qRunePlaced) && !QUEST.elevOn) QUEST.pending = { type: 'elev' };
+    if (z === 'floor1' && QUEST.elevOn && !QUEST.won[5]) QUEST.pending = { type: 'rise', k: 5 };
+    if (z === 'lab' || z === 'academic' || z === 'cinema' || z === 'elevcab') return;
     if (z === 'exterior' && exteriorJourney !== 'return') return;
     if (z === 'formative' && typeof QF !== 'undefined' && QF.noCine && QF.noCine()) return;
     const f = CINE_CENTER[z]; cineEntry(f ? f() : null);
@@ -4159,9 +4171,9 @@ renderLyrics();
     questHUD(); initSFX(); playChimeSFX(); if (gradePass) gradePass.uniforms.uFlash.value = .25;
     const nm = QRUNES[k].name, ord = ['primero', 'segundo', 'tercero', 'cuarto', 'quinto', 'sexto'][k];
     if (k === 0) {
-      setCaption(`¡Por tu <strong>valentía e inteligencia</strong> al derrotar a Quimera, ganaste el <strong>primero de seis cristales</strong>! Lleva inscrita la runa <strong>${nm}</strong>. Regresa al portal y colócalo en el pilar que tenga la misma runa a media altura. Las puertas del Instituto Quimera ya están abiertas.`);
+      setCaption(`¡Por tu <strong>valentía e inteligencia</strong> al derrotar a Quimera, ganaste el <strong>primero de seis cristales</strong>! Lleva inscrita la runa <strong>${nm}</strong>. Regresa al portal y colócalo en el pilar que tenga la misma runa a media altura: al hacerlo, se abrirán las puertas del Instituto Quimera.`);
       labWing.narrPlay('PORTAL_02_QUIMERA_VENCIDA.mp3', 'Primer cristal de cuarzo');
-    } else { setCaption(`¡Ganaste el <strong>${ord} cristal de cuarzo</strong> (runa <strong>${nm}</strong>)! Llévalo al portal y colócalo en su pilar.`); labWing.narrPlay(`PORTAL_0${k + 2}_CRISTAL_${k + 1}_GANADO.mp3`, `Cristal ${k + 1} de 6`); }
+    } else { setCaption(`Tomaste el <strong>${ord} cristal de cuarzo</strong> (runa <strong>${nm}</strong>). Dirígete al <strong>portal del sendero</strong> y colócalo en su pilar: hasta entonces, el acceso a las demás áreas queda <strong>bloqueado</strong>.`); labWing.narrPlay('MISION_CRISTAL_TOMADO.mp3', `Cristal ${k + 1} de 6`); }
     showToast(`Cristal de cuarzo · runa ${nm} · ${qN()}/6 colocados`);
   }
 
@@ -4173,15 +4185,10 @@ renderLyrics();
     if (!QUEST.launched) return;
     if (QUEST.held.includes(r)) {
       QUEST.held.splice(QUEST.held.indexOf(r), 1); QUEST.placed[i] = true; P.kT = 1; P.k = .01; P.litT = 1; P.cr.position.y = 2.2;
-      const free = []; for (let p = 0; p < 36; p++) if (!QUEST.path.includes(p)) free.push(p);
-      for (let n = 0; n < 6 && free.length; n++) { const p = free.splice(Math.floor(Math.random() * free.length), 1)[0]; QUEST.path.push(p); if (QP.posts[p]) { QP.posts[p].delay = .6 + n * .45; QP.posts[p].k = 0; } }
+      let nn = 0; QP.posts.forEach((q) => { if (q.gi === r) { q.delay = 3.0 + (nn++) * .5; q.k = 0; } });
       playChimeSFX(); setTimeout(() => playPortalSFX(), 500); if (gradePass) gradePass.uniforms.uFlash.value = .3;
       const n = qN(); questHUD();
-      if (n >= 6) { setTimeout(questActivate, 2600); setCaption('¡El <strong>sexto cristal</strong> ocupa su lugar y todo el sendero se ilumina con las runas!'); }
-      else {
-        setCaption(`El cristal de la runa <strong>${nm}</strong> se ilumina en lo alto del pilar y su runa despierta. En el sendero se encienden <strong>seis runas</strong> más. Cristales colocados: <strong>${n}/6</strong>.`);
-        labWing.narrPlay(`PORTAL_08_CRISTAL_${n}_COLOCADO.mp3`, `Cristal ${n} de 6 colocado`);
-      }
+      questPlaceCine(P, n, nm);
     } else if (QUEST.held.length) {
       labWing.tone([196, 147], 'sawtooth', .3, .035); showToast(`Este pilar lleva la runa ${nm}; tu cristal lleva la runa ${QUEST.held.map((h) => QRUNES[h].name).join(', ')}. Busca el pilar con la misma runa.`);
     } else {
@@ -4199,23 +4206,228 @@ renderLyrics();
     setCaption(`El <strong>portal al Ecosistema Quimera</strong> está apagado. Reúne y coloca los <strong>seis cristales de cuarzo</strong> en sus pilares (${qN()}/6) para reactivarlo.`);
     labWing.narrPlay('PORTAL_10_PORTAL_INACTIVO.mp3', 'Portal inactivo');
   }
-  const questGateOpen = () => { const s = quimeraEncounter.state(); return s.defeated || s.failed; };
+  const questGateOpen = () => (qN() >= 1 && !QUEST.held.length) || (quimeraEncounter.state().failed && !QUEST.held.length);
   function questGateDenied() {
-    initSFX(); labWing.tone([155, 110], 'sawtooth', .35, .04); showToast('Las puertas del Instituto Quimera están selladas: derrota primero a Quimera');
-    setCaption('Las puertas del <strong>Instituto Quimera</strong> permanecen <strong>selladas</strong>. Completa la primera actividad: <strong>derrota a Quimera</strong> en el sendero.');
+    initSFX(); labWing.tone([155, 110], 'sawtooth', .35, .04);
+    if (QUEST.held.length) { questDeny(questLockFor('atrium')); return; }
+    if (!quimeraEncounter.state().defeated) { showToast('Las puertas del Instituto Quimera están selladas: derrota primero a Quimera'); setCaption('Las puertas del <strong>Instituto Quimera</strong> permanecen <strong>selladas</strong>. Completa la primera actividad: <strong>derrota a Quimera</strong> en el sendero.'); }
+    else { showToast('Coloca primero el cristal de Fehu en su pilar del portal'); setCaption('Las puertas se abrirán cuando coloques el <strong>primer cristal</strong> en el pilar de la runa <strong>Fehu</strong>, en el portal.'); }
     labWing.narrPlay('PORTAL_11_PUERTAS_SELLADAS.mp3', 'Puertas selladas');
   }
   /* guiones de los mp3 de la misión (también se exportan en el listado) */
   const QUEST_AUDIO = [
-    ['PORTAL_01_MISION.mp3', 'Al terminar la cinemática de llegada', 'Los seis cristales de cuarzo que mantenían vivo el portal han huido hacia el castillo, y el portal se ha apagado. Para reactivarlo y volver al Ecosistema Quimera, debes completar la búsqueda de los seis cristales. Cada uno se gana al completar una actividad dentro del Instituto Quimera. La primera actividad es derrotar a Quimera en el sendero. Las puertas del castillo permanecerán selladas hasta que lo logres.'],
-    ['PORTAL_02_QUIMERA_VENCIDA.mp3', 'Al recibir el cristal de Belerofonte', 'Por tu valentía e inteligencia al derrotar a Quimera, Belerofonte te entrega el primero de los seis cristales de cuarzo. Lleva inscrita la runa Fehu. Regresa al portal y colócalo en el pilar que tenga la misma runa grabada a media altura. Las puertas del Instituto Quimera ya están abiertas.'],
-    ...[1, 2, 3, 4, 5].map((n) => [`PORTAL_0${n + 2}_CRISTAL_${n + 1}_GANADO.mp3`, `Al ganar el cristal ${n + 1} (actividad ${n + 1}, futura)`, `¡Felicidades! Has ganado el ${['segundo', 'tercero', 'cuarto', 'quinto', 'sexto'][n - 1]} cristal de cuarzo, con la runa ${QRUNES[n].name}. Llévalo al portal y colócalo en el pilar que tenga la misma runa.`]),
-    ...[1, 2, 3, 4, 5].map((n) => [`PORTAL_08_CRISTAL_${n}_COLOCADO.mp3`, `Al colocar el cristal ${n} de 6`, `Has colocado ${['el primer', 'el segundo', 'el tercer', 'el cuarto', 'el quinto'][n - 1]} cristal. Su runa despierta en el pilar y seis nuevas runas se encienden a lo largo del sendero. ${n === 1 ? 'Te faltan cinco cristales.' : n === 5 ? 'Solo te falta un cristal para reactivar el portal.' : `Te faltan ${['', '', 'cuatro', 'tres', 'dos'][n]} cristales.`}`]),
+    ['PORTAL_01_MISION.mp3', 'Al terminar la cinemática de llegada', 'Los seis cristales de cuarzo que mantenían vivo el portal han huido hacia el castillo, y el portal se ha apagado. Para reactivarlo y volver al Ecosistema Quimera, debes completar la búsqueda de los seis cristales. Cada uno se gana al completar una actividad dentro del Instituto Quimera. La primera actividad es derrotar a Quimera en el sendero.'],
+    ['PORTAL_02_QUIMERA_VENCIDA.mp3', 'Al recibir el cristal de Belerofonte', 'Por tu valentía e inteligencia al derrotar a Quimera, Belerofonte te entrega el primero de los seis cristales de cuarzo. Lleva inscrita la runa Fehu. Regresa al portal y colócalo en el pilar que tenga la misma runa grabada a media altura. Al hacerlo, se abrirán las puertas del Instituto Quimera.'],
+    ...[1, 2, 3, 4, 5].map((n) => [`PORTAL_08_CRISTAL_${n}_COLOCADO.mp3`, `Al colocar el cristal ${n} de 6`, `Has colocado ${['el primer', 'el segundo', 'el tercer', 'el cuarto', 'el quinto'][n - 1]} cristal. Su runa despierta en el pilar y se encienden en el sendero las seis minicolumnas que llevan la misma runa. ${n === 1 ? 'Las puertas del Instituto Quimera se han abierto: ya puedes ingresar al castillo.' : 'Ya puedes ingresar nuevamente al castillo y continuar explorando.'}`]),
     ['PORTAL_09_PORTAL_ACTIVO.mp3', 'Al colocar el sexto cristal', 'Los seis cristales de cuarzo están de nuevo en su sitio y todas las runas del sendero brillan. El portal se ha reactivado: las runas del piso vuelven a girar, el emblema del Instituto Quimera gira otra vez y una aurora boreal rodea el círculo. Ya puedes regresar al Ecosistema Quimera.'],
     ['PORTAL_10_PORTAL_INACTIVO.mp3', 'Al tocar el emblema con el portal apagado', 'El portal está apagado. Reúne y coloca los seis cristales de cuarzo en sus pilares para reactivarlo.'],
-    ['PORTAL_11_PUERTAS_SELLADAS.mp3', 'Al intentar entrar al castillo antes de vencer a Quimera', 'Las puertas del Instituto Quimera permanecen selladas. Completa la primera actividad: derrota a Quimera en el sendero.']
+    ['PORTAL_11_PUERTAS_SELLADAS.mp3', 'Al intentar entrar al castillo antes de colocar el primer cristal', 'Las puertas del Instituto Quimera permanecen selladas. Derrota a Quimera en el sendero y coloca su cristal en el portal para abrirlas.'],
+    ['MISION_02_ACADEMICA_COMPLETADA.mp3', 'Al completar el Área Académica (emerge el repositorio)', 'Has explorado por completo el Área Académica: sus diez áreas del conocimiento, sus estaciones, sus libros, sus revistas, sus cuestionarios y su biblioteca. Observa: el suelo se abre y emerge el repositorio que resguarda el cristal de la runa Uruz. Tómalo.'],
+    ['MISION_03_INVESTIGACION_COMPLETADA.mp3', 'Al completar el Área de Investigación (emerge el repositorio)', 'Has explorado por completo el Área de Investigación: sus seis departamentos, sus hologramas y cada uno de sus equipos. Observa: en el núcleo de la Unidad de Servicios Comunes el suelo se abre y emerge el repositorio con el cristal de la runa Ansuz. Tómalo.'],
+    ['MISION_04_FORMATIVA_COMPLETADA.mp3', 'Al completar el Área Formativa (emerge el repositorio)', 'Has recorrido todas las lecciones de las diez salas de cine del Área Formativa. Observa: al centro del corredor el suelo se abre y emerge el repositorio con el cristal de la runa Raidho. Tómalo.'],
+    ['MISION_05_GALERIA_COMPLETADA.mp3', 'Al volver a la Galería de Arte tras completarla (emerge el repositorio)', 'Has escuchado todo el álbum Quimera Electrotango y has contemplado todas las obras de las ocho colecciones. Observa: el suelo de la Galería de Arte se abre y emerge el repositorio con el cristal de la runa Kenaz. Tómalo.'],
+    ['MISION_06_ELEVADORES_HABILITADOS.mp3', 'Al volver al vestíbulo con los cinco primeros cristales colocados', 'Has explorado por completo la planta baja del Instituto Quimera. Mira hacia los elevadores: sus luces cambian de rojo a verde. Ya puedes subir al primer piso.'],
+    ['MISION_06_ESCULTURA_CUARZO.mp3', 'Al llegar por primera vez al primer piso', 'Bienvenido al primer piso. La escultura del cuarzo despierta y se ilumina: desde una compuerta en su base te ofrece el sexto y último cristal, el de la runa Algiz. Tómalo.'],
+    ['MISION_CRISTAL_TOMADO.mp3', 'Al tomar un cristal de un repositorio', 'Has tomado un cristal de cuarzo. Dirígete al portal del inicio del sendero y colócalo en el pilar que tenga la misma runa. Mientras lo llevas contigo, el acceso a las demás áreas queda bloqueado.'],
+    ['MISION_LLEVA_EL_CRISTAL.mp3', 'Al intentar abrir otra puerta llevando un cristal', 'Primero lleva el cristal al portal del sendero y colócalo en su pilar.']
   ];
-  if (DEBUG) window.__QUEST = { state: () => JSON.parse(JSON.stringify(QUEST)), award: (k) => questAward(k), place: (i) => questPillar(i), skip: () => cineSkip(), cine: () => CINE.on, audio: QUEST_AUDIO };
+
+  /* ==================================================================
+     ACTIVIDADES 2 A 6 · bitácora de exploración, repositorios que emergen del suelo, entrega forzada al portal
+     ================================================================== */
+  const REPO = [null,
+    { zone: 'academic', x: 0, z: -32, vx: 0, vz: -26.6, name: 'Área Académica', audio: 'MISION_02_ACADEMICA_COMPLETADA.mp3' },
+    { zone: 'lab', x: 0, z: 6.2, vx: 0, vz: 11.4, name: 'Área de Investigación', audio: 'MISION_03_INVESTIGACION_COMPLETADA.mp3' },
+    { zone: 'formative', x: 0, z: -6, vx: 0, vz: -.6, name: 'Área Formativa', audio: 'MISION_04_FORMATIVA_COMPLETADA.mp3' },
+    { zone: 'artgallery', x: 0, z: -3.0, vx: 0, vz: 2.6, name: 'Galería de Arte', audio: 'MISION_05_GALERIA_COMPLETADA.mp3' }];
+  let REQ = null;
+  function questReq() {
+    if (REQ) return REQ; REQ = [null, [], [], [], []];
+    ACAD.forEach((A, a) => { REQ[1].push('a:area:' + a, 'a:qz:' + a); A.stations.forEach((S_, s) => { REQ[1].push(`a:st:${a}:${s}`, `a:bk:${a}:${s}`); S_.s.forEach((x, i) => REQ[1].push(`a:sec:${a}:${s}:st-${i}`)); REQ[1].push(`a:sec:${a}:${s}:st-gl`, `a:sec:${a}:${s}:st-ref`); }); A.journals.forEach((J, j) => REQ[1].push(`a:jr:${a}:${j}`)); });
+    REQ[1].push('a:dna', 'a:opac');
+    LAB_DEPTS.forEach((D, d) => { REQ[2].push('l:holo:' + d); D.items.forEach((it, i) => REQ[2].push(`l:it:${d}:${i}`)); }); REQ[2].push('l:dir');
+    FORM_DATA.forEach((F, a) => F.mods.forEach((M_, m) => M_[1].forEach((L_, l) => REQ[3].push(`f:l:${a}:${m}:${l}`))));
+    soundTracks.forEach((t, i) => REQ[4].push('g:trk:' + i)); collections.forEach((c, ci) => c.images.forEach((im, i) => REQ[4].push(`g:art:${ci}:${i}`)));
+    return REQ;
+  }
+  const qProg = (k, pre) => { const r = questReq()[k].filter((x) => !pre || x.startsWith(pre)); return [r.filter((x) => QUEST.seen.has(x)).length, r.length]; };
+  let qCheckT = 0;
+  function questSee(key) { if (QUEST.seen.has(key)) return; QUEST.seen.add(key); clearTimeout(qCheckT); qCheckT = setTimeout(questCheck, 60); if (QUI.open) questStatusRender(); }
+  function questTrackAcad(e) { if (!e) return; if (e.k === 'area' && e.a !== undefined) questSee('a:area:' + e.a); else if (e.k === 'station') questSee(`a:st:${e.a}:${e.s}`); else if (e.k === 'book' && e.b < 6) questSee(`a:bk:${e.a}:${e.b}`); else if (e.k === 'journal') questSee(`a:jr:${e.a}:${e.j}`); }
+  function questTrackLab(d) {
+    if (!d) return; if (d.dept !== undefined) questSee('l:holo:' + d.dept); else if (d.dir) questSee('l:dir');
+    else if (d.name) LAB_DEPTS.forEach((D, di) => { const i = D.items.findIndex((x) => x === d || x.name === d.name); if (i >= 0) questSee(`l:it:${di}:${i}`); });
+  }
+  function questCheck() {
+    for (let k = 1; k <= 4; k++) {
+      if (QUEST.won[k]) continue; const [n, N] = qProg(k); if (n < N) continue;
+      QUEST.won[k] = true; QUEST.repo[k] = 'due'; initSFX(); playChimeSFX();
+      showToast(`¡${REPO[k].name}: exploración completa! Un cristal de cuarzo te espera.`);
+      if (currentZone === REPO[k].zone) QUEST.pending = { type: 'rise', k };
+      else setCaption(`¡Has explorado por completo ${k === 4 ? 'la' : 'el'} <strong>${REPO[k].name}</strong>! ${k === 4 ? 'Regresa al vestíbulo de la Galería de Arte' : 'Vuelve a ' + (k === 4 ? 'ella' : 'él')} para recibir su <strong>cristal de cuarzo</strong>.`);
+    }
+    questHUD();
+  }
+
+  /* ---------- bloqueo mientras se lleva un cristal · elevadores deshabilitados ---------- */
+  const ENTRY_ACTIONS = ['wingDoor', 'formCinema', 'f1Door', 'collection', 'audio', 'visual'];
+  function questLockFor(action, data) {
+    if (QUEST.held.length) {
+      const msg = `Llevas el cristal de la runa ${QRUNES[QUEST.held[0]].name}: primero colócalo en su pilar del portal, al inicio del sendero.`;
+      if (ENTRY_ACTIONS.includes(action) || (action === 'atrium' && currentZone === 'exterior') || (action === 'elevator' && data && data.to === 'floor1') || (action === 'elevBtn' && data && data.to === 1)) return msg;
+    }
+    if (action === 'elevator' && data && data.to === 'floor1' && !QUEST.elevOn) return 'Los elevadores se habilitarán cuando completes la exploración de la planta baja (cinco cristales colocados en el portal).';
+    return null;
+  }
+  let qDenyT = 0;
+  function questDeny(msg) { if (!msg) return; initSFX(); labWing.tone([155, 110], 'sawtooth', .3, .035); showToast(msg); setCaption(msg); if (QUEST.held.length && performance.now() - qDenyT > 12000) { qDenyT = performance.now(); labWing.narrPlay('MISION_LLEVA_EL_CRISTAL.mp3', 'Lleva el cristal al portal'); } }
+
+  /* ---------- repositorio: compuerta en el suelo, minicolumna de mampostería y cubo de cristal con el cuarzo ---------- */
+  const QR = { list: [], world: null, gift: null };
+  function questRepoSpawn(zone) {
+    if (QR.world !== world) { QR.list = []; QR.world = world; updaters.push((t, dt) => questRepoUpdate(t, dt)); }
+    for (let k = 1; k <= 4; k++) if (REPO[k].zone === zone) QR.list.push(questRepoBuild(k));
+    for (let k = 1; k <= 4; k++) if (REPO[k].zone === zone && QUEST.repo[k] === 'due' && !QUEST.pending) QUEST.pending = { type: 'rise', k };
+  }
+  function questRepoBuild(k) {
+    const R_ = REPO[k], g = new THREE.Group(); g.position.set(R_.x, 0, R_.z); world.add(g);
+    const plateM = keep(M.repoPlate || (M.repoPlate = new THREE.MeshStandardMaterial({ color: 0x2a2620, roughness: .5, metalness: .6 })));
+    const pit = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 1.34), new THREE.MeshBasicMaterial({ color: 0x010101 })); pit.rotation.x = -Math.PI / 2; pit.position.y = .006; g.add(pit);
+    const plates = [-1, 1].map((sd) => { const pl = new THREE.Mesh(new THREE.BoxGeometry(.67, .03, 1.34), plateM); pl.position.set(sd * .335, .02, 0); g.add(pl);
+      const rn = new THREE.Mesh(new THREE.PlaneGeometry(.5, .5), new THREE.MeshBasicMaterial({ map: qRuneTex(k), transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(.9, .7, .35) })); rn.rotation.x = -Math.PI / 2; rn.position.set(-sd * .085, .017, 0); rn.scale.x = .5; pl.add(rn); return pl; });
+    [[0, .69, 1.46, .05], [0, -.69, 1.46, .05], [.69, 0, .05, 1.46], [-.69, 0, .05, 1.46]].forEach(([x, z, w, d]) => { const r = new THREE.Mesh(new THREE.BoxGeometry(w, .03, d), M.gold); r.position.set(x, .015, z); g.add(r); });
+    const col = new THREE.Group(); g.add(col); const cb = new Batch();
+    cb.box(.92, 1.0, .92, M.stoneLight, 0, .5, 0, { tile: 1 }); cb.box(1.02, .08, 1.02, M.gold, 0, 1.04, 0); cb.box(1.0, .08, 1.0, M.stoneDark, 0, .04, 0); cb.build(col);
+    const glassM = new THREE.MeshStandardMaterial({ color: 0xdff4ff, roughness: .02, metalness: .1, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.5 });
+    const cube = new THREE.Mesh(new THREE.BoxGeometry(.56, .56, .56), glassM); cube.position.y = 1.36; col.add(cube);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.565, .565, .565)), new THREE.LineBasicMaterial({ color: 0xe8c77a })); edges.position.y = 1.36; col.add(edges);
+    const doors = [-1, 1].map((sd) => { const piv = new THREE.Group(); piv.position.set(sd * .28, 1.36, .285); col.add(piv); const d = new THREE.Mesh(new THREE.PlaneGeometry(.28, .56), glassM); d.position.x = -sd * .14; piv.add(d);
+      const fr = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(.28, .56)), new THREE.LineBasicMaterial({ color: 0xe8c77a })); fr.position.x = -sd * .14; piv.add(fr); return piv; });
+    const qm = M.crystal.clone(); keep(qm); const q = new THREE.Mesh(new THREE.OctahedronGeometry(.13, 0), qm); q.scale.set(1, 1.6, 1); q.position.y = 1.36; col.add(q);
+    const qg = makeGlowSprite(0x8ff0ff, 1.3, .7); qg.position.y = 1.36; col.add(qg);
+    const em = addEmitter(new THREE.Vector3(R_.x, 1.4, R_.z), 0x8ff0ff, 0, 7, 0);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(.42, 12, 8), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 1.36; col.add(hit);
+    hit.userData = { action: 'questTake', data: { k }, label: `Tomar el cristal de la runa ${QRUNES[k].name}` };
+    const st = QUEST.repo[k], R0 = { k, g, plates, col, doors, q, qg, em, hit, open: 0, rise: 0, doorK: 0, openT: 0, riseT: 0, doorT: 0 };
+    if (st === 'risen' || st === 'taken') { R0.open = R0.openT = R0.rise = R0.riseT = R0.doorK = R0.doorT = 1; }
+    if (st === 'risen') interactables.push(hit); else q.visible = qg.visible = false;
+    if (st === 'risen') { q.visible = qg.visible = true; }
+    colliders.push({ x: R_.x, z: R_.z, r: .62, repo: R0 });
+    return R0;
+  }
+  function questRepoUpdate(t, dt) {
+    dt *= (DEBUG && window.__QSPEED) || 1;
+    const ap = (v, tgt, r) => v + Math.sign(tgt - v) * Math.min(Math.abs(tgt - v), dt * r);
+    QR.list.forEach((R0) => {
+      R0.open = ap(R0.open, R0.openT, 1.1); R0.rise = ap(R0.rise, R0.riseT, .45); R0.doorK = ap(R0.doorK, R0.doorT, 1.2);
+      const eo = R0.open * R0.open * (3 - 2 * R0.open), er = R0.rise * R0.rise * (3 - 2 * R0.rise);
+      R0.plates.forEach((pl, i) => { pl.position.x = (i ? 1 : -1) * (.335 + eo * .72); });
+      R0.col.position.y = -1.55 + 1.55 * er; R0.col.visible = R0.rise > .001;
+      R0.doors.forEach((d, i) => { d.rotation.y = (i ? 1 : -1) * R0.doorK * 1.9; });
+      R0.q.rotation.y += dt * 1.4; R0.qg.material.opacity = .55 + .2 * Math.sin(t * 3); R0.em.intensity = R0.q.visible ? 7 * er : 0; R0.em.pos.y = 1.4 * er;
+      const cl = colliders.find((c) => c.repo === R0); if (cl) cl.r = R0.rise > .2 ? .62 : 0;
+    });
+    if (QR.gift) { const G = QR.gift; G.t += dt; const u = Math.min(1, G.t / 1.6), e = u * u * (3 - 2 * u), end = camera.position.clone().add(new THREE.Vector3(-Math.sin(yaw) * 1.1, -.3, -Math.cos(yaw) * 1.1));
+      G.m.position.lerpVectors(G.start, end, e); G.m.rotation.y += dt * 6; if (u >= 1) { world.remove(G.m); QR.gift = null; questReceive(G.k); } }
+    /* cinemáticas pendientes (esperan a que no haya paneles ni otra cinemática) */
+    if (QUEST.pending && !CINE.on && !overlayOpen() && !document.body.classList.contains('lab-intro') && !transitionBusy && appReady) { const P_ = QUEST.pending; QUEST.pending = null; if (P_.type === 'rise') (P_.k === 5 ? questSculptureCine() : questRiseCine(P_.k)); else if (P_.type === 'elev') questElevCine(); }
+  }
+  function questRiseCine(k) {
+    const R0 = QR.list.find((r) => r.k === k), R_ = REPO[k]; if (!R0) return;
+    const TOP = new THREE.Vector3(R_.x, .9, R_.z), Y = Math.atan2(-(R_.x - R_.vx), -(R_.z - R_.vz));
+    if (gradePass) gradePass.uniforms.uFlash.value = .35;
+    cinePlay([{ t: 0, x: R_.vx, z: R_.vz, yaw: Y, pitch: -.35 }, { t: 1.2, at: new THREE.Vector3(R_.x, .2, R_.z) }, { t: 3.2, at: TOP }, { t: 5.6, at: new THREE.Vector3(R_.x, 1.3, R_.z) }], {
+      events: [
+        { t: .4, fn: (sk) => { R0.openT = 1; if (sk) R0.open = 1; else { labWing.rumble(.8); labWing.tone([110, 82], 'sawtooth', 1.2, .03); setCaption(`¡Exploración completa! El suelo de ${k === 4 ? 'la' : 'el'} <strong>${R_.name}</strong> se abre…`); labWing.narrPlay(R_.audio, R_.name + ' completa'); } } },
+        { t: 1.4, fn: (sk) => { R0.riseT = 1; R0.q.visible = R0.qg.visible = true; if (sk) R0.rise = 1; else labWing.rumble(1.2); } },
+        { t: 4.4, fn: (sk) => { R0.doorT = 1; if (sk) R0.doorK = 1; else playChimeSFX(); } }
+      ],
+      done: () => { QUEST.repo[k] = 'risen'; if (!interactables.includes(R0.hit)) interactables.push(R0.hit); setCaption(`Emerge el <strong>repositorio</strong>: sus puertitas de cristal se abren. <strong>Toma el cristal</strong> de la runa <strong>${QRUNES[k].name}</strong> (haz clic o pulsa Enter).`); showToast('Toma el cristal de cuarzo del repositorio'); }
+    });
+  }
+  function questTake(k) {
+    if (QUEST.repo[k] !== 'risen') return; QUEST.repo[k] = 'taken';
+    let from = null;
+    if (k === 5) { const S5 = QS5; if (S5 && S5.q) { from = S5.q.position.clone(); S5.q.visible = false; S5.glowQ.visible = false; } }
+    else { const R0 = QR.list.find((r) => r.k === k); if (R0) { from = new THREE.Vector3(); R0.q.getWorldPosition(from); R0.q.visible = R0.qg.visible = false; const i = interactables.indexOf(R0.hit); if (i >= 0) interactables.splice(i, 1); } }
+    if (k === 5 && QS5 && QS5.hit) { const i = interactables.indexOf(QS5.hit); if (i >= 0) interactables.splice(i, 1); }
+    initSFX(); playChimeSFX();
+    if (from) { const cm = M.crystal.clone(); keep(cm); const m = new THREE.Mesh(new THREE.OctahedronGeometry(.13, 0), cm); m.scale.set(1, 1.6, 1); m.position.copy(from); world.add(m); QR.gift = { m, start: from, t: 0, k }; }
+    else questReceive(k);
+  }
+
+  /* ---------- colocación: cinemática del cristal, su runa y las seis runas del sendero ---------- */
+  function questPlaceCine(P, n, nm) {
+    const PATH = new THREE.Vector3(0, .9, 44);
+    cinePlay([{ t: 0, at: new THREE.Vector3(P.x, 4.4, P.z) }, { t: 1.8, at: new THREE.Vector3(P.x, 4.5, P.z) }, { t: 2.8, at: new THREE.Vector3(P.x, 1.8, P.z) }, { t: 4.0, at: PATH }, { t: 7.4, at: new THREE.Vector3(0, .9, 30) }], {
+      events: [{ t: 2.4, fn: (sk) => { if (!sk) setCaption(`El cristal de la runa <strong>${nm}</strong> se ilumina en lo alto del pilar y su runa despierta…`); } },
+        { t: 3.8, fn: (sk) => { if (sk) QP.posts.forEach((q) => { q.delay = 0; }); else setCaption(`…y en el sendero se encienden las <strong>seis minicolumnas</strong> con la runa <strong>${nm}</strong>.`); } }],
+      done: () => {
+        if (n >= 6) { questActivate(); return; }
+        setCaption(`Cristales colocados: <strong>${n}/6</strong>. ${n === 1 ? 'Las <strong>puertas del Instituto Quimera</strong> se han abierto: ya puedes ingresar al castillo.' : 'Ya puedes <strong>ingresar nuevamente al castillo</strong> y continuar explorando.'}`);
+        labWing.narrPlay(`PORTAL_08_CRISTAL_${n}_COLOCADO.mp3`, `Cristal ${n} de 6 colocado`); questHUD();
+      }
+    });
+  }
+
+  /* ---------- actividad 6: elevadores en verde y escultura del cuarzo del primer piso ---------- */
+  function questElevCine() {
+    const L = new THREE.Vector3(-10.26, 2.6, 6.6), Rr = new THREE.Vector3(10.26, 2.6, 6.6), c = camera.position;
+    cinePlay([{ t: 0, x: c.x, z: c.z, yaw, pitch }, { t: 1.6, x: 0, z: 4.6, at: L }, { t: 3.6, at: L }, { t: 5.4, at: Rr }, { t: 7.0, at: Rr }], {
+      events: [{ t: 2.2, fn: (sk) => { QUEST.elevOn = true; if (!sk) { playChimeSFX(); labWing.narrPlay('MISION_06_ELEVADORES_HABILITADOS.mp3', 'Elevadores habilitados'); setCaption('¡Has explorado por completo la <strong>planta baja</strong>! Las luces de los <strong>elevadores</strong> cambian de rojo a <strong>verde</strong>: ya puedes subir al <strong>primer piso</strong>.'); } } }],
+      done: () => { QUEST.elevOn = true; questHUD(); }
+    });
+  }
+  let QS5 = null;
+  function questFloor1Sculpture(x, z) {
+    addCrystalCentrepiece(x, z); colliders.push({ x, z, r: 1.85 });
+    const g = new THREE.Group(); g.position.set(x, 0, z); world.add(g);
+    const drawer = new THREE.Mesh(new THREE.BoxGeometry(.5, .26, .5), M.gold); drawer.position.set(0, .47, 1.08); g.add(drawer);
+    const slot = new THREE.Mesh(new THREE.PlaneGeometry(.52, .28), new THREE.MeshBasicMaterial({ color: 0x020202 })); slot.position.set(0, .47, 1.12); slot.rotation.x = -.18; g.add(slot);
+    const qm = M.crystal.clone(); keep(qm); const q = new THREE.Mesh(new THREE.OctahedronGeometry(.13, 0), qm); q.scale.set(1, 1.6, 1); q.position.set(x, .9, z + 1.55); world.add(q);
+    const glowQ = makeGlowSprite(0x8ff0ff, 1.2, .7); glowQ.position.copy(q.position); world.add(glowQ);
+    const big = makeGlowSprite(0x9ff4ff, 9, 0); big.position.set(x, 3.1, z); world.add(big);
+    const em = addEmitter(new THREE.Vector3(x, 3.2, z + .6), 0x9ff4ff, 0, 22, .3);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(.4, 12, 8), new THREE.MeshBasicMaterial({ visible: false })); hit.position.copy(q.position); world.add(hit);
+    hit.userData = { action: 'questTake', data: { k: 5 }, label: 'Tomar el cristal de la runa Algiz' };
+    const st = QUEST.repo[5];
+    QS5 = { drawer, q, glowQ, big, em, hit, lit: st ? 1 : 0, litT: st ? 1 : 0, out: st ? 1 : 0, outT: st ? 1 : 0 };
+    q.visible = glowQ.visible = st === 'risen'; if (st === 'risen') interactables.push(hit);
+    updaters.push((t, dt) => { const S5 = QS5; if (!S5) return; S5.lit += Math.sign(S5.litT - S5.lit) * Math.min(Math.abs(S5.litT - S5.lit), dt * .6); S5.out += Math.sign(S5.outT - S5.out) * Math.min(Math.abs(S5.outT - S5.out), dt * 1.2);
+      S5.big.material.opacity = .32 * S5.lit * (.85 + .15 * Math.sin(t * 2.4)); S5.em.intensity = 40 * S5.lit; S5.drawer.position.z = 1.08 + .38 * S5.out; S5.q.position.y = .9 + .08 * Math.sin(t * 2) + (1 - S5.out) * -.4; S5.q.rotation.y += dt * 1.5; S5.glowQ.position.copy(S5.q.position); });
+  }
+  function questSculptureCine() {
+    const S5 = QS5; if (!S5) return; const TOP = new THREE.Vector3(0, 3.1, 0), BASE = new THREE.Vector3(0, .8, 1.4);
+    cinePlay([{ t: 0, x: 0, z: 6.8, at: TOP }, { t: 3.2, at: TOP }, { t: 4.6, x: 0, z: 4.2, at: BASE }, { t: 7.4, at: BASE }], {
+      events: [{ t: .6, fn: (sk) => { S5.litT = 1; if (sk) S5.lit = 1; else { playPortalSFX(); labWing.narrPlay('MISION_06_ESCULTURA_CUARZO.mp3', 'La escultura del cuarzo'); setCaption('La <strong>escultura del cuarzo</strong> despierta y se ilumina…'); } } },
+        { t: 4.2, fn: (sk) => { S5.outT = 1; S5.q.visible = S5.glowQ.visible = true; if (sk) S5.out = 1; else { labWing.rumble(.6); setCaption('…y desde una <strong>compuerta en su base</strong> te ofrece el <strong>sexto cristal</strong>, el de la runa <strong>Algiz</strong>.'); } } }],
+      done: () => { QUEST.won[5] = true; QUEST.repo[5] = 'risen'; if (!interactables.includes(S5.hit)) interactables.push(S5.hit); showToast('Toma el cristal de cuarzo de la escultura'); setCaption('<strong>Toma el cristal</strong> de la runa <strong>Algiz</strong> (haz clic o pulsa Enter) y llévalo al portal.'); questHUD(); }
+    });
+  }
+
+  /* ---------- bitácora de exploración (clic en el indicador de cristales) ---------- */
+  const QUI = { el: null, open: false };
+  function questShowStatus() {
+    if (!QUI.el) { const r = document.createElement('aside'); r.id = 'q-ui'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-labelledby', 'q-title'); r.innerHTML = '<div class="cine-card"><button type="button" class="cine-x" aria-label="Cerrar la bitácora">×</button><div class="cine-head"><p class="cine-k">Misión de los seis cristales</p><h3 id="q-title">Bitácora de exploración</h3></div><div class="cine-mods"></div></div>'; document.body.appendChild(r); QUI.el = r;
+      r.querySelector('.cine-x').addEventListener('click', questCloseStatus); window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && QUI.open) { e.stopPropagation(); questCloseStatus(); } }, true); }
+    questStatusRender(); QUI.el.classList.add('open'); QUI.open = true; document.body.classList.add('lab-ui-open');
+  }
+  function questCloseStatus() { if (!QUI.el) return; QUI.el.classList.remove('open'); QUI.open = false; document.body.classList.remove('lab-ui-open'); }
+  function questStatusRender() {
+    if (!QUI.el) return; const bar = (n, N) => `<span class="q-bar"><i style="width:${N ? Math.round(n / N * 100) : 0}%"></i></span><em>${n}/${N}</em>`;
+    const st = (k) => qRunePlaced(k) ? '✔ colocado' : QUEST.held.includes(k) ? '◆ en tus manos' : QUEST.repo[k] === 'risen' ? '◇ esperándote' : QUEST.won[k] ? '◇ ganado' : 'pendiente';
+    const sub = (k) => {
+      if (k === 1) return ACAD.map((A, a) => `<li>${A.short} ${bar(...qAreaProg(a))}</li>`).join('') + `<li>Biblioteca (ADN y catálogo) ${bar((QUEST.seen.has('a:dna') ? 1 : 0) + (QUEST.seen.has('a:opac') ? 1 : 0), 2)}</li>`;
+      if (k === 2) return LAB_DEPTS.map((D, d) => `<li>${D.name} ${bar(...qProg(2, `l:holo:${d}`).map((v, i) => v + qProg(2, `l:it:${d}:`)[i]))}</li>`).join('') + `<li>Directorio ${bar(QUEST.seen.has('l:dir') ? 1 : 0, 1)}</li>`;
+      if (k === 3) return ACAD.map((A, a) => `<li>Sala ${String(a + 1).padStart(2, '0')} · ${A.short} ${bar(...qProg(3, `f:l:${a}:`))}</li>`).join('');
+      if (k === 4) return `<li>Ala de Audio · pistas ${bar(...qProg(4, 'g:trk:'))}</li>` + collections.map((c, ci) => `<li>${c.title} ${bar(...qProg(4, `g:art:${ci}:`))}</li>`).join('');
+      if (k === 5) return `<li>Elevadores ${QUEST.elevOn ? 'habilitados' : 'deshabilitados (requieren los cristales 1 a 5)'}</li>`;
+      return `<li>Quimera ${quimeraEncounter.state().defeated ? 'derrotada' : 'pendiente'}</li>`;
+    };
+    QUI.el.querySelector('.cine-mods').innerHTML = QACTS.map((a, k) => `<section class="cine-mod${k >= 1 && k <= 4 && !QUEST.won[k] ? ' open' : ''}"><button type="button" class="cine-mh" onclick="this.parentElement.classList.toggle('open')"><span>Actividad ${k + 1} · runa ${QRUNES[k].name}</span>${a}<em>${st(k)}</em></button>${k >= 1 && k <= 4 ? `<p class="q-tot">${bar(...qProg(k))}</p>` : ''}<ol class="q-sub">${sub(k)}</ol></section>`).join('');
+  }
+  function qAreaProg(a) { const r = questReq()[1].filter((x) => x.split(':')[2] === String(a)); return [r.filter((x) => QUEST.seen.has(x)).length, r.length]; }
+  if (DEBUG) window.__QUEST = { elevOn: () => { QUEST.elevOn = true; }, complete: (k, keep1) => { const r = questReq()[k]; r.forEach((x, i) => { if (!keep1 || i < r.length - 1) QUEST.seen.add(x); }); questCheck(); }, see: (x) => questSee(x), prog: (k) => qProg(k), lock: (a, d) => questLockFor(a, d), take: (k) => questTake(k), state: () => JSON.parse(JSON.stringify({ ...QUEST, seen: QUEST.seen.size })), award: (k) => questAward(k), place: (i) => questPillar(i), skip: () => cineSkip(), cine: () => CINE.on, audio: QUEST_AUDIO };
   /* ==================================================================
      ÁREA FORMATIVA · programa audiovisual de las diez salas de cine (una por área del conocimiento)
      Formato: { id, intro, mods: [[título del módulo, [[título de la lección, contenidos clave], …]], …] }
@@ -4382,21 +4594,14 @@ renderLyrics();
       returnPortal = addReturnPortal(W, L, 'Regresar al vestíbulo central');
       ACAD.forEach((A, a) => {
         const side = a < 5 ? -1 : 1, z = DOOR_Z[a % 5], x = side * (W / 2 - .24);
-        createPortal({ x, z, rotationY: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: A.short, subtitle: `Sala ${pad2(a + 1)} · cine`, action: 'formCinema', data: { a }, accent: parseInt(A.hex.slice(1), 16), width: 2.35, height: 3.6, label: 'Entrar a la sala de cine · ' + A.name });
-        const mq = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.0), new THREE.MeshBasicMaterial({ map: marqueeTex(a), color: new THREE.Color(1.2, 1.2, 1.2) }));
-        mq.position.set(x - side * .3, 5.55, z); mq.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; world.add(mq);
+        labWing.glassDoor({ x, z, ry: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: 'SALA ' + pad2(a + 1), sub: A.short + ' · cine', warm: a % 2 === 0, action: 'formCinema', data: { a }, label: 'Entrar a la sala de cine · ' + A.name, w: 2.8, h: 4.2, signW: 3.9 });
         addEmitter(new THREE.Vector3(x - side * 1.4, 5.4, z), 0xffcf7a, 10, 7, .1);
       });
       /* pantalla monumental al fondo y proyector antiguo al centro */
       const scr = new THREE.Mesh(new THREE.PlaneGeometry(13, 5.7), new THREE.MeshBasicMaterial({ map: hallScreenTex(), color: new THREE.Color(1.15, 1.15, 1.15) })); scr.position.set(0, 4.4, -L / 2 + .32); world.add(scr);
       const fb = new Batch(); fb.box(13.5, .2, .2, M.gold, 0, 7.35, -L / 2 + .36); fb.box(13.5, .2, .2, M.gold, 0, 1.45, -L / 2 + .36); fb.box(.2, 6.1, .2, M.gold, -6.7, 4.4, -L / 2 + .36); fb.box(.2, 6.1, .2, M.gold, 6.7, 4.4, -L / 2 + .36);
-      fb.cyl(.9, 1.1, .9, 16, M.stoneDark, 0, .45, -6); fb.box(1.3, .9, 2.0, M.bronze, 0, 1.4, -6); fb.cyl(.18, .24, .8, 18, M.gold, 0, 1.45, -7.3, { rx: Math.PI / 2 });
       fb.build(world);
-      const reels = [-1, 1].map((k) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .12, 28), M.gold); r.rotation.z = Math.PI / 2; r.position.set(0, 2.55, -6 + k * .55); world.add(r); return r; });
-      const beam = makeBeam(.12, 3.2, 14.5, 0xbfe8ff, .5); beam.position.set(0, 2.9, -14.5); beam.rotation.x = Math.PI / 2 + .1; world.add(beam);
-      colliders.push({ x: 0, z: -6, r: 1.4 });
       addEmitter(new THREE.Vector3(0, 4.4, -L / 2 + 2), 0x7fd8ff, 22, 16, .2);
-      updaters.push((t) => { reels.forEach((r, i) => { r.rotation.x = t * (i ? 1.6 : -1.6); }); beam.material.opacity = .35 + .08 * Math.sin(t * 23) * Math.sin(t * 7); });
       flushFire(world);
       zoneBounds = { minX: -9.9, maxX: 9.9, minZ: -L / 2 + 1.4, maxZ: L / 2 - 2 };
       if (o.from === 'cinema') { const a = S.lastA, side = a < 5 ? -1 : 1; setCamera(side * (W / 2 - 3.6), 1.72, DOOR_Z[a % 5], side < 0 ? -Math.PI / 2 : Math.PI / 2, 0); }
@@ -4444,7 +4649,7 @@ renderLyrics();
       const beam = makeBeam(.08, 2.6, L - 1.4, 0xdff2ff, .5); beam.position.set(0, 4.55, -.1); beam.rotation.x = -Math.PI / 2 + .06; world.add(beam);
       addEmitter(new THREE.Vector3(0, 3.6, -L / 2 + 2.4), hex, 26, 14, .1);
       updaters.push((t) => { beam.material.opacity = .22 + .05 * Math.sin(t * 24) * Math.sin(t * 5); sg.material.opacity = .1 + .04 * Math.sin(t * 1.7); });
-      returnPortal = createPortal({ x: 4.8, z: L / 2 - .2, rotationY: Math.PI, title: 'Salida', subtitle: 'Regresar al Área Formativa', action: 'back', accent: 0x72c9d8, width: 2.0, height: 3.2, showPlaque: true, label: 'Salir de la sala' });
+      returnPortal = labWing.glassDoor({ x: 4.3, z: L / 2 - .02, ry: Math.PI, title: 'SALIDA', sub: 'Regresar al Área Formativa', action: 'back', label: 'Salir de la sala', w: 2.4, h: 4.2, signW: 3.2 });
       colliders.push({ box: [-6.6, -.85, -3.55, 5.1] }, { box: [.85, 6.6, -3.55, 5.1] }, { box: [-7, 7, -L / 2, -L / 2 + 1.7] });
       flushFire(world);
       zoneBounds = { minX: -6.6, maxX: 6.6, minZ: -L / 2 + 1.8, maxZ: L / 2 - .8 };
@@ -4469,7 +4674,7 @@ renderLyrics();
     function trailer(a) { const v = ensureVideo(); S.cur = null; v.muted = true; v.loop = true; v.src = 'video/' + fileBase(a) + '_TRAILER.mp4'; v.play().catch(() => {}); v.onerror = () => {}; }
     function stopVideo() { const v = S.video; if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } if (S.screen && S.poster) { S.screen.material.map = S.poster; S.screen.material.needsUpdate = true; } }
     function playLesson(m, l) {
-      const a = S.a, D = FD(a), mod = D.mods[m], L = mod[1][l]; labWing.narrStop();
+      const a = S.a, D = FD(a), mod = D.mods[m], L = mod[1][l]; labWing.narrStop(); questSee(`f:l:${a}:${m}:${l}`);
       S.cur = { m, l, title: L[0], k: L[1], mod: `Módulo ${m + 1} · ${mod[0]}`, file: lessonFile(a, m, l, 'mp4'), missing: false };
       showPoster(S.cur); const v = ensureVideo(); v.loop = false; v.muted = false; v.src = 'video/' + S.cur.file; v.play().catch(() => {}); uiNow(true);
       setCamera(0, 1.72, 2.4, 0, .1);
@@ -4559,41 +4764,143 @@ renderLyrics();
       x.fillStyle = 'rgba(60,40,20,.35)'; x.fillRect(30, 40, 196, 300); x.strokeStyle = 'rgba(255,240,200,.8)'; x.lineWidth = 3; x.strokeRect(30, 40, 196, 300);
       x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(40, 10, 176, 10); x.fillStyle = '#3a2a16'; x.fillRect(0, 340, 256, 44); return canvasTex(c, true, false);
     }
+    /* puertas del elevador: misma altura que las puertas de acceso (4.7 m), hojas de acero con emblema y tira LED (rojo = deshabilitado) */
     function addElevator(x, z, ry, data, label, floorTxt) {
       const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.add(g);
-      const b = new Batch(), EW = 2.3, EH = 3.1, steel = keep(M.steel || (M.steel = new THREE.MeshStandardMaterial({ color: 0xb9c0c8, roughness: .28, metalness: .95 })));
-      [-1, 1].forEach((k) => b.box(.32, EH + .3, .36, M.stoneLight, k * (EW / 2 + .16), (EH + .3) / 2, .1, { tile: 1.2 }));
-      b.box(EW + .96, .45, .4, M.stoneLight, 0, EH + .38, .12, { tile: 1.2 }); b.box(EW + .1, .06, .1, M.gold, 0, EH + .04, .3); [-1, 1].forEach((k) => b.box(.06, EH, .1, M.gold, k * (EW / 2 + .02), EH / 2, .3));
-      b.box(.34, .6, .06, M.bronze, EW / 2 + .55, 1.3, .06);
+      const b = new Batch(), EW = 2.6, EH = 4.7, steel = keep(M.steel || (M.steel = new THREE.MeshStandardMaterial({ color: 0xc3c9d0, roughness: .26, metalness: .95 })));
+      [-1, 1].forEach((k) => { b.box(.34, EH + .2, .5, M.stoneLight, k * (EW / 2 + .17), (EH + .2) / 2, .25, { tile: 1.4 }); b.box(.06, EH + .2, .06, M.gold, k * (EW / 2 + .02), (EH + .2) / 2, .52); });
+      b.box(EW + .96, .5, .54, M.stoneLight, 0, EH + .25, .25, { tile: 1.4 }); b.box(EW + 1.0, .06, .06, M.gold, 0, EH + .02, .53);
+      b.box(.36, .7, .08, M.bronze, EW / 2 + .62, 1.35, .06);
       b.build(g);
-      const cab = new THREE.Mesh(new THREE.PlaneGeometry(EW, EH), new THREE.MeshBasicMaterial({ map: cabinTex() })); cab.position.set(0, EH / 2, .02); g.add(cab);
-      const leaves = [-1, 1].map((k) => { const L = new THREE.Mesh(new THREE.BoxGeometry(EW / 2, EH, .05), steel); L.position.set(k * EW / 4, EH / 2, .08); g.add(L);
-        const em = makeEmblemPlane(.42, .44, .8); em.position.set(-k * (EW / 4 - .24), 1.75, .031); L.add(em); return L; });
-      const ind = new THREE.Mesh(new THREE.PlaneGeometry(.62, .23), new THREE.MeshBasicMaterial({ map: indicatorTex(floorTxt), toneMapped: false })); ind.position.set(0, EH + .38, .33); g.add(ind);
-      const btn = new THREE.Mesh(new THREE.CircleGeometry(.07, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.1, .35), toneMapped: false })); btn.position.set(EW / 2 + .55, 1.36, .1); g.add(btn);
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(EW + .6, EH, .6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(.15, EH / 2, .35); g.add(hit);
+      const cab = new THREE.Mesh(new THREE.PlaneGeometry(EW, EH), new THREE.MeshBasicMaterial({ map: cabinTex() })); cab.position.set(0, EH / 2, .03); g.add(cab);
+      const ledMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, .16, .12) });
+      const leaves = [-1, 1].map((k) => { const L = new THREE.Group(); L.position.set(k * EW / 4, 0, .12); g.add(L);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(EW / 2, EH, .05), steel); m.position.y = EH / 2; L.add(m);
+        const edge = new THREE.Mesh(new THREE.BoxGeometry(.035, EH - .2, .07), ledMat); edge.position.set(-k * (EW / 4 - .02), EH / 2, 0); L.add(edge);
+        [1, -1].forEach((f) => { const em = makeEmblemPlane(.62, .65, .9); em.position.set(0, 2.75, f * .028); if (f < 0) em.rotation.y = Math.PI; L.add(em); }); return L; });
+      [[-EW / 2 + .03, .06, EH], [EW / 2 - .03, .06, EH]].forEach(([xx, w, h]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .06), ledMat); m.position.set(xx, h / 2, .1); g.add(m); });
+      const top = new THREE.Mesh(new THREE.BoxGeometry(EW, .06, .06), ledMat); top.position.set(0, EH - .03, .1); g.add(top);
+      const ind = new THREE.Mesh(new THREE.PlaneGeometry(.7, .26), new THREE.MeshBasicMaterial({ map: indicatorTex(floorTxt), toneMapped: false })); ind.position.set(0, EH + .25, .53); g.add(ind);
+      const btn = new THREE.Mesh(new THREE.CircleGeometry(.075, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.1, .35), toneMapped: false })); btn.position.set(EW / 2 + .62, 1.42, .11); g.add(btn);
+      g.updateMatrixWorld(true);
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(EW + .6, EH, .6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(.15, EH / 2, .4); g.add(hit);
       hit.userData = { action: 'elevator', data, label }; interactables.push(hit);
-      const E = { g, leaves, btn, open: 0, target: 0, EW, data }; S.elev.push(E);
-      [-1, 1].forEach((k) => { const q = new THREE.Vector3(k * (EW / 2 + .3), 0, .35).applyMatrix4(g.matrixWorld.compose(g.position, g.quaternion, g.scale)); colliders.push({ x: q.x, z: q.z, r: .3 }); });
+      const E = { g, leaves, btn, ledMat, open: 0, EW, data, warned: false, inv: new THREE.Matrix4().copy(g.matrixWorld).invert() }; S.elev.push(E);
+      [-1, 1].forEach((k) => { const q = new THREE.Vector3(k * (EW / 2 + .2), 0, .4).applyMatrix4(g.matrixWorld); colliders.push({ x: q.x, z: q.z, r: .32 }); });
       return E;
     }
+    const _el = new THREE.Vector3();
     function elevUpdate(t, dt) {
-      S.elev.forEach((E) => { E.open += Math.sign(E.target - E.open) * Math.min(Math.abs(E.target - E.open), dt / .9); const e = E.open * E.open * (3 - 2 * E.open);
-        E.leaves.forEach((L, i) => { L.position.x = (i ? 1 : -1) * (E.EW / 4 + e * (E.EW / 2 - .06)); }); E.btn.material.color.setRGB(1.6, 1.1 + .4 * E.target, .35 + 1.2 * E.target * (Math.sin(t * 6) * .5 + .5)); });
+      S.elev.forEach((E) => {
+        const lock = questLockFor('elevator', E.data), busy = overlayOpen() || document.body.classList.contains('lab-intro');
+        E.ledMat.color.setRGB(lock ? 2.2 : .18, lock ? .16 : 2.1, lock ? .12 : .55).multiplyScalar(lock ? .7 + .3 * Math.sin(t * 3.1) : .85 + .15 * Math.sin(t * 2.2));
+        _el.copy(camera.position).applyMatrix4(E.inv); const d = Math.hypot(_el.x, _el.z - .6);
+        if (lock) { if (d < 2.6 && !E.warned && !busy) { E.warned = true; questDeny(lock); } if (d > 3.6) E.warned = false; }
+        const target = (!lock && d < 4.0) || E.force ? 1 : 0; E.open += Math.sign(target - E.open) * Math.min(Math.abs(target - E.open), dt / .9);
+        if (!lock && E.open > .85 && _el.z < 2.5 && Math.abs(_el.x) < 1.1 && !transitionBusy && !busy && !E.fired) { E.fired = true; onElevator(E.data); }
+        const e = E.open * E.open * (3 - 2 * E.open); E.leaves.forEach((L, i) => { L.position.x = (i ? 1 : -1) * (E.EW / 4 + e * (E.EW / 2 - .06)); });
+        E.btn.material.color.setRGB(1.6, 1.1 + .4 * E.open, .35 + E.open);
+      });
     }
     function ding() { initSFX(); labWing.tone([1318, 1046], 'sine', .9, .05); }
     function onElevator(data) {
-      if (transitionBusy) return; const E = S.elev.find((q) => q.data === data) || S.elev[0]; if (E) E.target = 1; ding();
-      setTimeout(() => {
-        if (data.to === 'floor1') { S.side = data.side; const from = currentZone; fadeTransition(() => { zoneStack.push(from); buildFloor1(); }); }
-        else goBack();
-      }, 1100);
+      if (transitionBusy) return; const lock = questLockFor('elevator', data); if (lock) { questDeny(lock); return; }
+      ding(); if (data.to === 'floor1') S.side = data.side;
+      fadeTransition(() => buildCab(data.to === 'floor1' ? 0 : 1));
     }
     function addAtriumElevators() {
       S.elev = [];
-      [-1, 1].forEach((side) => addElevator(side * 10.26, 6.6, side < 0 ? Math.PI / 2 : -Math.PI / 2, { to: 'floor1', side }, 'Tomar el elevador al primer piso', 'PB'));
+      [-1, 1].forEach((side) => addElevator(side * 10.26, 6.6, side < 0 ? Math.PI / 2 : -Math.PI / 2, { to: 'floor1', side }, 'Tomar el elevador', 'PB'));
       updaters.push((t, dt) => elevUpdate(t, dt));
     }
+
+    /* ---------- cabina del elevador: botonera, indicador de piso y música de elevador ---------- */
+    const CAB = { floor: 0, moving: false, open: 0, target: 0, ind: null, indC: null, view: null, leaves: [], music: null };
+    function cabIndicator(txt, dir) {
+      const x = CAB.indC.getContext('2d'); x.fillStyle = '#050608'; x.fillRect(0, 0, 512, 160); x.strokeStyle = '#c79a55'; x.lineWidth = 6; x.strokeRect(4, 4, 504, 152);
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ffb347'; x.shadowColor = '#ff8a1e'; x.shadowBlur = 18; x.font = '700 96px "Orbitron", Consolas, monospace'; x.fillText(txt, 300, 86);
+      if (dir) { x.font = '700 80px Arial'; x.fillText(dir > 0 ? '▲' : '▼', 130, 86); } x.shadowBlur = 0; CAB.ind.needsUpdate = true;
+    }
+    function landingTex(f) { return f === 0 ? labWing.corridorTexPublic(true) : labWing.corridorTexPublic(false); }
+    function buildCab(floor) {
+      currentZone = 'elevcab'; CAB.floor = floor; CAB.moving = false; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
+      newWorld('interior', 0x0b0906, .002); S.elev = [];
+      const W = 3.4, D = 3.2, H = 5.0, wood = keep(M.cabWood || (M.cabWood = new THREE.MeshStandardMaterial({ color: 0x5a3519, roughness: .45, metalness: .1 })));
+      const steel = keep(M.steel || (M.steel = new THREE.MeshStandardMaterial({ color: 0xc3c9d0, roughness: .26, metalness: .95 })));
+      const mirror = keep(M.cabMirror || (M.cabMirror = new THREE.MeshStandardMaterial({ color: 0x9fb2c4, roughness: .05, metalness: 1, envMapIntensity: 2 })));
+      const b = new Batch();
+      b.box(W, .1, D, M.carpet, 0, -.05, 0); b.box(W, .1, D, wood, 0, H + .05, 0);
+      [-1, 1].forEach((k) => { b.box(.1, H, D, wood, k * (W / 2 + .05), H / 2, 0); b.box(.05, .06, D - .3, M.gold, k * (W / 2 - .12), 1.0, 0); b.box(.06, .5, .06, M.gold, k * (W / 2 - .06), 1.0, -D / 2 + .3); b.box(.06, .5, .06, M.gold, k * (W / 2 - .06), 1.0, D / 2 - .3); });
+      b.box(W, H, .1, wood, 0, H / 2, D / 2 + .05); b.box(W - .6, H - 1.4, .02, mirror, 0, H / 2 + .2, D / 2 - .01); b.box(W - .3, .06, .05, M.gold, 0, 1.0, D / 2 - .1);
+      /* frente: marco de puertas y botonera */
+      const EW = 2.6, EH = 4.7; [-1, 1].forEach((k) => b.box((W - EW) / 2, H, .14, steel, k * (EW / 2 + (W - EW) / 4), H / 2, -D / 2)); b.box(EW, H - EH, .14, steel, 0, EH + (H - EH) / 2, -D / 2);
+      b.box(.4, 1.1, .05, M.bronze, EW / 2 + .2, 1.45, -D / 2 + .1);
+      b.build(world);
+      const lamp = new THREE.Mesh(new THREE.PlaneGeometry(W - .6, D - .6), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.6, 1.3), toneMapped: false })); lamp.rotation.x = Math.PI / 2; lamp.position.y = H - .01; world.add(lamp);
+      addEmitter(new THREE.Vector3(0, H - .6, 0), 0xffe2b0, 26, 9, 0);
+      CAB.view = new THREE.Mesh(new THREE.PlaneGeometry(EW, EH), new THREE.MeshBasicMaterial({ map: landingTex(floor) })); CAB.view.position.set(0, EH / 2, -D / 2 - .3); world.add(CAB.view);
+      CAB.leaves = [-1, 1].map((k) => { const L = new THREE.Mesh(new THREE.BoxGeometry(EW / 2, EH, .05), steel); L.position.set(k * EW / 4, EH / 2, -D / 2 - .1); world.add(L);
+        const em = makeEmblemPlane(.62, .65, .9); em.position.set(-k * 0, .4, .028); L.add(em); return L; });
+      CAB.indC = makeCanvas(512, 160); CAB.ind = canvasTex(CAB.indC, true, false); cabIndicator(floor ? '1' : 'PB', 0);
+      const ind = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .31), new THREE.MeshBasicMaterial({ map: CAB.ind, toneMapped: false })); ind.position.set(0, EH + .15, -D / 2 + .08); world.add(ind);
+      [[1, '1'], [0, 'PB']].forEach(([f, txt], i) => {
+        const c = makeCanvas(128, 128), x = c.getContext('2d'); x.fillStyle = '#20160c'; x.fillRect(0, 0, 128, 128); x.beginPath(); x.arc(64, 64, 52, 0, 7); x.fillStyle = '#d9b46a'; x.fill(); x.fillStyle = '#20160c'; x.font = '700 46px Manrope, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 64, 66);
+        const bm = new THREE.Mesh(new THREE.CircleGeometry(.12, 24), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); bm.position.set(EW / 2 + .2, 1.75 - i * .4, -D / 2 + .13); world.add(bm);
+        bm.userData = { action: 'elevBtn', data: { to: f }, label: f ? 'Subir al primer piso' : 'Bajar a la planta baja' }; interactables.push(bm);
+        const halo = new THREE.Mesh(new THREE.RingGeometry(.12, .15, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.2, .4), transparent: true, opacity: .0, toneMapped: false })); halo.position.copy(bm.position); halo.position.z += .002; world.add(halo); bm.userData.halo = halo;
+      });
+      zoneBounds = { minX: -1.25, maxX: 1.25, minZ: -D / 2 + .25, maxZ: D / 2 - .45 };
+      setCamera(0, 1.72, .7, 0, 0);
+      CAB.open = 1; CAB.target = 1; setTimeout(() => { if (currentZone === 'elevcab' && !CAB.moving) CAB.target = 0; }, 1300);
+      updaters.push((t, dt) => cabUpdate(t, dt));
+      zoneTitle.textContent = 'Elevador';
+      setCaption(`Estás en el <strong>elevador</strong> (${floor ? 'primer piso' : 'planta baja'}). Pulsa el botón <strong>${floor ? 'PB' : '1'}</strong> en la botonera, a la derecha de la puerta.`);
+      $('back-button').style.visibility = 'hidden';
+      musicStart();
+    }
+    function cabUpdate(t, dt) {
+      CAB.open += Math.sign(CAB.target - CAB.open) * Math.min(Math.abs(CAB.target - CAB.open), dt / .9);
+      const e = CAB.open * CAB.open * (3 - 2 * CAB.open), EW = 2.6; CAB.leaves.forEach((L, i) => { L.position.x = (i ? 1 : -1) * (EW / 4 + e * (EW / 2 - .06)); });
+      if (CAB.moving) { camera.position.y = 1.72 + Math.sin(t * 40) * .004; }
+      zoneBounds.minZ = CAB.open > .8 && !CAB.moving ? -2.6 : -3.2 / 2 + .25;
+      if (CAB.open > .85 && !CAB.moving && camera.position.z < -1.55 && !transitionBusy && !overlayOpen()) cabExit();
+    }
+    function cabPress(f) {
+      if (currentZone !== 'elevcab' || CAB.moving) return; initSFX(); labWing.tone([880], 'sine', .12, .03);
+      interactables.forEach((o) => { if (o.userData.action === 'elevBtn') o.userData.halo.material.opacity = o.userData.data.to === f ? .9 : 0; });
+      if (f === CAB.floor) { CAB.target = 1; return; }
+      CAB.moving = true; CAB.target = 0; const dir = f > CAB.floor ? 1 : -1;
+      setCaption(`Las puertas se cierran… el elevador ${dir > 0 ? '<strong>sube</strong>' : '<strong>baja</strong>'}.`);
+      setTimeout(() => { labWing.rumble(.6); cabIndicator(CAB.floor ? '1' : 'PB', dir); }, 1000);
+      const seq = dir > 0 ? ['PB', '·', '1'] : ['1', '·', 'PB'];
+      seq.forEach((tx, i) => setTimeout(() => { if (currentZone === 'elevcab') cabIndicator(tx, i < 2 ? dir : 0); }, 1800 + i * 1500));
+      setTimeout(() => { if (currentZone !== 'elevcab') return; CAB.floor = f; CAB.moving = false; camera.position.y = 1.72; CAB.view.material.map = landingTex(f); CAB.view.material.needsUpdate = true; ding(); CAB.target = 1;
+        interactables.forEach((o) => { if (o.userData.action === 'elevBtn') o.userData.halo.material.opacity = 0; });
+        setCaption(`Has llegado al <strong>${f ? 'primer piso' : 'vestíbulo central (planta baja)'}</strong>. Sal del elevador cuando las puertas terminen de abrirse.`); }, 5000);
+    }
+    function cabExit() {
+      musicStop(); const f = CAB.floor;
+      if (f === 1) { zoneStack.length = 0; zoneStack.push('exterior', 'atrium'); fadeTransition(() => buildFloor1({ from: 'elevcab' })); }
+      else { zoneStack.length = 0; zoneStack.push('exterior'); fadeTransition(() => buildAtrium({ spawnX: S.side * 7.66, spawnZ: 6.6, spawnYaw: S.side < 0 ? -Math.PI / 2 : Math.PI / 2 })); }
+    }
+    /* música de elevador: bossa suave sintetizada (Fmaj7 · Em7 · Dm7 · G7) */
+    function musicStart() {
+      initSFX(); if (!audioCtx || CAB.music) return; const ctx = audioCtx, out = ctx.createGain(); out.gain.value = 0; out.connect(sfxBus || ctx.destination); out.gain.linearRampToValueAtTime(.16, ctx.currentTime + 1.2);
+      const chords = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [43, 55, 59, 65]], mel = [72, 69, 67, 69, 71, 67, 64, 65, 69, 67, 65, 64, 62, 64, 67, 71];
+      const hz = (n) => 440 * Math.pow(2, (n - 69) / 12), beat = .42; let next = ctx.currentTime + .1, step = 0;
+      const note = (n, t, dur, vol, type) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = hz(n); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0008, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .05); };
+      const id = setInterval(() => {
+        while (next < ctx.currentTime + .5) {
+          const bar = Math.floor(step / 8) % 4, ch = chords[bar], s8 = step % 8;
+          if (s8 === 0 || s8 === 3 || s8 === 6) ch.forEach((n) => note(n, next, beat * 1.6, .05, 'triangle'));
+          if (s8 === 0 || s8 === 4) note(ch[0] - 12, next, beat * 1.8, .12, 'sine'); if (s8 === 2 || s8 === 6) note(ch[0] - 5, next, beat, .08, 'sine');
+          if (step % 2 === 0) note(mel[(step / 2) % 16], next, beat * 1.9, .07, 'sine');
+          next += beat / 2; step++;
+        }
+      }, 120);
+      CAB.music = { id, out };
+    }
+    function musicStop() { const m = CAB.music; if (!m) return; CAB.music = null; clearInterval(m.id); try { m.out.gain.cancelScheduledValues(audioCtx.currentTime); m.out.gain.linearRampToValueAtTime(0, audioCtx.currentTime + .6); setTimeout(() => m.out.disconnect(), 900); } catch (e) {} }
 
     /* ---------- primer piso ---------- */
     function signTex(K, n) {
@@ -4612,23 +4919,23 @@ renderLyrics();
       currentZone = 'floor1'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x0a1020, .0062); S.elev = [];
       const W = 22, L = 30;
-      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 0, windows: false, endEmblem: false });
+      buildHall({ W, L, wallH: 8.4, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 7.6, windows: false, endEmblem: false });
+      questFloor1Sculpture(0, 0);
       returnPortal = null;
       KINDS.forEach((K, i) => {
         const side = i < 3 ? -1 : 1, z = F1_Z[i % 3], x = side * (W / 2 - .24), ry = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-        createPortal({ x, z, rotationY: ry, title: K.name, subtitle: 'Diez áreas del conocimiento', action: 'f1Door', data: { k: i }, accent: parseInt(K.hex.slice(1), 16), width: 2.6, height: 3.8, label: 'Entrar a ' + K.name });
-        const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.4, .98), new THREE.MeshBasicMaterial({ map: signTex(K, i + 1), color: new THREE.Color(1.12, 1.12, 1.12) })); sg.position.set(x - side * .3, 6.15, z); sg.rotation.y = ry; world.add(sg);
+        labWing.glassDoor({ x, z, ry, title: K.id, sub: 'Diez áreas del conocimiento', warm: i % 2 === 0, action: 'f1Door', data: { k: i }, label: 'Entrar a ' + K.name, w: 3.0, h: 4.7, signW: 4.4 });
       });
       const dir = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 3.85), new THREE.MeshBasicMaterial({ map: directoryTex(), color: new THREE.Color(1.1, 1.1, 1.1), toneMapped: false })); dir.position.set(0, 4.3, -L / 2 + .32); world.add(dir);
       addHoloClockSafe(new THREE.Matrix4().makeTranslation(0, 1.6, -L / 2 + .32), 2.9);
-      addElevator(0, L / 2 - .25, Math.PI, { to: 'down' }, 'Tomar el elevador a la planta baja', '1');
+      addElevator(0, L / 2 - .25, Math.PI, { to: 'down' }, 'Tomar el elevador', '1');
       updaters.push((t, dt) => elevUpdate(t, dt));
       flushFire(world);
       zoneBounds = { minX: -8.9, maxX: 8.9, minZ: -L / 2 + 1.5, maxZ: L / 2 - 1.2 };
       if (o.from === 'f1room') { const k = S.kind, side = k < 3 ? -1 : 1; setCamera(side * (W / 2 - 3.6), 1.72, F1_Z[k % 3], side < 0 ? -Math.PI / 2 : Math.PI / 2, 0); }
-      else setCamera(0, 1.72, L / 2 - 2.6, 0, 0);
+      else setCamera(0, 1.72, L / 2 - 3.0, 0, 0);
       zoneTitle.textContent = 'Primer piso';
-      setCaption('<strong>Primer piso</strong> del Instituto Quimera: a la izquierda <strong>Cursos</strong>, <strong>Seminarios</strong> y <strong>Talleres</strong>; a la derecha <strong>Certificación</strong>, <strong>Simulación</strong> y <strong>Servicios</strong>. Cada puerta reúne las diez áreas del conocimiento. El elevador a tu espalda regresa a la planta baja.');
+      setCaption('<strong>Primer piso</strong> del Instituto Quimera: a la izquierda <strong>Cursos</strong>, <strong>Seminarios</strong> y <strong>Talleres</strong>; a la derecha <strong>Certificación</strong>, <strong>Simulación</strong> y <strong>Servicios</strong>. Cada puerta reúne las diez áreas del conocimiento. Al centro, la <strong>escultura del cuarzo</strong>. El elevador a tu espalda regresa a la planta baja.');
       $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
     }
     function addHoloClockSafe(T, w) { try { labWing.addHoloClock(T, w); } catch (e) {} }
@@ -4647,6 +4954,7 @@ renderLyrics();
       const W = 20, L = 28;
       buildHall({ W, L, wallH: 8, rise: 3.4, bays: 5, pal: k, chandStep: 1, floorEmblemZ: 0, windows: true });
       returnPortal = addReturnPortal(W, L, 'Regresar al primer piso');
+      labWing.addHoloClock(new THREE.Matrix4().makeTranslation(0, 1.32, -L / 2 + .3), 2.6);
       const zs = [-9.6, -4.8, 0, 4.8, 9.6];
       ACAD.forEach((A, a) => {
         const side = a < 5 ? -1 : 1, z = zs[a % 5], x = side * 7.4, hex = parseInt(A.hex.slice(1), 16), g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; world.add(g);
@@ -4676,7 +4984,7 @@ renderLyrics();
     }
     function closeArea() { if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); }
     function manifest() { const rows = []; KINDS.forEach((K) => ACAD.forEach((A) => rows.push([K.name, A.name]))); return rows; }
-    return { addAtriumElevators, onElevator, buildFloor1, buildF1Room, enterKind, openArea, closeArea, KINDS, side: () => S.side, kind: () => S.kind };
+    return { addAtriumElevators, onElevator, cabPress, buildCab, musicStop, buildFloor1, buildF1Room, enterKind, openArea, closeArea, KINDS, side: () => S.side, kind: () => S.kind };
   })();
   if (DEBUG) window.__QE = QE;
   /* ==================================================================
@@ -5696,7 +6004,7 @@ renderLyrics();
       const rg = x.createRadialGradient(vx, by + bh, 5, vx, by + bh, 300); rg.addColorStop(0, warm ? 'rgba(255,200,120,.35)' : 'rgba(150,230,255,.3)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, W_, H_);
       return canvasTex(c, true, false);
     }
-    const doorUnlocked = (w) => w.I.open || solved;
+    const doorUnlocked = (w) => (w.I.open || solved) && !(typeof questLockFor === 'function' && questLockFor('wingDoor', { wing: w.key }));
     function addGlassDoors(set) {
       WINGS.length = 0;
       Object.entries(set).forEach(([key, I]) => {
@@ -5741,6 +6049,56 @@ renderLyrics();
       });
       updaters.push((t, dt) => updateWings(t, dt));
     }
+    /* ---------- puerta de cristal automática «de pared» (sin vano): mismas hojas, emblemas y LED que las del vestíbulo.
+       o = { x, z, ry, title, sub, warm, action, data, label, w, h, signW } · se abre al acercarse y entra al cruzarla ---------- */
+    const GD = { list: [], world: null };
+    function glassDoor(o) {
+      if (GD.world !== world) { GD.list = []; GD.world = world; updaters.push((t, dt) => updateGlassDoors(t, dt)); }
+      const OW = o.w || 3.0, OH = o.h || 4.7, g = new THREE.Group(); g.position.set(o.x, 0, o.z); g.rotation.y = o.ry || 0; world.add(g);
+      const b = new Batch();
+      [-1, 1].forEach((k) => { b.box(.34, OH + .2, .5, M.stoneLight, k * (OW / 2 + .17), (OH + .2) / 2, .25, { tile: 1.4 }); b.box(.06, OH + .2, .06, M.gold, k * (OW / 2 + .02), (OH + .2) / 2, .52); b.box(.48, .3, .58, M.stoneLight, k * (OW / 2 + .17), .15, .27, { tile: 1.2 }); });
+      b.box(OW + .96, .46, .54, M.stoneLight, 0, OH + .23, .25, { tile: 1.4 }); b.box(OW + 1.0, .06, .06, M.gold, 0, OH + .02, .53); b.box(OW + 1.0, .06, .06, M.gold, 0, OH + .44, .53);
+      const sw = o.signW || Math.min(4.8, OW + 1.4);
+      if (o.title) b.box(sw + .2, sw * .254, .1, M.gold, 0, OH + .5 + sw * .11, .22);
+      b.build(g);
+      if (o.title) { const sign = new THREE.Mesh(new THREE.PlaneGeometry(sw, sw * .215), new THREE.MeshBasicMaterial({ map: wingSignTex(o.title, o.sub || ''), color: new THREE.Color(1.15, 1.15, 1.15) })); sign.position.set(0, OH + .5 + sw * .11, .28); g.add(sign); }
+      const view = new THREE.Mesh(new THREE.PlaneGeometry(OW, OH), new THREE.MeshBasicMaterial({ map: corridorTex(!!o.warm), color: new THREE.Color(1.05, 1.05, 1.05) })); view.position.set(0, OH / 2, .03); g.add(view);
+      const ledMat = new THREE.MeshBasicMaterial({ color: GREEN.clone() });
+      const glassM = new THREE.MeshStandardMaterial({ color: 0xcfe7ff, roughness: .03, metalness: .1, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.4 });
+      const leaves = [-1, 1].map((k) => {
+        const L = new THREE.Group(); L.position.set(k * OW / 4, 0, .16); g.add(L);
+        const pane = new THREE.Mesh(new THREE.PlaneGeometry(OW / 2 - .04, OH - .1), glassM); pane.position.y = OH / 2; L.add(pane);
+        [.03, OH - .03].forEach((yy) => { const r = new THREE.Mesh(new THREE.BoxGeometry(OW / 2, .06, .07), M.gold); r.position.set(0, yy, 0); L.add(r); });
+        const st = new THREE.Mesh(new THREE.BoxGeometry(.06, OH, .07), M.gold); st.position.set(k * (OW / 4 - .03), OH / 2, 0); L.add(st);
+        const edge = new THREE.Mesh(new THREE.BoxGeometry(.035, OH - .2, .09), ledMat); edge.position.set(-k * (OW / 4 - .02), OH / 2, 0); L.add(edge);
+        const handle = new THREE.Mesh(new THREE.BoxGeometry(.04, .7, .05), M.silver || M.gold); handle.position.set(-k * (OW / 4 - .18), 1.15, .06); L.add(handle);
+        [1, -1].forEach((f) => { const em = makeEmblemPlane(Math.min(.7, OW * .21), Math.min(.73, OW * .22), .95); em.position.set(0, Math.min(2.75, OH * .58), f * .012); if (f < 0) em.rotation.y = Math.PI; L.add(em); });
+        return L;
+      });
+      [[-OW / 2 + .03, OH / 2, .06, OH], [OW / 2 - .03, OH / 2, .06, OH]].forEach(([xx, yy, w, h]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .06), ledMat); m.position.set(xx, yy, .1); g.add(m); });
+      const top = new THREE.Mesh(new THREE.BoxGeometry(OW, .06, .06), ledMat); top.position.set(0, OH - .03, .1); g.add(top);
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(OW, .012, .12), ledMat); sill.position.set(0, .008, .36); g.add(sill);
+      g.updateMatrixWorld(true);
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(OW, OH, .6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, OH / 2, .35); g.add(hit);
+      hit.userData = { action: o.action, data: o.data, label: o.label || 'Entrar' }; interactables.push(hit);
+      [-1, 1].forEach((k) => { const q = new THREE.Vector3(k * (OW / 2 + .2), 0, .4).applyMatrix4(g.matrixWorld); colliders.push({ x: q.x, z: q.z, r: .32 }); });
+      const em = addEmitter(new THREE.Vector3(0, 2.4, .9).applyMatrix4(g.matrixWorld), 0x3dff7a, 7, 6, 0);
+      const D = { o, g, leaves, ledMat, em, OW, open: 0, warned: false, inv: new THREE.Matrix4().copy(g.matrixWorld).invert() };
+      GD.list.push(D); g.userData.glassDoor = D; return g;
+    }
+    const _gl = new THREE.Vector3();
+    function updateGlassDoors(t, dt) {
+      GD.list.forEach((D) => {
+        const lock = (typeof questLockFor === 'function') ? questLockFor(D.o.action, D.o.data) : null, col = lock ? RED : GREEN, pulse = lock ? .7 + .3 * Math.sin(t * 3.1) : .82 + .18 * Math.sin(t * 2.2);
+        D.ledMat.color.copy(col).multiplyScalar(pulse); D.em.color.copy(col).multiplyScalar(.45); D.em.intensity = 5 + 3 * pulse;
+        _gl.copy(camera.position).applyMatrix4(D.inv); const d = Math.hypot(_gl.x, _gl.z - .6), busy = overlayOpen() || document.body.classList.contains('lab-intro');
+        if (lock) { if (d < 2.6 && !D.warned && !busy) { D.warned = true; questDeny(lock); } if (d > 3.6) D.warned = false; }
+        const target = !lock && d < 4.2 ? 1 : 0, prev = D.open; D.open += Math.sign(target - D.open) * Math.min(Math.abs(target - D.open), dt / .7);
+        if (prev === 0 && D.open > 0) tone([392, 523], 'sine', .3, .02);
+        if (!lock && D.open > .85 && _gl.z < 2.5 && Math.abs(_gl.x) < D.OW / 2 - .2 && !transitionBusy && !busy && !D.fired) { D.fired = true; handleAction(D.o.action, D.o.data, D.g); setTimeout(() => { D.fired = false; }, 2500); }
+        const e = D.open * D.open * (3 - 2 * D.open); D.leaves.forEach((L, i) => { L.position.x = (i ? 1 : -1) * (D.OW / 4 + e * (D.OW / 2 - .05)); });
+      });
+    }
     function addWingDoors() { addGlassDoors(WING_INFO); }
     const wingLabel = (w) => doorUnlocked(w) ? 'Entrar a ' + (/^Ala/.test(w.I.name) ? 'el ' : '') + w.I.name : 'Puerta sellada · resuelve el acertijo del ADN/ARN';
     const _wc = new THREE.Color(), _wl = new THREE.Vector3();
@@ -5751,7 +6109,7 @@ renderLyrics();
           w.unlockT += dt; const k = Math.min(1, w.unlockT / 1.8), fl = Math.sin(w.unlockT * 38) > 0;
           col = k < .65 ? (fl ? GREEN : RED) : _wc.copy(RED).lerp(GREEN, Math.min(1, (k - .65) / .2));
           if (k >= 1) { w.unlockT = -1; w.led = 'green'; w.hit.userData.label = wingLabel(w); }
-        } else col = w.led === 'green' ? GREEN : RED;
+        } else col = w.led === 'green' && doorUnlocked(w) ? GREEN : RED;
         w.flash = Math.max(0, w.flash - dt * 1.4);
         const pulse = w.led === 'green' ? .82 + .18 * Math.sin(t * 2.2) : .7 + .3 * Math.sin(t * 3.1) + w.flash * (Math.sin(t * 30) > 0 ? 1.2 : -.4);
         w.ledMat.color.copy(col).multiplyScalar(Math.max(.15, pulse)); w.halo.material.color.copy(col).multiplyScalar(.28 * Math.max(.2, pulse));
@@ -5770,6 +6128,7 @@ renderLyrics();
       });
     }
     function denyWing(w) {
+      const ql = (w.I.open || solved) && questLockFor('wingDoor', { wing: w.key }); if (ql) { w.flash = 1; questDeny(ql); return; }
       w.flash = 1; initSFX(); tone([155, 110], 'sawtooth', .35, .04);
       showToast('Puerta sellada: resuelve el acertijo del ADN/ARN en la escultura holográfica');
       setCaption('Las cuatro puertas del vestíbulo permanecen <strong>selladas</strong> (LED rojo). Toca la <strong>escultura holográfica de ADN</strong> y resuelve el acertijo para que se iluminen en <strong>verde</strong>.');
@@ -5793,7 +6152,6 @@ renderLyrics();
       returnPortal = addReturnPortal(21, 22, 'Regresar al vestíbulo central');
       const em = makeEmblemPlane(2.6, 2.72, .95); em.position.set(0, 4.3, -10.49); world.add(em);
       const rg = new THREE.Mesh(new THREE.TorusGeometry(1.62, .05, 10, 64), M.gold); rg.position.set(0, 4.3, -10.47); world.add(rg);
-      addCrystalCentrepiece(0, -3.0); colliders.push({ x: 0, z: -3.0, r: 1.8 });
       addGlassDoors(ART_DOORS);
       const bb = new Batch(); [-1, 1].forEach((s) => { bb.box(.5, 1.2, .5, M.stoneLight, s * 8.4, .6, -9.4, { tile: 1.2 }); addBrazier(bb, s * 8.4, 1.2, -9.4, .95, { intensity: 34, range: 16 }); }); bb.build(world);
       flushFire(world);
@@ -6145,7 +6503,7 @@ renderLyrics();
     /* historial de fichas: el botón ← vuelve a la anterior (o cierra si es la primera) */
     function infoBack() { const prev = INFO.stack.pop(); if (!prev) { closeInfo(); return; } INFO.cur = null; showInfo(prev, { back: true }); }
     function showInfo(data, o = {}) {
-      if (!INFO.root) buildInfoDOM();
+      if (!INFO.root) buildInfoDOM(); questTrackLab(data);
       if (o.fresh) INFO.stack = []; else if (!o.back && INFO.cur && JSON.stringify(INFO.cur) !== JSON.stringify(data)) INFO.stack.push(INFO.cur);
       INFO.cur = data; INFO.root.querySelector('.lab-info-back').title = INFO.stack.length ? 'Regresar a la ficha anterior' : 'Regresar (cerrar)';
       const body = INFO.root.querySelector('.lab-info-body'); let html = '', color = '#c79a55', narr = null;
@@ -6749,6 +7107,8 @@ renderLyrics();
       bq.box(6.56, .94, .05, LM.dark, 0, 0, -.035); bq.box(6.56, .025, .07, acc, 0, -.47, -.02); bq.box(6.56, .02, .07, LM.steel, 0, .47, -.02);
       [-2.9, 2.9].forEach((x) => { bq.cyl(.007, .007, 4.4 - 3.45 - .47, 4, LM.steel, x, (4.4 - 3.45 + .47) / 2, -.03); bq.box(.12, .03, .12, LM.steel, x, 4.4 - 3.45 - .015, -.03); });
       const bt = new THREE.Mesh(new THREE.PlaneGeometry(6.4, .8), LM.dept[D.id]); bt.applyMatrix4(BT); bt.translateZ(.002); world.add(bt);
+      /* reloj/calendario holográfico bajo el rótulo del fondo (la Unidad de Servicios Comunes no tiene muro para alojarlo) */
+      if (D.id !== 'core') addHoloClock(BT.clone().multiply(new THREE.Matrix4().makeTranslation(0, -1.3, .02)), 2.5);
       p.box(15.8, .05, .03, acc, 0, 2.95, -15.97); p.box(15.8, .04, .05, acc, 0, 4.36, -15.95);
       /* emblemas del Instituto en el muro del fondo, a los lados del rótulo */
       (tU ? [tU + 6.3, tU + 10.9] : [-4.35, 4.35]).filter((u) => Math.abs(u) < 7.2 && Math.abs(u) > .8).forEach((u) => wallEmblem(itemMatrix(F, u, 15.97, 3.62), .44));
@@ -7472,7 +7832,7 @@ renderLyrics();
     const AUI = { panel: null, book: null, opac: null, quiz: null, bk: null, idx: null, filter: -1, stack: [], cur: null, backing: false };
     /* ---------- Historial de navegación (botón ← en cada página y subpágina) ---------- */
     const routeKey = (e) => e ? [e.k, e.a, e.s, e.b, e.j].join(':') : '';
-    function track(e) { if (AUI.backing) { AUI.cur = e; return; } if (AUI.cur && routeKey(AUI.cur) !== routeKey(e)) { AUI.stack.push(AUI.cur); if (AUI.stack.length > 60) AUI.stack.shift(); } AUI.cur = e; }
+    function track(e) { questTrackAcad(e); if (AUI.backing) { AUI.cur = e; return; } if (AUI.cur && routeKey(AUI.cur) !== routeKey(e)) { AUI.stack.push(AUI.cur); if (AUI.stack.length > 60) AUI.stack.shift(); } AUI.cur = e; }
     function resetNav() { AUI.stack = []; AUI.cur = null; }
     function closeAcad(r) { resetNav(); uiClose(r); }
     /* nombre del mp3 de cada sección, pregunta, etc.: ACA_A01_MCS_E1_S1.mp3 */
@@ -7519,7 +7879,7 @@ renderLyrics();
         const b = e.target.closest('[data-go]'); if (!b) return; const d = b.dataset, a = +d.a;
         if (d.go === 'station') showStation(a, +d.s); else if (d.go === 'area') showArea(a); else if (d.go === 'quiz') showQuiz(a); else if (d.go === 'book') openBook(a, +d.b);
         else if (d.go === 'journal') showJournal(a, +d.j); else if (d.go === 'locate') { closeAcad(r); locateBay(a); } else if (d.go === 'opac') openOpac(); else if (d.go === 'dir') showDir();
-        else if (d.go === 'anchor') { scrollToTopic(d.id, b); if (AUI.cur && AUI.cur.k === 'station') { const A = ACAD[AUI.cur.a]; r.querySelectorAll('.acad-nav button').forEach((x) => x.classList.toggle('narr-on', x === b)); narrPlay(stationAudio(AUI.cur.a, AUI.cur.s, d.id), `${A.short} · Estación ${ROMAN[AUI.cur.s]} · ${b.textContent}`); } }
+        else if (d.go === 'anchor') { scrollToTopic(d.id, b); if (AUI.cur && AUI.cur.k === 'station') { const A = ACAD[AUI.cur.a]; r.querySelectorAll('.acad-nav button').forEach((x) => x.classList.toggle('narr-on', x === b)); questSee(`a:sec:${AUI.cur.a}:${AUI.cur.s}:${d.id}`); narrPlay(stationAudio(AUI.cur.a, AUI.cur.s, d.id), `${A.short} · Estación ${ROMAN[AUI.cur.s]} · ${b.textContent}`); } }
         else if (d.go === 'answer') answerQuiz(+d.i); else if (d.go === 'next') nextQuiz(); else if (d.go === 'retry') showQuiz(AUI.quiz.a);
       });
     }
@@ -7576,6 +7936,7 @@ renderLyrics();
     function renderQuiz() {
       const Qz = AUI.quiz, A = ACAD[Qz.a], q = A.quiz[Qz.i];
       if (!q) {
+        questSee('a:qz:' + Qz.a);
         const n = A.quiz.length, msg = Qz.score === n ? '¡Excelente! Dominas los conceptos clave.' : Qz.score >= n - 2 ? 'Muy bien. Repasa las estaciones de las preguntas que fallaste.' : 'Buen comienzo: recorre de nuevo las estaciones y vuelve a intentarlo.';
         panel(A.hex, `${esc(A.short)} · Cuestionario`, `Resultado: ${Qz.score} de ${n}`, msg, '', `<div class="acad-score"><div class="ring" style="--p:${Qz.score / n}"><b>${Math.round(Qz.score / n * 100)}%</b></div></div>`, `${btn('area', '‹ Volver al área', `data-a="${Qz.a}"`)}<div class="acad-mid">${btn('retry', 'Repetir', '', 'gold')}</div><span></span>`);
         if (Qz.score === n) playPortalSFX(); return;
@@ -7738,7 +8099,7 @@ renderLyrics();
       if (ACAD_INTRO) { ACAD_INTRO.done(); return; }
       resetNav();
       if (action === 'acadInfo') showStation(d.a, d.s); else if (action === 'acadArea') { if (d.dir) showDir(); else showArea(d.a); }
-      else if (action === 'acadQuiz') showQuiz(d.a); else if (action === 'acadBook') openBook(d.a, d.b); else if (action === 'acadJournal') showJournal(d.a, d.j); else if (action === 'acadSearch') openOpac(); else if (action === 'acadDNA') dnaOpen();
+      else if (action === 'acadQuiz') showQuiz(d.a); else if (action === 'acadBook') openBook(d.a, d.b); else if (action === 'acadJournal') showJournal(d.a, d.j); else if (action === 'acadSearch') { questSee('a:opac'); openOpac(); } else if (action === 'acadDNA') { questSee('a:dna'); dnaOpen(); }
     }
     function acadKey(e) {
       if (ACAD_INTRO) { e.preventDefault(); ACAD_INTRO.done(); return true; }
@@ -7783,7 +8144,7 @@ renderLyrics();
         return { piece: pc ? proj(pc.g) : null, slot: proj(sl.ghost) };
       }
     };
-    return { tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
+    return { corridorTexPublic: (w) => corridorTex(w), glassDoor, tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
   })();
 
   /* ==================================================================

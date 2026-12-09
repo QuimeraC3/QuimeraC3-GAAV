@@ -1,4 +1,4 @@
-# Área Formativa · archivos a producir (Instituto Quimera 3D v8)
+# Área Formativa · archivos a producir (Instituto Quimera 3D v9)
 
 Diez salas de cine, una por cada área del conocimiento. Cada sala proyecta su **tráiler** al entrar y, al tocar la pantalla, abre el **programa formativo**: módulos → lecciones. Cada lección tiene **video** (se proyecta en la pantalla 3D), **audio** (versión para escuchar) y **texto** (contenidos clave, ya incluidos en la galería). Cada módulo tiene una **lectura en PDF**.
 

@@ -1,6 +1,6 @@
-# Guion de audios mp3 · Instituto Quimera 3D v8
+# Guion de audios mp3 · Instituto Quimera 3D v9
 
-Total: **424 archivos**. Guárdalos en la carpeta `audio/`, junto a `index.html`, con el nombre exacto (mayúsculas incluidas). Si falta alguno, la galería muestra el aviso «Audio aún no disponible» y sigue funcionando.
+Total: **427 archivos**. Guárdalos en la carpeta `audio/`, junto a `index.html`, con el nombre exacto (mayúsculas incluidas). Si falta alguno, la galería muestra el aviso «Audio aún no disponible» y sigue funcionando.
 
 
 ## Portal de acceso · misión de los seis cristales
@@ -8,62 +8,37 @@ Total: **424 archivos**. Guárdalos en la carpeta `audio/`, junto a `index.html`
 ### PORTAL_01_MISION.mp3
 *Al terminar la cinemática de llegada*
 
-Los seis cristales de cuarzo que mantenían vivo el portal han huido hacia el castillo, y el portal se ha apagado. Para reactivarlo y volver al Ecosistema Quimera, debes completar la búsqueda de los seis cristales. Cada uno se gana al completar una actividad dentro del Instituto Quimera. La primera actividad es derrotar a Quimera en el sendero. Las puertas del castillo permanecerán selladas hasta que lo logres.
+Los seis cristales de cuarzo que mantenían vivo el portal han huido hacia el castillo, y el portal se ha apagado. Para reactivarlo y volver al Ecosistema Quimera, debes completar la búsqueda de los seis cristales. Cada uno se gana al completar una actividad dentro del Instituto Quimera. La primera actividad es derrotar a Quimera en el sendero.
 
 ### PORTAL_02_QUIMERA_VENCIDA.mp3
 *Al recibir el cristal de Belerofonte*
 
-Por tu valentía e inteligencia al derrotar a Quimera, Belerofonte te entrega el primero de los seis cristales de cuarzo. Lleva inscrita la runa Fehu. Regresa al portal y colócalo en el pilar que tenga la misma runa grabada a media altura. Las puertas del Instituto Quimera ya están abiertas.
-
-### PORTAL_03_CRISTAL_2_GANADO.mp3
-*Al ganar el cristal 2 (actividad 2, futura)*
-
-¡Felicidades! Has ganado el segundo cristal de cuarzo, con la runa Uruz. Llévalo al portal y colócalo en el pilar que tenga la misma runa.
-
-### PORTAL_04_CRISTAL_3_GANADO.mp3
-*Al ganar el cristal 3 (actividad 3, futura)*
-
-¡Felicidades! Has ganado el tercero cristal de cuarzo, con la runa Ansuz. Llévalo al portal y colócalo en el pilar que tenga la misma runa.
-
-### PORTAL_05_CRISTAL_4_GANADO.mp3
-*Al ganar el cristal 4 (actividad 4, futura)*
-
-¡Felicidades! Has ganado el cuarto cristal de cuarzo, con la runa Raidho. Llévalo al portal y colócalo en el pilar que tenga la misma runa.
-
-### PORTAL_06_CRISTAL_5_GANADO.mp3
-*Al ganar el cristal 5 (actividad 5, futura)*
-
-¡Felicidades! Has ganado el quinto cristal de cuarzo, con la runa Kenaz. Llévalo al portal y colócalo en el pilar que tenga la misma runa.
-
-### PORTAL_07_CRISTAL_6_GANADO.mp3
-*Al ganar el cristal 6 (actividad 6, futura)*
-
-¡Felicidades! Has ganado el sexto cristal de cuarzo, con la runa Algiz. Llévalo al portal y colócalo en el pilar que tenga la misma runa.
+Por tu valentía e inteligencia al derrotar a Quimera, Belerofonte te entrega el primero de los seis cristales de cuarzo. Lleva inscrita la runa Fehu. Regresa al portal y colócalo en el pilar que tenga la misma runa grabada a media altura. Al hacerlo, se abrirán las puertas del Instituto Quimera.
 
 ### PORTAL_08_CRISTAL_1_COLOCADO.mp3
 *Al colocar el cristal 1 de 6*
 
-Has colocado el primer cristal. Su runa despierta en el pilar y seis nuevas runas se encienden a lo largo del sendero. Te faltan cinco cristales.
+Has colocado el primer cristal. Su runa despierta en el pilar y se encienden en el sendero las seis minicolumnas que llevan la misma runa. Las puertas del Instituto Quimera se han abierto: ya puedes ingresar al castillo.
 
 ### PORTAL_08_CRISTAL_2_COLOCADO.mp3
 *Al colocar el cristal 2 de 6*
 
-Has colocado el segundo cristal. Su runa despierta en el pilar y seis nuevas runas se encienden a lo largo del sendero. Te faltan cuatro cristales.
+Has colocado el segundo cristal. Su runa despierta en el pilar y se encienden en el sendero las seis minicolumnas que llevan la misma runa. Ya puedes ingresar nuevamente al castillo y continuar explorando.
 
 ### PORTAL_08_CRISTAL_3_COLOCADO.mp3
 *Al colocar el cristal 3 de 6*
 
-Has colocado el tercer cristal. Su runa despierta en el pilar y seis nuevas runas se encienden a lo largo del sendero. Te faltan tres cristales.
+Has colocado el tercer cristal. Su runa despierta en el pilar y se encienden en el sendero las seis minicolumnas que llevan la misma runa. Ya puedes ingresar nuevamente al castillo y continuar explorando.
 
 ### PORTAL_08_CRISTAL_4_COLOCADO.mp3
 *Al colocar el cristal 4 de 6*
 
-Has colocado el cuarto cristal. Su runa despierta en el pilar y seis nuevas runas se encienden a lo largo del sendero. Te faltan dos cristales.
+Has colocado el cuarto cristal. Su runa despierta en el pilar y se encienden en el sendero las seis minicolumnas que llevan la misma runa. Ya puedes ingresar nuevamente al castillo y continuar explorando.
 
 ### PORTAL_08_CRISTAL_5_COLOCADO.mp3
 *Al colocar el cristal 5 de 6*
 
-Has colocado el quinto cristal. Su runa despierta en el pilar y seis nuevas runas se encienden a lo largo del sendero. Solo te falta un cristal para reactivar el portal.
+Has colocado el quinto cristal. Su runa despierta en el pilar y se encienden en el sendero las seis minicolumnas que llevan la misma runa. Ya puedes ingresar nuevamente al castillo y continuar explorando.
 
 ### PORTAL_09_PORTAL_ACTIVO.mp3
 *Al colocar el sexto cristal*
@@ -76,9 +51,49 @@ Los seis cristales de cuarzo están de nuevo en su sitio y todas las runas del s
 El portal está apagado. Reúne y coloca los seis cristales de cuarzo en sus pilares para reactivarlo.
 
 ### PORTAL_11_PUERTAS_SELLADAS.mp3
-*Al intentar entrar al castillo antes de vencer a Quimera*
+*Al intentar entrar al castillo antes de colocar el primer cristal*
 
-Las puertas del Instituto Quimera permanecen selladas. Completa la primera actividad: derrota a Quimera en el sendero.
+Las puertas del Instituto Quimera permanecen selladas. Derrota a Quimera en el sendero y coloca su cristal en el portal para abrirlas.
+
+### MISION_02_ACADEMICA_COMPLETADA.mp3
+*Al completar el Área Académica (emerge el repositorio)*
+
+Has explorado por completo el Área Académica: sus diez áreas del conocimiento, sus estaciones, sus libros, sus revistas, sus cuestionarios y su biblioteca. Observa: el suelo se abre y emerge el repositorio que resguarda el cristal de la runa Uruz. Tómalo.
+
+### MISION_03_INVESTIGACION_COMPLETADA.mp3
+*Al completar el Área de Investigación (emerge el repositorio)*
+
+Has explorado por completo el Área de Investigación: sus seis departamentos, sus hologramas y cada uno de sus equipos. Observa: en el núcleo de la Unidad de Servicios Comunes el suelo se abre y emerge el repositorio con el cristal de la runa Ansuz. Tómalo.
+
+### MISION_04_FORMATIVA_COMPLETADA.mp3
+*Al completar el Área Formativa (emerge el repositorio)*
+
+Has recorrido todas las lecciones de las diez salas de cine del Área Formativa. Observa: al centro del corredor el suelo se abre y emerge el repositorio con el cristal de la runa Raidho. Tómalo.
+
+### MISION_05_GALERIA_COMPLETADA.mp3
+*Al volver a la Galería de Arte tras completarla (emerge el repositorio)*
+
+Has escuchado todo el álbum Quimera Electrotango y has contemplado todas las obras de las ocho colecciones. Observa: el suelo de la Galería de Arte se abre y emerge el repositorio con el cristal de la runa Kenaz. Tómalo.
+
+### MISION_06_ELEVADORES_HABILITADOS.mp3
+*Al volver al vestíbulo con los cinco primeros cristales colocados*
+
+Has explorado por completo la planta baja del Instituto Quimera. Mira hacia los elevadores: sus luces cambian de rojo a verde. Ya puedes subir al primer piso.
+
+### MISION_06_ESCULTURA_CUARZO.mp3
+*Al llegar por primera vez al primer piso*
+
+Bienvenido al primer piso. La escultura del cuarzo despierta y se ilumina: desde una compuerta en su base te ofrece el sexto y último cristal, el de la runa Algiz. Tómalo.
+
+### MISION_CRISTAL_TOMADO.mp3
+*Al tomar un cristal de un repositorio*
+
+Has tomado un cristal de cuarzo. Dirígete al portal del inicio del sendero y colócalo en el pilar que tenga la misma runa. Mientras lo llevas contigo, el acceso a las demás áreas queda bloqueado.
+
+### MISION_LLEVA_EL_CRISTAL.mp3
+*Al intentar abrir otra puerta llevando un cristal*
+
+Primero lleva el cristal al portal del sendero y colócalo en su pilar.
 
 
 ## Ala de Investigación · hologramas
