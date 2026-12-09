@@ -1,0 +1,14 @@
+Carpeta de narraciones de la Galería Quimera 3D (v7)
+
+Coloca aquí los mp3 grabados, con el nombre EXACTO que aparece en
+Guion_mp3_Galeria_Quimera.md / .csv (en la carpeta superior).
+
+Esta carpeta debe quedar junto a index.html en tu servidor:
+  index.html
+  audio/INV_01_SERVICIOS_COMUNES.mp3
+  audio/ACA_A01_MCS_E1_S1.mp3
+  ...
+
+Si un archivo todavía no existe, la galería muestra el aviso
+"Audio aún no disponible" con el nombre que falta y sigue funcionando.
+Recomendado: mp3 mono, 64–96 kbps, 44.1 kHz.

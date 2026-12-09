@@ -401,6 +401,23 @@
     .lab-info-back { position: absolute; top: 8px; left: 8px; z-index: 2; width: 42px; height: 42px; border: 1px solid rgba(199,154,85,.7); background: rgba(6,10,17,.72); color: var(--gold-light); cursor: pointer; font: 700 1.3rem/1 var(--sans); }
     .lab-info-back:hover, .lab-info-back:focus-visible { background: rgba(199,154,85,.2); outline: none; box-shadow: 0 0 0 2px rgba(199,154,85,.45); }
     @media (max-width: 560px) { #lab-info { max-height: 70vh; max-height: 70dvh; } }
+
+    /* ===== v7 · Narración (mp3), fichas de departamento y del ADN ===== */
+    #narr { position: fixed; z-index: 60; left: 50%; bottom: 18px; transform: translate(-50%, 20px); display: flex; align-items: center; gap: 10px; max-width: min(560px, calc(100vw - 24px)); padding: 8px 10px 8px 14px; border: 1px solid rgba(56,182,255,.6); border-radius: 999px; background: rgba(3,8,16,.9); box-shadow: 0 0 22px rgba(56,182,255,.25); color: #dff3ff; font: 500 .78rem/1.25 var(--sans, Manrope, Arial); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, transform .25s, visibility .25s; }
+    #narr.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; }
+    #narr .narr-ico { font-size: 1.05rem; } #narr[data-state="playing"] .narr-ico { animation: narrPulse 1.1s ease-in-out infinite; }
+    #narr .narr-txt { display: flex; flex-direction: column; min-width: 0; } #narr .narr-txt b, #narr .narr-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #narr small { color: #7fc9f5; font-size: .66rem; letter-spacing: .04em; }
+    #narr[data-state="missing"] { border-color: rgba(199,154,85,.7); } #narr[data-state="missing"] small { color: #e3c27f; }
+    #narr button { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(56,182,255,.6); background: rgba(56,182,255,.12); color: #dff3ff; cursor: pointer; font: 700 .8rem/1 var(--sans, Arial); }
+    #narr button:hover, #narr button:focus-visible { background: rgba(56,182,255,.3); outline: none; }
+    @keyframes narrPulse { 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { #narr[data-state="playing"] .narr-ico { animation: none; } }
+    .lab-listen { display: inline-block; margin: 4px 0 6px; padding: 6px 12px; border: 1px solid var(--dept, #38b6ff); background: rgba(255,255,255,.04); color: #fff; cursor: pointer; font: 600 .7rem/1 var(--sans, Arial); letter-spacing: .06em; }
+    .lab-listen:hover, .lab-listen:focus-visible { background: rgba(255,255,255,.12); outline: none; }
+    .lab-list { margin: 2px 0 8px; padding-left: 18px; } .lab-list li { margin: 2px 0; }
+    .lab-dna-key { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: .7rem; } .lab-dna-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; background: var(--k); vertical-align: -1px; }
+    .acad-nav button.narr-on::after { content: ' 🔊'; font-size: .8em; }
+    @media (max-width: 760px) { #narr { bottom: 92px; padding: 6px 8px 6px 12px; font-size: .72rem; } }
     /* ===== Ala Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -3111,7 +3128,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     else if (action === 'openAudio') { initSFX(); playPortalSFX(); openAudioPlayer(); }
     else if (action === 'artwork') openArtwork(data.collection, data.index);
     else if (action === 'quimeraRune' || action === 'quimeraBell' || action === 'quimeraBeast') quimeraEncounter.onAction(action, data || {});
-    else if (action === 'dnaPuzzle' || action === 'labDescend' || action === 'labInfo' || action === 'wingDoor' || action === 'acadInfo' || action === 'acadQuiz' || action === 'acadBook' || action === 'acadJournal' || action === 'acadSearch' || action === 'acadArea') labWing.onAction(action, data || {});
+    else if (action === 'dnaPuzzle' || action === 'labDescend' || action === 'labInfo' || action === 'wingDoor' || action === 'acadInfo' || action === 'acadQuiz' || action === 'acadBook' || action === 'acadJournal' || action === 'acadSearch' || action === 'acadDNA' || action === 'acadArea') labWing.onAction(action, data || {});
     else if (action === 'quimeraLink') { const url = data && data.url ? data.url : QUIMERA_PORTAL_URL; window.open(url, '_blank', 'noopener,noreferrer'); }
   }
 
@@ -3914,6 +3931,63 @@ renderLyrics();
     computo: { name: 'Área de cómputo y análisis de datos', cat: 'Cómputo', desc: 'Estaciones de trabajo con doble monitor, conectadas al clúster del Instituto.', uso: 'Bioinformática, estadística, modelado y redacción científica.' }
   };
 
+  /* Descripción de cada departamento (ficha del holograma y guion de su mp3) */
+  const LAB_DESC = {
+    core: {
+      audio: 'INV_01_SERVICIOS_COMUNES.mp3',
+      que: 'La Unidad de Servicios Comunes es el núcleo compartido del Ala de Investigación. Concentra el equipamiento de biología celular y molecular que utilizan todos los departamentos: cultivo celular, extracción y cuantificación de ácidos nucleicos, PCR, electroforesis, microscopía, centrifugación, esterilización y almacenamiento a ultrabaja temperatura, todo operado con protocolos y controles de calidad comunes.',
+      para: 'Existe para que ningún proyecto tenga que duplicar equipos costosos y para que todos trabajen con los mismos estándares de calidad, bioseguridad y trazabilidad de muestras. Es el punto de partida de casi cualquier experimento: aquí se preparan, procesan y resguardan las muestras antes de pasar a los departamentos especializados.',
+      areas: ['Biología celular y cultivo de células y tejidos', 'Biología molecular: extracción de ácidos nucleicos, PCR, PCR en tiempo real y electroforesis', 'Microscopía y análisis de imágenes', 'Bioseguridad, esterilización y manejo de residuos', 'Biobanco y gestión de muestras', 'Control de calidad y metrología de laboratorio'],
+      perfiles: ['Químicos farmacéuticos biólogos, biólogos, biotecnólogos y químicos clínicos', 'Técnicos laboratoristas y técnicos en biotecnología', 'Ingenieros bioquímicos', 'Médicos y profesionales de la salud interesados en la investigación básica', 'Responsables de calidad y de bioseguridad']
+    },
+    agro: {
+      audio: 'INV_02_AGROALIMENTARIA_ACUICOLA_PECUARIA.mp3',
+      que: 'Es el departamento que aplica la biotecnología a la producción de alimentos: cultivos vegetales, sistemas acuícolas y producción pecuaria, desde la célula y el gen hasta el campo, el estanque y el corral.',
+      para: 'Existe para producir más y mejores alimentos con menos agua, menos agroquímicos y menor impacto ambiental; para mejorar la sanidad vegetal y animal, la inocuidad y el valor nutricional de los alimentos, y para contribuir a la seguridad alimentaria.',
+      areas: ['Cultivo de tejidos vegetales y micropropagación', 'Mejoramiento genético asistido por marcadores moleculares y edición génica', 'Biofertilizantes y control biológico de plagas', 'Sanidad, nutrición y genética acuícola', 'Reproducción y genómica animal', 'Microbiología e inocuidad de alimentos, fermentaciones y alimentos funcionales'],
+      perfiles: ['Ingenieros agrónomos y biotecnólogos agropecuarios', 'Médicos veterinarios zootecnistas', 'Ingenieros en acuicultura y biólogos marinos', 'Ingenieros y químicos en alimentos', 'Ingenieros bioquímicos, biólogos y genetistas']
+    },
+    med: {
+      audio: 'INV_03_MEDICA_FARMACEUTICA.mp3',
+      que: 'Es el departamento dedicado a convertir el conocimiento biológico en herramientas para la salud: biofármacos como los anticuerpos monoclonales y las proteínas recombinantes, vacunas, pruebas diagnósticas y terapias avanzadas.',
+      para: 'Existe para acercar los descubrimientos del laboratorio al paciente, lo que se conoce como investigación traslacional: diseñar, producir, caracterizar y evaluar productos biotecnológicos seguros, eficaces y de calidad, conforme a las buenas prácticas y a la regulación sanitaria.',
+      areas: ['Proteínas recombinantes y anticuerpos monoclonales', 'Vacunas e inmunología', 'Diagnóstico molecular e inmunodiagnóstico', 'Terapia génica y terapia celular', 'Biología del cáncer y farmacogenómica', 'Bioprocesos, formulación y control de calidad farmacéutica', 'Estudios preclínicos'],
+      perfiles: ['Químicos farmacéuticos biólogos y químicos farmacéuticos', 'Médicos y especialistas clínicos', 'Biotecnólogos, ingenieros biomédicos e ingenieros bioquímicos', 'Inmunólogos y posgraduados en ciencias biomédicas', 'Profesionales de asuntos regulatorios y de asuntos médicos (Medical Affairs)']
+    },
+    amb: {
+      audio: 'INV_04_AMBIENTAL_SUSTENTABLE.mp3',
+      que: 'Es el departamento que utiliza organismos vivos y procesos biológicos para conocer, proteger y restaurar el agua, el suelo y el aire, y para aprovechar los recursos naturales de manera sustentable.',
+      para: 'Existe para enfrentar la contaminación, la pérdida de biodiversidad y el cambio climático con soluciones biológicas: limpiar sitios contaminados, tratar aguas residuales, valorizar residuos y producir energía y materiales renovables.',
+      areas: ['Biorremediación de suelos y aguas', 'Tratamiento biológico de aguas residuales', 'Ecología microbiana y metagenómica ambiental', 'Bioenergía y biorrefinerías: biogás y biocombustibles', 'Bioplásticos y economía circular', 'Monitoreo ambiental, ecotoxicología y conservación de la biodiversidad'],
+      perfiles: ['Ingenieros ambientales', 'Biólogos, ecólogos y microbiólogos', 'Biotecnólogos', 'Ingenieros químicos, ingenieros bioquímicos y químicos', 'Ingenieros en energías renovables y especialistas en gestión de recursos naturales']
+    },
+    est: {
+      audio: 'INV_05_ESTRUCTURAL_COMPUTACIONAL.mp3',
+      que: 'Es el departamento que estudia la forma tridimensional de las biomoléculas, como las proteínas, los ácidos nucleicos y sus complejos, y que la explica, predice y simula con herramientas de cómputo.',
+      para: 'Existe porque la función de una molécula depende de su forma. Conocer la estructura permite entender enfermedades, diseñar fármacos y enzimas, y predecir el efecto de las mutaciones, ahorrando tiempo y recursos experimentales.',
+      areas: ['Expresión y purificación de proteínas', 'Interpretación de datos de cristalografía, criomicroscopía electrónica y resonancia magnética nuclear', 'Predicción de estructuras y plegamiento de proteínas', 'Acoplamiento molecular y diseño de fármacos asistido por computadora', 'Dinámica molecular', 'Ingeniería y diseño de proteínas'],
+      perfiles: ['Biotecnólogos, bioquímicos y químicos farmacéuticos biólogos', 'Químicos, físicos y biofísicos', 'Bioinformáticos', 'Ingenieros en computación o en sistemas con interés en la biología', 'Matemáticos aplicados y farmacéuticos orientados al diseño de fármacos']
+    },
+    gen: {
+      audio: 'INV_06_GENOMICA_INTELIGENCIA_ARTIFICIAL.mp3',
+      que: 'Es el departamento que lee, analiza e interpreta la información genética completa de los organismos, es decir, sus genomas, transcriptomas y otras ciencias ómicas, y la combina con inteligencia artificial para descubrir patrones que el ojo humano no alcanza a ver.',
+      para: 'Existe para transformar enormes volúmenes de datos biológicos en conocimiento útil: identificar variantes asociadas a enfermedades, apoyar la medicina de precisión, el mejoramiento genético y la vigilancia epidemiológica, siempre con ética y protección de los datos.',
+      areas: ['Secuenciación de nueva generación y de lectura larga', 'Genómica, transcriptómica, epigenómica y metagenómica', 'Bioinformática y análisis de datos masivos', 'Aprendizaje automático y aprendizaje profundo aplicados a la biología', 'Genómica clínica y medicina de precisión', 'Bioética y gobernanza de los datos genómicos'],
+      perfiles: ['Biotecnólogos, genetistas y biólogos moleculares', 'Químicos farmacéuticos biólogos', 'Bioinformáticos y bioestadísticos', 'Ingenieros en computación, ciencia de datos o inteligencia artificial', 'Matemáticos, actuarios, médicos genetistas y especialistas en medicina genómica']
+    }
+  };
+  /* Ficha de la doble hélice de la Biblioteca General (texto y guion de BIB_ADN.mp3) */
+  const DNA_INFO = {
+    audio: 'BIB_ADN.mp3',
+    title: 'El ADN: la molécula de la herencia',
+    secs: [
+      ['¿Qué es el ADN?', 'El ácido desoxirribonucleico, o ADN, es la molécula que guarda las instrucciones para formar, hacer funcionar y reproducir a todos los seres vivos y a muchos virus. Se encuentra principalmente en el núcleo de nuestras células, y una pequeña parte, en las mitocondrias.'],
+      ['Sus componentes', 'El ADN es un polímero formado por unidades llamadas nucleótidos. Cada nucleótido tiene tres partes: un grupo fosfato, un azúcar de cinco carbonos llamado desoxirribosa y una base nitrogenada. Existen cuatro bases: adenina y guanina, que son purinas de doble anillo, y citosina y timina, que son pirimidinas de un solo anillo.'],
+      ['La doble hélice', 'Los fosfatos y los azúcares se enlazan entre sí y forman el esqueleto de cada cadena, por fuera de la molécula. Las bases quedan hacia el interior y se aparean de forma complementaria: la adenina con la timina mediante dos puentes de hidrógeno, y la guanina con la citosina mediante tres. Las dos cadenas corren en sentidos opuestos, de cinco prima a tres prima, y se enrollan una sobre otra en una doble hélice de unos dos nanómetros de diámetro, con aproximadamente diez pares de bases por vuelta.'],
+      ['Cómo se organiza', 'En nuestras células, el ADN se enrolla alrededor de proteínas llamadas histonas y se compacta en cromosomas. El genoma humano tiene alrededor de tres mil cien millones de pares de bases repartidos en veintitrés pares de cromosomas, y contiene unos veinte mil genes que codifican proteínas.'],
+      ['¿Por qué es tan importante?', 'Porque es la base de la herencia: antes de que una célula se divida, cada cadena sirve de molde para copiar la otra, de modo que la información pasa fielmente de generación en generación. Sus genes se transcriben a ARN y se traducen a proteínas, que realizan casi todas las funciones de la célula. Los cambios en su secuencia, las mutaciones, explican la variación entre individuos, la evolución de las especies y muchas enfermedades. Por eso, leer y comprender el ADN es la base del diagnóstico molecular, la medicina de precisión, la ciencia forense y la biotecnología moderna.']
+    ]
+  };
   /* ==================================================================
      ALA ACADÉMICA · BASE DE CONOCIMIENTO (1/3)
      Cada área: estaciones interactivas (t título, k entrada, s secciones [encabezado, párrafo, viñetas],
@@ -5070,6 +5144,94 @@ renderLyrics();
     }
 
     /* ==================================================================
+       NARRACIÓN (mp3 grabados por el Instituto, carpeta audio/ junto a index.html)
+       Un solo reproductor para toda la galería: al iniciar una narración se detiene la anterior.
+       Si el archivo aún no existe, se avisa con discreción y todo sigue funcionando.
+       ================================================================== */
+    const NARR = { el: null, ui: null, file: '', label: '', t: 0 };
+    function narrUI() {
+      if (NARR.ui) return NARR.ui;
+      const u = document.createElement('div'); u.id = 'narr'; u.setAttribute('role', 'status'); u.setAttribute('aria-live', 'polite');
+      u.innerHTML = '<span class="narr-ico" aria-hidden="true">🔊</span><span class="narr-txt"><b></b><small></small></span><button type="button" class="narr-pp" aria-label="Pausar o reanudar la narración">❚❚</button><button type="button" class="narr-stop" aria-label="Detener la narración">■</button>';
+      document.body.appendChild(u);
+      u.querySelector('.narr-pp').addEventListener('click', (e) => { e.stopPropagation(); const a = NARR.el; if (!a || !NARR.file) return; if (a.paused) a.play().catch(() => {}); else a.pause(); });
+      u.querySelector('.narr-stop').addEventListener('click', (e) => { e.stopPropagation(); narrStop(); });
+      NARR.ui = u; return u;
+    }
+    function narrShow(state, title, sub) {
+      const u = narrUI(); u.dataset.state = state; u.querySelector('b').textContent = title; u.querySelector('small').textContent = sub || '';
+      u.querySelector('.narr-pp').textContent = state === 'paused' ? '▶' : '❚❚'; u.querySelector('.narr-pp').hidden = state === 'missing';
+      u.classList.add('on'); clearTimeout(NARR.t); if (state === 'missing') NARR.t = setTimeout(() => u.classList.remove('on'), 4200);
+    }
+    function narrPlay(file, label) {
+      if (!file) return; initSFX();
+      if (!NARR.el) {
+        const a = new Audio(); a.preload = 'auto'; NARR.el = a;
+        a.addEventListener('playing', () => NARR.file && narrShow('playing', NARR.label, 'Narración · ' + NARR.file));
+        a.addEventListener('pause', () => { if (NARR.file && !a.ended && a.currentTime > 0) narrShow('paused', NARR.label, 'En pausa · ' + NARR.file); });
+        a.addEventListener('ended', () => { const f = NARR.file; NARR.file = ''; if (NARR.ui) NARR.ui.classList.remove('on'); document.dispatchEvent(new CustomEvent('narr-end', { detail: f })); });
+        a.addEventListener('error', () => { if (!NARR.file) return; const f = NARR.file; NARR.file = ''; narrShow('missing', 'Audio aún no disponible', 'audio/' + f); document.dispatchEvent(new CustomEvent('narr-end', { detail: f })); });
+      }
+      const a = NARR.el; try { a.pause(); } catch (e) {}
+      NARR.file = file; NARR.label = label || file; a.src = 'audio/' + encodeURIComponent(file); a.currentTime = 0;
+      narrShow('loading', NARR.label, 'Narración · ' + file);
+      const pr = a.play(); if (pr && pr.catch) pr.catch((err) => { if (err && err.name === 'NotAllowedError') narrShow('paused', NARR.label, 'Pulsa ▶ para escuchar'); });
+    }
+    function narrStop() { NARR.file = ''; if (NARR.el) { try { NARR.el.pause(); NARR.el.removeAttribute('src'); NARR.el.load(); } catch (e) {} } if (NARR.ui) NARR.ui.classList.remove('on'); }
+
+    /* ==================================================================
+       RELOJ Y CALENDARIO HOLOGRÁFICOS (un mismo lienzo para todos los relojes; se redibuja cada segundo)
+       ================================================================== */
+    const HOLOCLK = { c: null, tex: null, last: -1 };
+    const MESES = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'], DIAS = ['DOMINGO', 'LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO'];
+    function drawHoloClock(force) {
+      const now = new Date(), sec = now.getSeconds(); if (!force && sec === HOLOCLK.last) return; HOLOCLK.last = sec;
+      const c = HOLOCLK.c, x = c.getContext('2d'), W = c.width, H = c.height, BL = '#38b6ff', BH = '#bfe8ff', pad = (n) => String(n).padStart(2, '0');
+      x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.shadowBlur = 0; x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+      const glowText = (t, px, py, font, col, blur, align = 'left') => { x.font = font; x.textAlign = align; x.textBaseline = 'alphabetic'; x.shadowColor = BL; x.shadowBlur = blur; x.fillStyle = col; x.fillText(t, px, py); x.shadowBlur = blur * .4; x.fillText(t, px, py); x.shadowBlur = 0; };
+      /* marco holográfico */
+      x.strokeStyle = 'rgba(56,182,255,.55)'; x.lineWidth = 3; x.shadowColor = BL; x.shadowBlur = 12; x.strokeRect(10, 10, W - 20, H - 20); x.shadowBlur = 0;
+      x.fillStyle = BL; [[10, 10], [W - 10, 10], [10, H - 10], [W - 10, H - 10]].forEach(([px, py]) => { x.fillRect(px - 2, py - 2, (px < W / 2 ? 30 : -26), 4); x.fillRect(px - 2, py - 2, 4, (py < H / 2 ? 30 : -26)); });
+      const split = Math.round(W * .585); x.fillStyle = 'rgba(56,182,255,.35)'; x.fillRect(split, 34, 2, H - 68);
+      /* reloj digital */
+      const hh = pad(now.getHours()), mm = pad(now.getMinutes()), ss = pad(sec), cx = split / 2;
+      x.font = '700 150px "Orbitron", "Share Tech Mono", Consolas, "Courier New", monospace'; const wHM = x.measureText(hh + ':' + mm).width; x.font = '700 70px "Orbitron", "Share Tech Mono", Consolas, monospace'; const wS = x.measureText(':' + ss).width;
+      const x0 = cx - (wHM + wS + 8) / 2;
+      x.globalAlpha = .1; glowText('88:88', x0, 190, '700 150px "Orbitron", "Share Tech Mono", Consolas, "Courier New", monospace', BL, 0); x.globalAlpha = 1;
+      glowText(hh + (sec % 2 ? ' ' : ':') + mm, x0, 190, '700 150px "Orbitron", "Share Tech Mono", Consolas, "Courier New", monospace', '#4cc0ff', 26);
+      if (sec % 2) glowText(':', x0 + x.measureText(hh).width, 190, '700 150px "Orbitron", "Share Tech Mono", Consolas, "Courier New", monospace', 'rgba(191,232,255,.28)', 8);
+      glowText(':' + ss, x0 + wHM + 8, 190, '700 70px "Orbitron", "Share Tech Mono", Consolas, monospace', BL, 18);
+      glowText(`${DIAS[now.getDay()]} ${now.getDate()} DE ${MESES[now.getMonth()]} DE ${now.getFullYear()}`, cx, 262, '600 34px Manrope, Arial, sans-serif', BL, 14, 'center');
+      /* barra de segundos */
+      x.fillStyle = 'rgba(56,182,255,.18)'; x.fillRect(cx - 250, 284, 500, 6); x.fillStyle = BL; x.shadowColor = BL; x.shadowBlur = 10; x.fillRect(cx - 250, 284, 500 * (sec + 1) / 60, 6); x.shadowBlur = 0;
+      /* calendario del mes */
+      const gx = split + 26, gw = W - gx - 30, cw = gw / 7, y0 = 58, rh = 37, y = now.getFullYear(), mo = now.getMonth(), first = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
+      glowText(MESES[mo] + ' ' + y, gx + gw / 2, y0, '700 34px Manrope, Arial, sans-serif', BH, 14, 'center');
+      ['D', 'L', 'M', 'M', 'J', 'V', 'S'].forEach((d, i) => glowText(d, gx + cw * (i + .5), y0 + 40, '700 24px Manrope, Arial, sans-serif', 'rgba(56,182,255,.75)', 6, 'center'));
+      for (let d = 1; d <= days; d++) {
+        const k = first + d - 1, col = k % 7, row = Math.floor(k / 7), px = gx + cw * (col + .5), py = y0 + 40 + rh * (row + 1) - (row > 4 ? 4 : 0);
+        if (d === now.getDate()) { x.fillStyle = 'rgba(56,182,255,.28)'; x.strokeStyle = BH; x.lineWidth = 2; x.shadowColor = BL; x.shadowBlur = 14; x.fillRect(px - cw * .42, py - 26, cw * .84, 33); x.strokeRect(px - cw * .42, py - 26, cw * .84, 33); x.shadowBlur = 0; }
+        glowText(String(d), px, py, (d === now.getDate() ? '800 ' : '600 ') + '25px "Orbitron", Consolas, monospace', d === now.getDate() ? '#ffffff' : BL, d === now.getDate() ? 16 : 8, 'center');
+      }
+      /* líneas de barrido holográficas */
+      x.globalAlpha = .16; x.fillStyle = '#000'; for (let yy = 0; yy < H; yy += 4) x.fillRect(0, yy, W, 2); x.globalAlpha = 1;
+      HOLOCLK.tex.needsUpdate = true;
+    }
+    function holoClockTex() { if (!HOLOCLK.tex) { HOLOCLK.c = makeCanvas(1152, 324); HOLOCLK.tex = canvasTex(HOLOCLK.c, true, false); drawHoloClock(true); } return HOLOCLK.tex; }
+    /* T: matriz del centro del reloj (cara hacia +z local) · w: ancho del panel */
+    function addHoloClock(T, w) {
+      const h = w * 324 / 1152, g = new THREE.Group(); g.applyMatrix4(T); world.add(g);
+      const back = mesh(new THREE.BoxGeometry(w + .1, h + .1, .06), keep(HOLOCLK.backMat || (HOLOCLK.backMat = new THREE.MeshStandardMaterial({ color: 0x020305, roughness: .35, metalness: .6 }))), 0, 0, -.03, g);
+      const fr = keep(HOLOCLK.frMat || (HOLOCLK.frMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0x38b6ff).multiplyScalar(1.6), toneMapped: false })));
+      [[0, h / 2 + .055, w + .14, .016], [0, -h / 2 - .055, w + .14, .016]].forEach(([px, py, bw, bh]) => mesh(new THREE.BoxGeometry(bw, bh, .02), fr, px, py, .01, g));
+      const scr = keep(HOLOCLK.mat || (HOLOCLK.mat = new THREE.MeshBasicMaterial({ map: holoClockTex(), toneMapped: false, color: new THREE.Color(1.08, 1.08, 1.08) })));
+      mesh(new THREE.PlaneGeometry(w, h), scr, 0, 0, .004, g);
+      const gl = makeGlowSprite(0x38b6ff, w * 1.25, .12); gl.position.z = .05; gl.scale.y = h * 1.9; g.add(gl);
+      ANIM.push((t) => { drawHoloClock(false); gl.material.opacity = .1 + .03 * Math.sin(t * 2.1); });
+      return g;
+    }
+
+    /* ==================================================================
        PANEL INFORMATIVO DEL LABORATORIO
        ================================================================== */
     const INFO = { root: null, stack: [], cur: null };
@@ -5078,7 +5240,7 @@ renderLyrics();
       r.innerHTML = '<button type="button" class="lab-info-back" aria-label="Regresar a la ficha anterior" title="Regresar">←</button><button type="button" class="lab-info-close" aria-label="Cerrar la ficha">×</button><div class="lab-info-body"></div>';
       document.body.appendChild(r); r.querySelector('.lab-info-close').addEventListener('click', closeInfo); r.querySelector('.lab-info-back').addEventListener('click', infoBack);
       r.addEventListener('wheel', (e) => { if (e.ctrlKey) return; const b = r.querySelector('.lab-info-body'), dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY; b.scrollTop += dy; e.preventDefault(); }, { passive: false });
-      r.addEventListener('click', (e) => { const b = e.target.closest('[data-item]'); if (b) { const [d, i] = b.dataset.item.split(':').map(Number); showInfo({ d, i }); } });
+      r.addEventListener('click', (e) => { const n = e.target.closest('[data-narr]'); if (n) { narrPlay(n.dataset.narr, INFO.root.querySelector('#lab-info-title').textContent); return; } const b = e.target.closest('[data-item]'); if (b) { const [d, i] = b.dataset.item.split(':').map(Number); showInfo({ d, i }); } });
       INFO.root = r;
     }
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -5092,8 +5254,24 @@ renderLyrics();
       if (!INFO.root) buildInfoDOM();
       if (o.fresh) INFO.stack = []; else if (!o.back && INFO.cur && JSON.stringify(INFO.cur) !== JSON.stringify(data)) INFO.stack.push(INFO.cur);
       INFO.cur = data; INFO.root.querySelector('.lab-info-back').title = INFO.stack.length ? 'Regresar a la ficha anterior' : 'Regresar (cerrar)';
-      const body = INFO.root.querySelector('.lab-info-body'); let html = '', color = '#c79a55';
-      if (data.dir) {
+      const body = INFO.root.querySelector('.lab-info-body'); let html = '', color = '#c79a55', narr = null;
+      if (INFO.onClose && !data.dna) { const f = INFO.onClose; INFO.onClose = null; f(); }
+      if (data.dept !== undefined) {
+        const D = LAB_DEPTS[data.dept], X = LAB_DESC[D.id]; color = D.hex;
+        html = `<p class="lab-kicker">Ala de Investigación · Holograma del departamento</p><h3 id="lab-info-title">${esc(D.name)}</h3><p class="lab-chip">${esc(D.sub)}</p>
+          <button type="button" class="lab-listen" data-narr="${X.audio}">🔊 Escuchar de nuevo</button>
+          <h4>¿Qué es?</h4><p>${esc(X.que)}</p><h4>¿Para qué existe?</h4><p>${esc(X.para)}</p>
+          <h4>¿Qué áreas de investigación abarca?</h4><ul class="lab-list">${X.areas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+          <h4>¿Qué perfiles educativos pueden encajar en este laboratorio?</h4><ul class="lab-list">${X.perfiles.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>${inventory(data.dept)}`;
+        narr = [X.audio, D.name];
+      } else if (data.dna) {
+        color = '#38b6ff';
+        html = `<p class="lab-kicker">Biblioteca General · Esfera de la doble hélice</p><h3 id="lab-info-title">${esc(DNA_INFO.title)}</h3>
+          <button type="button" class="lab-listen" data-narr="${DNA_INFO.audio}">🔊 Escuchar de nuevo</button>
+          ${DNA_INFO.secs.map((x) => `<h4>${esc(x[0])}</h4><p>${esc(x[1])}</p>`).join('')}
+          <p class="lab-dna-key"><span style="--k:#3ddc84">Adenina</span><span style="--k:#ff5d73">Timina</span><span style="--k:#ffc93c">Guanina</span><span style="--k:#4aa8ff">Citosina</span><span style="--k:#e0b25c">Fosfato–desoxirribosa</span></p>`;
+        narr = [DNA_INFO.audio, DNA_INFO.title];
+      } else if (data.dir) {
         const total = LAB_DEPTS.reduce((s, D) => s + D.items.length, 0);
         html = `<p class="lab-kicker">Ala de Investigación</p><h3 id="lab-info-title">Laboratorio de Biotecnología Genómica</h3>
           <p>Cinco departamentos con áreas de <b>trabajo experimental</b>, de <b>investigación</b> y de <b>cómputo y análisis</b>, más una Unidad de Servicios Comunes. Equipamiento de biología celular, biología molecular, biotecnología y biotecnología genómica: <b>${total} equipos</b> catalogados.</p>
@@ -5108,9 +5286,10 @@ renderLyrics();
       }
       body.innerHTML = html; INFO.root.style.setProperty('--dept', color); INFO.root.classList.add('open'); body.scrollTop = 0;
       document.body.classList.add('lab-ui-open'); setTarget(null); keys.clear(); initSFX(); playChimeSFX();
+      if (narr && !o.back) narrPlay(narr[0], narr[1]); else if (!narr && o.fresh) narrStop();
       setTimeout(() => INFO.root.querySelector('.lab-info-close').focus({ preventScroll: true }), 40);
     }
-    function closeInfo() { if (!INFO.root) return; INFO.stack = []; INFO.cur = null; INFO.root.classList.remove('open'); if (!PZ.open) document.body.classList.remove('lab-ui-open'); }
+    function closeInfo() { if (!INFO.root) return; narrStop(); if (INFO.onClose) { const f = INFO.onClose; INFO.onClose = null; f(); } INFO.stack = []; INFO.cur = null; INFO.root.classList.remove('open'); if (!PZ.open) document.body.classList.remove('lab-ui-open'); }
 
     /* ==================================================================
        ALA DE INVESTIGACIÓN · LABORATORIO — motor visual "AAA": IBL propio, suelo epóxico con reflejo planar,
@@ -5270,7 +5449,6 @@ renderLyrics();
       LM.wains = patchAO(ph({ color: 0x353c45, roughness: .35, metalness: .15, clearcoat: .6, clearcoatRoughness: .25 }));
       const ct = ceilTex(); ct.repeat.set(20, 15); LM.ceil = sm({ map: ct, roughness: .95, metalness: 0 });
       LM.corridor = keep(new THREE.MeshStandardMaterial({ color: 0x2c333c, roughness: .12, metalness: .1, envMapIntensity: 1 })); if (reflFloor) injectReflection(LM.corridor, reflFloor, { amount: .9, blur: 2.2, distort: .01, f0: .06 });
-      LM.etched = keep(new THREE.MeshBasicMaterial({ map: etchedEmblemTex(), transparent: true, depthWrite: false, side: THREE.FrontSide, opacity: .8, color: new THREE.Color(.95, 1.0, 1.06) }));
       LM.frost = keep(new THREE.MeshBasicMaterial({ map: frostTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
       LM.blob = keep(new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: .62, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -2 }));
       LM.bio = keep(new THREE.MeshBasicMaterial({ map: signBio(), color: new THREE.Color(1.05, 1.05, 1.05) }));
@@ -5531,12 +5709,22 @@ renderLyrics();
       const g = p.group(0, 1.55, 0); holoSubject(D.id, g, D.color);
       const beam = makeBeam(.32, .1, .62, D.color, .22); beam.position.y = 1.26; g.parent.add(beam);
       const rings = []; for (let k = 0; k < 2; k++) { const r = mesh(new THREE.TorusGeometry(.48 - k * .08, .006, 4, 64), holoMat(0x9fe8ff, .7), 0, 0, 0, g.parent); r.rotation.x = HALF; rings.push(r); }
-      const lab_ = new THREE.Sprite(new THREE.SpriteMaterial({ map: holoLabel(D), transparent: true, depthWrite: false, opacity: .9 })); lab_.scale.set(1.1, .2, 1); lab_.position.y = 2.25; g.parent.add(lab_);
+      const lab_ = new THREE.Sprite(new THREE.SpriteMaterial({ map: holoLabel(D), transparent: true, depthWrite: false, opacity: 1 })); lab_.scale.set(1.5, .293, 1); lab_.position.y = 2.36; lab_.renderOrder = 6; g.parent.add(lab_);
       ANIM.push((t) => { g.rotation.y = t * .55; g.position.y = 1.55 + Math.sin(t * 1.2) * .03; rings[0].position.y = 1.15 + (Math.sin(t * .9) * .5 + .5) * .85; rings[1].position.y = 1.15 + (Math.sin(t * .9 + Math.PI) * .5 + .5) * .85;
         g.children.forEach((c) => { if (c.userData.orb) { const [ph, rr, yy] = c.userData.orb; c.position.set(Math.cos(ph + t * .8) * rr, yy * .5 + Math.sin(t + ph) * .05, Math.sin(ph + t * .8) * rr); } }); });
-      addHit(T, 1, 2.2, 1, 0, { d: LAB_DEPTS.indexOf(D), area: 'investigacion' }, 'Holograma de investigación · ' + D.name);
+      addHit(T, 1, 2.2, 1, 0, { dept: LAB_DEPTS.indexOf(D) }, 'Holograma · ¿Qué es el departamento de ' + D.name + '?');
     }
-    function holoLabel(D) { const c = makeCanvas(512, 92), x = c.getContext('2d'); x.textAlign = 'center'; x.font = '600 34px Manrope, Arial'; x.fillStyle = D.hex; x.shadowColor = D.hex; x.shadowBlur = 14; x.fillText({ agro: 'BIOTECNOLOGÍA VEGETAL', med: 'ANTICUERPO MONOCLONAL', amb: 'CICLOS BIOGEOQUÍMICOS', est: 'PLEGAMIENTO DE PROTEÍNAS', gen: 'GENÓMICA E IA', core: 'CÉLULA EUCARIOTA' }[D.id] || '', 256, 58); return canvasTex(c, true, false); }
+    /* rótulo del holograma: letras con contorno blanco dentro de un marco blanco, ajustado al ancho para que siempre se lea completo */
+    function holoLabel(D) {
+      const W = 1024, H = 200, c = makeCanvas(W, H), x = c.getContext('2d'), txt = { agro: 'BIOTECNOLOGÍA VEGETAL', med: 'ANTICUERPO MONOCLONAL', amb: 'CICLOS BIOGEOQUÍMICOS', est: 'PLEGAMIENTO DE PROTEÍNAS', gen: 'GENÓMICA E IA', core: 'CÉLULA EUCARIOTA' }[D.id] || '';
+      let fs = 64; x.font = `700 ${fs}px Manrope, Arial`; while (x.measureText(txt).width > W - 150 && fs > 30) { fs -= 2; x.font = `700 ${fs}px Manrope, Arial`; }
+      const tw = x.measureText(txt).width, bw = Math.min(W - 16, tw + 96), bh = fs + 62, bx = (W - bw) / 2, by = (H - bh) / 2, rr = 22;
+      const rect = () => { x.beginPath(); x.moveTo(bx + rr, by); x.arcTo(bx + bw, by, bx + bw, by + bh, rr); x.arcTo(bx + bw, by + bh, bx, by + bh, rr); x.arcTo(bx, by + bh, bx, by, rr); x.arcTo(bx, by, bx + bw, by, rr); x.closePath(); };
+      rect(); x.fillStyle = 'rgba(4,10,18,.62)'; x.fill(); x.shadowColor = D.hex; x.shadowBlur = 18; x.lineWidth = 5; x.strokeStyle = '#ffffff'; x.stroke();
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.shadowBlur = 0; x.lineWidth = Math.max(6, fs * .16); x.strokeStyle = '#ffffff'; x.strokeText(txt, W / 2, H / 2 + 3);
+      x.shadowColor = D.hex; x.shadowBlur = 10; x.fillStyle = D.hex; x.fillText(txt, W / 2, H / 2 + 3); x.shadowBlur = 0; x.fillText(txt, W / 2, H / 2 + 3);
+      const t = canvasTex(c, true, false); t.anisotropy = 4; return t;
+    }
 
     /* ---------- Puertas corredizas automáticas ---------- */
     function slidingDoor(F, D, o = {}) {
@@ -5638,17 +5826,6 @@ renderLyrics();
       const q = P(labBatch, T); q.cyl(r, r, .03, 48, LM.dark, 0, 0, .015, { rx: HALF }); q.tor(r, .022, M.gold, 0, 0, .03);
       const e = makeEmblemPlane(r * 1.74, r * 1.81, .98); e.applyMatrix4(T); e.translateZ(.034); world.add(e);
     }
-    /* cristal grabado al ácido con bisel: el emblema como luz y sombra sobre el vidrio */
-    function etchedEmblemTex() {
-      const S = 512, src = emblemTexture().image, c = makeCanvas(S, S), x = c.getContext('2d');
-      const mask = makeCanvas(S, S), mx = mask.getContext('2d'); try { mx.drawImage(src, 0, 0, S, S); } catch (e) {}
-      mx.globalCompositeOperation = 'source-in'; mx.fillStyle = '#fff'; mx.fillRect(0, 0, S, S);
-      const tint = (col) => { const t = makeCanvas(S, S), tx = t.getContext('2d'); tx.drawImage(mask, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = col; tx.fillRect(0, 0, S, S); return t; };
-      const dark = tint('rgba(30,50,70,.55)'), lite = tint('rgba(255,255,255,1)'), frost = tint('rgba(235,245,255,.6)');
-      x.drawImage(dark, 3, 3); x.drawImage(lite, -2, -2); x.drawImage(frost, 0, 0);
-      x.globalCompositeOperation = 'source-atop'; const g = x.createLinearGradient(0, 0, S, S); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(.5, 'rgba(160,220,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.2)'); x.fillStyle = g; x.fillRect(0, 0, S, S);
-      return canvasTex(c, true, false);
-    }
     function buildDept(di, cx, north, opts = {}) {
       const D = LAB_DEPTS[di], F = new THREE.Matrix4().makeRotationY(north ? 0 : Math.PI).setPosition(cx, 0, north ? -2 : 2), p = P(labBatch, F);
       const acc = LM.acc[D.id];
@@ -5664,9 +5841,8 @@ renderLyrics();
         const s1 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, .78), LM.dept[D.id]); s1.applyMatrix4(itemMatrix(F, 0, -.09, 3.7)); world.add(s1);
         const s2 = new THREE.Mesh(new THREE.PlaneGeometry(4.6, .58), LM.dept[D.id]); s2.applyMatrix4(itemMatrix(F, 0, .09, 3.7, Math.PI)); world.add(s2);
         p.plane(.32, .4, LM.bio, 1.7, 1.75, .06); p.box(2.2, .012, 1.2, acc, 0, .006, -.6);
-        /* emblemas en el friso del pasillo y emblema biselado en el 2.º cristal desde cada extremo, sobre la cinta biselada */
+        /* emblemas en el friso del pasillo (los cristales quedan limpios) */
         [-4.7, 4.7].forEach((u) => wallEmblem(itemMatrix(F, u, -.09, 3.7, 0), .36));
-        [-1, 1].forEach((sd) => { const pw = (8 - 1.15) / 3, u = sd * (8 - pw * 1.5); [.003, -.003].forEach((dz) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.78, .81), LM.etched); m.applyMatrix4(itemMatrix(F, u, dz, 1.9, dz < 0 ? Math.PI : 0)); m.translateZ(.004); m.renderOrder = 3; world.add(m); }); });
         for (let k = 0; k < 3; k++) p.box(.6, .01, .1, acc, 0, .008, .6 + k * .35, { ry: 0 });
         slidingDoor(F, D);
       } else {
@@ -5746,6 +5922,8 @@ renderLyrics();
       const emb = makeEmblemPlane(2.2, 2.3, .9); emb.rotation.x = -HALF; emb.position.set(0, .012, 0); world.add(emb); const er = mesh(new THREE.TorusGeometry(1.35, .025, 6, 64), M.gold, 0, .014, 0); er.rotation.x = HALF; er.scale.z = .2; world.add(er);
       [-1, 1].forEach((s) => { const t = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.11), LM.title); t.position.set(s * (W / 2 - .02), 2.45, 0); t.rotation.y = -s * HALF; world.add(t); });
       [-1, 1].forEach((s) => wallEmblem(new THREE.Matrix4().makeTranslation(s * (W / 2 - .01), 3.62, 0).multiply(new THREE.Matrix4().makeRotationY(-s * HALF)), .4));
+      /* reloj y calendario holográficos debajo de cada anuncio de los extremos del pasillo */
+      [-1, 1].forEach((s) => addHoloClock(new THREE.Matrix4().makeTranslation(s * (W / 2 - .08), 1.33, 0).multiply(new THREE.Matrix4().makeRotationY(-s * HALF)), 2.9));
       /* paneles LED instanciados (encendido escalonado en la llegada) */
       const panelPos = []; for (let x = -22.5; x <= 22.6; x += 3) for (let z = -16.5; z <= 16.6; z += 3) if (Math.abs(((x + 16) % 8 + 8) % 8) > .6) panelPos.push([x, z]);
       const pg = new THREE.BoxGeometry(1.2, .04, .6), pmat = keep(LM.panelMat || (LM.panelMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.5, 1.58) })));
@@ -5847,7 +6025,7 @@ renderLyrics();
     const AM = {}; let acadReady = false, acadEnv = null, acadIntroDone = false;
     const ROOM_Z = [22.6, 11.8, 1.0, -9.8, -20.6], CORR = 3.2, ROOM_D = 11;
     const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-    let BAYS = [], BEACON = null, ACAD_INTRO = null, CULL = [];
+    let BAYS = [], BEACON = null, ACAD_INTRO = null, CULL = [], DNAX = null;
     const darken = (hex, k) => { const c = new THREE.Color(hex); c.multiplyScalar(k); return '#' + c.getHexString(); };
     function wrapText(x, text, maxW, lineH, x0, y0, maxLines = 99) {
       const words = String(text).split(' '); let line = '', y = y0, n = 0;
@@ -6114,18 +6292,27 @@ renderLyrics();
     }
 
     /* ---------- Doble hélice de ADN (esfera de la biblioteca) ---------- */
+    /* clic en la esfera: la doble hélice se maximiza y se separa; al cerrar la ficha vuelve a la burbuja */
+    function dnaOpen() {
+      if (!DNAX) return; const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), ap = new THREE.Vector3(); DNAX.arm.getWorldPosition(ap);
+      if (DNAX.k === 0) { const yaw = Math.atan2(camera.position.x - ap.x, camera.position.z - ap.z); DNAX.spin0 = wrap(DNAX.pivot.rotation.y + DNAX.cur - yaw); DNAX.pivot.rotation.y = yaw; }
+      DNAX.target = 1; initSFX(); playPortalSFX(); showInfo({ dna: true }, { fresh: true }); const me = DNAX; INFO.onClose = () => { me.target = 0; };
+    }
     function dnaHelix(g, o) {
       const { R: rr, H: hh, turns, pairs } = o, N = 120, ptsA = [], ptsB = [];
       for (let i = 0; i <= N; i++) { const t = i / N, a = t * turns * Math.PI * 2, y = (t - .5) * hh; ptsA.push(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr)); ptsB.push(new THREE.Vector3(Math.cos(a + Math.PI * .82) * rr, y, Math.sin(a + Math.PI * .82) * rr)); }
-      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsA), 240, .024, 10, false), AM.dnaA, 0, 0, 0, g);
-      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsB), 240, .024, 10, false), AM.dnaB, 0, 0, 0, g);
+      /* cada cadena (esqueleto, nucleótidos y su mitad de peldaño) en su propio grupo, para poder separarlas */
+      const gA = new THREE.Group(), gB = new THREE.Group(); g.add(gA, gB);
+      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsA), 240, .024, 10, false), AM.dnaA, 0, 0, 0, gA);
+      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsB), 240, .024, 10, false), AM.dnaB, 0, 0, 0, gB);
       const bg = new THREE.CylinderGeometry(.011, .011, 1, 8), sg = new THREE.SphereGeometry(.03, 12, 8), up = new THREE.Vector3(0, 1, 0);
       for (let k = 0; k < pairs; k++) {
         const t = (k + .5) / pairs, a = t * turns * Math.PI * 2, y = (t - .5) * hh, pA = new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr), pB = new THREE.Vector3(Math.cos(a + Math.PI * .82) * rr, y, Math.sin(a + Math.PI * .82) * rr), mid = pA.clone().add(pB).multiplyScalar(.5);
         const pair = k % 4, mA = AM.dnaBase[pair], mB = AM.dnaBase[pair ^ 1];        // A–T y G–C: cada mitad del peldaño con el color de su base
-        [[pA, mid, mA], [mid, pB, mB]].forEach(([p0, p1, m]) => { const len = p0.distanceTo(p1), c = mesh(bg, m, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2, (p0.z + p1.z) / 2, g); c.scale.y = len; c.quaternion.setFromUnitVectors(up, p1.clone().sub(p0).normalize()); });
-        mesh(sg, AM.dnaA, pA.x, pA.y, pA.z, g); mesh(sg, AM.dnaB, pB.x, pB.y, pB.z, g);
+        [[pA, mid, mA, gA], [mid, pB, mB, gB]].forEach(([p0, p1, m, gg]) => { const len = p0.distanceTo(p1), c = mesh(bg, m, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2, (p0.z + p1.z) / 2, gg); c.scale.y = len; c.quaternion.setFromUnitVectors(up, p1.clone().sub(p0).normalize()); });
+        mesh(sg, AM.dnaA, pA.x, pA.y, pA.z, gA); mesh(sg, AM.dnaB, pB.x, pB.y, pB.z, gB);
       }
+      return { gA, gB };
     }
     /* ---------- Vitral del emblema del Instituto Quimera (vidrio emplomado procedural) ---------- */
     function stainedGlassTex() {
@@ -6147,21 +6334,24 @@ renderLyrics();
       for (let k = 0; k < 12; k++) { const a0 = off + k * TAU / 12, a1 = a0 + TAU / 12;
         glass(sector(R2, R3, a0, a1), k % 2 ? '#1f4fa8' : '#17357a', '#8fc4ff');        // zafiro
         glass(sector(R3, R4, a0, a1), k % 2 ? '#1a8a9a' : '#126a7e', '#a8f4ff'); }      // turquesa
-      glass(() => { x.beginPath(); x.arc(C, C, R4, 0, TAU); }, '#0e1f4a', '#4f7fd8');   // medallón central
-      glass(tri, '#d99a2a', '#fff0b0');                                                 // triángulo dorado
-      x.save(); tri(); x.clip(); glass(() => { x.beginPath(); x.arc(C, C + 30, 92, 0, TAU); }, '#8a1a2a', '#ff9aa8'); x.restore();   // corazón rubí
+      glass(() => { x.beginPath(); x.arc(C, C, R4, 0, TAU); }, '#1d4fb4', '#8cc2ff');   // núcleo azul (el emblema va por delante, como calcomanía)
       /* plomo */
       x.lineJoin = 'round'; x.lineCap = 'round'; const lead = (w) => { x.strokeStyle = '#1a1511'; x.lineWidth = w; x.stroke(); x.strokeStyle = 'rgba(120,110,100,.35)'; x.lineWidth = w * .25; x.stroke(); };
       [R0 - 2, R1, R2, R3, R4].forEach((r, i) => { x.beginPath(); x.arc(C, C, r, 0, TAU); lead(i === 0 ? 22 : 12); });
       for (let k = 0; k < 12; k++) { const a = off + k * TAU / 12; x.beginPath(); x.moveTo(C + Math.cos(a) * R4, C + Math.sin(a) * R4); x.lineTo(C + Math.cos(a) * R2, C + Math.sin(a) * R2); lead(11); }
       for (let k = 0; k < 12; k++) { const a = off + (k + .5) * TAU / 12; x.beginPath(); x.moveTo(C + Math.cos(a) * (R3 + 4), C + Math.sin(a) * (R3 + 4)); x.lineTo(C + Math.cos(a) * (R2 - 4), C + Math.sin(a) * (R2 - 4)); lead(6); }
-      tri(); lead(13); x.beginPath(); x.arc(C, C + 30, 92, 0, TAU); lead(8);
-      /* la «Q» en vidrio crema con contorno de plomo */
-      x.font = '700 150px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.lineWidth = 16; x.strokeStyle = '#1a1511'; x.strokeText('Q', C, C + 38); x.fillStyle = '#fff4d6'; x.fillText('Q', C, C + 38);
-      x.globalAlpha = .35; x.fillStyle = '#ffe2a0'; x.fillText('Q', C - 3, C + 35); x.globalAlpha = 1;
       /* pátina y viñeta suave */
       const v = x.createRadialGradient(C, C, R4, C, C, R0); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(20,10,0,.28)'); x.fillStyle = v; x.fillRect(0, 0, S, S);
+      return canvasTex(c, true, false);
+    }
+
+    /* números romanos del reloj vitral (capa transparente sobre la banda de zafiro) y marcas de minutos */
+    function vitralNumeralsTex() {
+      const S = 1024, c = makeCanvas(S, S), x = c.getContext('2d'), C = S / 2, TAU = Math.PI * 2, RN = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+      for (let m = 0; m < 60; m++) { const a = -Math.PI / 2 + m * TAU / 60, r0 = m % 5 ? 466 : 456, r1 = 482; x.beginPath(); x.moveTo(C + Math.cos(a) * r0, C + Math.sin(a) * r0); x.lineTo(C + Math.cos(a) * r1, C + Math.sin(a) * r1); x.strokeStyle = '#1a1511'; x.lineWidth = m % 5 ? 5 : 10; x.lineCap = 'round'; x.stroke(); }
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+      RN.forEach((t, k) => { const a = -Math.PI / 2 + k * TAU / 12, px = C + Math.cos(a) * 410, py = C + Math.sin(a) * 410; x.font = `700 ${t.length > 3 ? 54 : 64}px Cinzel, "Times New Roman", Georgia, serif`;
+        x.lineWidth = 14; x.strokeStyle = '#1a1511'; x.strokeText(t, px, py + 3); x.fillStyle = '#ffe7a6'; x.fillText(t, px, py + 3); x.globalAlpha = .45; x.fillStyle = '#fff6da'; x.fillText(t, px - 2, py + 1); x.globalAlpha = 1; });
       return canvasTex(c, true, false);
     }
 
@@ -6219,15 +6409,35 @@ renderLyrics();
       /* esfera armilar giratoria en el centro */
       const gT = new THREE.Matrix4().makeTranslation(0, 0, -38), gq = P(b, gT); gq.cyl(.4, .55, .12, 24, AM.woodDark, 0, .06, 0); gq.cyl(.06, .1, 1.1, 12, AM.brass, 0, .67, 0); footprintCollider(gT, 1.1, 1.1); blob(gT, 1.4, 1.4);
       /* esfera de cristal (mismo tamaño que la antigua esfera armilar, r = 0.62) con una doble hélice de ADN dentro */
-      const arm = new THREE.Group(); arm.position.set(0, 1.84, -38); world.add(arm); const helix = new THREE.Group(); arm.add(helix);
+      const arm = new THREE.Group(); arm.position.set(0, 1.84, -38); world.add(arm); const pivot = new THREE.Group(); arm.add(pivot); const helix = new THREE.Group(); pivot.add(helix);
       gq.tor(.2, .03, AM.brass, 0, 1.24, 0, { rx: HALF }); gq.cyl(.21, .12, .06, 24, AM.brass, 0, 1.21, 0);
-      dnaHelix(helix, { R: .2, H: .96, turns: 2.1, pairs: 22 });
-      const shell = mesh(new THREE.SphereGeometry(.62, 64, 40), AM.crystal, 0, 0, 0, arm); shell.renderOrder = 3;
+      const strands = dnaHelix(helix, { R: .2, H: .96, turns: 2.1, pairs: 22 });
+      const shellMat = keep(AM.crystal.clone()), shell = mesh(new THREE.SphereGeometry(.62, 64, 40), shellMat, 0, 0, 0, arm); shell.renderOrder = 3;
       const rim = mesh(new THREE.SphereGeometry(.625, 64, 40), AM.crystalRim, 0, 0, 0, arm); rim.renderOrder = 4;
       const core = makeGlowSprite(0x9fe8ff, 1.1, .22); arm.add(core);
+      const hitS = new THREE.Mesh(new THREE.SphereGeometry(.7, 16, 12), HIT_MAT); hitS.visible = false; arm.add(hitS);
+      hitS.userData = { action: 'acadDNA', data: {}, label: 'Esfera de la doble hélice · conocer el ADN' }; interactables.push(hitS);
+      /* rótulos flotantes que aparecen al separar las cadenas */
+      const tag = (lines, col, w) => { const CW = 1024, LH = 84, CH = 40 + LH * lines.length, c = makeCanvas(CW, CH), x = c.getContext('2d'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+        lines.forEach((txt, li) => { let fs = li ? 50 : 62; const fnt = () => `${li ? 600 : 800} ${fs}px Manrope, Arial`; x.font = fnt(); while (x.measureText(txt).width > CW - 40 && fs > 24) { fs -= 2; x.font = fnt(); }
+          const yy = 20 + LH * (li + .5); x.lineWidth = 12; x.strokeStyle = 'rgba(2,6,12,.92)'; x.strokeText(txt, CW / 2, yy); x.shadowColor = col; x.shadowBlur = 16; x.fillStyle = li ? '#ffffff' : col; x.fillText(txt, CW / 2, yy); x.shadowBlur = 0; });
+        const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: canvasTex(c, true, false), transparent: true, depthWrite: false, depthTest: false, opacity: 0 }))); sp.scale.set(w, w * CH / CW, 1); sp.renderOrder = 9; pivot.add(sp); return sp; };
+      const tags = [[tag(['CADENA 5′ → 3′', 'fosfato + desoxirribosa'], '#ffd27a', 1.45), -1.25, 2.1], [tag(['CADENA 3′ → 5′', 'fosfato + desoxirribosa'], '#8fe3ff', 1.45), 1.25, 2.1], [tag(['BASES NITROGENADAS', 'A–T: 2 puentes de H · G–C: 3 puentes de H'], '#ffffff', 2.1), 0, -.22]];
+      tags.forEach(([sp, x, y]) => sp.position.set(x, y, .35));
+      DNAX = { target: 0, k: 0, pk: 0, base: 0, cur: 0, spin0: 0, pivot, arm, last: 0 }; if (/[?&]debug/.test(location.search)) window.__DNAX = DNAX;
+      const sm = (a, b, v) => { const q = Math.min(1, Math.max(0, (v - a) / (b - a))); return q * q * (3 - 2 * q); };
+      ANIM.push((t) => {
+        const dt = Math.min(.25, Math.max(0, t - (DNAX.last || t))); DNAX.last = t;
+        DNAX.k += (DNAX.target ? dt / 2.4 : -dt / 1.6); DNAX.k = Math.min(1, Math.max(0, DNAX.k)); const k = DNAX.k, e1 = sm(0, .55, k), e2 = sm(.5, 1, k);
+        /* giro libre cuando está en la burbuja; al maximizar, la hélice se alinea con quien la mira y se detiene */
+        if (k === 0) { if (DNAX.pk > 0) DNAX.base = DNAX.spin0 - t * .35; DNAX.cur = DNAX.base + t * .35; helix.rotation.y = DNAX.cur; } else helix.rotation.y = DNAX.spin0 * (1 - e1); DNAX.pk = k;
+        const sc = 1 + 2.0 * e1; helix.scale.setScalar(sc); helix.position.y = .98 * e1;
+        strands.gA.position.x = -.24 * e2; strands.gB.position.x = .24 * e2; strands.gA.rotation.y = Math.sin(t * .45) * .6 * e2; strands.gB.rotation.y = -Math.sin(t * .45) * .6 * e2;
+        tags.forEach(([sp]) => { sp.material.opacity = e2; sp.visible = e2 > .01; });
+        shellMat.opacity = .14 * (1 - .7 * e1); rim.visible = e1 < .6; core.material.opacity = (.18 + .06 * Math.sin(t * 1.7)) * (1 - e1 * .6);
+        arm.position.y = 1.84 + Math.sin(t * .8) * .012;
+      });
       EMITS.push(addEmitter(new THREE.Vector3(0, 1.84, -38), 0x9fd8ff, 5, 4, 0));
-      ANIM.push((t) => { helix.rotation.y = t * .35; arm.position.y = 1.84 + Math.sin(t * .8) * .012; core.material.opacity = .18 + .06 * Math.sin(t * 1.7); });
-      const emb = makeEmblemPlane(2.6, 2.7, .9); emb.rotation.x = -HALF; emb.position.set(0, .012, -38); world.add(emb);
       /* ventanales del fondo con luz de atardecer y rosetón */
       [-9, 9].forEach((x) => { p.box(3.4, 5.9, .25, AM.woodDark, x, 4.2, Z1 + .05); const w = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 5.5), M.glassCol[0]); w.position.set(x, 4.2, Z1 + .2); world.add(w); for (let k = 1; k < 4; k++) p.box(.06, 5.5, .08, AM.woodDark, x - 1.5 + k * .75, 4.2, Z1 + .24); for (let k = 1; k < 5; k++) p.box(3.0, .06, .08, AM.woodDark, x, 1.45 + k * 1.1, Z1 + .24);
         if (Q.level >= 1) { const bm = makeBeam(.9, 2.4, 9, 0xffc27a, .07); bm.position.set(x * .78, 3.2, Z1 + 3.6); bm.rotation.x = -1.0; bm.rotation.z = x > 0 ? .18 : -.18; world.add(bm); }
@@ -6239,9 +6449,30 @@ renderLyrics();
       for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; p.sph(.045, AM.brass, Math.cos(a) * (VR + .17), VY + Math.sin(a) * (VR + .17), Z1 + .3); }
       if (Q.level >= 1) { const vbm = makeBeam(1.1, 2.0, 8.5, 0xffc98a, .05); vbm.position.set(0, VY - 1.0, Z1 + 3.7); vbm.rotation.x = -1.05; world.add(vbm); }
       EMITS.push(addEmitter(new THREE.Vector3(0, VY - .6, Z1 + 1.6), 0xffb877, 18, 12, .03));
-      /* anuncio de tres renglones, debajo del vitral y sin tocar su marco */
-      const LY = 3.32; p.box(5.86, 1.86, .08, AM.woodDark, 0, LY, Z1 + .16); p.box(5.94, .05, .12, AM.brass, 0, LY + .95, Z1 + .18); p.box(5.94, .05, .12, AM.brass, 0, LY - .95, Z1 + .18);
-      const lt = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.64), AM.libTitle); lt.position.set(0, LY, Z1 + .21); world.add(lt);
+      /* emblema del Instituto como calcomanía sobre el núcleo azul (50 % del diámetro del vitral) */
+      const vem = makeEmblemPlane(VR, VR * 1.81 / 1.74, 1); vem.position.set(0, VY, Z1 + .214); world.add(vem);
+      /* reloj vitral: números romanos pintados en la banda de zafiro y manecillas de latón con la hora real */
+      const nm = new THREE.Mesh(new THREE.PlaneGeometry(VR * 2, VR * 2), keep(AM.vitralNums || (AM.vitralNums = new THREE.MeshBasicMaterial({ map: vitralNumeralsTex(), transparent: true, depthWrite: false, color: new THREE.Color(1.3, 1.25, 1.15) }))));
+      nm.position.set(0, VY, Z1 + .212); nm.renderOrder = 2; world.add(nm);
+      const hands = new THREE.Group(); hands.position.set(0, VY, Z1 + .25); world.add(hands);
+      const hand = (len, w, mat, z, tail) => { const g = new THREE.Group(); hands.add(g); g.position.z = z;
+        mesh(new THREE.BoxGeometry(w + .03, len + tail + .03, .012), AM.woodDark, 0, (len - tail) / 2, -.008, g); mesh(new THREE.BoxGeometry(w, len + tail, .016), mat, 0, (len - tail) / 2, 0, g);
+        const tip = mesh(new THREE.BoxGeometry(w * 1.9, w * 1.9, .016), mat, 0, len - w * .2, 0, g); tip.rotation.z = Math.PI / 4; return g; };
+      const hH = hand(.6, .07, AM.brass, 0, .12), hM = hand(.98, .05, AM.brass, .022, .16), hS = hand(1.06, .016, keep(AM.secHand || (AM.secHand = new THREE.MeshStandardMaterial({ color: 0xb02a2a, roughness: .4, metalness: .5 }))), .042, .22);
+      mesh(new THREE.CylinderGeometry(.07, .07, .07, 24), AM.brass, 0, 0, .03, hands).rotation.x = HALF; mesh(new THREE.SphereGeometry(.035, 12, 8), AM.brass, 0, 0, .07, hands);
+      ANIM.push(() => { const d = new Date(), sec = d.getSeconds() + d.getMilliseconds() / 1000, mi = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + mi / 60, T2 = Math.PI * 2;
+        hS.rotation.z = -T2 * Math.floor(sec) / 60; hM.rotation.z = -T2 * mi / 60; hH.rotation.z = -T2 * hr / 12; });
+      /* reloj y calendario holográficos entre el reloj vitral y el anuncio */
+      addHoloClock(new THREE.Matrix4().makeTranslation(0, 3.76, Z1 + .22), 3.3);
+      /* anuncio de tres renglones, desplazado hacia abajo para dejar sitio al reloj holográfico */
+      const LY = 2.36, SW = 5.3, SH = 1.66; p.box(SW + .26, SH + .22, .08, AM.woodDark, 0, LY, Z1 + .16); p.box(SW + .34, .05, .12, AM.brass, 0, LY + SH / 2 + .11, Z1 + .18); p.box(SW + .34, .05, .12, AM.brass, 0, LY - SH / 2 - .11, Z1 + .18);
+      const lt = new THREE.Mesh(new THREE.PlaneGeometry(SW, SW * 1.64 / 5.6), AM.libTitle); lt.position.set(0, LY, Z1 + .21); world.add(lt);
+      /* emblemas del Instituto a cada lado de la puerta de entrada (cara interior), al centro del tramo entre el marco y el muro lateral */
+      [-1, 1].forEach((sd) => { const ex = sd * (3.5 + X) / 2, ez = Z0 - .31, ER = 1.05;
+        const md = mesh(new THREE.CylinderGeometry(ER, ER, .04, 64), AM.woodDark, ex, 4.1, ez - .02); md.rotation.x = HALF;
+        const tr = mesh(new THREE.TorusGeometry(ER, .035, 10, 72), AM.brass, ex, 4.1, ez - .045); tr.rotation.y = Math.PI;
+        const em = makeEmblemPlane(ER * 1.74, ER * 1.81, .98); em.position.set(ex, 4.1, ez - .047); em.rotation.y = Math.PI; world.add(em);
+        EMITS.push(addEmitter(new THREE.Vector3(ex, 4.1, ez - 1.2), 0xffc27a, 6, 5, .03)); });
       /* área de cómputo: terminales del catálogo */
       [-2.3, 0, 2.3].forEach((x, k) => {
         const T = new THREE.Matrix4().makeTranslation(x, 0, Z1 + 3.4).multiply(new THREE.Matrix4().makeRotationY(x * -.12)), q = P(b, T);
@@ -6350,6 +6581,9 @@ renderLyrics();
     function track(e) { if (AUI.backing) { AUI.cur = e; return; } if (AUI.cur && routeKey(AUI.cur) !== routeKey(e)) { AUI.stack.push(AUI.cur); if (AUI.stack.length > 60) AUI.stack.shift(); } AUI.cur = e; }
     function resetNav() { AUI.stack = []; AUI.cur = null; }
     function closeAcad(r) { resetNav(); uiClose(r); }
+    /* nombre del mp3 de cada sección, pregunta, etc.: ACA_A01_MCS_E1_S1.mp3 */
+    const acadAudio = (a, tail) => `ACA_A${String(a + 1).padStart(2, '0')}_${ACAD[a].id.toUpperCase()}_${tail}.mp3`;
+    const stationAudio = (a, s, id) => acadAudio(a, `E${s + 1}_` + (id === 'st-gl' ? 'GLOSARIO' : id === 'st-ref' ? 'PARA_PROFUNDIZAR' : 'S' + (+id.slice(3) + 1)));
     function renderRoute(e) {
       if (e.k === 'station') showStation(e.a, e.s); else if (e.k === 'area') showArea(e.a); else if (e.k === 'dir') showDir(); else if (e.k === 'journal') showJournal(e.a, e.j);
       else if (e.k === 'quiz') showQuiz(e.a); else if (e.k === 'book') openBook(e.a, e.b, e.pg || 0); else if (e.k === 'opac') openOpac();
@@ -6375,7 +6609,7 @@ renderLyrics();
     const BACK_BTN = '<button type="button" class="acad-back" aria-label="Regresar a la página anterior" title="Regresar">←</button>';
     const anyAcadOpen = () => [AUI.panel, AUI.book, AUI.opac].some((r) => r && r.classList.contains('open'));
     function uiOpen(root) { root.classList.add('open'); document.body.classList.add('lab-ui-open'); setTarget(null); keys.clear(); initSFX(); }
-    function uiClose(root) { if (!root) return; root.classList.remove('open'); if (!anyAcadOpen() && !PZ.open && !(INFO.root && INFO.root.classList.contains('open'))) document.body.classList.remove('lab-ui-open'); }
+    function uiClose(root) { if (!root) return; narrStop(); root.classList.remove('open'); if (!anyAcadOpen() && !PZ.open && !(INFO.root && INFO.root.classList.contains('open'))) document.body.classList.remove('lab-ui-open'); }
     const roomWhere = (a) => `${a < 5 ? 'Lado izquierdo' : 'Lado derecho'} · sala ${a % 5 + 1}`;
     const bayWhere = (a) => `Biblioteca General · ${a < 5 ? 'muro izquierdo' : 'muro derecho'}, sección ${a % 5 + 1}`;
     function sfxPage() { if (!audioCtx || !sfxBus || !noiseBuf) return; try { const c = audioCtx, now = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuf; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(2400, now); bp.frequency.exponentialRampToValueAtTime(900, now + .35); bp.Q.value = .7; const g = c.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.07, now + .06); g.gain.exponentialRampToValueAtTime(.0001, now + .4); s.connect(bp); bp.connect(g); g.connect(sfxBus); s.start(now, Math.random() * 2, .45); } catch (e) {} }
@@ -6391,12 +6625,12 @@ renderLyrics();
         const b = e.target.closest('[data-go]'); if (!b) return; const d = b.dataset, a = +d.a;
         if (d.go === 'station') showStation(a, +d.s); else if (d.go === 'area') showArea(a); else if (d.go === 'quiz') showQuiz(a); else if (d.go === 'book') openBook(a, +d.b);
         else if (d.go === 'journal') showJournal(a, +d.j); else if (d.go === 'locate') { closeAcad(r); locateBay(a); } else if (d.go === 'opac') openOpac(); else if (d.go === 'dir') showDir();
-        else if (d.go === 'anchor') { scrollToTopic(d.id, b); }
+        else if (d.go === 'anchor') { scrollToTopic(d.id, b); if (AUI.cur && AUI.cur.k === 'station') { const A = ACAD[AUI.cur.a]; r.querySelectorAll('.acad-nav button').forEach((x) => x.classList.toggle('narr-on', x === b)); narrPlay(stationAudio(AUI.cur.a, AUI.cur.s, d.id), `${A.short} · Estación ${ROMAN[AUI.cur.s]} · ${b.textContent}`); } }
         else if (d.go === 'answer') answerQuiz(+d.i); else if (d.go === 'next') nextQuiz(); else if (d.go === 'retry') showQuiz(AUI.quiz.a);
       });
     }
     function panel(color, kicker, title, lead, nav, main, foot) {
-      if (!AUI.panel) buildPanel(); const r = AUI.panel; r.style.setProperty('--area', color);
+      if (!AUI.panel) buildPanel(); const r = AUI.panel; r.style.setProperty('--area', color); narrStop();
       if (AUI.book && AUI.book.classList.contains('open')) uiClose(AUI.book); if (AUI.opac && AUI.opac.classList.contains('open')) uiClose(AUI.opac);
       r.querySelector('.acad-kicker').innerHTML = kicker; r.querySelector('#acad-title').textContent = title; r.querySelector('.acad-lead').innerHTML = lead || '';
       const nv = r.querySelector('.acad-nav'); nv.innerHTML = nav || ''; nv.hidden = !nav; r.querySelector('.acad-main').innerHTML = main; r.querySelector('.acad-foot').innerHTML = foot || '';
@@ -6455,6 +6689,7 @@ renderLyrics();
       const main = `<div class="acad-quiz"><p class="acad-qn">Pregunta ${Qz.i + 1} de ${A.quiz.length}</p><h3>${esc(q.q)}</h3><div class="acad-opts">${q.o.map((o, i) => `<button type="button" class="acad-opt" data-go="answer" data-i="${i}"><b>${'ABCD'[i]}</b>${esc(o)}</button>`).join('')}</div><p class="acad-fb" aria-live="polite"></p></div>`;
       panel(A.hex, `${esc(A.short)} · Pon a prueba tus conocimientos`, 'Cuestionario', '', '', main, `${btn('area', '‹ Volver al área', `data-a="${Qz.a}"`)}<div class="acad-mid"></div><span class="acad-qs">Aciertos: ${Qz.score}</span>`);
       Qz.answered = false;
+      narrPlay(acadAudio(Qz.a, 'CUESTIONARIO_P' + (Qz.i + 1)), `${A.short} · Cuestionario · pregunta ${Qz.i + 1}`);
     }
     function answerQuiz(i) {
       const Qz = AUI.quiz; if (!Qz || Qz.answered) return; Qz.answered = true; const q = ACAD[Qz.a].quiz[Qz.i], ok = i === q.a; if (ok) Qz.score++;
@@ -6462,6 +6697,8 @@ renderLyrics();
       r.querySelector('.acad-fb').innerHTML = `<b>${ok ? '¡Correcto!' : 'No exactamente.'}</b> ${esc(q.e)}`; r.querySelector('.acad-fb').dataset.ok = ok ? '1' : '0';
       r.querySelector('.acad-qs').textContent = 'Aciertos: ' + Qz.score; r.querySelector('.acad-mid').innerHTML = btn('next', Qz.i + 1 < ACAD[Qz.a].quiz.length ? 'Siguiente pregunta ›' : 'Ver resultado ›', '', 'gold');
       tone(ok ? [659, 880] : [220, 165], ok ? 'triangle' : 'sawtooth', .22, .035);
+      /* narración de la explicación (suena justo después del tono de acierto o error) */
+      const A = ACAD[Qz.a], qi = Qz.i; setTimeout(() => { if (AUI.quiz === Qz && Qz.i === qi) narrPlay(acadAudio(Qz.a, 'CUESTIONARIO_P' + (qi + 1) + '_EXPLICACION'), `${A.short} · Cuestionario · explicación ${qi + 1}`); }, 450);
     }
     function nextQuiz() { AUI.quiz.i++; renderQuiz(); }
 
@@ -6607,7 +6844,7 @@ renderLyrics();
       if (ACAD_INTRO) { ACAD_INTRO.done(); return; }
       resetNav();
       if (action === 'acadInfo') showStation(d.a, d.s); else if (action === 'acadArea') { if (d.dir) showDir(); else showArea(d.a); }
-      else if (action === 'acadQuiz') showQuiz(d.a); else if (action === 'acadBook') openBook(d.a, d.b); else if (action === 'acadJournal') showJournal(d.a, d.j); else if (action === 'acadSearch') openOpac();
+      else if (action === 'acadQuiz') showQuiz(d.a); else if (action === 'acadBook') openBook(d.a, d.b); else if (action === 'acadJournal') showJournal(d.a, d.j); else if (action === 'acadSearch') openOpac(); else if (action === 'acadDNA') dnaOpen();
     }
     function acadKey(e) {
       if (ACAD_INTRO) { e.preventDefault(); ACAD_INTRO.done(); return true; }
