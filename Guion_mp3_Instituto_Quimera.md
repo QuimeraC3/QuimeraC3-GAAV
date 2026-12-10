@@ -6,7 +6,7 @@ Total: **428 archivos**. Guárdalos en la carpeta `audio/`, junto a `index.html`
 ## Sendero · la voz de Quimera
 
 ### QUIMERA_ENIGMA.mp3
-*Al hacer clic en Quimera («Escuchar a Quimera»). Ya se incluye una versión con tres voces superpuestas; puedes reemplazarla por tu propia grabación con el mismo nombre.*
+*Al hacer clic en Quimera («Escuchar a Quimera»). Incluye la versión creada en Suno, recortada (47 s), con volumen nivelado y desvanecimiento final.*
 
 Tres runas duermen junto a los braseros del sendero. Despiértalas, y el Emblema que corona la puerta sonará como una campana. Tres campanadas convocarán a quien puede vencerme.
 

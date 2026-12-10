@@ -3724,6 +3724,7 @@ renderLyrics();
         if (!QVOICE.el) { QVOICE.el = new Audio('audio/QUIMERA_ENIGMA.mp3'); QVOICE.el.preload = 'auto'; QVOICE.el.addEventListener('error', () => { QVOICE.el.dataset.bad = '1'; tts(); }); }
         const a = QVOICE.el; if (a.dataset.bad) { tts(); return; }
         a.pause(); a.currentTime = 0; a.volume = 1; const pr = a.play(); if (pr && pr.catch) pr.catch(() => tts());
+        clearInterval(QVOICE.watch); QVOICE.watch = setInterval(() => { if (currentZone !== 'exterior' || a.paused) { a.pause(); clearInterval(QVOICE.watch); } }, 500);   // se calla al salir del sendero
       } catch (e) { tts(); }
     }
     function onAction(action, data) {
@@ -3745,7 +3746,7 @@ renderLyrics();
       } else if (action === 'quimeraBeast') {
         if (S.trial) { say('Quimera no atiende razones: solo el sonido del Emblema puede detenerla.' + runKey(), 5); return; }
         setState('INTERACTING'); play('INTERACTION', .5, { once: true }); roarSFX(.25, 1);
-        say('«Tres runas duermen junto a los braseros del sendero. Despiértalas y el <strong>Emblema que corona la puerta</strong> sonará como una campana. Tres campanadas convocarán a quien puede vencerme…» — susurran las tres cabezas de Quimera.', 22); quimeraVoice();
+        say('«Tres runas duermen junto a los braseros del sendero. Despiértalas y el <strong>Emblema que corona la puerta</strong> sonará como una campana. Tres campanadas convocarán a quien puede vencerme…» — susurran las tres cabezas de Quimera.', 47); quimeraVoice();
         onEvent('interact', {});
       }
     }
