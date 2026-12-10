@@ -488,6 +488,9 @@
     #iq-login .iq-code { width: 100%; box-sizing: border-box; font: 400 .68rem/1.3 Consolas, monospace; word-break: break-all; }
     #q-ui .q-save { margin: 4px 4px 12px; padding: 10px 12px; border: 1px solid rgba(143,240,255,.3); border-radius: 10px; background: rgba(143,240,255,.06); font-size: .78rem; } #q-ui .q-save p { margin: 0 0 6px; } #q-ui .q-done { color: #f0d79a; }
     #q-ui .q-save-acts { display: flex; flex-wrap: wrap; gap: 6px; } #q-ui .q-save-acts button { padding: 6px 10px; border: 1px solid rgba(143,240,255,.5); border-radius: 8px; background: none; color: #dff6ff; font: 600 .72rem/1 var(--sans, Arial); cursor: pointer; } #q-ui .q-save-acts .q-hl { border-color: #e8c77a; color: #f0d79a; }
+    #iq-login .iq-static { cursor: default; } #iq-login .iq-sep { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.1); }
+    #iq-login select { padding: 9px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(0,0,0,.4); color: #fff; font: 400 .85rem/1.3 var(--sans, Arial); }
+    #iq-login .iq-btn:disabled { opacity: .55; cursor: progress; }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -4487,6 +4490,45 @@ renderLyrics();
      · «Reiniciar mi visita» borra el avance del perfil tras confirmar.
      ================================================================== */
   const SAVE = { ready: false, profile: null, store: null, last: '', timer: 0, KEY: 'institutoQuimera.perfiles.v1', AUTO: 'institutoQuimera.autoEntrar' };
+  /* ---------- cuentas en la nube (Firebase Authentication + Cloud Firestore) ----------
+     La configuración web de Firebase es pública por diseño; la protección la dan las reglas de Firestore
+     (cada visitante solo puede leer y escribir su propio documento visitantes/{uid}). */
+  const FB_CONFIG = { apiKey: 'AIzaSyA1TC2UNVLEw5hWADM_imYA_c9EPGaBVUc', authDomain: 'instituto-quimera.firebaseapp.com', projectId: 'instituto-quimera', storageBucket: 'instituto-quimera.firebasestorage.app', messagingSenderId: '124843984107', appId: '1:124843984107:web:347add10adac9771e52aae' };
+  const FB_BASE = 'https://www.gstatic.com/firebasejs/13.1.0/';
+  const CLOUD = { ok: false, user: null, A: null, F: null, auth: null, db: null, data: undefined, lastJson: '', lastT: 0, err: '' };
+  async function cloudInit() {
+    try {
+      const [app, A, F] = await Promise.all([import(FB_BASE + 'firebase-app.js'), import(FB_BASE + 'firebase-auth.js'), import(FB_BASE + 'firebase-firestore.js')]);
+      const fa = app.initializeApp(FB_CONFIG); CLOUD.A = A; CLOUD.F = F; CLOUD.auth = A.getAuth(fa); CLOUD.auth.languageCode = 'es'; CLOUD.db = F.getFirestore(fa);
+      CLOUD.user = await new Promise((res) => { const un = A.onAuthStateChanged(CLOUD.auth, (u) => { un(); res(u); }); setTimeout(() => res(CLOUD.auth.currentUser), 6000); });
+      CLOUD.ok = true;
+    } catch (e) { CLOUD.ok = false; CLOUD.err = String(e && e.message || e); }
+  }
+  const cloudRef = () => CLOUD.F.doc(CLOUD.db, 'visitantes', CLOUD.user.uid);
+  const cloudLocalKey = () => 'institutoQuimera.nube.' + (CLOUD.user ? CLOUD.user.uid : '');
+  const cloudName = () => (CLOUD.user && (CLOUD.user.displayName || (CLOUD.user.email || '').split('@')[0])) || 'visitante';
+  async function cloudLoad() {
+    let remote = null, local = null;
+    try { const snap = await CLOUD.F.getDoc(cloudRef()); const d = snap.exists() ? snap.data() : null; remote = d && d.progreso ? JSON.parse(d.progreso) : (d ? null : undefined); } catch (e) { remote = undefined; }
+    try { local = JSON.parse(localStorage.getItem(cloudLocalKey()) || 'null'); } catch (e) {}
+    if (remote === null) return null;                                    // cuenta existente sin avance (o reiniciada)
+    if (local && local.quest && (!remote || (local.t || 0) > (remote.t || 0))) return local;   // copia local más reciente (p. ej. se cerró sin conexión)
+    return remote || null;
+  }
+  function cloudSave(force) {
+    if (!CLOUD.ok || !CLOUD.user || SAVE.profile !== '@cloud' || !SAVE.ready) return;
+    const d = saveCapture(), json = JSON.stringify({ q: d.quest, z: d.zone, a: d.quimera, b: d.dna });
+    try { localStorage.setItem(cloudLocalKey(), JSON.stringify(d)); } catch (e) {}
+    const now = Date.now(); if (json === CLOUD.lastJson) return; if (now - CLOUD.lastT < (force ? 8000 : 30000)) return;
+    CLOUD.lastJson = json; CLOUD.lastT = now;
+    CLOUD.F.setDoc(cloudRef(), { nombre: cloudName(), progreso: JSON.stringify(d), actualizado: CLOUD.F.serverTimestamp() }, { merge: true }).then(() => { CLOUD.savedAt = Date.now(); }).catch(() => { CLOUD.lastJson = ''; });
+  }
+  function cloudErr(e) {
+    const c = (e && e.code) || '';
+    return ({ 'auth/invalid-credential': 'Correo o contraseña incorrectos.', 'auth/wrong-password': 'Correo o contraseña incorrectos.', 'auth/user-not-found': 'No existe una cuenta con ese correo.', 'auth/invalid-login-credentials': 'Correo o contraseña incorrectos.',
+      'auth/email-already-in-use': 'Ya existe una cuenta con ese correo: inicia sesión.', 'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.', 'auth/invalid-email': 'El correo no es válido.', 'auth/missing-email': 'Escribe tu correo.',
+      'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.', 'auth/network-request-failed': 'Sin conexión a internet.', 'auth/unauthorized-domain': 'Este sitio aún no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).', 'auth/operation-not-allowed': 'El acceso con correo y contraseña no está activado en Firebase.' })[c] || 'No se pudo completar la operación. Inténtalo de nuevo.';
+  }
   const RESUME_ZONE = { exterior: 'exterior', atrium: 'atrium', academic: 'academic', lab: 'lab', formative: 'formative', cinema: 'formative', artgallery: 'artgallery', audio: 'audio', visualHub: 'visualHub', collection: 'visualHub', floor1: 'floor1', f1room: 'floor1', elevcab: 'atrium' };
   const RESUME_STACK = { exterior: [], atrium: ['exterior'], academic: ['exterior', 'atrium'], lab: ['exterior', 'atrium'], formative: ['exterior', 'atrium'], artgallery: ['exterior', 'atrium'], floor1: ['exterior', 'atrium'], audio: ['exterior', 'atrium', 'artgallery'], visualHub: ['exterior', 'atrium', 'artgallery'] };
   const ZONE_NAME = { exterior: 'el sendero', atrium: 'el vestíbulo central', academic: 'el Área Académica', lab: 'el Área de Investigación', formative: 'el Área Formativa', artgallery: 'la Galería de Arte', audio: 'el Ala de Audio', visualHub: 'el Ala Visual', floor1: 'el primer piso' };
@@ -4515,14 +4557,15 @@ renderLyrics();
     if (d.dna) labWing.setSolved(true);
     return true;
   }
-  function saveNow() {
+  function saveNow(force) {
+    if (SAVE.profile === '@cloud') { cloudSave(force); return; }
     if (!SAVE.profile || !SAVE.ready) return; const P = SAVE.store.profiles[SAVE.profile]; if (!P) return;
     const data = saveCapture(), json = JSON.stringify(data.quest) + data.zone + data.quimera + data.dna;
     if (json === SAVE.last) return; SAVE.last = json; P.data = data; P.updated = Date.now(); SAVE.store.last = SAVE.profile; saveWrite();
   }
-  setInterval(saveNow, 4000);
-  window.addEventListener('beforeunload', saveNow);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+  setInterval(() => saveNow(false), 4000);
+  window.addEventListener('beforeunload', () => saveNow(true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(true); });
 
   /* ---------- ventana de bienvenida (perfiles) ---------- */
   const esc_ = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4540,21 +4583,37 @@ renderLyrics();
     const r = loginUI(), P = SAVE.store.profiles, names = Object.keys(P).sort((a, b) => (P[b].updated || 0) - (P[a].updated || 0));
     document.body.classList.add('lab-ui-open');
     let body = '';
-    if (view === 'home') {
-      body = `${names.length ? `<p class="iq-sub">Continúa tu recorrido:</p><div class="iq-list">${names.map((k) => `<button type="button" class="iq-prof" data-p="${esc_(k)}"><b>${esc_(P[k].name)}</b><small>${esc_(saveSummary(P[k]))}</small></button>`).join('')}</div>` : '<p class="iq-sub">Crea un perfil para que tu avance se guarde y puedas continuar donde te quedaste.</p>'}
-        <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="new">Crear un perfil nuevo</button><button type="button" class="iq-btn" data-v="code">Restaurar con código de respaldo</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button></div>`;
+    if (view === 'home' && CLOUD.ok) {
+      if (CLOUD.user) {
+        body = `<p class="iq-sub">Hola, <b>${esc_(cloudName())}</b> · ${esc_(CLOUD.user.email || '')}</p><div class="iq-list"><div class="iq-prof iq-static"><b>Tu recorrido</b><small>${esc_(saveSummary({ data: CLOUD.data, updated: CLOUD.data && CLOUD.data.t }))}</small></div></div>
+          <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button><button type="button" class="iq-btn" data-v="cloud-out">Cerrar sesión</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button></div>`;
+      } else {
+        body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión para continuar tu recorrido desde cualquier dispositivo.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
+          <div class="iq-acts"><button type="submit" class="iq-btn iq-main">Iniciar sesión</button><button type="button" class="iq-link" data-v="cloud-forgot">¿Olvidaste tu contraseña?</button></div></form>
+          <div class="iq-acts iq-sep"><button type="button" class="iq-btn" data-v="cloud-new">Crear una cuenta nueva</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button>${names.length ? '<button type="button" class="iq-link" data-v="local">Perfiles guardados en este navegador</button>' : ''}</div>`;
+      }
+    } else if (view === 'cloud-new') {
+      body = `<form class="iq-form" data-f="cup"><label>Tu nombre<input name="n" maxlength="40" autocomplete="name" required></label><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña (mínimo 6 caracteres)<input type="password" name="p" minlength="6" autocomplete="new-password" required></label><label>Confirma la contraseña<input type="password" name="p2" minlength="6" autocomplete="new-password" required></label>${arg === 'keep' ? '<p class="iq-sub">Tu avance actual se guardará en tu cuenta.</p>' : ''}<p class="iq-note">Con tu cuenta podrás continuar tu recorrido desde cualquier computadora o celular.</p><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Crear cuenta y ${arg === 'keep' ? 'guardar' : 'comenzar'}</button><button type="button" class="iq-link" data-v="${arg === 'keep' ? 'close' : 'home'}">Volver</button></div><input type="hidden" name="keep" value="${arg === 'keep' ? 1 : ''}"></form>`;
+    } else if (view === 'cloud-forgot') {
+      body = `<form class="iq-form" data-f="cfg"><p class="iq-sub">Te enviaremos un correo para crear una contraseña nueva.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Enviar correo</button><button type="button" class="iq-link" data-v="home">Volver</button></div></form>`;
+    } else if (view === 'import') {
+      const withData = names.filter((k) => P[k].data);
+      body = `<form class="iq-form" data-f="imp"><p class="iq-sub">En este navegador hay recorridos guardados en perfiles locales. ¿Quieres pasar uno a tu cuenta?</p><label>Perfil<select name="k">${withData.map((k) => `<option value="${esc_(k)}">${esc_(P[k].name)} · ${esc_(saveSummary(P[k]))}</option>`).join('')}</select></label><label>Contraseña de ese perfil<input type="password" name="p" required></label><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Pasarlo a mi cuenta y continuar</button><button type="button" class="iq-link" data-v="cloud-fresh">Empezar desde cero</button></div></form>`;
+    } else if (view === 'home' || view === 'local') {
+      body = `${CLOUD.ok ? '' : '<p class="iq-note">No fue posible conectar con el servicio de cuentas: se usarán los perfiles guardados en este navegador.</p>'}${names.length ? `<p class="iq-sub">Continúa tu recorrido:</p><div class="iq-list">${names.map((k) => `<button type="button" class="iq-prof" data-p="${esc_(k)}"><b>${esc_(P[k].name)}</b><small>${esc_(saveSummary(P[k]))}</small></button>`).join('')}</div>` : '<p class="iq-sub">Crea un perfil para que tu avance se guarde y puedas continuar donde te quedaste.</p>'}
+        <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="new">Crear un perfil nuevo</button><button type="button" class="iq-btn" data-v="code">Restaurar con código de respaldo</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button>${CLOUD.ok ? '<button type="button" class="iq-link" data-v="home">Volver</button>' : ''}</div>`;
     } else if (view === 'pass') {
-      body = `<form class="iq-form" data-f="login"><p class="iq-sub">Perfil: <b>${esc_(P[arg].name)}</b> · ${esc_(saveSummary(P[arg]))}</p><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Entrar y continuar</button><button type="button" class="iq-link" data-v="home">Volver</button></div><input type="hidden" name="k" value="${esc_(arg)}"></form>`;
+      body = `<form class="iq-form" data-f="login"><p class="iq-sub">Perfil: <b>${esc_(P[arg].name)}</b> · ${esc_(saveSummary(P[arg]))}</p><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Entrar y continuar</button><button type="button" class="iq-link" data-v="local">Volver</button></div><input type="hidden" name="k" value="${esc_(arg)}"></form>`;
     } else if (view === 'new') {
       body = `<form class="iq-form" data-f="new"><label>Nombre del perfil<input name="n" maxlength="32" autocomplete="username" required></label><label>Contraseña<input type="password" name="p" minlength="4" autocomplete="new-password" required></label><label>Confirma la contraseña<input type="password" name="p2" minlength="4" autocomplete="new-password" required></label>${arg === 'keep' ? '<p class="iq-sub">Tu avance actual se guardará en este perfil.</p>' : ''}<p class="iq-note">El perfil se guarda en este navegador. Para continuar en otro dispositivo usa el <b>código de respaldo</b> de la bitácora.</p><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Crear perfil y ${arg === 'keep' ? 'guardar' : 'comenzar'}</button><button type="button" class="iq-link" data-v="${arg === 'keep' ? 'close' : 'home'}">Volver</button></div><input type="hidden" name="keep" value="${arg === 'keep' ? 1 : ''}"></form>`;
     } else if (view === 'code') {
       body = `<form class="iq-form" data-f="code"><label>Código de respaldo<textarea name="c" rows="5" required placeholder="Pega aquí el código que copiaste desde la bitácora"></textarea></label><label>Nombre del perfil<input name="n" maxlength="32" required></label><label>Contraseña nueva<input type="password" name="p" minlength="4" required></label><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Restaurar y continuar</button><button type="button" class="iq-link" data-v="home">Volver</button></div></form>`;
     } else if (view === 'reset') {
-      body = `<p class="iq-q">¿Tiene la seguridad de reiniciar su visita al Instituto Quimera?</p><p class="iq-sub">Se borrarán los cristales, las áreas exploradas y todo el avance del perfil <b>${esc_(SAVE.profile ? SAVE.store.profiles[SAVE.profile].name : 'actual')}</b>.</p><div class="iq-acts iq-yn"><button type="button" class="iq-btn iq-danger" data-v="reset-yes">SÍ</button><button type="button" class="iq-btn iq-main" data-v="close">NO</button></div>`;
+      body = `<p class="iq-q">¿Tiene la seguridad de reiniciar su visita al Instituto Quimera?</p><p class="iq-sub">Se borrarán los cristales, las áreas exploradas y todo el avance ${SAVE.profile === '@cloud' ? 'de tu cuenta' : 'del perfil'} <b>${esc_(SAVE.profile === '@cloud' ? cloudName() : SAVE.profile ? SAVE.store.profiles[SAVE.profile].name : 'actual')}</b>.</p><div class="iq-acts iq-yn"><button type="button" class="iq-btn iq-danger" data-v="reset-yes">SÍ</button><button type="button" class="iq-btn iq-main" data-v="close">NO</button></div>`;
     } else if (view === 'backup') {
       body = `<p class="iq-sub">Copia este código y guárdalo. En otro navegador o dispositivo elige «Restaurar con código de respaldo» al entrar.</p><textarea class="iq-code" readonly rows="6">${esc_(arg)}</textarea><div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="copy">Copiar código</button><button type="button" class="iq-link" data-v="close">Cerrar</button></div>`;
     }
-    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : 'Bienvenido'}</h2><p class="iq-motto">Una experiencia inmersiva · Explora a tu propio ritmo</p>${body}</div>`;
+    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">Una experiencia inmersiva · Explora a tu propio ritmo</p>${body}</div>`;
     r.classList.add('open');
     const f = r.querySelector('input:not([type=hidden]), textarea, button'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
     if (!r.dataset.wired) { r.dataset.wired = 1; r.addEventListener('click', loginClick); r.addEventListener('submit', loginSubmit); r.addEventListener('keydown', (e) => e.stopPropagation()); }
@@ -4564,13 +4623,47 @@ renderLyrics();
     const p = e.target.closest('[data-p]'); if (p) { loginShow('pass', p.dataset.p); return; }
     const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v;
     if (v === 'guest') { loginClose(); saveStart(null, null); }
+    else if (v === 'cloud-go') { loginClose(); saveStart('@cloud', CLOUD.data); }
+    else if (v === 'cloud-fresh') { loginClose(); saveStart('@cloud', null); }
+    else if (v === 'cloud-out') { b.disabled = true; try { await CLOUD.A.signOut(CLOUD.auth); } catch (er) {} location.reload(); }
     else if (v === 'close') loginClose();
+    else if (v === 'reset-yes' && SAVE.profile === '@cloud') {
+      b.disabled = true; try { await CLOUD.F.setDoc(cloudRef(), { nombre: cloudName(), progreso: null, actualizado: CLOUD.F.serverTimestamp() }, { merge: true }); } catch (er) {}
+      try { localStorage.removeItem(cloudLocalKey()); sessionStorage.setItem(SAVE.AUTO, '@cloud'); } catch (er) {} SAVE.profile = null; location.reload();
+    }
     else if (v === 'reset-yes') { const P = SAVE.store.profiles[SAVE.profile]; if (P) { P.data = null; P.updated = Date.now(); saveWrite(); try { sessionStorage.setItem(SAVE.AUTO, SAVE.profile); } catch (er) {} } SAVE.profile = null; location.reload(); }
     else if (v === 'copy') { const ta = document.querySelector('#iq-login .iq-code'); ta.select(); try { await navigator.clipboard.writeText(ta.value); showToast('Código de respaldo copiado'); } catch (er) { document.execCommand && document.execCommand('copy'); showToast('Código seleccionado: cópialo con Ctrl+C'); } }
     else loginShow(v);
   }
   async function loginSubmit(e) {
     e.preventDefault(); const f = e.target, fd = new FormData(f), err = f.querySelector('.iq-err'), kind = f.dataset.f;
+    const btn = f.querySelector('[type=submit]'); if (btn) btn.disabled = true; const done_ = () => { if (btn) btn.disabled = false; };
+    if (kind === 'cin') {
+      try { const cr = await CLOUD.A.signInWithEmailAndPassword(CLOUD.auth, String(fd.get('e')).trim(), fd.get('p')); CLOUD.user = cr.user; CLOUD.data = await cloudLoad(); }
+      catch (er) { err.textContent = cloudErr(er); done_(); return; }
+      if (!CLOUD.data && Object.values(SAVE.store.profiles).some((x) => x.data)) { loginShow('import'); return; }
+      loginClose(); saveStart('@cloud', CLOUD.data); return;
+    }
+    if (kind === 'cup') {
+      if (fd.get('p') !== fd.get('p2')) { err.textContent = 'Las contraseñas no coinciden.'; done_(); return; }
+      try { const cr = await CLOUD.A.createUserWithEmailAndPassword(CLOUD.auth, String(fd.get('e')).trim(), fd.get('p')); CLOUD.user = cr.user; try { await CLOUD.A.updateProfile(cr.user, { displayName: String(fd.get('n')).trim() }); } catch (er) {} }
+      catch (er) { err.textContent = cloudErr(er); done_(); return; }
+      loginClose();
+      if (fd.get('keep')) { SAVE.profile = '@cloud'; CLOUD.lastJson = ''; CLOUD.lastT = 0; cloudSave(true); showToast(`Cuenta creada: tu avance se guarda en la nube, ${cloudName()}`); questStatusRender(); }
+      else if (Object.values(SAVE.store.profiles).some((x) => x.data)) { CLOUD.data = null; loginShow('import'); }
+      else saveStart('@cloud', null);
+      return;
+    }
+    if (kind === 'cfg') {
+      try { await CLOUD.A.sendPasswordResetEmail(CLOUD.auth, String(fd.get('e')).trim()); err.style.color = '#9fe3b0'; err.textContent = 'Listo: revisa tu correo (y la carpeta de spam) para crear tu contraseña nueva.'; }
+      catch (er) { err.textContent = cloudErr(er); } done_(); return;
+    }
+    if (kind === 'imp') {
+      const k = fd.get('k'), P = SAVE.store.profiles[k]; if (!P) { done_(); return; }
+      if (await saveHash(P.salt, fd.get('p')) !== P.hash) { err.textContent = 'La contraseña de ese perfil no coincide.'; done_(); return; }
+      loginClose(); saveStart('@cloud', P.data); return;
+    }
+    done_();
     if (kind === 'login') {
       const k = fd.get('k'), P = SAVE.store.profiles[k]; if (!P) return;
       if (await saveHash(P.salt, fd.get('p')) !== P.hash) { err.textContent = 'La contraseña no coincide.'; return; }
@@ -4590,22 +4683,25 @@ renderLyrics();
   }
   /* ---------- arranque con o sin perfil ---------- */
   function saveStart(k, data) {
-    SAVE.profile = k; SAVE.last = '';
+    SAVE.profile = k; SAVE.last = ''; if (k === '@cloud') { CLOUD.lastJson = ''; CLOUD.lastT = 0; }
     if (data && saveApply(data)) {
-      const zone = RESUME_ZONE[data.zone] || 'exterior', name = SAVE.store.profiles[k].name;
+      const zone = RESUME_ZONE[data.zone] || 'exterior', name = k === '@cloud' ? cloudName() : SAVE.store.profiles[k].name;
       SAVE.ready = true; zoneStack.length = 0; (RESUME_STACK[zone] || []).forEach((z) => zoneStack.push(z));
       fadeTransition(() => { if (zone === 'exterior') buildExterior('arrival'); else buildZone(zone); });
       setTimeout(() => { showToast(`Bienvenido de nuevo, ${name} · ${qN()}/6 cristales`); setCaption(`Bienvenido de nuevo, <strong>${esc_(name)}</strong>. Continúas en <strong>${ZONE_NAME[zone] || 'el sendero'}</strong> con <strong>${qN()}/6</strong> cristales colocados. Tu avance se guarda automáticamente.`); questHUD(); }, 1400);
     } else {
-      SAVE.ready = true; if (k) { saveNow(); showToast(`Perfil «${SAVE.store.profiles[k].name}»: tu avance se guardará automáticamente`); }
+      SAVE.ready = true; if (k === '@cloud') { CLOUD.lastJson = ''; CLOUD.lastT = 0; setTimeout(() => cloudSave(true), 1500); showToast(`Hola, ${cloudName()}: tu avance se guardará en tu cuenta`); } else if (k) { saveNow(); showToast(`Perfil «${SAVE.store.profiles[k].name}»: tu avance se guardará automáticamente`); }
     }
   }
   function saveBoot() {
     SAVE.store = saveRead();
-    if (DEBUG) { SAVE.ready = true; window.__SAVE = { capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
+    if (DEBUG) { SAVE.ready = true; window.__SAVE = { cloud: () => ({ ok: CLOUD.ok, user: CLOUD.user && CLOUD.user.email, data: !!CLOUD.data, err: CLOUD.err, savedAt: CLOUD.savedAt || 0 }), capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
     let auto = null; try { auto = sessionStorage.getItem(SAVE.AUTO); sessionStorage.removeItem(SAVE.AUTO); } catch (e) {}
-    const wait = setInterval(() => {
+    const cloudP = cloudInit().then(async () => { if (CLOUD.ok && CLOUD.user) CLOUD.data = await cloudLoad(); });
+    const wait = setInterval(async () => {
       if (!appReady || !document.getElementById('loader').classList.contains('done')) return; clearInterval(wait);
+      await Promise.race([cloudP, new Promise((r) => setTimeout(r, 8000))]);
+      if (auto === '@cloud' && CLOUD.user) { saveStart('@cloud', null); return; }
       if (auto && SAVE.store.profiles[auto]) { saveStart(auto, SAVE.store.profiles[auto].data); return; }
       loginShow('home');
     }, 200);
@@ -4614,12 +4710,14 @@ renderLyrics();
   function saveBackupCode() { const d = saveCapture(); return btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }
   function saveFooterHTML() {
     const done = QUEST.active;
-    if (!SAVE.profile) return `<div class="q-save"><p>Estás explorando <b>sin perfil</b>: tu avance no se guardará al cerrar la página.</p><div class="q-save-acts"><button type="button" data-sv="create">Crear perfil y guardar mi avance</button></div></div>`;
+    if (!SAVE.profile) return `<div class="q-save"><p>Estás explorando <b>sin cuenta</b>: tu avance no se guardará al cerrar la página.</p><div class="q-save-acts"><button type="button" data-sv="create">${CLOUD.ok && !CLOUD.user ? 'Crear cuenta y guardar mi avance' : 'Crear perfil y guardar mi avance'}</button></div></div>`;
+    if (SAVE.profile === '@cloud') return `<div class="q-save"><p>Cuenta: <b>${esc_(cloudName())}</b> · ${esc_(CLOUD.user ? CLOUD.user.email : '')}<br>Avance guardado en la nube ✓</p>${done ? '<p class="q-done">¡Recorrido completo! Puedes reiniciar tu visita para vivirla de nuevo.</p>' : ''}<div class="q-save-acts"><button type="button" data-sv="backup">Código de respaldo</button><button type="button" data-sv="logout">Cerrar sesión</button><button type="button" data-sv="reset" class="${done ? 'q-hl' : ''}">Reiniciar mi visita</button></div></div>`;
     return `<div class="q-save"><p>Perfil: <b>${esc_(SAVE.store.profiles[SAVE.profile].name)}</b> · guardado automático ✓</p>${done ? '<p class="q-done">¡Recorrido completo! Puedes reiniciar tu visita para vivirla de nuevo.</p>' : ''}<div class="q-save-acts"><button type="button" data-sv="backup">Código de respaldo</button><button type="button" data-sv="switch">Cambiar de perfil</button><button type="button" data-sv="reset" class="${done ? 'q-hl' : ''}">Reiniciar mi visita</button></div></div>`;
   }
   function saveFooterClick(v) {
     questCloseStatus();
-    if (v === 'create') loginShow('new', 'keep');
+    if (v === 'create') loginShow(CLOUD.ok && !CLOUD.user ? 'cloud-new' : 'new', 'keep');
+    else if (v === 'logout') { saveNow(true); setTimeout(async () => { try { await CLOUD.A.signOut(CLOUD.auth); } catch (e) {} location.reload(); }, 600); }
     else if (v === 'backup') loginShow('backup', saveBackupCode());
     else if (v === 'switch') { saveNow(); location.reload(); }
     else if (v === 'reset') loginShow('reset');
