@@ -491,6 +491,7 @@
     #iq-login .iq-static { cursor: default; } #iq-login .iq-sep { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.1); }
     #iq-login select { padding: 9px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(0,0,0,.4); color: #fff; font: 400 .85rem/1.3 var(--sans, Arial); }
     #iq-login .iq-btn:disabled { opacity: .55; cursor: progress; }
+    #iq-login a.iq-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -4504,12 +4505,25 @@ renderLyrics();
       CLOUD.ok = true;
     } catch (e) { CLOUD.ok = false; CLOUD.err = String(e && e.message || e); }
   }
+  /* ---------- sello de Navegante ----------
+     La Galería Audiovisual es la recompensa del enigma del Ecosistema Quimera (QuimeraC3-Q): al descifrar la frase final,
+     esa página deja la marca institutoQuimera.navegante.v1 en el navegador (localStorage compartido por quimerac3.github.io).
+     Sin la marca, la Galería recibe al visitante con un aviso amable y el camino de vuelta al Ecosistema.
+     Con cuenta en la nube, la marca viaja con el visitante (campo «navegante» de visitantes/{uid}).
+     El sello solo se exige en el sitio publicado; en copias locales de trabajo no estorba (?sello lo activa para pruebas). */
+  const NAV = { KEY: 'institutoQuimera.navegante.v1', ECO: 'https://quimerac3.github.io/QuimeraC3-Q/' };
+  const navLocal = () => { try { return !!localStorage.getItem(NAV.KEY); } catch (e) { return false; } };
+  function navOn(origen) { try { if (!navLocal()) localStorage.setItem(NAV.KEY, JSON.stringify({ sieteCodigos: true, fecha: new Date().toISOString(), origen })); } catch (e) {} }
+  const navGate = () => (/(^|\.)quimerac3\.github\.io$/i.test(location.hostname) || /[?&]sello\b/.test(location.search)) && !navLocal();
   const cloudRef = () => CLOUD.F.doc(CLOUD.db, 'visitantes', CLOUD.user.uid);
   const cloudLocalKey = () => 'institutoQuimera.nube.' + (CLOUD.user ? CLOUD.user.uid : '');
   const cloudName = () => (CLOUD.user && (CLOUD.user.displayName || (CLOUD.user.email || '').split('@')[0])) || 'visitante';
   async function cloudLoad() {
     let remote = null, local = null;
-    try { const snap = await CLOUD.F.getDoc(cloudRef()); const d = snap.exists() ? snap.data() : null; remote = d && d.progreso ? JSON.parse(d.progreso) : (d ? null : undefined); } catch (e) { remote = undefined; }
+    let d, ok = false;
+    try { const snap = await CLOUD.F.getDoc(cloudRef()); d = snap.exists() ? snap.data() : null; ok = true; remote = d && d.progreso ? JSON.parse(d.progreso) : (d ? null : undefined); } catch (e) { remote = undefined; }
+    if (ok && d && d.navegante === true) navOn('cuenta');                                   // la cuenta ya reunió los siete códigos
+    else if (ok && navLocal()) { try { await CLOUD.F.setDoc(cloudRef(), { nombre: cloudName(), navegante: true, actualizado: CLOUD.F.serverTimestamp() }, { merge: true }); } catch (e) {} }
     try { local = JSON.parse(localStorage.getItem(cloudLocalKey()) || 'null'); } catch (e) {}
     if (remote === null) return null;                                    // cuenta existente sin avance (o reiniciada)
     if (local && local.quest && (!remote || (local.t || 0) > (remote.t || 0))) return local;   // copia local más reciente (p. ej. se cerró sin conexión)
@@ -4583,7 +4597,13 @@ renderLyrics();
     const r = loginUI(), P = SAVE.store.profiles, names = Object.keys(P).sort((a, b) => (P[b].updated || 0) - (P[a].updated || 0));
     document.body.classList.add('lab-ui-open');
     let body = '';
-    if (view === 'home' && CLOUD.ok) {
+    if (view === 'gate') {
+      body = `<p class="iq-q">Navegante, aún no has reunido los siete códigos.</p>${arg ? `<p class="iq-err" role="alert">${esc_(arg)}</p>` : ''}<p class="iq-sub">La Galería Audiovisual del Instituto Quimera se abre a quienes completan el enigma del <b>Ecosistema Quimera</b>: recorre sus conceptos, reúne los siete códigos y descifra la frase final. Las puertas te esperarán.</p>
+        <div class="iq-acts"><a class="iq-btn iq-main" href="${NAV.ECO}">Ir al Ecosistema Quimera</a>${CLOUD.ok ? (CLOUD.user ? `<button type="button" class="iq-btn" data-v="cloud-out">Cerrar sesión · ${esc_(cloudName())}</button>` : '<button type="button" class="iq-link" data-v="gate-cin">Ya soy Navegante · iniciar sesión</button>') : ''}</div>`;
+    } else if (view === 'gate-cin') {
+      body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión con la cuenta con la que reuniste los siete códigos.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
+        <div class="iq-acts"><button type="submit" class="iq-btn iq-main">Iniciar sesión</button><button type="button" class="iq-link" data-v="gate">Volver</button></div></form>`;
+    } else if (view === 'home' && CLOUD.ok) {
       if (CLOUD.user) {
         body = `<p class="iq-sub">Hola, <b>${esc_(cloudName())}</b> · ${esc_(CLOUD.user.email || '')}</p><div class="iq-list"><div class="iq-prof iq-static"><b>Tu recorrido</b><small>${esc_(saveSummary({ data: CLOUD.data, updated: CLOUD.data && CLOUD.data.t }))}</small></div></div>
           <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button><button type="button" class="iq-btn" data-v="cloud-out">Cerrar sesión</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button></div>`;
@@ -4613,7 +4633,7 @@ renderLyrics();
     } else if (view === 'backup') {
       body = `<p class="iq-sub">Copia este código y guárdalo. En otro navegador o dispositivo elige «Restaurar con código de respaldo» al entrar.</p><textarea class="iq-code" readonly rows="6">${esc_(arg)}</textarea><div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="copy">Copiar código</button><button type="button" class="iq-link" data-v="close">Cerrar</button></div>`;
     }
-    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">Una experiencia inmersiva · Explora a tu propio ritmo</p>${body}</div>`;
+    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado' : view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado a Navegantes que hayan reunido los siete códigos' : 'Una experiencia inmersiva · Explora a tu propio ritmo'}</p>${body}</div>`;
     r.classList.add('open');
     const f = r.querySelector('input:not([type=hidden]), textarea, button'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
     if (!r.dataset.wired) { r.dataset.wired = 1; r.addEventListener('click', loginClick); r.addEventListener('submit', loginSubmit); r.addEventListener('keydown', (e) => e.stopPropagation()); }
@@ -4641,6 +4661,7 @@ renderLyrics();
     if (kind === 'cin') {
       try { const cr = await CLOUD.A.signInWithEmailAndPassword(CLOUD.auth, String(fd.get('e')).trim(), fd.get('p')); CLOUD.user = cr.user; CLOUD.data = await cloudLoad(); }
       catch (er) { err.textContent = cloudErr(er); done_(); return; }
+      if (navGate()) { loginShow('gate', 'Tu cuenta aún no registra los siete códigos del Ecosistema Quimera.'); return; }
       if (!CLOUD.data && Object.values(SAVE.store.profiles).some((x) => x.data)) { loginShow('import'); return; }
       loginClose(); saveStart('@cloud', CLOUD.data); return;
     }
@@ -4701,6 +4722,7 @@ renderLyrics();
     const wait = setInterval(async () => {
       if (!appReady || !document.getElementById('loader').classList.contains('done')) return; clearInterval(wait);
       await Promise.race([cloudP, new Promise((r) => setTimeout(r, 8000))]);
+      if (navGate()) { loginShow('gate'); return; }                       // sello de Navegante: sin los siete códigos, aviso y camino al Ecosistema
       if (auto === '@cloud' && CLOUD.user) { saveStart('@cloud', null); return; }
       if (auto && SAVE.store.profiles[auto]) { saveStart(auto, SAVE.store.profiles[auto].data); return; }
       loginShow('home');
