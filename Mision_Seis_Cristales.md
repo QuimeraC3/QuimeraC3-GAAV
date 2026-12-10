@@ -1,6 +1,6 @@
-# Misión de los seis cristales · qué cuenta para completar cada actividad (v9)
+# Misión de los seis cristales · qué cuenta para completar cada actividad (v10)
 
-El avance se ve en cualquier momento al tocar el indicador **«Cristales de cuarzo n/6»** (arriba a la derecha): se abre la **Bitácora de exploración** con barras por área, sala, departamento y colección.
+El avance se ve en cualquier momento al tocar el indicador **«Cristales de cuarzo n/6»** (arriba a la derecha) o el medidor «% explorado» bajo el nombre del área: se abre la **Bitácora de exploración** con barras por área, sala, departamento y colección.
 
 | Actividad | Runa | Qué hay que hacer | Elementos | Dónde emerge el cristal |
 |---|---|---|---|---|

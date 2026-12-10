@@ -460,6 +460,12 @@
     #q-ui .q-sub { margin: 4px 0 8px; padding: 0 6px 0 16px; list-style: none; font-size: .76rem; } #q-ui .q-sub li { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
     #q-ui .q-bar { flex: 1 1 60px; min-width: 50px; height: 6px; margin-left: auto; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; } #q-ui .q-bar i { display: block; height: 100%; background: linear-gradient(90deg, #4dd9ff, #8ff0ff); }
     #q-ui em { color: #a9c7d4; font-style: normal; font-size: .7rem; min-width: 52px; text-align: right; } #q-ui .q-tot { display: flex; align-items: center; gap: 8px; margin: 4px 10px; }
+    /* medidor de exploración bajo el indicador de localización */
+    #zone-progress { display: flex; align-items: center; gap: 8px; margin-top: 4px; cursor: pointer; } #zone-progress[hidden] { display: none; }
+    #zone-progress .zp-bar { flex: 0 0 110px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; } #zone-progress .zp-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4dd9ff, #8ff0ff); transition: width .6s; }
+    #zone-progress .zp-txt { color: #a9dff0; font: 600 .66rem/1.2 var(--sans, Manrope, Arial); letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #zone-progress.done .zp-bar i { background: linear-gradient(90deg, #e8c77a, #fff0b8); } #zone-progress.done .zp-txt { color: #f0d79a; }
+    @media (max-width: 760px) { #zone-progress .zp-bar { flex-basis: 70px; } #zone-progress .zp-txt { font-size: .6rem; } }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -4034,7 +4040,20 @@ renderLyrics();
   const questFlightCenter = () => (QP.flights && QP.flights.center) ? QP.flights.center : new THREE.Vector3(0, 16, -62);
 
   /* ---------- HUD de la misión ---------- */
+  /* medidor de exploración del área actual, debajo del indicador de localización */
+  const ZONE_ACT = { academic: 1, lab: 2, formative: 3, cinema: 3, artgallery: 4, audio: 4, visualHub: 4, collection: 4 };
+  const ZONE_ACT_NAME = ['', 'del Área Académica', 'del Área de Investigación', 'del Área Formativa', 'de la Galería de Arte'];
+  function questZoneMeter() {
+    let el = document.getElementById('zone-progress');
+    if (!el) { const brand = document.querySelector('#topbar .topbar-brand'); if (!brand) return; el = document.createElement('div'); el.id = 'zone-progress'; el.setAttribute('role', 'progressbar'); el.setAttribute('aria-valuemin', '0'); el.setAttribute('aria-valuemax', '100'); el.innerHTML = '<span class="zp-bar"><i></i></span><span class="zp-txt"></span>'; brand.appendChild(el); el.addEventListener('click', () => questShowStatus()); }
+    const k = ZONE_ACT[currentZone]; if (!k || !QUEST.launched) { el.hidden = true; return; }
+    const [n, N] = qProg(k), pc = QUEST.won[k] ? 100 : Math.min(99, Math.floor(n / Math.max(1, N) * 100));
+    el.hidden = false; el.classList.toggle('done', !!QUEST.won[k]); el.setAttribute('aria-valuenow', pc); el.setAttribute('aria-label', `Exploración ${ZONE_ACT_NAME[k]}: ${pc} %`);
+    el.querySelector('i').style.width = pc + '%';
+    el.querySelector('.zp-txt').textContent = QUEST.won[k] ? '100 % · cristal ' + (qRunePlaced(k) ? 'colocado' : 'ganado') : `${pc} % explorado`; el.title = QUEST.won[k] ? `Exploración ${ZONE_ACT_NAME[k]} completa` : `Exploración ${ZONE_ACT_NAME[k]}: ${n} de ${N} elementos · toca para ver la bitácora`;
+  }
   function questHUD() {
+    questZoneMeter();
     let el = document.getElementById('quest-hud');
     if (!el) {
       el = document.createElement('div'); el.id = 'quest-hud'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el);
@@ -4252,7 +4271,7 @@ renderLyrics();
   }
   const qProg = (k, pre) => { const r = questReq()[k].filter((x) => !pre || x.startsWith(pre)); return [r.filter((x) => QUEST.seen.has(x)).length, r.length]; };
   let qCheckT = 0;
-  function questSee(key) { if (QUEST.seen.has(key)) return; QUEST.seen.add(key); clearTimeout(qCheckT); qCheckT = setTimeout(questCheck, 60); if (QUI.open) questStatusRender(); }
+  function questSee(key) { if (QUEST.seen.has(key)) return; QUEST.seen.add(key); clearTimeout(qCheckT); qCheckT = setTimeout(questCheck, 60); if (QUI.open) questStatusRender(); questZoneMeter(); }
   function questTrackAcad(e) { if (!e) return; if (e.k === 'area' && e.a !== undefined) questSee('a:area:' + e.a); else if (e.k === 'station') questSee(`a:st:${e.a}:${e.s}`); else if (e.k === 'book' && e.b < 6) questSee(`a:bk:${e.a}:${e.b}`); else if (e.k === 'journal') questSee(`a:jr:${e.a}:${e.j}`); }
   function questTrackLab(d) {
     if (!d) return; if (d.dept !== undefined) questSee('l:holo:' + d.dept); else if (d.dir) questSee('l:dir');
@@ -7107,8 +7126,8 @@ renderLyrics();
       bq.box(6.56, .94, .05, LM.dark, 0, 0, -.035); bq.box(6.56, .025, .07, acc, 0, -.47, -.02); bq.box(6.56, .02, .07, LM.steel, 0, .47, -.02);
       [-2.9, 2.9].forEach((x) => { bq.cyl(.007, .007, 4.4 - 3.45 - .47, 4, LM.steel, x, (4.4 - 3.45 + .47) / 2, -.03); bq.box(.12, .03, .12, LM.steel, x, 4.4 - 3.45 - .015, -.03); });
       const bt = new THREE.Mesh(new THREE.PlaneGeometry(6.4, .8), LM.dept[D.id]); bt.applyMatrix4(BT); bt.translateZ(.002); world.add(bt);
-      /* reloj/calendario holográfico bajo el rótulo del fondo (la Unidad de Servicios Comunes no tiene muro para alojarlo) */
-      if (D.id !== 'core') addHoloClock(BT.clone().multiply(new THREE.Matrix4().makeTranslation(0, -1.3, .02)), 2.5);
+      /* relojes/calendarios holográficos: uno en cada muro lateral, centrados y a la altura del rótulo colgante (la Unidad de Servicios Comunes no tiene muros) */
+      if (D.id !== 'core') [-1, 1].forEach((sd) => addHoloClock(itemMatrix(F, sd * 7.9, 8.0, 3.45, -sd * HALF), 2.5));
       p.box(15.8, .05, .03, acc, 0, 2.95, -15.97); p.box(15.8, .04, .05, acc, 0, 4.36, -15.95);
       /* emblemas del Instituto en el muro del fondo, a los lados del rótulo */
       (tU ? [tU + 6.3, tU + 10.9] : [-4.35, 4.35]).filter((u) => Math.abs(u) < 7.2 && Math.abs(u) > .8).forEach((u) => wallEmblem(itemMatrix(F, u, 15.97, 3.62), .44));
@@ -7481,7 +7500,7 @@ renderLyrics();
         for (let k = 0; k <= 1; k++) p.box(.08, 3.05, .12, AM.woodDark, k ? b : a, 1.55, 0);
         footprintCollider(itemMatrix(F, c, 0), w, .14, 0);
       });
-      p.box(10.8, 1.55, .3, AM.plaster, 0, 3.85, 0, { tile: 2.4 }); p.box(10.8, .08, .34, AM.brass, 0, 3.1, 0);
+      p.box(10.8, 1.55, .3, AM.plaster, 0, 3.85, .008, { tile: 2.4 });   // 8 mm hacia el pasillo: evita el parpadeo con la cara de las pilastras p.box(10.8, .08, .34, AM.brass, 0, 3.1, 0);
       [-1.15, 1.15].forEach((x) => { p.box(.12, 3.1, .16, AM.woodDark, x, 1.55, 0); p.box(.03, 2.9, .17, AMa.accent, x, 1.5, 0); });
       const s1 = new THREE.Mesh(new THREE.PlaneGeometry(4.4, .82), AMa.sign); s1.applyMatrix4(itemMatrix(F, 0, -.16, 3.78)); world.add(s1);
       const dr = slidingDoor(F, { color: 0 }, { frame: AM.woodDark, frost: AM.frost, glass: AM.glass }); const rc = new THREE.Vector3(0, 0, -5.5).applyMatrix4(F);
@@ -7719,7 +7738,7 @@ renderLyrics();
       /* reloj y calendario holográficos entre el reloj vitral y el anuncio */
       addHoloClock(new THREE.Matrix4().makeTranslation(0, 3.76, Z1 + .22), 3.3);
       /* anuncio de tres renglones, desplazado hacia abajo para dejar sitio al reloj holográfico */
-      const LY = 2.36, SW = 5.3, SH = 1.66; p.box(SW + .26, SH + .22, .08, AM.woodDark, 0, LY, Z1 + .16); p.box(SW + .34, .05, .12, AM.brass, 0, LY + SH / 2 + .11, Z1 + .18); p.box(SW + .34, .05, .12, AM.brass, 0, LY - SH / 2 - .11, Z1 + .18);
+      const LY = 2.2, SW = 5.3, SH = 1.66; p.box(SW + .26, SH + .22, .08, AM.woodDark, 0, LY, Z1 + .16); p.box(SW + .34, .05, .12, AM.brass, 0, LY + SH / 2 + .11, Z1 + .18); p.box(SW + .34, .05, .12, AM.brass, 0, LY - SH / 2 - .11, Z1 + .18);
       const lt = new THREE.Mesh(new THREE.PlaneGeometry(SW, SW * 1.64 / 5.6), AM.libTitle); lt.position.set(0, LY, Z1 + .21); world.add(lt);
       /* emblemas del Instituto a cada lado de la puerta de entrada (cara interior), al centro del tramo entre el marco y el muro lateral */
       [-1, 1].forEach((sd) => { const ex = sd * (3.5 + X) / 2, ez = Z0 - .31, ER = 1.05;
