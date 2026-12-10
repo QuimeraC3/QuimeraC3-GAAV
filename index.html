@@ -466,6 +466,28 @@
     #zone-progress .zp-txt { color: #a9dff0; font: 600 .66rem/1.2 var(--sans, Manrope, Arial); letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #zone-progress.done .zp-bar i { background: linear-gradient(90deg, #e8c77a, #fff0b8); } #zone-progress.done .zp-txt { color: #f0d79a; }
     @media (max-width: 760px) { #zone-progress .zp-bar { flex-basis: 70px; } #zone-progress .zp-txt { font-size: .6rem; } }
+    #cine-skip { position: fixed; z-index: 70; right: 16px; bottom: 18px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(4,8,14,.7); color: #e9f6ff; font: 600 .74rem/1 var(--sans, Manrope, Arial); letter-spacing: .04em; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    #cine-skip.on { opacity: .85; visibility: visible; } #cine-skip:hover, #cine-skip:focus-visible { opacity: 1; background: rgba(20,40,60,.9); outline: none; }
+    /* ===== v12 · perfiles y guardado ===== */
+    #iq-login { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 16px; background: rgba(2,4,8,.62); backdrop-filter: blur(4px); }
+    #iq-login.open { display: grid; }
+    #iq-login .iq-card { width: min(460px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px 22px 18px; border: 1px solid #c79a55; border-radius: 16px; background: rgba(10,10,14,.96); box-shadow: 0 0 60px rgba(199,154,85,.18); color: #efe6d6; font: 400 .86rem/1.45 var(--sans, Manrope, Arial); }
+    #iq-login .iq-k { margin: 0; color: #c79a55; font: 700 .66rem/1.2 var(--sans, Arial); letter-spacing: .16em; text-transform: uppercase; }
+    #iq-login h2 { margin: 4px 0 2px; font: 600 1.45rem/1.2 Cinzel, Georgia, serif; color: #fff4dc; } #iq-login .iq-motto { margin: 0 0 14px; color: #8fd5e1; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+    #iq-login .iq-sub { margin: 6px 0 10px; color: #d6cbb6; } #iq-login .iq-note { margin: 6px 0; color: #a99c86; font-size: .74rem; } #iq-login .iq-err { min-height: 1.1em; margin: 4px 0; color: #ff9a8a; font-size: .78rem; }
+    #iq-login .iq-q { margin: 8px 0; color: #fff; font: 600 1.05rem/1.35 var(--sans, Arial); }
+    #iq-login .iq-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    #iq-login .iq-prof { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 1px solid rgba(143,213,225,.35); border-radius: 10px; background: rgba(255,255,255,.04); color: #fff4dc; text-align: left; cursor: pointer; font: 600 .9rem/1.2 var(--sans, Arial); }
+    #iq-login .iq-prof small { color: #a9c7d4; font-weight: 400; font-size: .74rem; } #iq-login .iq-prof:hover, #iq-login .iq-prof:focus-visible { border-color: #8fd5e1; background: rgba(143,213,225,.1); outline: none; }
+    #iq-login .iq-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; } #iq-login .iq-yn .iq-btn { min-width: 96px; }
+    #iq-login .iq-btn { padding: 9px 14px; border: 1px solid #c79a55; border-radius: 9px; background: rgba(255,255,255,.04); color: #fff4dc; font: 600 .8rem/1 var(--sans, Arial); cursor: pointer; }
+    #iq-login .iq-main { background: linear-gradient(180deg, #c79a55, #9c7438); color: #140d05; border-color: #e3c27f; } #iq-login .iq-danger { border-color: #ff8a7a; color: #ffd8d2; background: rgba(255,90,70,.12); }
+    #iq-login .iq-link { border: 0; background: none; color: #8fd5e1; text-decoration: underline; cursor: pointer; font: 500 .78rem/1 var(--sans, Arial); padding: 6px 2px; }
+    #iq-login .iq-form label { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; color: #d6cbb6; font-size: .78rem; }
+    #iq-login input, #iq-login textarea { padding: 9px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(0,0,0,.4); color: #fff; font: 400 .9rem/1.3 var(--sans, Arial); } #iq-login input:focus, #iq-login textarea:focus { outline: 2px solid #8fd5e1; outline-offset: 1px; }
+    #iq-login .iq-code { width: 100%; box-sizing: border-box; font: 400 .68rem/1.3 Consolas, monospace; word-break: break-all; }
+    #q-ui .q-save { margin: 4px 4px 12px; padding: 10px 12px; border: 1px solid rgba(143,240,255,.3); border-radius: 10px; background: rgba(143,240,255,.06); font-size: .78rem; } #q-ui .q-save p { margin: 0 0 6px; } #q-ui .q-done { color: #f0d79a; }
+    #q-ui .q-save-acts { display: flex; flex-wrap: wrap; gap: 6px; } #q-ui .q-save-acts button { padding: 6px 10px; border: 1px solid rgba(143,240,255,.5); border-radius: 8px; background: none; color: #dff6ff; font: 600 .72rem/1 var(--sans, Arial); cursor: pointer; } #q-ui .q-save-acts .q-hl { border-color: #e8c77a; color: #f0d79a; }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -3884,7 +3906,7 @@ renderLyrics();
       if (S.t >= S.captionUntil && S.captionUntil > 0) { S.captionUntil = 0; updateExteriorApproach(); }
     }
 
-    return { load, attach, onAction, captionActive, state: () => ({ state: S.state, tolls: S.tolls, charges: S.charges, runes: S.runesUsed.slice(), trial: S.trial, defeated: S.defeated, failed: S.failed, pos: S.pos.toArray().map((v) => +v.toFixed(2)), loaded: !!S.beast, hero: !!S.hero, clip: S.currentName }),
+    return { load, attach, onAction, captionActive, restore: (d) => { S.defeated = !!d; if (d) S.state = 'DEFEATED'; }, state: () => ({ state: S.state, tolls: S.tolls, charges: S.charges, runes: S.runesUsed.slice(), trial: S.trial, defeated: S.defeated, failed: S.failed, pos: S.pos.toArray().map((v) => +v.toFixed(2)), loaded: !!S.beast, hero: !!S.hero, clip: S.currentName }),
       _S: S, _step: (n, dt = .05) => { for (let i = 0; i < n; i++) { update(0, dt); } return S.state; } };
   })();
 
@@ -3994,7 +4016,7 @@ renderLyrics();
   function questPlazaUpdate(t, dt) {
     dt *= (DEBUG && window.__QSPEED) || 1;
     if (!QP.built || currentZone !== 'exterior') return;
-    if (exteriorJourney !== 'return' && !QUEST.cineDone && !QP.arrStarted && appReady && document.getElementById('loader').classList.contains('done')) { QP.arrStarted = true; setTimeout(questArrival, 900); }
+    if (exteriorJourney !== 'return' && !QUEST.cineDone && !QP.arrStarted && appReady && SAVE.ready && document.getElementById('loader').classList.contains('done')) { QP.arrStarted = true; setTimeout(questArrival, 900); }
     const ap = (v, tgt, rate) => v + Math.sign(tgt - v) * Math.min(Math.abs(tgt - v), dt * rate);
     QP.spinK = ap(QP.spinK, QP.spinT, .45); QP.lightK = ap(QP.lightK, QP.lightT, .6); QP.auroraK = ap(QP.auroraK, QP.auroraT, .35);
     QP.circle.rotation.z += dt * .06 * QP.spinK; QP.circle.material.opacity = (.25 + .55 * QP.lightK) * (.82 + Math.sin(t * 1.4) * .18) + .1;
@@ -4072,8 +4094,7 @@ renderLyrics();
     cineStop(true);
     CINE.on = true; CINE.keys = keys; CINE.t = 0; CINE.opts = opts; CINE.events = (opts.events || []).map((e) => ({ ...e, fired: false })); CINE.lastStep = null; CINE.world = world;
     document.body.classList.add('lab-intro', 'cine-on');
-    const skip = (e) => { if (!CINE.on || (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key))) return; if (CINE.t < .35) return; cineFinish(true); };
-    CINE.skip = skip; setTimeout(() => { window.addEventListener('pointerdown', skip); window.addEventListener('keydown', skip); }, 60);
+    CINE.skip = null;   // v10.1: ya no se interrumpe al caminar, mirar o tocar; solo con el botón «Saltar» o Esc
     updaters.push((t, dt) => cineUpdate(dt));
     cineApply(0);
   }
@@ -4110,6 +4131,15 @@ renderLyrics();
     if (CINE.on) { CINE.on = false; document.body.classList.remove('cine-on'); if (!document.querySelector('.lab-intro-keep')) document.body.classList.remove('lab-intro'); }
   }
   function cineSkip() { if (CINE.on) cineFinish(true); }
+  /* botón «Saltar cinemática» (también Esc): único modo de interrumpir cualquier cinemática de entrada */
+  (function cineSkipUI() {
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'cine-skip'; b.textContent = 'Saltar cinemática ⏭'; b.setAttribute('aria-label', 'Saltar la cinemática'); document.body.appendChild(b);
+    const skipAll = () => { cineSkip(); try { labWing.skipIntros(); } catch (e) {} };
+    b.addEventListener('click', (e) => { e.stopPropagation(); skipAll(); });
+    b.addEventListener('pointerdown', (e) => e.stopPropagation());
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('lab-intro')) { e.stopPropagation(); e.preventDefault(); skipAll(); } }, true);
+    let shownAt = 0; setInterval(() => { const on = document.body.classList.contains('lab-intro'); if (on && !shownAt) shownAt = performance.now(); if (!on) shownAt = 0; b.classList.toggle('on', on && performance.now() - shownAt > 900); }, 200);
+  })();
   /* entrada genérica por una puerta principal: unos pasos, mirada alrededor y mirada al centro */
   function cineEntry(center, opts = {}) {
     const c = camera.position, Y = yaw, fx = -Math.sin(Y), fz = -Math.cos(Y), back = opts.back ?? 2.4;
@@ -4217,7 +4247,8 @@ renderLyrics();
   function questActivate() {
     QUEST.active = true; QP.spinT = 1; QP.lightT = 1; QP.auroraT = 1; initSFX(); playPortalSFX(); setTimeout(() => playChimeSFX(), 700); if (gradePass) gradePass.uniforms.uFlash.value = .5;
     setCaption('¡El <strong>portal se ha reactivado</strong>! Las runas del piso vuelven a girar, el <strong>emblema</strong> gira de nuevo y una <strong>aurora boreal</strong> rodea el círculo. Ya puedes regresar al <strong>Ecosistema Quimera</strong>.');
-    labWing.narrPlay('PORTAL_09_PORTAL_ACTIVO.mp3', 'El portal se ha reactivado'); questHUD();
+    labWing.narrPlay('PORTAL_09_PORTAL_ACTIVO.mp3', 'El portal se ha reactivado'); questHUD(); saveNow();
+    setTimeout(() => showToast('¡Recorrido completo! Desde la bitácora puedes reiniciar tu visita cuando quieras.'), 9000);
   }
   function questPortalLocked() {
     initSFX(); labWing.tone([220, 165], 'sine', .4, .035);
@@ -4428,7 +4459,7 @@ renderLyrics();
   const QUI = { el: null, open: false };
   function questShowStatus() {
     if (!QUI.el) { const r = document.createElement('aside'); r.id = 'q-ui'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-labelledby', 'q-title'); r.innerHTML = '<div class="cine-card"><button type="button" class="cine-x" aria-label="Cerrar la bitácora">×</button><div class="cine-head"><p class="cine-k">Misión de los seis cristales</p><h3 id="q-title">Bitácora de exploración</h3></div><div class="cine-mods"></div></div>'; document.body.appendChild(r); QUI.el = r;
-      r.querySelector('.cine-x').addEventListener('click', questCloseStatus); window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && QUI.open) { e.stopPropagation(); questCloseStatus(); } }, true); }
+      r.querySelector('.cine-x').addEventListener('click', questCloseStatus); r.addEventListener('click', (e) => { const b = e.target.closest('[data-sv]'); if (b) saveFooterClick(b.dataset.sv); }); window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && QUI.open) { e.stopPropagation(); questCloseStatus(); } }, true); }
     questStatusRender(); QUI.el.classList.add('open'); QUI.open = true; document.body.classList.add('lab-ui-open');
   }
   function questCloseStatus() { if (!QUI.el) return; QUI.el.classList.remove('open'); QUI.open = false; document.body.classList.remove('lab-ui-open'); }
@@ -4443,10 +4474,157 @@ renderLyrics();
       if (k === 5) return `<li>Elevadores ${QUEST.elevOn ? 'habilitados' : 'deshabilitados (requieren los cristales 1 a 5)'}</li>`;
       return `<li>Quimera ${quimeraEncounter.state().defeated ? 'derrotada' : 'pendiente'}</li>`;
     };
-    QUI.el.querySelector('.cine-mods').innerHTML = QACTS.map((a, k) => `<section class="cine-mod${k >= 1 && k <= 4 && !QUEST.won[k] ? ' open' : ''}"><button type="button" class="cine-mh" onclick="this.parentElement.classList.toggle('open')"><span>Actividad ${k + 1} · runa ${QRUNES[k].name}</span>${a}<em>${st(k)}</em></button>${k >= 1 && k <= 4 ? `<p class="q-tot">${bar(...qProg(k))}</p>` : ''}<ol class="q-sub">${sub(k)}</ol></section>`).join('');
+    QUI.el.querySelector('.cine-mods').innerHTML = saveFooterHTML() + QACTS.map((a, k) => `<section class="cine-mod${k >= 1 && k <= 4 && !QUEST.won[k] ? ' open' : ''}"><button type="button" class="cine-mh" onclick="this.parentElement.classList.toggle('open')"><span>Actividad ${k + 1} · runa ${QRUNES[k].name}</span>${a}<em>${st(k)}</em></button>${k >= 1 && k <= 4 ? `<p class="q-tot">${bar(...qProg(k))}</p>` : ''}<ol class="q-sub">${sub(k)}</ol></section>`).join('');
   }
   function qAreaProg(a) { const r = questReq()[1].filter((x) => x.split(':')[2] === String(a)); return [r.filter((x) => QUEST.seen.has(x)).length, r.length]; }
   if (DEBUG) window.__QUEST = { elevOn: () => { QUEST.elevOn = true; }, complete: (k, keep1) => { const r = questReq()[k]; r.forEach((x, i) => { if (!keep1 || i < r.length - 1) QUEST.seen.add(x); }); questCheck(); }, see: (x) => questSee(x), prog: (k) => qProg(k), lock: (a, d) => questLockFor(a, d), take: (k) => questTake(k), state: () => JSON.parse(JSON.stringify({ ...QUEST, seen: QUEST.seen.size })), award: (k) => questAward(k), place: (i) => questPillar(i), skip: () => cineSkip(), cine: () => CINE.on, audio: QUEST_AUDIO };
+  /* ==================================================================
+     PERFILES Y GUARDADO DEL AVANCE · «Explora a tu propio ritmo»
+     · Perfiles con nombre y contraseña guardados en este navegador (localStorage del dominio quimerac3.github.io).
+       La contraseña se guarda cifrada (SHA-256 con sal); evita que otra persona del mismo equipo use tu perfil,
+       pero no es una cuenta en la nube: para pasar el avance a otro dispositivo se usa el código de respaldo.
+     · Guardado automático cada pocos segundos, al cambiar de zona y al cerrar la página.
+     · «Reiniciar mi visita» borra el avance del perfil tras confirmar.
+     ================================================================== */
+  const SAVE = { ready: false, profile: null, store: null, last: '', timer: 0, KEY: 'institutoQuimera.perfiles.v1', AUTO: 'institutoQuimera.autoEntrar' };
+  const RESUME_ZONE = { exterior: 'exterior', atrium: 'atrium', academic: 'academic', lab: 'lab', formative: 'formative', cinema: 'formative', artgallery: 'artgallery', audio: 'audio', visualHub: 'visualHub', collection: 'visualHub', floor1: 'floor1', f1room: 'floor1', elevcab: 'atrium' };
+  const RESUME_STACK = { exterior: [], atrium: ['exterior'], academic: ['exterior', 'atrium'], lab: ['exterior', 'atrium'], formative: ['exterior', 'atrium'], artgallery: ['exterior', 'atrium'], floor1: ['exterior', 'atrium'], audio: ['exterior', 'atrium', 'artgallery'], visualHub: ['exterior', 'atrium', 'artgallery'] };
+  const ZONE_NAME = { exterior: 'el sendero', atrium: 'el vestíbulo central', academic: 'el Área Académica', lab: 'el Área de Investigación', formative: 'el Área Formativa', artgallery: 'la Galería de Arte', audio: 'el Ala de Audio', visualHub: 'el Ala Visual', floor1: 'el primer piso' };
+
+  function saveRead() { try { const s = JSON.parse(localStorage.getItem(SAVE.KEY) || 'null'); return s && s.profiles ? s : { profiles: {}, last: '' }; } catch (e) { return { profiles: {}, last: '' }; } }
+  function saveWrite() { try { localStorage.setItem(SAVE.KEY, JSON.stringify(SAVE.store)); return true; } catch (e) { return false; } }
+  async function saveHash(salt, pass) {
+    const txt = salt + '·' + pass;
+    try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join(''); }
+    catch (e) { let h = 2166136261; for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(16); }
+  }
+  const saveKeyOf = (name) => name.trim().toLowerCase();
+
+  /* ---------- captura y restauración del estado ---------- */
+  function saveCapture() {
+    const qs = quimeraEncounter.state();
+    return { v: 1, t: Date.now(), zone: RESUME_ZONE[currentZone] || 'exterior',
+      quest: { launched: QUEST.launched, cineDone: QUEST.cineDone, held: QUEST.held.slice(), won: QUEST.won.slice(), placed: QUEST.placed.slice(), active: QUEST.active, repo: QUEST.repo.slice(), elevOn: QUEST.elevOn, seen: Array.from(QUEST.seen) },
+      quimera: !!qs.defeated, dna: labWing.isSolved() };
+  }
+  function saveApply(d) {
+    if (!d || !d.quest) return false; const q = d.quest;
+    Object.assign(QUEST, { launched: !!q.launched, cineDone: !!q.cineDone, held: q.held || [], won: q.won || QUEST.won, placed: q.placed || QUEST.placed, active: !!q.active, repo: q.repo || [], elevOn: !!q.elevOn, pending: null });
+    QUEST.seen = new Set(q.seen || []);
+    if (d.quimera) quimeraEncounter.restore(true);
+    if (d.dna) labWing.setSolved(true);
+    return true;
+  }
+  function saveNow() {
+    if (!SAVE.profile || !SAVE.ready) return; const P = SAVE.store.profiles[SAVE.profile]; if (!P) return;
+    const data = saveCapture(), json = JSON.stringify(data.quest) + data.zone + data.quimera + data.dna;
+    if (json === SAVE.last) return; SAVE.last = json; P.data = data; P.updated = Date.now(); SAVE.store.last = SAVE.profile; saveWrite();
+  }
+  setInterval(saveNow, 4000);
+  window.addEventListener('beforeunload', saveNow);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+
+  /* ---------- ventana de bienvenida (perfiles) ---------- */
+  const esc_ = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function saveSummary(P) {
+    const d = P && P.data; if (!d || !d.quest) return 'Visita nueva';
+    const n = (d.quest.placed || []).filter(Boolean).length, when = new Date(P.updated || d.t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+    return `${n}/6 cristales · ${ZONE_NAME[d.zone] || 'el sendero'} · ${when}`;
+  }
+  function loginUI() {
+    let r = document.getElementById('iq-login');
+    if (!r) { r = document.createElement('div'); r.id = 'iq-login'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-labelledby', 'iq-login-title'); document.body.appendChild(r); }
+    return r;
+  }
+  function loginShow(view = 'home', arg) {
+    const r = loginUI(), P = SAVE.store.profiles, names = Object.keys(P).sort((a, b) => (P[b].updated || 0) - (P[a].updated || 0));
+    document.body.classList.add('lab-ui-open');
+    let body = '';
+    if (view === 'home') {
+      body = `${names.length ? `<p class="iq-sub">Continúa tu recorrido:</p><div class="iq-list">${names.map((k) => `<button type="button" class="iq-prof" data-p="${esc_(k)}"><b>${esc_(P[k].name)}</b><small>${esc_(saveSummary(P[k]))}</small></button>`).join('')}</div>` : '<p class="iq-sub">Crea un perfil para que tu avance se guarde y puedas continuar donde te quedaste.</p>'}
+        <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="new">Crear un perfil nuevo</button><button type="button" class="iq-btn" data-v="code">Restaurar con código de respaldo</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button></div>`;
+    } else if (view === 'pass') {
+      body = `<form class="iq-form" data-f="login"><p class="iq-sub">Perfil: <b>${esc_(P[arg].name)}</b> · ${esc_(saveSummary(P[arg]))}</p><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Entrar y continuar</button><button type="button" class="iq-link" data-v="home">Volver</button></div><input type="hidden" name="k" value="${esc_(arg)}"></form>`;
+    } else if (view === 'new') {
+      body = `<form class="iq-form" data-f="new"><label>Nombre del perfil<input name="n" maxlength="32" autocomplete="username" required></label><label>Contraseña<input type="password" name="p" minlength="4" autocomplete="new-password" required></label><label>Confirma la contraseña<input type="password" name="p2" minlength="4" autocomplete="new-password" required></label>${arg === 'keep' ? '<p class="iq-sub">Tu avance actual se guardará en este perfil.</p>' : ''}<p class="iq-note">El perfil se guarda en este navegador. Para continuar en otro dispositivo usa el <b>código de respaldo</b> de la bitácora.</p><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Crear perfil y ${arg === 'keep' ? 'guardar' : 'comenzar'}</button><button type="button" class="iq-link" data-v="${arg === 'keep' ? 'close' : 'home'}">Volver</button></div><input type="hidden" name="keep" value="${arg === 'keep' ? 1 : ''}"></form>`;
+    } else if (view === 'code') {
+      body = `<form class="iq-form" data-f="code"><label>Código de respaldo<textarea name="c" rows="5" required placeholder="Pega aquí el código que copiaste desde la bitácora"></textarea></label><label>Nombre del perfil<input name="n" maxlength="32" required></label><label>Contraseña nueva<input type="password" name="p" minlength="4" required></label><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Restaurar y continuar</button><button type="button" class="iq-link" data-v="home">Volver</button></div></form>`;
+    } else if (view === 'reset') {
+      body = `<p class="iq-q">¿Tiene la seguridad de reiniciar su visita al Instituto Quimera?</p><p class="iq-sub">Se borrarán los cristales, las áreas exploradas y todo el avance del perfil <b>${esc_(SAVE.profile ? SAVE.store.profiles[SAVE.profile].name : 'actual')}</b>.</p><div class="iq-acts iq-yn"><button type="button" class="iq-btn iq-danger" data-v="reset-yes">SÍ</button><button type="button" class="iq-btn iq-main" data-v="close">NO</button></div>`;
+    } else if (view === 'backup') {
+      body = `<p class="iq-sub">Copia este código y guárdalo. En otro navegador o dispositivo elige «Restaurar con código de respaldo» al entrar.</p><textarea class="iq-code" readonly rows="6">${esc_(arg)}</textarea><div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="copy">Copiar código</button><button type="button" class="iq-link" data-v="close">Cerrar</button></div>`;
+    }
+    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : 'Bienvenido'}</h2><p class="iq-motto">Una experiencia inmersiva · Explora a tu propio ritmo</p>${body}</div>`;
+    r.classList.add('open');
+    const f = r.querySelector('input:not([type=hidden]), textarea, button'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
+    if (!r.dataset.wired) { r.dataset.wired = 1; r.addEventListener('click', loginClick); r.addEventListener('submit', loginSubmit); r.addEventListener('keydown', (e) => e.stopPropagation()); }
+  }
+  function loginClose() { const r = document.getElementById('iq-login'); if (r) r.classList.remove('open'); document.body.classList.remove('lab-ui-open'); }
+  async function loginClick(e) {
+    const p = e.target.closest('[data-p]'); if (p) { loginShow('pass', p.dataset.p); return; }
+    const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v;
+    if (v === 'guest') { loginClose(); saveStart(null, null); }
+    else if (v === 'close') loginClose();
+    else if (v === 'reset-yes') { const P = SAVE.store.profiles[SAVE.profile]; if (P) { P.data = null; P.updated = Date.now(); saveWrite(); try { sessionStorage.setItem(SAVE.AUTO, SAVE.profile); } catch (er) {} } SAVE.profile = null; location.reload(); }
+    else if (v === 'copy') { const ta = document.querySelector('#iq-login .iq-code'); ta.select(); try { await navigator.clipboard.writeText(ta.value); showToast('Código de respaldo copiado'); } catch (er) { document.execCommand && document.execCommand('copy'); showToast('Código seleccionado: cópialo con Ctrl+C'); } }
+    else loginShow(v);
+  }
+  async function loginSubmit(e) {
+    e.preventDefault(); const f = e.target, fd = new FormData(f), err = f.querySelector('.iq-err'), kind = f.dataset.f;
+    if (kind === 'login') {
+      const k = fd.get('k'), P = SAVE.store.profiles[k]; if (!P) return;
+      if (await saveHash(P.salt, fd.get('p')) !== P.hash) { err.textContent = 'La contraseña no coincide.'; return; }
+      loginClose(); saveStart(k, P.data);
+    } else if (kind === 'new' || kind === 'code') {
+      const name = String(fd.get('n') || '').trim(), k = saveKeyOf(name); if (!name) return;
+      if (kind === 'new' && fd.get('p') !== fd.get('p2')) { err.textContent = 'Las contraseñas no coinciden.'; return; }
+      if (SAVE.store.profiles[k]) { err.textContent = 'Ya existe un perfil con ese nombre en este navegador.'; return; }
+      let data = null;
+      if (kind === 'code') { try { data = JSON.parse(decodeURIComponent(escape(atob(String(fd.get('c')).replace(/\s+/g, ''))))); if (!data.quest) throw 0; } catch (er) { err.textContent = 'El código de respaldo no es válido.'; return; } }
+      const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      SAVE.store.profiles[k] = { name, salt, hash: await saveHash(salt, fd.get('p')), data, created: Date.now(), updated: Date.now() }; SAVE.store.last = k; saveWrite();
+      loginClose();
+      if (fd.get('keep')) { SAVE.profile = k; SAVE.last = ''; saveNow(); showToast(`Perfil «${name}» creado: tu avance se guarda automáticamente`); questStatusRender(); }
+      else saveStart(k, data);
+    }
+  }
+  /* ---------- arranque con o sin perfil ---------- */
+  function saveStart(k, data) {
+    SAVE.profile = k; SAVE.last = '';
+    if (data && saveApply(data)) {
+      const zone = RESUME_ZONE[data.zone] || 'exterior', name = SAVE.store.profiles[k].name;
+      SAVE.ready = true; zoneStack.length = 0; (RESUME_STACK[zone] || []).forEach((z) => zoneStack.push(z));
+      fadeTransition(() => { if (zone === 'exterior') buildExterior('arrival'); else buildZone(zone); });
+      setTimeout(() => { showToast(`Bienvenido de nuevo, ${name} · ${qN()}/6 cristales`); setCaption(`Bienvenido de nuevo, <strong>${esc_(name)}</strong>. Continúas en <strong>${ZONE_NAME[zone] || 'el sendero'}</strong> con <strong>${qN()}/6</strong> cristales colocados. Tu avance se guarda automáticamente.`); questHUD(); }, 1400);
+    } else {
+      SAVE.ready = true; if (k) { saveNow(); showToast(`Perfil «${SAVE.store.profiles[k].name}»: tu avance se guardará automáticamente`); }
+    }
+  }
+  function saveBoot() {
+    SAVE.store = saveRead();
+    if (DEBUG) { SAVE.ready = true; window.__SAVE = { capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
+    let auto = null; try { auto = sessionStorage.getItem(SAVE.AUTO); sessionStorage.removeItem(SAVE.AUTO); } catch (e) {}
+    const wait = setInterval(() => {
+      if (!appReady || !document.getElementById('loader').classList.contains('done')) return; clearInterval(wait);
+      if (auto && SAVE.store.profiles[auto]) { saveStart(auto, SAVE.store.profiles[auto].data); return; }
+      loginShow('home');
+    }, 200);
+  }
+  /* ---------- acciones desde la bitácora ---------- */
+  function saveBackupCode() { const d = saveCapture(); return btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }
+  function saveFooterHTML() {
+    const done = QUEST.active;
+    if (!SAVE.profile) return `<div class="q-save"><p>Estás explorando <b>sin perfil</b>: tu avance no se guardará al cerrar la página.</p><div class="q-save-acts"><button type="button" data-sv="create">Crear perfil y guardar mi avance</button></div></div>`;
+    return `<div class="q-save"><p>Perfil: <b>${esc_(SAVE.store.profiles[SAVE.profile].name)}</b> · guardado automático ✓</p>${done ? '<p class="q-done">¡Recorrido completo! Puedes reiniciar tu visita para vivirla de nuevo.</p>' : ''}<div class="q-save-acts"><button type="button" data-sv="backup">Código de respaldo</button><button type="button" data-sv="switch">Cambiar de perfil</button><button type="button" data-sv="reset" class="${done ? 'q-hl' : ''}">Reiniciar mi visita</button></div></div>`;
+  }
+  function saveFooterClick(v) {
+    questCloseStatus();
+    if (v === 'create') loginShow('new', 'keep');
+    else if (v === 'backup') loginShow('backup', saveBackupCode());
+    else if (v === 'switch') { saveNow(); location.reload(); }
+    else if (v === 'reset') loginShow('reset');
+  }
+  saveBoot();
   /* ==================================================================
      ÁREA FORMATIVA · programa audiovisual de las diez salas de cine (una por área del conocimiento)
      Formato: { id, intro, mods: [[título del módulo, [[título de la lección, contenidos clave], …]], …] }
@@ -7255,7 +7433,7 @@ renderLyrics();
       };
       if (!full) { setLights(1); setCamera(0, BASE_EYE, 14.2, 0, -.04); captionLab(); return; }
       INTRO = { el: 0, last: 0 };
-      document.body.classList.add('lab-intro'); initSFX(); setLights(0, 0); window.addEventListener('pointerdown', () => endIntro(), { once: true });
+      document.body.classList.add('lab-intro'); initSFX(); setLights(0, 0); /* v10.1: solo se salta con el botón «Saltar» o Esc (caminar o mirar no la interrumpen) */
       setCamera(0, BASE_EYE, 17.3, 0, -.06);
       updaters.push(() => {
         if (!INTRO) return; const now = performance.now(); if (INTRO.last) INTRO.el += Math.min(.08, (now - INTRO.last) / 1000); INTRO.last = now;
@@ -7829,7 +8007,6 @@ renderLyrics();
       const done = () => { ACAD_INTRO = null; document.body.classList.remove('lab-intro'); EMITS.forEach((e) => { e.intensity = e.base; }); hemi.intensity = .6; setCamera(0, BASE_EYE, 31.2, 0, -.02); acadCaption(); };
       if (!full) { done(); return; }
       ACAD_INTRO = { el: 0, last: 0, done }; document.body.classList.add('lab-intro'); initSFX(); setCamera(0, BASE_EYE, 33.4, 0, -.02);
-      window.addEventListener('pointerdown', () => { if (ACAD_INTRO) ACAD_INTRO.done(); }, { once: true });
       setCaption('<strong>Área Académica</strong> — un espacio cálido para estudiar, leer y aprender…');
       updaters.push(() => {
         if (!ACAD_INTRO) return; const now = performance.now(); if (ACAD_INTRO.last) ACAD_INTRO.el += Math.min(.08, (now - ACAD_INTRO.last) / 1000); ACAD_INTRO.last = now;
@@ -8115,13 +8292,13 @@ renderLyrics();
     }
 
     function acadAction(action, d) {
-      if (ACAD_INTRO) { ACAD_INTRO.done(); return; }
+      if (ACAD_INTRO) return;
       resetNav();
       if (action === 'acadInfo') showStation(d.a, d.s); else if (action === 'acadArea') { if (d.dir) showDir(); else showArea(d.a); }
       else if (action === 'acadQuiz') showQuiz(d.a); else if (action === 'acadBook') openBook(d.a, d.b); else if (action === 'acadJournal') showJournal(d.a, d.j); else if (action === 'acadSearch') { questSee('a:opac'); openOpac(); } else if (action === 'acadDNA') { questSee('a:dna'); dnaOpen(); }
     }
     function acadKey(e) {
-      if (ACAD_INTRO) { e.preventDefault(); ACAD_INTRO.done(); return true; }
+      if (ACAD_INTRO) { if (e.key === 'Escape') { e.preventDefault(); ACAD_INTRO.done(); } return true; }
       const top = [AUI.book, AUI.opac, AUI.panel].find((r) => r && r.classList.contains('open')); if (!top) return false;
       if (e.key === 'Escape') { e.preventDefault(); closeAcad(top); return true; }
       const typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
@@ -8132,7 +8309,7 @@ renderLyrics();
 
     /* ---------- API ---------- */
     function onAction(action, data) {
-      if (INTRO) { endIntro(); return; }
+      if (INTRO) return;
       if (action === 'dnaPuzzle') { initSFX(); playPortalSFX(); openPuzzle(); }
       else if (action === 'labDescend') descend();
       else if (action === 'labInfo') showInfo(data, { fresh: true });
@@ -8140,7 +8317,7 @@ renderLyrics();
       else if (action.startsWith('acad')) acadAction(action, data);
     }
     function onKey(e) {
-      if (INTRO) { e.preventDefault(); endIntro(); return true; }
+      if (INTRO) { if (e.key === 'Escape') { e.preventDefault(); endIntro(); } return true; }
       if (acadKey(e)) return true;
       if (PZ.open) { if (e.key === 'Escape' && PZ.phase === 'play') { e.preventDefault(); closePuzzle(); } return true; }
       if (INFO.root && INFO.root.classList.contains('open')) { if (e.key === 'Escape') { e.preventDefault(); closeInfo(); } else if (e.key === 'Backspace' || (e.altKey && e.key === 'ArrowLeft')) { e.preventDefault(); infoBack(); } return true; }
@@ -8163,7 +8340,7 @@ renderLyrics();
         return { piece: pc ? proj(pc.g) : null, slot: proj(sl.ghost) };
       }
     };
-    return { corridorTexPublic: (w) => corridorTex(w), glassDoor, tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
+    return { isSolved: () => solved, setSolved: (v) => { solved = !!v; }, skipIntros: () => { if (INTRO) endIntro(); if (ACAD_INTRO) ACAD_INTRO.done(); }, corridorTexPublic: (w) => corridorTex(w), glassDoor, tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
   })();
 
   /* ==================================================================

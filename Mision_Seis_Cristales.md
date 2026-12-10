@@ -1,4 +1,4 @@
-# Misión de los seis cristales · qué cuenta para completar cada actividad (v10)
+# Misión de los seis cristales · qué cuenta para completar cada actividad (v12)
 
 El avance se ve en cualquier momento al tocar el indicador **«Cristales de cuarzo n/6»** (arriba a la derecha) o el medidor «% explorado» bajo el nombre del área: se abre la **Bitácora de exploración** con barras por área, sala, departamento y colección.
 
@@ -25,4 +25,6 @@ El avance se ve en cualquier momento al tocar el indicador **«Cristales de cuar
 - Al colocar el cristal en el pilar de su runa: el cristal y la runa del pilar se iluminan y se encienden en el sendero **las seis minicolumnas con esa misma runa**. Después la cinemática indica que ya se puede volver a entrar al castillo.
 - El botón «ATRAVESAR EL UMBRAL» y la puerta del castillo solo se habilitan tras colocar el primer cristal (Fehu).
 - Los elevadores permanecen en rojo hasta colocar los cristales 1 a 5; al volver entonces al vestíbulo central, una cinemática muestra cómo cambian a verde.
-- El avance se guarda solo mientras la página está abierta (al recargar, la misión empieza de nuevo).
+- **Perfiles y guardado (v12):** al entrar se puede crear un perfil (nombre y contraseña) o continuar uno existente; el avance se guarda solo, cada pocos segundos, y al volver se retoma en la misma zona. Los perfiles viven en el navegador del visitante (todo el dominio quimerac3.github.io). Para cambiar de dispositivo: bitácora → «Código de respaldo» y, en el otro equipo, «Restaurar con código de respaldo».
+- **Reiniciar:** bitácora → «Reiniciar mi visita» → «¿Tiene la seguridad de reiniciar su visita al Instituto Quimera?» SÍ / NO.
+- También se puede «Explorar sin guardar el avance» y, más tarde, crear el perfil desde la bitácora conservando lo ya explorado.
