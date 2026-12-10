@@ -251,6 +251,7 @@
     /* Acceso exterior y transición cinematográfica entre salas */
     #gate-cta { position: fixed; z-index: 18; left: 50%; bottom: 86px; transform: translate(-50%, 14px); width: min(560px, calc(100vw - 28px)); display: grid; place-items: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .55s ease, transform .55s ease, visibility .55s; }
     #gate-cta.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; }
+    #gate-cta, #gate-cta.visible { display: none !important; }
     .gate-cta-card { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 15px 18px 17px; border: 1px solid rgba(199,154,85,.68); background: linear-gradient(135deg, rgba(5,10,18,.94), rgba(13,21,33,.9)); box-shadow: 0 14px 50px rgba(0,0,0,.62), 0 0 34px rgba(199,154,85,.15); backdrop-filter: blur(12px); text-align: center; }
     .gate-cta-card span { color: var(--cyan); font-size: .57rem; letter-spacing: .2em; line-height: 1.7; }
     .gate-cta-card .intro-button { margin: 0; min-width: 260px; }
@@ -491,6 +492,23 @@
     #iq-login .iq-static { cursor: default; } #iq-login .iq-sep { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.1); }
     #iq-login select { padding: 9px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(0,0,0,.4); color: #fff; font: 400 .85rem/1.3 var(--sans, Arial); }
     #iq-login .iq-btn:disabled { opacity: .55; cursor: progress; }
+    /* v15 · «Cerrar sesión» al extremo derecho; ojo para mostrar la contraseña; aviso del sello replegado */
+    #iq-login .iq-out { margin-left: auto; }
+    #iq-login .iq-pw { position: relative; display: flex; }
+    #iq-login .iq-pw input { flex: 1; min-width: 0; padding-right: 46px; }
+    #iq-login .iq-eye { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 36px; height: 28px; padding: 2px 4px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; display: grid; place-items: center; }
+    #iq-login .iq-eye:hover, #iq-login .iq-eye:focus-visible { background: rgba(143,213,225,.12); outline: none; }
+    #iq-login .iq-eye svg { width: 30px; height: 22px; overflow: visible; transition: filter .25s; }
+    #iq-login .iq-eye .ey-white { fill: #f3ede2; transition: fill .3s; }
+    #iq-login .iq-eye.ey-sting .ey-white { fill: #f6c3bb; }
+    #iq-login .iq-eye.ey-sting svg { filter: drop-shadow(0 0 3px rgba(255,120,100,.7)); }
+    #iq-login .iq-eye .ey-lid { fill: #2a2117; }
+    #iq-login .iq-eye .ey-rim { fill: none; stroke: #c79a55; stroke-width: 1.3; }
+    #iq-login .iq-eye .ey-lash path { fill: none; stroke: #e3c27f; stroke-width: 1.25; stroke-linecap: round; transition: opacity .12s; }
+    #iq-login .iq-eye.ey-on .ey-rim { stroke: #8fd5e1; }
+    #iq-gate-pill { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 89; display: none; padding: 10px 16px; border: 1px solid #c79a55; border-radius: 999px; background: rgba(10,10,14,.92); color: #fff4dc; font: 600 .8rem/1 var(--sans, Arial); cursor: pointer; box-shadow: 0 0 24px rgba(199,154,85,.25); }
+    #iq-gate-pill.on { display: block; }
+    #iq-gate-pill:hover, #iq-gate-pill:focus-visible { border-color: #8fd5e1; outline: none; }
     #iq-login a.iq-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
@@ -2561,7 +2579,7 @@ else setCamera(0, 1.72, 60, 0, 0);
 }
     const distance = Math.abs(camera.position.z - GATE_Z);
     if (distance < 11.5 && !questGateOpen()) { gateCTA.classList.remove('visible'); setCaption(QUEST.held.length ? 'Llevas un <strong>cristal</strong>: colócalo primero en su pilar del <strong>portal</strong>, al inicio del sendero.' : 'Las puertas del <strong>Instituto Quimera</strong> se abrirán cuando derrotes a <strong>Quimera</strong> y coloques su cristal en el <strong>portal</strong>.'); }
-    else if (distance < 11.5) { gateCTA.classList.add('visible'); setCaption('Has llegado a la fachada del Instituto Quimera. Observa el emblema y el anuncio monumental; pulsa <strong>ATRAVESAR EL UMBRAL</strong> o haz clic en las puertas.'); }
+    else if (distance < 11.5) { gateCTA.classList.add('visible'); setCaption('Has llegado a la fachada del Instituto Quimera. Observa el emblema y el anuncio monumental; haz clic en las puertas (o pulsa <strong>Enter</strong> frente a ellas) para atravesar el umbral.'); }
     else { gateCTA.classList.remove('visible'); setCaption(questGateOpen() ? 'El sendero conduce, en unos <strong>cien pasos</strong>, al <strong>Instituto Quimera</strong>. A tu espalda, el <strong>portal</strong> espera sus seis cristales de cuarzo.' : 'Para entrar al <strong>Instituto Quimera</strong> primero debes <strong>derrotar a Quimera</strong> en el sendero. A tu espalda, el <strong>portal</strong> espera sus seis cristales de cuarzo.'); }
   }
 
@@ -2718,7 +2736,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     const rg = new THREE.Mesh(new THREE.TorusGeometry(2.25, .07, 10, 64), M.gold); rg.position.set(0, 4.85, z + .02); world.add(rg);
     const rg2 = new THREE.Mesh(new THREE.TorusGeometry(2.45, .025, 8, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 2, 2.4) })); rg2.position.set(0, 4.85, z + .03); world.add(rg2);
     const namePlate = new THREE.Mesh(new THREE.PlaneGeometry(4.65, .72), new THREE.MeshBasicMaterial({ map: makePlaqueTexture('Instituto Quimera', 'Investigación · Docencia · Servicio · Divulgación', '#c79a55'), color: new THREE.Color(1.2, 1.2, 1.2) }));
-    namePlate.position.set(0, 2.15, z - .012 + .02); world.add(namePlate);
+    namePlate.position.set(0, 1.78, z - .012 + .02); world.add(namePlate);   // v15: debajo del anillo del emblema, sin tocar su borde
     b.box(5.6, .5, 1.3, M.stoneLight, 0, .25, z + .75, { tile: 1.6 }); b.box(5.0, .3, 1.0, M.stoneDark, 0, .65, z + .62, { tile: 1.6 });
     [-1, 1].forEach((s) => { b.box(.5, 1.2, .5, M.stoneLight, s * 3.4, .6, z + 1.1, { tile: 1.2 }); addBrazier(b, s * 3.4, 1.2, z + 1.1, .9, { intensity: 34, range: 16 }); });
     b.build(world);
@@ -3599,7 +3617,7 @@ renderLyrics();
       const hit = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
       hit.userData = { action: 'quimeraBell', data: {}, label: 'Tañer el Emblema' };
       g.add(ring, wave, glow, hit); world.add(g);
-      S.bell = { g, ring, wave, glow, hit, waveT: 9, pulse: 0 };
+      S.bell = { g, ring, wave, glow, hit, waveT: 9, pulse: 0, waves: [] };
     }
     function syncInteractables() {
       const want = [];
@@ -3691,6 +3709,23 @@ renderLyrics();
     }
 
     /* ---------- acciones del visitante ---------- */
+    function bellWave(delay) {
+      const b = S.bell; if (!b) return; if (b.waves.length > 24) { const o = b.waves.shift(); b.g.remove(o.m); o.m.material.dispose(); }
+      const m = new THREE.Mesh(b.wave.geometry, b.wave.material.clone()); m.visible = false; b.g.add(m); b.waves.push({ m, t: -delay, a: delay ? .65 : .95 });
+    }
+    /* v15 · la voz de Quimera: audio/QUIMERA_ENIGMA.mp3 (tres cabezas superpuestas); si falta, la voz del navegador */
+    const QVOICE = { el: null };
+    function quimeraVoice() {
+      const txt = 'Tres runas duermen junto a los braseros del sendero. Despiértalas, y el Emblema que corona la puerta sonará como una campana. Tres campanadas convocarán a quien puede vencerme.';
+      const tts = () => { try { const sy = window.speechSynthesis; if (!sy) return; sy.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'es-MX'; u.rate = .82; u.pitch = .25; u.volume = 1;
+        const v = sy.getVoices().find((x) => /^es(-|_)(MX|US|419)/i.test(x.lang)) || sy.getVoices().find((x) => /^es/i.test(x.lang)); if (v) u.voice = v; sy.speak(u); } catch (e) {} };
+      try { if (labWing && labWing.narrStop) labWing.narrStop(); } catch (e) {}
+      try {
+        if (!QVOICE.el) { QVOICE.el = new Audio('audio/QUIMERA_ENIGMA.mp3'); QVOICE.el.preload = 'auto'; QVOICE.el.addEventListener('error', () => { QVOICE.el.dataset.bad = '1'; tts(); }); }
+        const a = QVOICE.el; if (a.dataset.bad) { tts(); return; }
+        a.pause(); a.currentTime = 0; a.volume = 1; const pr = a.play(); if (pr && pr.catch) pr.catch(() => tts());
+      } catch (e) { tts(); }
+    }
     function onAction(action, data) {
       if (!S.beast || S.defeated) return;
       initSFX();
@@ -3705,12 +3740,12 @@ renderLyrics();
       } else if (action === 'quimeraBell') {
         if (S.state === 'HERO') return;
         if (S.charges <= 0) { bellSFX(false); S.bell.pulse = .4; say('El Emblema permanece mudo. Despierta antes una de las <strong>runas</strong> ocultas junto a los braseros del sendero.', 6); return; }
-        S.charges--; S.tolls++; bellSFX(true); S.bell.waveT = 0; S.bell.pulse = 1; if (gradePass) gradePass.uniforms.uFlash.value = Math.max(gradePass.uniforms.uFlash.value, .28);
+        S.charges--; S.tolls++; bellSFX(true); bellWave(0); bellWave(.38); bellWave(.8); S.bell.pulse = 1; if (gradePass) gradePass.uniforms.uFlash.value = Math.max(gradePass.uniforms.uFlash.value, .28);
         onEvent('toll', { n: S.tolls });
       } else if (action === 'quimeraBeast') {
         if (S.trial) { say('Quimera no atiende razones: solo el sonido del Emblema puede detenerla.' + runKey(), 5); return; }
         setState('INTERACTING'); play('INTERACTION', .5, { once: true }); roarSFX(.25, 1);
-        say('«Tres runas duermen junto a los braseros del sendero. Despiértalas y el <strong>Emblema que corona la puerta</strong> sonará como una campana. Tres campanadas convocarán a quien puede vencerme…» — susurran las tres cabezas de Quimera.', 13);
+        say('«Tres runas duermen junto a los braseros del sendero. Despiértalas y el <strong>Emblema que corona la puerta</strong> sonará como una campana. Tres campanadas convocarán a quien puede vencerme…» — susurran las tres cabezas de Quimera.', 22); quimeraVoice();
         onEvent('interact', {});
       }
     }
@@ -3808,7 +3843,13 @@ renderLyrics();
         b.pulse = Math.max(0, b.pulse - dt * .5);
         b.ring.material.opacity = (charged ? .55 + .3 * Math.sin(time * 4) : .0) + b.pulse * .8;
         b.glow.material.opacity = (charged ? .22 + .1 * Math.sin(time * 4) : 0) + b.pulse * .5;
-        if (b.waveT < 2.5) { b.waveT += dt; const k = b.waveT / 2.5; b.wave.scale.setScalar(1 + k * 7); b.wave.material.opacity = (1 - k) * .9; } else b.wave.material.opacity = 0;
+        b.wave.material.opacity = 0;
+        /* v15: cada campanada lanza sus propias ondas; las anteriores siguen expandiéndose hasta desvanecerse */
+        for (let i = b.waves.length - 1; i >= 0; i--) {
+          const W = b.waves[i]; W.t += dt; if (W.t < 0) { W.m.visible = false; continue; }
+          const k = W.t / 2.6; if (k >= 1) { b.g.remove(W.m); W.m.material.dispose(); b.waves.splice(i, 1); continue; }
+          W.m.visible = true; W.m.scale.setScalar(1 + k * 7); W.m.material.opacity = (1 - k) * (1 - k * .25) * W.a;
+        }
       }
       // fundido de aparición / desaparición
       const wantFade = S.state === 'HIDDEN' || S.state === 'DEFEATED' ? 0 : (S.state === 'DEFEATING' && S.t - S.since > 6 ? Math.max(0, 1 - (S.t - S.since - 6) / 3) : 1);
@@ -4161,8 +4202,23 @@ renderLyrics();
     atrium: () => new THREE.Vector3(0, 2.6, -3.6), artgallery: () => new THREE.Vector3(0, 2.8, -3.0), audio: () => null, visualHub: () => null, collection: () => null,
     exterior: () => exteriorJourney === 'return' ? new THREE.Vector3(0, 3.2, EXTERIOR_EMBLEM_Z) : null, formative: () => null
   };
+  /* v15 · sobre el anuncio de cada área ya completada flota un cuarzo (el acceso sigue libre) */
+  const WING_QUARTZ = [[1, -10.26, 0, Math.PI / 2], [2, 10.26, 0, -Math.PI / 2], [3, 5.0, -10.75, 0], [4, -5.0, -10.75, 0]];   // [actividad, x, z, giro]
+  function questWingQuartz() {
+    const list = [];
+    WING_QUARTZ.forEach(([k, x, z, ry]) => {
+      if (!(QUEST.won[k] || qRunePlaced(k))) return;
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.add(g);
+      const qm = M.crystal.clone(); keep(qm); const q = new THREE.Mesh(new THREE.OctahedronGeometry(.24, 0), qm); q.scale.set(1, 1.55, 1); q.position.set(0, 6.95, .3); g.add(q);
+      const gl = makeGlowSprite(0x8ff0ff, 2.1, .6); gl.position.copy(q.position); g.add(gl);
+      const rn = new THREE.Mesh(new THREE.PlaneGeometry(.36, .36), new THREE.MeshBasicMaterial({ map: qRuneTex(k), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(.5, 1.6, 1.9) })); rn.position.set(0, 6.95, .7); g.add(rn);
+      list.push({ q, gl, rn, ph: k });
+    });
+    if (list.length) updaters.push((t, dt) => list.forEach((o) => { const y = 6.95 + Math.sin(t * 1.4 + o.ph) * .05; o.q.position.y = o.gl.position.y = o.rn.position.y = y; o.q.rotation.y += dt * .9; o.gl.material.opacity = .5 + .12 * Math.sin(t * 2.1 + o.ph); }));
+  }
   function questAfterBuild() {
     const z = currentZone; questRepoSpawn(z); questHUD();
+    if (z === 'atrium') questWingQuartz();
     if (z === 'atrium' && [0, 1, 2, 3, 4].every(qRunePlaced) && !QUEST.elevOn) QUEST.pending = { type: 'elev' };
     if (z === 'floor1' && QUEST.elevOn && !QUEST.won[5]) QUEST.pending = { type: 'rise', k: 5 };
     if (z === 'lab' || z === 'academic' || z === 'cinema' || z === 'elevcab') return;
@@ -4237,8 +4293,8 @@ renderLyrics();
     if (QUEST.placed[i]) { showToast(`Pilar de la runa ${nm}: su cristal ya brilla en lo alto`); return; }
     if (!QUEST.launched) return;
     if (QUEST.held.includes(r)) {
-      QUEST.held.splice(QUEST.held.indexOf(r), 1); QUEST.placed[i] = true; P.kT = 1; P.k = .01; P.litT = 1; P.cr.position.y = 2.2;
-      let nn = 0; QP.posts.forEach((q) => { if (q.gi === r) { q.delay = 3.0 + (nn++) * .5; q.k = 0; } });
+      QUEST.held.splice(QUEST.held.indexOf(r), 1); QUEST.placed[i] = true; P.kT = 1; P.k = .01; P.litT = 0; P.cr.position.y = 2.2;   // v15: la runa del pilar despierta durante la cinemática
+      let nn = 0; QP.posts.forEach((q) => { if (q.gi === r) { q.delay = 6.9 + (nn++) * .42; q.k = 0; } });
       playChimeSFX(); setTimeout(() => playPortalSFX(), 500); if (gradePass) gradePass.uniforms.uFlash.value = .3;
       const n = qN(); questHUD();
       questPlaceCine(P, n, nm);
@@ -4412,13 +4468,31 @@ renderLyrics();
 
   /* ---------- colocación: cinemática del cristal, su runa y las seis runas del sendero ---------- */
   function questPlaceCine(P, n, nm) {
-    const PATH = new THREE.Vector3(0, .9, 44);
-    cinePlay([{ t: 0, at: new THREE.Vector3(P.x, 4.4, P.z) }, { t: 1.8, at: new THREE.Vector3(P.x, 4.5, P.z) }, { t: 2.8, at: new THREE.Vector3(P.x, 1.8, P.z) }, { t: 4.0, at: PATH }, { t: 7.4, at: new THREE.Vector3(0, .9, 30) }], {
-      events: [{ t: 2.4, fn: (sk) => { if (!sk) setCaption(`El cristal de la runa <strong>${nm}</strong> se ilumina en lo alto del pilar y su runa despierta…`); } },
-        { t: 3.8, fn: (sk) => { if (sk) QP.posts.forEach((q) => { q.delay = 0; }); else setCaption(`…y en el sendero se encienden las <strong>seis minicolumnas</strong> con la runa <strong>${nm}</strong>.`); } }],
+    /* v15: la cinemática empieza donde está el visitante (sin teletransporte): mira el cuarzo que se activa,
+       baja a la runa que despierta a media altura del pilar y luego mira hacia el sendero, donde se encienden
+       las seis minicolumnas con la misma runa. Al terminar, el visitante sigue en el mismo sitio. */
+    const c = camera.position, cz = EXTERIOR_EMBLEM_Z, RP = Math.hypot(P.x, P.z - cz) || 5;
+    const CR = new THREE.Vector3(P.x, 4.5, P.z), RUNE = new THREE.Vector3(P.x - P.dx * .565, 1.8, P.z - P.dz * .565);
+    const PA = new THREE.Vector3(0, 1.0, 46), PB = new THREE.Vector3(0, 1.0, 22);
+    const keys = [{ t: 0, x: c.x, z: c.z, yaw, pitch }];
+    /* si el visitante está detrás del pilar, demasiado cerca o con el emblema flotante de por medio, camina
+       unos pasos (sin cortes) hasta la cara de la runa */
+    const along = c.x * P.dx + (c.z - cz) * P.dz, sx = P.x - c.x, sz = P.z - c.z, L2 = sx * sx + sz * sz || 1;
+    const u = Math.max(0, Math.min(1, ((0 - c.x) * sx + (cz - c.z) * sz) / L2)), block = Math.hypot(c.x + sx * u, c.z + sz * u - cz) < 2.7;
+    if (along > RP - 1.4 || Math.hypot(sx, sz) < 2.2 || block) keys.push({ t: 1.6, x: P.dx * (RP - 3.6), z: cz + P.dz * (RP - 3.6), at: CR });
+    const o = keys.length > 1 ? 1.6 : 0;
+    /* para mirar el sendero se coloca en el borde del círculo que da al castillo, entre los dos pilares delanteros */
+    const W = { x: 0, z: cz - 7.0 };
+    keys.push({ t: o + 1.1, at: CR }, { t: o + 2.4, at: CR }, { t: o + 3.4, at: RUNE }, { t: o + 4.7, at: RUNE }, { t: o + 6.6, x: W.x, z: W.z, at: PA }, { t: o + 7.4, at: PA }, { t: o + 10.2, at: PB });
+    QP.posts.forEach((q) => { if (q.gi === P.rune && q.delay > 0) q.delay += o; });
+    cinePlay(keys, {
+      events: [{ t: o + 1.0, fn: (sk) => { if (!sk) setCaption(`El cristal de la runa <strong>${nm}</strong> se activa y brilla en lo alto del pilar…`); } },
+        { t: o + 3.2, fn: (sk) => { P.litT = 1; if (sk) P.lit = 1; else { playChimeSFX(); setCaption(`…la runa <strong>${nm}</strong> despierta a media altura del pilar…`); } } },
+        { t: o + 6.4, fn: (sk) => { if (sk) QP.posts.forEach((q) => { q.delay = 0; }); else setCaption(`…y en el sendero se encienden las <strong>seis minicolumnas</strong> con la runa <strong>${nm}</strong>.`); } }],
       done: () => {
+        P.litT = 1;
         if (n >= 6) { questActivate(); return; }
-        setCaption(`Cristales colocados: <strong>${n}/6</strong>. ${n === 1 ? 'Las <strong>puertas del Instituto Quimera</strong> se han abierto: ya puedes ingresar al castillo.' : 'Ya puedes <strong>ingresar nuevamente al castillo</strong> y continuar explorando.'}`);
+        setCaption(`Cristales colocados: <strong>${n}/6</strong>. ${n === 1 ? 'Las <strong>puertas del Instituto Quimera</strong> se han abierto: recorre el sendero e ingresa al castillo.' : 'Recorre el sendero para <strong>ingresar nuevamente al castillo</strong> y continuar explorando.'}`);
         labWing.narrPlay(`PORTAL_08_CRISTAL_${n}_COLOCADO.mp3`, `Cristal ${n} de 6 colocado`); questHUD();
       }
     });
@@ -4481,7 +4555,7 @@ renderLyrics();
     QUI.el.querySelector('.cine-mods').innerHTML = saveFooterHTML() + QACTS.map((a, k) => `<section class="cine-mod${k >= 1 && k <= 4 && !QUEST.won[k] ? ' open' : ''}"><button type="button" class="cine-mh" onclick="this.parentElement.classList.toggle('open')"><span>Actividad ${k + 1} · runa ${QRUNES[k].name}</span>${a}<em>${st(k)}</em></button>${k >= 1 && k <= 4 ? `<p class="q-tot">${bar(...qProg(k))}</p>` : ''}<ol class="q-sub">${sub(k)}</ol></section>`).join('');
   }
   function qAreaProg(a) { const r = questReq()[1].filter((x) => x.split(':')[2] === String(a)); return [r.filter((x) => QUEST.seen.has(x)).length, r.length]; }
-  if (DEBUG) window.__QUEST = { elevOn: () => { QUEST.elevOn = true; }, complete: (k, keep1) => { const r = questReq()[k]; r.forEach((x, i) => { if (!keep1 || i < r.length - 1) QUEST.seen.add(x); }); questCheck(); }, see: (x) => questSee(x), prog: (k) => qProg(k), lock: (a, d) => questLockFor(a, d), take: (k) => questTake(k), state: () => JSON.parse(JSON.stringify({ ...QUEST, seen: QUEST.seen.size })), award: (k) => questAward(k), place: (i) => questPillar(i), skip: () => cineSkip(), cine: () => CINE.on, audio: QUEST_AUDIO };
+  if (DEBUG) window.__QUEST = { elevOn: () => { QUEST.elevOn = true; }, complete: (k, keep1) => { const r = questReq()[k]; r.forEach((x, i) => { if (!keep1 || i < r.length - 1) QUEST.seen.add(x); }); questCheck(); }, see: (x) => questSee(x), prog: (k) => qProg(k), lock: (a, d) => questLockFor(a, d), take: (k) => questTake(k), state: () => JSON.parse(JSON.stringify({ ...QUEST, seen: QUEST.seen.size })), award: (k) => questAward(k), place: (i) => questPillar(i), skip: () => cineSkip(), cine: () => CINE.on, cineT: () => CINE.t, audio: QUEST_AUDIO };
   /* ==================================================================
      PERFILES Y GUARDADO DEL AVANCE · «Explora a tu propio ritmo»
      · Perfiles con nombre y contraseña guardados en este navegador (localStorage del dominio quimerac3.github.io).
@@ -4599,14 +4673,14 @@ renderLyrics();
     let body = '';
     if (view === 'gate') {
       body = `<p class="iq-q">Navegante, aún no has reunido los siete códigos.</p>${arg ? `<p class="iq-err" role="alert">${esc_(arg)}</p>` : ''}<p class="iq-sub">La Galería Audiovisual del Instituto Quimera se abre a quienes completan el enigma del <b>Ecosistema Quimera</b>: recorre sus conceptos, reúne los siete códigos y descifra la frase final. Las puertas te esperarán.</p>
-        <div class="iq-acts"><a class="iq-btn iq-main" href="${NAV.ECO}">Ir al Ecosistema Quimera</a>${CLOUD.ok ? (CLOUD.user ? `<button type="button" class="iq-btn" data-v="cloud-out">Cerrar sesión · ${esc_(cloudName())}</button>` : '<button type="button" class="iq-link" data-v="gate-cin">Ya soy Navegante · iniciar sesión</button>') : ''}</div>`;
+        <div class="iq-acts"><a class="iq-btn iq-main" href="${NAV.ECO}">Ir al Ecosistema Quimera</a>${CLOUD.ok ? (CLOUD.user ? `<button type="button" class="iq-btn" data-v="gate-continue">Continuar</button><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión · ${esc_(cloudName())}</button>` : '<button type="button" class="iq-link" data-v="gate-cin">Ya soy Navegante · iniciar sesión</button>') : ''}</div>`;
     } else if (view === 'gate-cin') {
       body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión con la cuenta con la que reuniste los siete códigos.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
         <div class="iq-acts"><button type="submit" class="iq-btn iq-main">Iniciar sesión</button><button type="button" class="iq-link" data-v="gate">Volver</button></div></form>`;
     } else if (view === 'home' && CLOUD.ok) {
       if (CLOUD.user) {
         body = `<p class="iq-sub">Hola, <b>${esc_(cloudName())}</b> · ${esc_(CLOUD.user.email || '')}</p><div class="iq-list"><div class="iq-prof iq-static"><b>Tu recorrido</b><small>${esc_(saveSummary({ data: CLOUD.data, updated: CLOUD.data && CLOUD.data.t }))}</small></div></div>
-          <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button><button type="button" class="iq-btn" data-v="cloud-out">Cerrar sesión</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button></div>`;
+          <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión</button></div>`;
       } else {
         body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión para continuar tu recorrido desde cualquier dispositivo.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
           <div class="iq-acts"><button type="submit" class="iq-btn iq-main">Iniciar sesión</button><button type="button" class="iq-link" data-v="cloud-forgot">¿Olvidaste tu contraseña?</button></div></form>
@@ -4634,9 +4708,82 @@ renderLyrics();
       body = `<p class="iq-sub">Copia este código y guárdalo. En otro navegador o dispositivo elige «Restaurar con código de respaldo» al entrar.</p><textarea class="iq-code" readonly rows="6">${esc_(arg)}</textarea><div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="copy">Copiar código</button><button type="button" class="iq-link" data-v="close">Cerrar</button></div>`;
     }
     r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado' : view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado a Navegantes que hayan reunido los siete códigos' : 'Una experiencia inmersiva · Explora a tu propio ritmo'}</p>${body}</div>`;
-    r.classList.add('open');
+    r.classList.add('open'); pwEyes(r); gatePill(false);
     const f = r.querySelector('input:not([type=hidden]), textarea, button'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
     if (!r.dataset.wired) { r.dataset.wired = 1; r.addEventListener('click', loginClick); r.addEventListener('submit', loginSubmit); r.addEventListener('keydown', (e) => e.stopPropagation()); }
+  }
+
+  /* ---------- v15 · aviso del sello replegado ---------- */
+  function gatePill(on) {
+    let b = document.getElementById('iq-gate-pill');
+    if (!on) { if (b) b.classList.remove('on'); return; }
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'iq-gate-pill'; b.innerHTML = '<span>🔒</span> Acceso reservado · ver aviso'; b.addEventListener('click', () => loginShow('gate')); document.body.appendChild(b); }
+    b.classList.add('on');
+  }
+  /* ---------- v15 · ojo para mostrar la contraseña ----------
+     Cerrado mientras la contraseña está oculta. Al pulsarlo reacciona como si le hubieran picado el ojo
+     (parpadeos rápidos y un temblor durante un segundo), luego queda abierto, parpadea de forma natural
+     y su pupila sigue al puntero. Al pulsarlo de nuevo se cierra y la contraseña vuelve a ocultarse. */
+  const EYES = { list: [], raf: 0, mx: innerWidth / 2, my: innerHeight / 2, wired: false };
+  const EYE_SVG = `<svg viewBox="0 0 28 20" aria-hidden="true"><defs><clipPath id="CLIP"><path d="M1.6 10 Q14 -1.6 26.4 10 Q14 21.6 1.6 10Z"/></clipPath></defs>
+    <path class="ey-white" d="M1.6 10 Q14 -1.6 26.4 10 Q14 21.6 1.6 10Z"/>
+    <g clip-path="url(#CLIP)"><g class="ey-iris"><circle cx="14" cy="10" r="4.7" fill="#2b93a8"/><circle cx="14" cy="10" r="4.7" fill="none" stroke="#0e4a57" stroke-width=".8"/><circle class="ey-pupil" cx="14" cy="10" r="2.2" fill="#06090d"/><circle cx="15.6" cy="8.4" r="1" fill="#fff" opacity=".9"/></g>
+      <path class="ey-lid" d="M-2 -24 H30 V15.6 Q14 22.4 -2 15.6Z"/></g>
+    <path class="ey-rim" d="M1.6 10 Q14 -1.6 26.4 10 Q14 21.6 1.6 10Z"/>
+    <g class="ey-lash"><path d="M1.8 15.7 Q14 22.2 26.2 15.7"/><path d="M6 17.6 l-1.2 2.2 M10 18.9 l-.6 2.4 M14 19.3 v2.5 M18 18.9 l.6 2.4 M22 17.6 l1.2 2.2"/></g></svg>`;
+  let eyeN = 0;
+  function pwEyes(root) {
+    EYES.list = EYES.list.filter((e) => document.body.contains(e.btn));
+    root.querySelectorAll('input[type=password]').forEach((inp) => {
+      if (inp.parentNode.classList.contains('iq-pw')) return;
+      const wrap = document.createElement('span'); wrap.className = 'iq-pw'; inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'iq-eye'; btn.setAttribute('aria-label', 'Mostrar la contraseña'); btn.setAttribute('aria-pressed', 'false'); btn.title = 'Mostrar la contraseña';
+      btn.innerHTML = EYE_SVG.replace(/CLIP/g, 'iqEyeClip' + (++eyeN)); wrap.appendChild(btn);
+      const e = { btn, inp, svg: btn.firstChild, lid: btn.querySelector('.ey-lid'), lash: btn.querySelector('.ey-lash'), iris: btn.querySelector('.ey-iris'), white: btn.querySelector('.ey-white'),
+        state: 'closed', open: 0, t0: 0, next: 0, blinkT: -1, ix: 0, iy: 0 };
+      btn.addEventListener('mousedown', (ev) => ev.preventDefault());           // el cursor sigue en la casilla
+      btn.addEventListener('click', () => eyeToggle(e));
+      EYES.list.push(e); eyeDraw(e);
+    });
+    if (!EYES.wired) { EYES.wired = true; addEventListener('pointermove', (ev) => { EYES.mx = ev.clientX; EYES.my = ev.clientY; }, { passive: true }); }
+  }
+  function eyeToggle(e) {
+    const now = performance.now();
+    if (e.state === 'closed') { e.state = 'poke'; e.t0 = now; e.inp.type = 'text'; e.btn.setAttribute('aria-pressed', 'true'); e.btn.setAttribute('aria-label', 'Ocultar la contraseña'); e.btn.title = 'Ocultar la contraseña'; e.btn.classList.add('ey-on'); }
+    else { e.state = 'closing'; e.t0 = now; e.inp.type = 'password'; e.btn.setAttribute('aria-pressed', 'false'); e.btn.setAttribute('aria-label', 'Mostrar la contraseña'); e.btn.title = 'Mostrar la contraseña'; e.btn.classList.remove('ey-on'); }
+    if (!EYES.raf) EYES.raf = requestAnimationFrame(eyeLoop);
+  }
+  /* apertura del párpado durante el «piquete»: parpadeos rápidos que se van abriendo */
+  const POKE = [[0, 0], [70, .45], [140, 0], [230, .6], [300, .05], [390, .75], [450, .15], [560, .85], [620, .3], [760, 1], [830, .5], [920, 1], [1100, 1]];
+  function pokeAt(ms) { for (let i = 1; i < POKE.length; i++) if (ms <= POKE[i][0]) { const [a, va] = POKE[i - 1], [b, vb] = POKE[i]; return va + (vb - va) * ((ms - a) / (b - a)); } return 1; }
+  function eyeLoop(now) {
+    EYES.raf = 0; let alive = false;
+    for (const e of EYES.list) {
+      if (!document.body.contains(e.btn)) continue;
+      const ms = now - e.t0; let shake = 0;
+      if (e.state === 'poke') { e.open = pokeAt(ms); shake = ms < 900 ? Math.sin(ms * .09) * 1.3 * (1 - ms / 900) : 0; e.btn.classList.toggle('ey-sting', ms < 650); if (ms > 1100) { e.state = 'open'; e.next = now + 1800 + Math.random() * 2500; e.btn.classList.remove('ey-sting'); } alive = true; }
+      else if (e.state === 'closing') { e.open = Math.max(0, 1 - ms / 170); if (ms > 170) { e.state = 'closed'; e.open = 0; } alive = true; }
+      else if (e.state === 'open') {
+        alive = true;
+        if (e.blinkT < 0 && now > e.next) e.blinkT = now;
+        if (e.blinkT >= 0) { const b = now - e.blinkT; e.open = b < 75 ? 1 - b / 75 : b < 170 ? (b - 75) / 95 : 1; if (b >= 170) { e.blinkT = -1; e.next = now + (Math.random() < .18 ? 260 : 2400 + Math.random() * 3800); } }
+        else e.open = 1;
+      }
+      /* la pupila sigue al puntero */
+      const rc = e.btn.getBoundingClientRect(), dx = EYES.mx - (rc.left + rc.width / 2), dy = EYES.my - (rc.top + rc.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
+      const tx = e.state === 'poke' ? Math.sin(now * .05) * 1.6 : dx / d * 4.2 * k, ty = e.state === 'poke' ? Math.cos(now * .043) * .9 : dy / d * 2.2 * k;
+      e.ix += (tx - e.ix) * .25; e.iy += (ty - e.iy) * .25;
+      eyeDraw(e, shake);
+    }
+    if (alive) EYES.raf = requestAnimationFrame(eyeLoop);
+  }
+  function eyeDraw(e, shake = 0) {
+    const y = -15.2 * e.open;                         // 0 = cerrado (párpado abajo) · 1 = abierto
+    e.lid.setAttribute('transform', `translate(0 ${y.toFixed(2)})`);
+    e.lash.setAttribute('transform', `translate(0 ${(y * 1.04).toFixed(2)})`);
+    e.lash.style.opacity = e.open > .92 ? 0 : 1;
+    e.iris.setAttribute('transform', `translate(${e.ix.toFixed(2)} ${e.iy.toFixed(2)})`);
+    e.svg.style.transform = shake ? `translateX(${shake.toFixed(2)}px) rotate(${(shake * 2).toFixed(1)}deg)` : '';
   }
   function loginClose() { const r = document.getElementById('iq-login'); if (r) r.classList.remove('open'); document.body.classList.remove('lab-ui-open'); }
   async function loginClick(e) {
@@ -4647,6 +4794,7 @@ renderLyrics();
     else if (v === 'cloud-fresh') { loginClose(); saveStart('@cloud', null); }
     else if (v === 'cloud-out') { b.disabled = true; try { await CLOUD.A.signOut(CLOUD.auth); } catch (er) {} location.reload(); }
     else if (v === 'close') loginClose();
+    else if (v === 'gate-continue') { document.getElementById('iq-login').classList.remove('open'); gatePill(true); }   // cierra el recuadro; el sello sigue vigente
     else if (v === 'reset-yes' && SAVE.profile === '@cloud') {
       b.disabled = true; try { await CLOUD.F.setDoc(cloudRef(), { nombre: cloudName(), progreso: null, actualizado: CLOUD.F.serverTimestamp() }, { merge: true }); } catch (er) {}
       try { localStorage.removeItem(cloudLocalKey()); sessionStorage.setItem(SAVE.AUTO, '@cloud'); } catch (er) {} SAVE.profile = null; location.reload();

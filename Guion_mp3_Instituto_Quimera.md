@@ -1,7 +1,14 @@
 # Guion de audios mp3 · Instituto Quimera 3D v9
 
-Total: **427 archivos**. Guárdalos en la carpeta `audio/`, junto a `index.html`, con el nombre exacto (mayúsculas incluidas). Si falta alguno, la galería muestra el aviso «Audio aún no disponible» y sigue funcionando.
+Total: **428 archivos**. Guárdalos en la carpeta `audio/`, junto a `index.html`, con el nombre exacto (mayúsculas incluidas). Si falta alguno, la galería muestra el aviso «Audio aún no disponible» y sigue funcionando.
 
+
+## Sendero · la voz de Quimera
+
+### QUIMERA_ENIGMA.mp3
+*Al hacer clic en Quimera («Escuchar a Quimera»). Ya se incluye una versión con tres voces superpuestas; puedes reemplazarla por tu propia grabación con el mismo nombre.*
+
+Tres runas duermen junto a los braseros del sendero. Despiértalas, y el Emblema que corona la puerta sonará como una campana. Tres campanadas convocarán a quien puede vencerme.
 
 ## Portal de acceso · misión de los seis cristales
 
