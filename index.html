@@ -517,6 +517,14 @@
     #iq-gate-pill.on { display: block; }
     #iq-gate-pill:hover, #iq-gate-pill:focus-visible { border-color: #8fd5e1; outline: none; }
     #iq-login a.iq-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+    /* v20 · botón «Cerrar sesión» en la esquina inferior derecha (se oculta durante las cinemáticas, donde aparece «Saltar») */
+    #iq-logout { position: fixed; z-index: 65; right: 16px; bottom: 18px; display: none; align-items: center; gap: 7px; padding: 8px 15px; border: 1px solid #c79a55; border-radius: 999px; background: rgba(10,10,14,.82); color: #fff4dc; font: 600 .74rem/1 var(--sans, Manrope, Arial); letter-spacing: .04em; cursor: pointer; box-shadow: 0 0 18px rgba(199,154,85,.18); backdrop-filter: blur(6px); }
+    #iq-logout.on { display: inline-flex; } #iq-logout span { color: #e3c27f; font-size: .9rem; }
+    #iq-logout:hover, #iq-logout:focus-visible { background: rgba(199,154,85,.22); outline: none; border-color: #e3c27f; }
+    body.lab-intro #iq-logout, body.lab-ui-open #iq-logout { display: none; }
+    @media (max-width: 760px), (pointer: coarse) { #iq-logout { bottom: calc(var(--cap-h, 55px) + 22px + 100px); right: 12px; padding: 7px 12px; } }
+    #loader.saving .loader-sub { font-size: 0; } #loader.saving .loader-sub::after { content: 'Guardando sesión'; font-size: .7rem; letter-spacing: .34em; }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -4743,7 +4751,8 @@ renderLyrics();
     } else if (view === 'home' && CLOUD.ok) {
       if (CLOUD.user) {
         body = `<p class="iq-sub">Hola, <b>${esc_(cloudName())}</b> · ${esc_(CLOUD.user.email || '')}</p><div class="iq-list"><div class="iq-prof iq-static"><b>Tu recorrido</b><small>${esc_(saveSummary({ data: CLOUD.data, updated: CLOUD.data && CLOUD.data.t }))}</small></div></div>
-          <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión</button></div>`;
+          <div class="iq-grid">${CLOUD.data ? '<button type="button" class="iq-btn" data-v="cloud-reset">Reiniciar mi recorrido</button>' : '<span></span>'}<button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button>
+          <button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button><span></span><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión</button></div>`;
       } else {
         body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión para continuar tu recorrido desde cualquier dispositivo.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
           <div class="iq-grid"><button type="button" class="iq-btn" data-v="cloud-new">Crear una cuenta nueva</button><button type="submit" class="iq-btn iq-main">Iniciar sesión</button>
@@ -4751,6 +4760,8 @@ renderLyrics();
       }
     } else if (view === 'cloud-new') {
       body = `<form class="iq-form" data-f="cup"><label>Tu nombre<input name="n" maxlength="40" autocomplete="name" required></label><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña (mínimo 6 caracteres)<input type="password" name="p" minlength="6" autocomplete="new-password" required></label><label>Confirma la contraseña<input type="password" name="p2" minlength="6" autocomplete="new-password" required></label>${arg === 'keep' ? '<p class="iq-sub">Tu avance actual se guardará en tu cuenta.</p>' : ''}<p class="iq-note">Con tu cuenta podrás continuar tu recorrido desde cualquier computadora o celular.</p><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Crear cuenta y ${arg === 'keep' ? 'guardar' : 'comenzar'}</button><button type="button" class="iq-link" data-v="${arg === 'keep' ? 'close' : 'home'}">Volver</button></div><input type="hidden" name="keep" value="${arg === 'keep' ? 1 : ''}"></form>`;
+    } else if (view === 'cloud-reset') {
+      body = `<p class="iq-q">¿Tiene la seguridad de reiniciar su recorrido por el Instituto Quimera?</p><p class="iq-sub">Se borrarán los cristales, las áreas exploradas y todo el avance guardado en tu cuenta <b>${esc_(cloudName())}</b>.</p><div class="iq-acts iq-yn"><button type="button" class="iq-btn iq-danger" data-v="cloud-reset-yes">SÍ</button><button type="button" class="iq-btn iq-main" data-v="home">NO</button></div>`;
     } else if (view === 'cloud-dur') {
       body = `<p class="iq-q">¿Por cuánto tiempo deseas mantener activa tu sesión?</p><p class="iq-sub">Pasado ese tiempo, el Instituto te pedirá iniciar sesión de nuevo. Tu avance siempre queda guardado en tu cuenta.</p><div class="iq-dur">${SES.OPTS.map(([t, ms], i) => `<button type="button" class="iq-btn${i === 1 ? ' iq-main' : ''}" data-v="dur-${ms}">${t}</button>`).join('')}</div>`;
     } else if (view === 'cloud-forgot') {
@@ -4772,7 +4783,7 @@ renderLyrics();
     } else if (view === 'backup') {
       body = `<p class="iq-sub">Copia este código y guárdalo. En otro navegador o dispositivo elige «Restaurar con código de respaldo» al entrar.</p><textarea class="iq-code" readonly rows="6">${esc_(arg)}</textarea><div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="copy">Copiar código</button><button type="button" class="iq-link" data-v="close">Cerrar</button></div>`;
     }
-    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado' : view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'cloud-dur' ? 'Mantener la sesión' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado a Navegantes que hayan reunido los siete códigos' : 'Una experiencia inmersiva · Explora a tu propio ritmo'}</p>${body}</div>`;
+    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado' : view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'cloud-dur' ? 'Mantener la sesión' : view === 'cloud-reset' ? 'Reiniciar el recorrido' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado a Navegantes que hayan reunido los siete códigos' : 'Una experiencia inmersiva · Explora a tu propio ritmo'}</p>${body}</div>`;
     r.classList.add('open'); pwEyes(r); gatePill(false);
     const f = r.querySelector('input:not([type=hidden]), textarea, button'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
     if (!r.dataset.wired) { r.dataset.wired = 1; r.addEventListener('click', loginClick); r.addEventListener('submit', loginSubmit); r.addEventListener('keydown', (e) => e.stopPropagation()); }
@@ -4915,7 +4926,11 @@ renderLyrics();
     if (v === 'guest') { loginClose(); saveStart(null, null); }
     else if (v === 'cloud-go') { loginClose(); saveStart('@cloud', CLOUD.data); }
     else if (v === 'cloud-fresh') { loginClose(); saveStart('@cloud', null); }
-    else if (v === 'cloud-out') { b.disabled = true; sesClear(); try { await CLOUD.A.signOut(CLOUD.auth); } catch (er) {} location.reload(); }
+    else if (v === 'cloud-out') { b.disabled = true; logoutBell(); sesClear(); try { await CLOUD.A.signOut(CLOUD.auth); } catch (er) {} setTimeout(() => location.reload(), 1600); }
+    else if (v === 'cloud-reset-yes') {
+      b.disabled = true; try { await CLOUD.F.setDoc(cloudRef(), { nombre: cloudName(), progreso: null, actualizado: CLOUD.F.serverTimestamp() }, { merge: true }); } catch (er) {}
+      try { localStorage.removeItem(cloudLocalKey()); } catch (er) {} CLOUD.data = null; loginClose(); saveStart('@cloud', null); showToast('Recorrido reiniciado: comienzas de nuevo desde el sendero');
+    }
     else if (v === 'close') loginClose();
     else if (v === 'gate-continue') { document.getElementById('iq-login').classList.remove('open'); gatePill(true); }   // cierra el recuadro; el sello sigue vigente
     else if (v === 'reset-yes' && SAVE.profile === '@cloud') {
@@ -4980,7 +4995,50 @@ renderLyrics();
     }
   }
   /* ---------- arranque con o sin perfil ---------- */
+  /* ---------- v20 · cerrar sesión desde la pantalla: campanada, «Guardando sesión» y regreso al portal ---------- */
+  function logoutBell() {
+    try {
+      initSFX(); if (!audioCtx || !sfxBus) return; if (audioCtx.state === 'suspended') audioCtx.resume();
+      const ctx = audioCtx, now = ctx.currentTime, base = 146.8;
+      [[1, .22, 6], [2, .12, 4.5], [2.76, .1, 3.5], [3.0, .06, 3], [5.4, .05, 2], [8.9, .025, 1.2]].forEach(([m, a, d]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = base * m;
+        g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(a, now + .008); g.gain.exponentialRampToValueAtTime(.0001, now + d);
+        o.connect(g); g.connect(sfxBus); o.start(now); o.stop(now + d + .1);
+      });
+    } catch (e) {}
+  }
+  async function cloudFlush() {
+    if (!CLOUD.ok || !CLOUD.user || SAVE.profile !== '@cloud' || !SAVE.ready) return;
+    const d = saveCapture(); try { localStorage.setItem(cloudLocalKey(), JSON.stringify(d)); } catch (e) {}
+    try { await Promise.race([CLOUD.F.setDoc(cloudRef(), { nombre: cloudName(), progreso: JSON.stringify(d), actualizado: CLOUD.F.serverTimestamp() }, { merge: true }), new Promise((r) => setTimeout(r, 7000))]); } catch (e) {}
+  }
+  let LOGGING_OUT = false;
+  async function hudLogout() {
+    if (LOGGING_OUT) return; LOGGING_OUT = true; logoutBell(); loginClose();
+    try { labWing.narrStop(); } catch (e) {}
+    const L = $('loader'), c = $('loader-crest'), m = $('loader-msg'), f = $('loader-fill');
+    LDR.t = 0; LDR.p = 0; clearTimeout(LDR.timer); LDR.timer = 0;
+    if (c) { c.classList.remove('lc-full'); c.style.setProperty('--p', 0); c.style.setProperty('--g', 0); }
+    if (L) { L.style.setProperty('--w', 0); L.classList.add('saving'); L.classList.remove('done'); }
+    if (f) f.style.width = '0%'; if (m) m.textContent = SAVE.profile === '@cloud' ? 'Guardando tu avance en tu cuenta…' : 'Guardando tu avance en este navegador…';
+    const t0 = performance.now(), D = 2600;
+    const anim = (async () => { for (;;) { const k = Math.min(1, (performance.now() - t0) / D); LDR.p = LDR.t = k * .96; if (c) c.style.setProperty('--p', LDR.p.toFixed(4)); if (f) f.style.width = Math.round(k * 96) + '%'; if (k >= 1) break; await sleep(30); } })();
+    try { saveNow(true); } catch (e) {}
+    await Promise.all([cloudFlush(), anim]);
+    sesClear(); if (CLOUD.ok && CLOUD.user) { try { await CLOUD.A.signOut(CLOUD.auth); } catch (e) {} }
+    try { sessionStorage.removeItem(SAVE.AUTO); } catch (e) {}
+    SAVE.profile = null; SAVE.ready = false;
+    if (f) f.style.width = '100%'; if (m) m.textContent = 'Sesión guardada · volviendo al portal…';
+    await loaderFinale(); if (m) m.textContent = 'Sesión guardada · volviendo al portal…';
+    location.href = 'https://quimerac3.github.io/';
+  }
+  function logoutPill(on) {
+    let b = document.getElementById('iq-logout');
+    if (!b && on) { b = document.createElement('button'); b.type = 'button'; b.id = 'iq-logout'; b.innerHTML = '<span aria-hidden="true">⏻</span> Cerrar sesión'; b.title = 'Guardar tu avance, cerrar la sesión y volver al portal del Instituto Quimera'; b.addEventListener('click', (e) => { e.stopPropagation(); hudLogout(); }); b.addEventListener('pointerdown', (e) => e.stopPropagation()); document.body.appendChild(b); }
+    if (b) b.classList.toggle('on', !!on);
+  }
   function saveStart(k, data) {
+    logoutPill(!!k);
     SAVE.profile = k; SAVE.last = ''; if (k === '@cloud') { CLOUD.lastJson = ''; CLOUD.lastT = 0; }
     if (data && saveApply(data)) {
       const zone = RESUME_ZONE[data.zone] || 'exterior', name = k === '@cloud' ? cloudName() : SAVE.store.profiles[k].name;
@@ -5016,7 +5074,7 @@ renderLyrics();
   function saveFooterClick(v) {
     questCloseStatus();
     if (v === 'create') loginShow(CLOUD.ok && !CLOUD.user ? 'cloud-new' : 'new', 'keep');
-    else if (v === 'logout') { saveNow(true); sesClear(); setTimeout(async () => { try { await CLOUD.A.signOut(CLOUD.auth); } catch (e) {} location.reload(); }, 600); }
+    else if (v === 'logout') hudLogout();
     else if (v === 'backup') loginShow('backup', saveBackupCode());
     else if (v === 'switch') { saveNow(); location.reload(); }
     else if (v === 'reset') loginShow('reset');
