@@ -473,7 +473,14 @@
     #iq-login { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 16px; background: rgba(2,4,8,.62); backdrop-filter: blur(4px); }
     #iq-login.open { display: grid; }
     #iq-login .iq-card { width: min(460px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px 22px 18px; border: 1px solid #c79a55; border-radius: 16px; background: rgba(10,10,14,.96); box-shadow: 0 0 60px rgba(199,154,85,.18); color: #efe6d6; font: 400 .86rem/1.45 var(--sans, Manrope, Arial); }
-    #iq-login .iq-k { margin: 0; color: #c79a55; font: 700 .66rem/1.2 var(--sans, Arial); letter-spacing: .16em; text-transform: uppercase; }
+    #iq-login .iq-k { margin: 0; color: #c79a55; font: 700 1.72rem/1.15 Cinzel, Georgia, serif; letter-spacing: .08em; text-transform: uppercase; }
+    /* v18 · recuadro centrado; las etiquetas de los campos a la izquierda; botones en los extremos */
+    #iq-login .iq-card { text-align: center; } #iq-login .iq-form label { text-align: left; } #iq-login .iq-acts { justify-content: center; }
+    #iq-login .iq-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px 8px; align-items: center; margin-top: 12px; }
+    #iq-login .iq-grid > :nth-child(1) { grid-column: 1; justify-self: start; } #iq-login .iq-grid > :nth-child(2) { grid-column: 3; justify-self: end; }
+    #iq-login .iq-grid > :nth-child(3) { grid-column: 1; justify-self: start; text-align: left; } #iq-login .iq-grid > :nth-child(4) { grid-column: 2; }
+    #iq-login .iq-grid > :nth-child(5) { grid-column: 3; justify-self: end; text-align: right; } #iq-login .iq-grid .iq-link { line-height: 1.25; }
+    #iq-login .iq-dur { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } #iq-login .iq-dur .iq-btn { padding: 12px 10px; }
     #iq-login h2 { margin: 4px 0 2px; font: 600 1.45rem/1.2 Cinzel, Georgia, serif; color: #fff4dc; } #iq-login .iq-motto { margin: 0 0 14px; color: #8fd5e1; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
     #iq-login .iq-sub { margin: 6px 0 10px; color: #d6cbb6; } #iq-login .iq-note { margin: 6px 0; color: #a99c86; font-size: .74rem; } #iq-login .iq-err { min-height: 1.1em; margin: 4px 0; color: #ff9a8a; font-size: .78rem; }
     #iq-login .iq-q { margin: 8px 0; color: #fff; font: 600 1.05rem/1.35 var(--sans, Arial); }
@@ -4214,7 +4221,27 @@ renderLyrics();
     if (z === 'lab' || z === 'academic' || z === 'elevcab') return;
     if (z === 'exterior' && exteriorJourney !== 'return') return;
     /* v17: también al entrar a cada sala de cine del Área Formativa y al salir de ella al corredor */
-    const f = CINE_CENTER[z]; cineEntry(f ? f() : null, z === 'cinema' ? { back: 2.6 } : {});
+    if (z === 'cinema') { questCinemaCine(); return; }
+    const f = CINE_CENTER[z]; cineEntry(f ? f() : null);
+  }
+
+  /* v18 · sala de cine: pasos y mirada alrededor, caminata hasta la mitad del pasillo central,
+     apertura del telón mientras las luces bajan; termina con la sala a oscuras frente a la pantalla */
+  function questCinemaCine() {
+    const SCR = new THREE.Vector3(0, 3.5, -8.4), c = camera.position, Y = yaw, fx = -Math.sin(Y), fz = -Math.cos(Y), ex = c.x, ez = c.z, sx = ex - fx * 2.6, sz = ez - fz * 2.6;
+    cinePlay([
+      { t: 0, x: sx, z: sz, yaw: Y, pitch: -.02 },
+      { t: 1.9, x: ex, z: ez, yaw: Y, pitch: -.02 },
+      { t: 3.0, yaw: Y + .78, pitch: .1 },
+      { t: 4.5, yaw: Y - .78, pitch: .12 },
+      { t: 5.9, x: 0, z: 5.7, at: SCR },
+      { t: 9.2, x: 0, z: .9, at: SCR },
+      { t: 15.2, at: SCR }
+    ], {
+      events: [
+        { t: 9.3, fn: (sk) => { QF.curtainOpen(sk); if (!sk) { labWing.tone([196, 247, 294], 'sine', 2.4, .03); setCaption('Se abre el <strong>telón</strong> y las luces de la sala comienzan a bajar…'); } } }
+      ]
+    });
   }
 
   /* ---------- llegada por el portal (primera vez de cada visita) ---------- */
@@ -4568,11 +4595,20 @@ renderLyrics();
   const FB_CONFIG = { apiKey: 'AIzaSyA1TC2UNVLEw5hWADM_imYA_c9EPGaBVUc', authDomain: 'instituto-quimera.firebaseapp.com', projectId: 'instituto-quimera', storageBucket: 'instituto-quimera.firebasestorage.app', messagingSenderId: '124843984107', appId: '1:124843984107:web:347add10adac9771e52aae' };
   const FB_BASE = 'https://www.gstatic.com/firebasejs/13.1.0/';
   const CLOUD = { ok: false, user: null, A: null, F: null, auth: null, db: null, data: undefined, lastJson: '', lastT: 0, err: '' };
+  /* v18 · duración de la sesión elegida por el visitante (1 h, 1 día, 1 semana o 1 mes).
+     Se guarda en localStorage del dominio, compartido con el portal y el resto de las páginas del sitio. */
+  const SES = { KEY: 'institutoQuimera.sesion.v1', OPTS: [['Una hora', 3600e3], ['Un día', 864e5], ['Una semana', 6048e5], ['Un mes', 2592e6]] };
+  function sesGet() { try { return JSON.parse(localStorage.getItem(SES.KEY) || 'null'); } catch (e) { return null; } }
+  function sesSet(uid, ms) { try { localStorage.setItem(SES.KEY, JSON.stringify({ uid, hasta: Date.now() + ms, ms })); } catch (e) {} }
+  function sesClear() { try { localStorage.removeItem(SES.KEY); } catch (e) {} }
+  function sesExpired(u) { const r = sesGet(); return !!(u && r && r.uid === u.uid && Date.now() > r.hasta); }
   async function cloudInit() {
     try {
       const [app, A, F] = await Promise.all([import(FB_BASE + 'firebase-app.js'), import(FB_BASE + 'firebase-auth.js'), import(FB_BASE + 'firebase-firestore.js')]);
       const fa = app.initializeApp(FB_CONFIG); CLOUD.A = A; CLOUD.F = F; CLOUD.auth = A.getAuth(fa); CLOUD.auth.languageCode = 'es'; CLOUD.db = F.getFirestore(fa);
       CLOUD.user = await new Promise((res) => { const un = A.onAuthStateChanged(CLOUD.auth, (u) => { un(); res(u); }); setTimeout(() => res(CLOUD.auth.currentUser), 6000); });
+      if (sesExpired(CLOUD.user)) { try { await A.signOut(CLOUD.auth); } catch (e) {} sesClear(); CLOUD.user = null; }
+      setInterval(async () => { if (CLOUD.user && sesExpired(CLOUD.user)) { try { saveNow(true); } catch (e) {} try { await A.signOut(CLOUD.auth); } catch (e) {} sesClear(); location.reload(); } }, 60e3);
       CLOUD.ok = true;
     } catch (e) { CLOUD.ok = false; CLOUD.err = String(e && e.message || e); }
   }
@@ -4673,18 +4709,20 @@ renderLyrics();
         <div class="iq-acts"><a class="iq-btn iq-main" href="${NAV.ECO}">Ir al Ecosistema Quimera</a>${CLOUD.ok ? (CLOUD.user ? `<button type="button" class="iq-btn" data-v="gate-continue">Continuar</button><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión · ${esc_(cloudName())}</button>` : '<button type="button" class="iq-link" data-v="gate-cin">Ya soy Navegante · iniciar sesión</button>') : ''}</div>`;
     } else if (view === 'gate-cin') {
       body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión con la cuenta con la que reuniste los siete códigos.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
-        <div class="iq-acts"><button type="submit" class="iq-btn iq-main">Iniciar sesión</button><button type="button" class="iq-link" data-v="gate">Volver</button></div></form>`;
+        <div class="iq-grid iq-g2"><button type="button" class="iq-link" data-v="gate">Volver</button><button type="submit" class="iq-btn iq-main">Iniciar sesión</button></div></form>`;
     } else if (view === 'home' && CLOUD.ok) {
       if (CLOUD.user) {
         body = `<p class="iq-sub">Hola, <b>${esc_(cloudName())}</b> · ${esc_(CLOUD.user.email || '')}</p><div class="iq-list"><div class="iq-prof iq-static"><b>Tu recorrido</b><small>${esc_(saveSummary({ data: CLOUD.data, updated: CLOUD.data && CLOUD.data.t }))}</small></div></div>
           <div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión</button></div>`;
       } else {
         body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión para continuar tu recorrido desde cualquier dispositivo.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
-          <div class="iq-acts"><button type="submit" class="iq-btn iq-main">Iniciar sesión</button><button type="button" class="iq-link" data-v="cloud-forgot">¿Olvidaste tu contraseña?</button></div></form>
-          <div class="iq-acts iq-sep"><button type="button" class="iq-btn" data-v="cloud-new">Crear una cuenta nueva</button><button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button>${names.length ? '<button type="button" class="iq-link" data-v="local">Perfiles guardados en este navegador</button>' : ''}</div>`;
+          <div class="iq-grid"><button type="button" class="iq-btn" data-v="cloud-new">Crear una cuenta nueva</button><button type="submit" class="iq-btn iq-main">Iniciar sesión</button>
+          <button type="button" class="iq-link" data-v="cloud-forgot">¿Olvidaste tu contraseña?</button>${names.length ? '<button type="button" class="iq-link iq-mid" data-v="local">Perfiles de este navegador</button>' : '<span></span>'}<button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button></div></form>`;
       }
     } else if (view === 'cloud-new') {
       body = `<form class="iq-form" data-f="cup"><label>Tu nombre<input name="n" maxlength="40" autocomplete="name" required></label><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña (mínimo 6 caracteres)<input type="password" name="p" minlength="6" autocomplete="new-password" required></label><label>Confirma la contraseña<input type="password" name="p2" minlength="6" autocomplete="new-password" required></label>${arg === 'keep' ? '<p class="iq-sub">Tu avance actual se guardará en tu cuenta.</p>' : ''}<p class="iq-note">Con tu cuenta podrás continuar tu recorrido desde cualquier computadora o celular.</p><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Crear cuenta y ${arg === 'keep' ? 'guardar' : 'comenzar'}</button><button type="button" class="iq-link" data-v="${arg === 'keep' ? 'close' : 'home'}">Volver</button></div><input type="hidden" name="keep" value="${arg === 'keep' ? 1 : ''}"></form>`;
+    } else if (view === 'cloud-dur') {
+      body = `<p class="iq-q">¿Por cuánto tiempo deseas mantener activa tu sesión?</p><p class="iq-sub">Pasado ese tiempo, el Instituto te pedirá iniciar sesión de nuevo. Tu avance siempre queda guardado en tu cuenta.</p><div class="iq-dur">${SES.OPTS.map(([t, ms], i) => `<button type="button" class="iq-btn${i === 1 ? ' iq-main' : ''}" data-v="dur-${ms}">${t}</button>`).join('')}</div>`;
     } else if (view === 'cloud-forgot') {
       body = `<form class="iq-form" data-f="cfg"><p class="iq-sub">Te enviaremos un correo para crear una contraseña nueva.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><p class="iq-err" role="alert"></p><div class="iq-acts"><button type="submit" class="iq-btn iq-main">Enviar correo</button><button type="button" class="iq-link" data-v="home">Volver</button></div></form>`;
     } else if (view === 'import') {
@@ -4704,7 +4742,7 @@ renderLyrics();
     } else if (view === 'backup') {
       body = `<p class="iq-sub">Copia este código y guárdalo. En otro navegador o dispositivo elige «Restaurar con código de respaldo» al entrar.</p><textarea class="iq-code" readonly rows="6">${esc_(arg)}</textarea><div class="iq-acts"><button type="button" class="iq-btn iq-main" data-v="copy">Copiar código</button><button type="button" class="iq-link" data-v="close">Cerrar</button></div>`;
     }
-    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado' : view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado a Navegantes que hayan reunido los siete códigos' : 'Una experiencia inmersiva · Explora a tu propio ritmo'}</p>${body}</div>`;
+    r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado' : view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'cloud-dur' ? 'Mantener la sesión' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado a Navegantes que hayan reunido los siete códigos' : 'Una experiencia inmersiva · Explora a tu propio ritmo'}</p>${body}</div>`;
     r.classList.add('open'); pwEyes(r); gatePill(false);
     const f = r.querySelector('input:not([type=hidden]), textarea, button'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
     if (!r.dataset.wired) { r.dataset.wired = 1; r.addEventListener('click', loginClick); r.addEventListener('submit', loginSubmit); r.addEventListener('keydown', (e) => e.stopPropagation()); }
@@ -4843,10 +4881,11 @@ renderLyrics();
   async function loginClick(e) {
     const p = e.target.closest('[data-p]'); if (p) { loginShow('pass', p.dataset.p); return; }
     const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v;
+    if (v.startsWith('dur-')) { if (CLOUD.user) sesSet(CLOUD.user.uid, +v.slice(4)); const n = CLOUD.next; CLOUD.next = null; if (n) n(); else loginClose(); return; }
     if (v === 'guest') { loginClose(); saveStart(null, null); }
     else if (v === 'cloud-go') { loginClose(); saveStart('@cloud', CLOUD.data); }
     else if (v === 'cloud-fresh') { loginClose(); saveStart('@cloud', null); }
-    else if (v === 'cloud-out') { b.disabled = true; try { await CLOUD.A.signOut(CLOUD.auth); } catch (er) {} location.reload(); }
+    else if (v === 'cloud-out') { b.disabled = true; sesClear(); try { await CLOUD.A.signOut(CLOUD.auth); } catch (er) {} location.reload(); }
     else if (v === 'close') loginClose();
     else if (v === 'gate-continue') { document.getElementById('iq-login').classList.remove('open'); gatePill(true); }   // cierra el recuadro; el sello sigue vigente
     else if (v === 'reset-yes' && SAVE.profile === '@cloud') {
@@ -4863,19 +4902,25 @@ renderLyrics();
     if (kind === 'cin') {
       try { const cr = await CLOUD.A.signInWithEmailAndPassword(CLOUD.auth, String(fd.get('e')).trim(), fd.get('p')); CLOUD.user = cr.user; CLOUD.data = await cloudLoad(); }
       catch (er) { err.textContent = cloudErr(er); done_(); return; }
-      if (navGate()) { loginShow('gate', 'Tu cuenta aún no registra los siete códigos del Ecosistema Quimera.'); return; }
-      if (!CLOUD.data && Object.values(SAVE.store.profiles).some((x) => x.data)) { loginShow('import'); return; }
-      loginClose(); saveStart('@cloud', CLOUD.data); return;
+      CLOUD.next = () => {
+        if (navGate()) { loginShow('gate', 'Tu cuenta aún no registra los siete códigos del Ecosistema Quimera.'); return; }
+        if (!CLOUD.data && Object.values(SAVE.store.profiles).some((x) => x.data)) { loginShow('import'); return; }
+        loginClose(); saveStart('@cloud', CLOUD.data);
+      };
+      loginShow('cloud-dur'); return;
     }
     if (kind === 'cup') {
       if (fd.get('p') !== fd.get('p2')) { err.textContent = 'Las contraseñas no coinciden.'; done_(); return; }
       try { const cr = await CLOUD.A.createUserWithEmailAndPassword(CLOUD.auth, String(fd.get('e')).trim(), fd.get('p')); CLOUD.user = cr.user; try { await CLOUD.A.updateProfile(cr.user, { displayName: String(fd.get('n')).trim() }); } catch (er) {} }
       catch (er) { err.textContent = cloudErr(er); done_(); return; }
+      const keep = fd.get('keep');
+      CLOUD.next = () => {
       loginClose();
-      if (fd.get('keep')) { SAVE.profile = '@cloud'; CLOUD.lastJson = ''; CLOUD.lastT = 0; cloudSave(true); showToast(`Cuenta creada: tu avance se guarda en la nube, ${cloudName()}`); questStatusRender(); }
+      if (keep) { SAVE.profile = '@cloud'; CLOUD.lastJson = ''; CLOUD.lastT = 0; cloudSave(true); showToast(`Cuenta creada: tu avance se guarda en la nube, ${cloudName()}`); questStatusRender(); }
       else if (Object.values(SAVE.store.profiles).some((x) => x.data)) { CLOUD.data = null; loginShow('import'); }
       else saveStart('@cloud', null);
-      return;
+      };
+      loginShow('cloud-dur'); return;
     }
     if (kind === 'cfg') {
       try { await CLOUD.A.sendPasswordResetEmail(CLOUD.auth, String(fd.get('e')).trim()); err.style.color = '#9fe3b0'; err.textContent = 'Listo: revisa tu correo (y la carpeta de spam) para crear tu contraseña nueva.'; }
@@ -4941,7 +4986,7 @@ renderLyrics();
   function saveFooterClick(v) {
     questCloseStatus();
     if (v === 'create') loginShow(CLOUD.ok && !CLOUD.user ? 'cloud-new' : 'new', 'keep');
-    else if (v === 'logout') { saveNow(true); setTimeout(async () => { try { await CLOUD.A.signOut(CLOUD.auth); } catch (e) {} location.reload(); }, 600); }
+    else if (v === 'logout') { saveNow(true); sesClear(); setTimeout(async () => { try { await CLOUD.A.signOut(CLOUD.auth); } catch (e) {} location.reload(); }, 600); }
     else if (v === 'backup') loginShow('backup', saveBackupCode());
     else if (v === 'switch') { saveNow(); location.reload(); }
     else if (v === 'reset') loginShow('reset');
@@ -5109,7 +5154,7 @@ renderLyrics();
       currentZone = 'formative'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x07080e, .0058);
       const W = 24, L = 44;
-      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 5, pal: 3, chandStep: 1, floorEmblemZ: 6, windows: false, endEmblem: false });
+      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 5, pal: 3, chandStep: 1, floorEmblemZ: 6, windows: false, endEmblem: false, plinthGaps: DOOR_Z, plinthGapW: 1.5 });   // v18: sin zócalo al pie de cada puerta
       returnPortal = addReturnPortal(W, L, 'Regresar al vestíbulo central');
       ACAD.forEach((A, a) => {
         const side = a < 5 ? -1 : 1, z = DOOR_Z[a % 5], x = side * (W / 2 - .24);
@@ -5158,7 +5203,20 @@ renderLyrics();
       b.build(world);
       /* luces de pasillo */
       for (let r = 0; r < rows; r++) [-1, 1].forEach((s) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.08, .04, .2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.1, .5) })); l.position.set(s * .78, .05, -3.2 + r * 1.35); world.add(l); });
-      [-1, 1].forEach((s) => [-5, 0, 5].forEach((z) => { const sc = makeGlowSprite(0xffb35c, 1.2, .35); sc.position.set(s * (W / 2 - .1), 4.2, z); world.add(sc); addEmitter(new THREE.Vector3(s * (W / 2 - .6), 4.2, z), 0xffb35c, 8, 7, 0); }));
+      /* v18 · luces de sala: encendidas al entrar; se atenúan mientras se abre el telón */
+      const house = { em: [], spr: [], lamps: [] };
+      [-1, 1].forEach((s) => [-5, 0, 5].forEach((z) => { const sc = makeGlowSprite(0xffb35c, 1.2, .35); sc.position.set(s * (W / 2 - .1), 4.2, z); world.add(sc); house.spr.push([sc, .35]); house.em.push([addEmitter(new THREE.Vector3(s * (W / 2 - .6), 4.2, z), 0xffb35c, 8, 7, 0), 8]); }));
+      [-4.5, 0, 4.5].forEach((z) => [-3.2, 3.2].forEach((x) => {
+        const lm = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.1) }); keep(lm); const lp = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .06, 20), lm); lp.position.set(x, H - .04, z); world.add(lp); house.lamps.push(lm);
+        const gs = makeGlowSprite(0xffd9a0, 2.4, .5); gs.position.set(x, H - .25, z); world.add(gs); house.spr.push([gs, .5]);
+        house.em.push([addEmitter(new THREE.Vector3(x, H - .6, z), 0xffe2b8, 30, 13, 0), 30]);
+      }));
+      hemi.color.set(0xffe6c8); hemi.groundColor.set(0x4a2418); hemi.intensity = 2.0; S.expo0 = renderer.toneMappingExposure;
+      /* telón de dos hojas que se abre del centro hacia los lados, deslizándose en horizontal */
+      const pleat = (w, h) => { const g = new THREE.PlaneGeometry(w, h, 64, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, .06 * Math.sin(P.getX(i) * Math.PI * 2 / .38)); g.computeVertexNormals(); return g; };
+      const curtM = keep(M.cineCurtain || (M.cineCurtain = new THREE.MeshStandardMaterial({ color: 0x7a1220, roughness: .85, metalness: 0, side: THREE.DoubleSide })));
+      const CW = 5.65, CH = 5.78, CZ = -L / 2 + 1.0, cur = [-1, 1].map((sd) => { const m = new THREE.Mesh(pleat(CW, CH), curtM); m.position.set(sd * CW / 2, .52 + CH / 2, CZ + (sd > 0 ? .035 : 0)); world.add(m); const hem = new THREE.Mesh(new THREE.BoxGeometry(CW, .08, .1), M.gold); hem.position.set(0, -CH / 2 + .05, .02); m.add(hem); return { m, sd }; });
+      S.house = house; S.curt = { cur, k: 0, target: 0, CW, beam: null, sg: null };
       /* pantalla */
       S.poster = posterTex(a, null);
       const sm = new THREE.MeshBasicMaterial({ map: S.poster, color: new THREE.Color(1.1, 1.1, 1.1), toneMapped: false });
@@ -5166,8 +5224,13 @@ renderLyrics();
       screen.userData = { action: 'formScreen', data: { a }, label: 'Abrir el programa formativo · ' + A.name }; interactables.push(screen);
       const sg = makeGlowSprite(hex, 14, .14); sg.position.set(0, 3.6, -L / 2 + 1.6); world.add(sg);
       const beam = makeBeam(.08, 2.6, L - 1.4, 0xdff2ff, .5); beam.position.set(0, 4.55, -.1); beam.rotation.x = -Math.PI / 2 + .06; world.add(beam);
-      addEmitter(new THREE.Vector3(0, 3.6, -L / 2 + 2.4), hex, 26, 14, .1);
-      updaters.push((t) => { beam.material.opacity = .22 + .05 * Math.sin(t * 24) * Math.sin(t * 5); sg.material.opacity = .1 + .04 * Math.sin(t * 1.7); });
+      const scrEm = addEmitter(new THREE.Vector3(0, 3.6, -L / 2 + 2.4), hex, 26, 14, .1);
+      S.curt.beam = beam; S.curt.sg = sg; S.curt.scrEm = scrEm; curtainApply(0);
+      updaters.push((t, dt) => {
+        const C = S.curt; if (!C) return;
+        if (C.k !== C.target) { C.k = C.target > C.k ? Math.min(C.target, C.k + dt / 5.2) : Math.max(C.target, C.k - dt / 2); curtainApply(C.k); }
+        const d = C.dark; beam.material.opacity = d * (.22 + .05 * Math.sin(t * 24) * Math.sin(t * 5)); sg.material.opacity = d * (.1 + .04 * Math.sin(t * 1.7));
+      });
       returnPortal = labWing.glassDoor({ x: 4.3, z: L / 2 - .02, ry: Math.PI, title: 'SALIDA', sub: 'Regresar al Área Formativa', action: 'back', label: 'Salir de la sala', w: 2.4, h: 4.2, signW: 3.2 });
       colliders.push({ box: [-6.6, -.85, -3.55, 5.1] }, { box: [.85, 6.6, -3.55, 5.1] }, { box: [-7, 7, -L / 2, -L / 2 + 1.7] });
       flushFire(world);
@@ -5178,6 +5241,17 @@ renderLyrics();
       $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
       setTimeout(() => { if (currentZone === 'cinema' && S.a === a) trailer(a); }, 900);
     }
+
+    /* v18 · apertura del telón (k: 0 cerrado → 1 abierto) y luces de sala que bajan hasta oscurecer */
+    function curtainApply(k) {
+      const C = S.curt, H_ = S.house; if (!C) return;
+      const u = k * k * (3 - 2 * k), w0 = C.CW; if (C.scrEm) C.scrEm.intensity = 26 * u;
+      C.cur.forEach(({ m, sd }) => { const inner = sd * (-.06 + u * 5.48), outer = sd * (w0 - .06 + u * 1.24), w = Math.abs(outer - inner); m.position.x = (inner + outer) / 2; m.scale.x = w / w0; m.scale.z = 1 + 2.2 * u; });
+      const lk = Math.max(0, Math.min(1, (k - .08) / .92)), lit = 1 - lk * lk * (3 - 2 * lk) * .94; C.dark = 1 - lit;
+      if (H_) { H_.em.forEach(([e, b]) => { e.intensity = b * lit; }); H_.spr.forEach(([sp, o]) => { sp.material.opacity = o * lit; }); H_.lamps.forEach((lm) => lm.color.setRGB(2.2 * lit + .05, 1.7 * lit + .04, 1.1 * lit + .03)); }
+      if (currentZone === 'cinema') { hemi.intensity = 2.0 * lit + .1 * (1 - lit); renderer.toneMappingExposure = (S.expo0 || 1.12) * (1 + .22 * lit); }
+    }
+    function curtainOpen(instant) { const C = S.curt; if (!C) return; C.target = 1; if (instant) { C.k = 1; curtainApply(1); } }
 
     /* ---------- proyección ---------- */
     function ensureVideo() {
@@ -5219,7 +5293,7 @@ renderLyrics();
     function openProgram() {
       if (currentZone !== 'cinema') return; if (!S.ui) buildUI(); initSFX();
       const a = S.a, A = AREA(a), D = FD(a), r = S.ui; r.style.setProperty('--area', A.hex);
-      stopVideo();
+      stopVideo(); curtainOpen(true);
       r.querySelector('.cine-head').innerHTML = `<p class="cine-k">Área Formativa · Sala ${pad2(a + 1)}</p><h3 id="cine-title">${esc(A.name)}</h3><p class="cine-intro">${esc(D.intro)}</p>`;
       r.querySelector('.cine-mods').innerHTML = D.mods.map((M_, m) => `<section class="cine-mod${m === 0 ? ' open' : ''}"><button type="button" class="cine-mh" data-mh aria-expanded="${m === 0}"><span>Módulo ${m + 1}</span>${esc(M_[0])}<em>${M_[1].length} lecciones</em></button><ol>${M_[1].map((L_, l) => `<li><button type="button" data-m="${m}" data-l="${l}"><b>${esc(L_[0])}</b><small>${esc(L_[1])}</small></button></li>`).join('')}</ol><a class="cine-doc" href="docs/${moduleDoc(a, m)}" target="_blank" rel="noopener">📄 Lectura del módulo (PDF)</a></section>`).join('');
       S.cur = null; uiNow(); r.classList.add('open'); document.body.classList.add('lab-ui-open'); setCamera(0, 1.72, 2.4, 0, .1);
@@ -5234,7 +5308,7 @@ renderLyrics();
       if (scroll) { const on = S.ui.querySelector('[data-l].on'); if (on) { on.closest('.cine-mod').classList.add('open'); on.scrollIntoView({ block: 'nearest' }); } }
     }
     function closeUI() { if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); labWing.narrStop(); stopVideo(); S.cur = null; }
-    function onLeave() { if (S.ui && S.ui.classList.contains('open')) closeUI(); else stopVideo(); S.screen = null; S.vtex = null; }
+    function onLeave() { if (S.ui && S.ui.classList.contains('open')) closeUI(); else stopVideo(); S.screen = null; S.vtex = null; S.curt = null; S.house = null; }
 
     /* ---------- listado de archivos a producir ---------- */
     function manifest() {
@@ -5252,7 +5326,7 @@ renderLyrics();
       });
       return rows;
     }
-    return { buildFormative, buildCinema, enterCinema, openProgram, onLeave, manifest, noCine: () => S.fromCinema, isOpen: () => !!(S.ui && S.ui.classList.contains('open')) };
+    return { buildFormative, buildCinema, enterCinema, curtainOpen, curtainK: () => S.curt ? S.curt.k : -1, openProgram, onLeave, manifest, noCine: () => S.fromCinema, isOpen: () => !!(S.ui && S.ui.classList.contains('open')) };
   })();
   if (DEBUG) window.__QF = QF;
   /* ==================================================================
@@ -7500,7 +7574,7 @@ renderLyrics();
     /* ---------- Puertas corredizas automáticas ---------- */
     function slidingDoor(F, D, o = {}) {
       const g = new THREE.Group(); g.applyMatrix4(F); world.add(g); const fr = o.frame || LM.alu, gl = o.glass || LM.glass, fo = o.frost || LM.frost;
-      const leaves = [-1, 1].map((s) => { const L = new THREE.Group(); g.add(L); mesh(new THREE.PlaneGeometry(1.1, 2.9), gl, 0, 1.47, 0, L); mesh(new THREE.BoxGeometry(1.14, .05, .06), fr, 0, .03, 0, L); mesh(new THREE.BoxGeometry(1.14, .05, .06), fr, 0, 2.93, 0, L); mesh(new THREE.BoxGeometry(.05, 2.95, .06), fr, -s * .55, 1.47, 0, L); mesh(new THREE.BoxGeometry(.03, .5, .05), o.frame ? AM.brass : LM.steel, -s * .5, 1.1, .05, L); const fp = new THREE.PlaneGeometry(1.06, .2); scaleUV(fp, 1.06 / 3.2, 1); mesh(fp, fo, 0, 1.25, .004, L); L.userData.s = s; return L; });
+      const leaves = [-1, 1].map((s) => { const L = new THREE.Group(); g.add(L); mesh(new THREE.PlaneGeometry(1.1, 2.9), gl, 0, 1.47, 0, L); mesh(new THREE.BoxGeometry(1.14, .05, .06), fr, 0, .03, 0, L); mesh(new THREE.BoxGeometry(1.14, .05, .06), fr, 0, 2.93, 0, L); mesh(new THREE.BoxGeometry(.05, 2.95, .06), fr, -s * .55, 1.47, 0, L); mesh(new THREE.BoxGeometry(.03, .5, .05), o.frame ? AM.brass : LM.steel, -s * .5, 1.1, .05, L); const fp = new THREE.PlaneGeometry(1.06, .2); scaleUV(fp, 1.06 / 3.2, 1); mesh(fp, fo, 0, 1.25, .004, L); if (o.emblem) [1, -1].forEach((f) => { const em = makeEmblemPlane(.56, .58, .95); em.position.set(0, 1.71, f * .008); if (f < 0) em.rotation.y = Math.PI; L.add(em); }); L.userData.s = s; return L; });   // v18: emblema en cada hoja, sobre la cinta biselada
       const sensor = mesh(new THREE.BoxGeometry(.3, .06, .08), LM.dark, 0, 3.05, -.03, g); mesh(new THREE.BoxGeometry(.05, .02, .01), LM.blinkG, 0, 3.05, .015, g);
       const center = new THREE.Vector3(0, 0, 0).applyMatrix4(F), col = footprintCollider(itemMatrix(F, 0, 0), 2.3, .14, 0), box0 = col.box.slice();
       const door = { open: 0, target: 0, leaves, col, box0, center, played: false };
@@ -7615,7 +7689,7 @@ renderLyrics();
         /* emblemas en el friso del pasillo (los cristales quedan limpios) */
         [-4.7, 4.7].forEach((u) => wallEmblem(itemMatrix(F, u, -.09, 3.7, 0), .36));
         for (let k = 0; k < 3; k++) p.box(.6, .01, .1, acc, 0, .008, .6 + k * .35, { ry: 0 });
-        slidingDoor(F, D);
+        slidingDoor(F, D, { emblem: true });
       } else {
         const s1 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, .78), LM.dept[D.id]); s1.applyMatrix4(itemMatrix(F, 0, .4, 3.55)); world.add(s1);
         const s2 = new THREE.Mesh(new THREE.PlaneGeometry(6.2, .78), LM.dept[D.id]); s2.applyMatrix4(itemMatrix(F, 0, .44, 3.55, Math.PI)); world.add(s2);
@@ -7627,10 +7701,13 @@ renderLyrics();
       [-2.9, 2.9].forEach((x) => { bq.cyl(.007, .007, 4.4 - 3.45 - .47, 4, LM.steel, x, (4.4 - 3.45 + .47) / 2, -.03); bq.box(.12, .03, .12, LM.steel, x, 4.4 - 3.45 - .015, -.03); });
       const bt = new THREE.Mesh(new THREE.PlaneGeometry(6.4, .8), LM.dept[D.id]); bt.applyMatrix4(BT); bt.translateZ(.002); world.add(bt);
       /* relojes/calendarios holográficos: uno en cada muro lateral, centrados y a la altura del rótulo colgante (la Unidad de Servicios Comunes no tiene muros) */
-      if (D.id !== 'core') [-1, 1].forEach((sd) => addHoloClock(itemMatrix(F, sd * 7.9, 8.0, 3.45, -sd * HALF), 2.5));
-      p.box(15.8, .05, .03, acc, 0, 2.95, -15.97); p.box(15.8, .04, .05, acc, 0, 4.36, -15.95);
+      [-1, 1].forEach((sd) => addHoloClock(itemMatrix(F, sd * 7.9, 8.0, 3.45, -sd * HALF), 2.5));
+      /* v18 · Unidad de Servicios Comunes: emblema · reloj · emblema en cada muro lateral */
+      if (D.id === 'core') [-1, 1].forEach((sd) => [8.0 - 2.35, 8.0 + 2.35].forEach((v) => wallEmblem(itemMatrix(F, sd * 7.9, v, 3.45, -sd * HALF), .44)));
+      if (D.id === 'core') [[-7.9, -1.45], [1.45, 7.9]].forEach(([a, b2]) => p.box(b2 - a, .05, .03, acc, (a + b2) / 2, 2.95, -15.97)); else p.box(15.8, .05, .03, acc, 0, 2.95, -15.97);
+      p.box(15.8, .04, .05, acc, 0, 4.36, -15.95);
       /* emblemas del Instituto en el muro del fondo, a los lados del rótulo */
-      (tU ? [tU + 6.3, tU + 10.9] : [-4.35, 4.35]).filter((u) => Math.abs(u) < 7.2 && Math.abs(u) > .8).forEach((u) => wallEmblem(itemMatrix(F, u, 15.97, 3.62), .44));
+      if (D.id !== 'core') (tU ? [tU + 6.3, tU + 10.9] : [-4.35, 4.35]).filter((u) => Math.abs(u) < 7.2 && Math.abs(u) > .8).forEach((u) => wallEmblem(itemMatrix(F, u, 15.97, 3.62), .44));
       const wall = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'wall'), benchI = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'bench'), floorI = D.items.map((it, i) => ({ it, i })).filter((o) => o.it.slot === 'floor');
       const segs = opts.split ? [[-7.7, -2.0], [2.0, 7.7]] : [[-7.7, 7.7]]; let si = 0, u = null;
       const per = opts.split ? Math.ceil(wall.length / 2) : wall.length;
@@ -7679,9 +7756,10 @@ renderLyrics();
       /* muros perimetrales con zócalo y pilastras */
       p.box(W + .4, H, .2, LM.wall, 0, H / 2, -Dz / 2 - .1, { tile: 2.4 }); p.box(W + .4, H, .2, LM.wall, 0, H / 2, Dz / 2 + .1, { tile: 2.4 });
       p.box(.2, H, Dz, LM.wall, -W / 2 - .1, H / 2, 0, { tile: 2.4 }); p.box(.2, H, Dz, LM.wall, W / 2 + .1, H / 2, 0, { tile: 2.4 });
-      [-1, 1].forEach((s) => { p.box(.06, .14, Dz, LM.dark, s * (W / 2 - .03), .07, 0); p.box(W, .14, .06, LM.dark, 0, .07, s * (Dz / 2 - .03)); p.box(.04, .04, Dz, LM.led, s * (W / 2 - .06), H - .1, 0); p.box(W, .04, .04, LM.led, 0, H - .1, s * (Dz / 2 - .06)); });
-      for (let x = -16; x <= 16; x += 8) [-1, 1].forEach((s) => p.box(.5, H, .14, LM.white, x, H / 2, s * (Dz / 2 - .07)));
-      [-1, 1].forEach((s) => { p.box(W, 1.1, .04, LM.wains, 0, .55, s * (Dz / 2 - .02)); p.box(.04, 1.1, Dz, LM.wains, s * (W / 2 - .02), .55, 0); p.box(W, .03, .05, LM.steel, 0, 1.11, s * (Dz / 2 - .03)); p.box(.05, .03, Dz, LM.steel, s * (W / 2 - .03), 1.11, 0); });
+      const xSeg = (s, f) => (s > 0 ? [[-W / 2, -1.45], [1.45, W / 2]] : [[-W / 2, W / 2]]).forEach(([a, b2]) => f(b2 - a, (a + b2) / 2));   // v18: hueco en la puerta de salida
+      [-1, 1].forEach((s) => { p.box(.06, .14, Dz, LM.dark, s * (W / 2 - .03), .07, 0); xSeg(s, (w, c) => p.box(w, .14, .06, LM.dark, c, .07, s * (Dz / 2 - .03))); p.box(.04, .04, Dz, LM.led, s * (W / 2 - .06), H - .1, 0); p.box(W, .04, .04, LM.led, 0, H - .1, s * (Dz / 2 - .06)); });
+      for (let x = -16; x <= 16; x += 8) [-1, 1].forEach((s) => { if (x === 0 && s > 0) return; p.box(.5, H, .14, LM.white, x, H / 2, s * (Dz / 2 - .07)); });   // v18: sin columna en la puerta de salida
+      [-1, 1].forEach((s) => { xSeg(s, (w, c) => p.box(w, 1.1, .04, LM.wains, c, .55, s * (Dz / 2 - .02))); p.box(.04, 1.1, Dz, LM.wains, s * (W / 2 - .02), .55, 0); xSeg(s, (w, c) => p.box(w, .03, .05, LM.steel, c, 1.11, s * (Dz / 2 - .03))); p.box(.05, .03, Dz, LM.steel, s * (W / 2 - .03), 1.11, 0); });
       [-8, 8].forEach((x) => [[-18, -2], [2, 18]].forEach(([z0, z1]) => { p.box(.2, H, z1 - z0, LM.wall, x, H / 2, (z0 + z1) / 2, { tile: 2.4 }); p.box(.26, 1.1, z1 - z0, LM.wains, x, .55, (z0 + z1) / 2); p.box(.28, .03, z1 - z0, LM.steel, x, 1.11, (z0 + z1) / 2); colliders.push({ box: [x - .14, x + .14, z0, z1] }); }));
       /* techo: vigas, ductos, charolas de cable y rociadores */
       for (let x = -16; x <= 16; x += 8) p.box(.4, .42, Dz, LM.white, x, H - .21, 0);
@@ -7715,7 +7793,7 @@ renderLyrics();
       ep.box(2.76, .3, .3, LM.alu, 0, 3.12, .02); ep.box(2.3, .04, .32, LM.blinkG, 0, 2.98, .02); ep.box(2.4, .012, .5, LM.blinkG, 0, .006, .4);
       const view = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.95), keep(LM.entryView || (LM.entryView = new THREE.MeshBasicMaterial({ map: corridorTex(true), color: new THREE.Color(1.1, 1.1, 1.1) })))); view.applyMatrix4(EF.clone().multiply(new THREE.Matrix4().makeTranslation(0, 1.48, -.11))); world.add(view);
       const es = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .77), keep(LM.entrySign || (LM.entrySign = new THREE.MeshBasicMaterial({ map: wingSignTex('VESTÍBULO CENTRAL', 'Regreso al castillo · Instituto Quimera'), color: new THREE.Color(1.15, 1.15, 1.15) })))); es.applyMatrix4(EF.clone().multiply(new THREE.Matrix4().makeTranslation(0, 3.75, .2))); world.add(es);
-      const entry = slidingDoor(EF, LAB_DEPTS[0]); entry.entry = true;
+      const entry = slidingDoor(EF, LAB_DEPTS[0], { emblem: true }); entry.entry = true;
       const upHit = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.9, .6), HIT_MAT); upHit.visible = false; upHit.position.set(0, 1.45, 17.5); upHit.userData = { action: 'back', label: 'Regresar al Vestíbulo central' }; world.add(upHit); interactables.push(upHit);
       ANIM.push(() => { const c = camera.position; if (!INTRO && entry.open > .8 && c.z > 16.95 && Math.abs(c.x) < 1.1 && !transitionBusy && !overlayOpen()) goBack(); });
       EMITS.push(addEmitter(new THREE.Vector3(0, 2.6, 16.6), 0x3dff7a, 8, 7, 0));
@@ -8290,7 +8368,7 @@ renderLyrics();
       ep.box(2.76, .3, .3, AM.woodDark, 0, 3.12, .02); ep.box(2.3, .04, .32, LM.blinkG, 0, 2.98, .02);
       const view = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.95), keep(AM.entryView || (AM.entryView = new THREE.MeshBasicMaterial({ map: corridorTex(false), color: new THREE.Color(1.1, 1.1, 1.1) })))); view.applyMatrix4(EF.clone().multiply(new THREE.Matrix4().makeTranslation(0, 1.48, -.11))); world.add(view);
       const es = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .77), keep(LM.entrySign || (LM.entrySign = new THREE.MeshBasicMaterial({ map: wingSignTex('VESTÍBULO CENTRAL', 'Regreso al castillo · Instituto Quimera'), color: new THREE.Color(1.15, 1.15, 1.15) })))); es.applyMatrix4(EF.clone().multiply(new THREE.Matrix4().makeTranslation(0, 3.75, .2))); world.add(es);
-      const entry = slidingDoor(EF, { color: 0 }, { frame: AM.woodDark, frost: AM.frost, glass: AM.glass });
+      const entry = slidingDoor(EF, { color: 0 }, { frame: AM.woodDark, frost: AM.frost, glass: AM.glass, emblem: true });
       const upHit = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.9, .6), HIT_MAT); upHit.visible = false; upHit.position.set(0, 1.45, ZE - .3); upHit.userData = { action: 'back', label: 'Regresar al Vestíbulo central' }; world.add(upHit); interactables.push(upHit);
       ANIM.push(() => { const c = camera.position; if (!ACAD_INTRO && entry.open > .8 && c.z > ZE - 1.05 && Math.abs(c.x) < 1.1 && !transitionBusy && !overlayOpen()) goBack(); });
       const wt = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.2), AM.wingTitle); wt.position.set(0, 3.7, 28.2); world.add(wt);
