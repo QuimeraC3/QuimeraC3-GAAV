@@ -4190,7 +4190,7 @@ renderLyrics();
   }
   const CINE_CENTER = {
     atrium: () => new THREE.Vector3(0, 2.6, -3.6), artgallery: () => new THREE.Vector3(0, 2.8, -3.0), audio: () => null, visualHub: () => null, collection: () => null,
-    exterior: () => exteriorJourney === 'return' ? new THREE.Vector3(0, 3.2, EXTERIOR_EMBLEM_Z) : null, formative: () => null
+    exterior: () => exteriorJourney === 'return' ? new THREE.Vector3(0, 3.2, EXTERIOR_EMBLEM_Z) : null, formative: () => null, cinema: () => new THREE.Vector3(0, 3.4, -8.4)
   };
   /* v15 · sobre el anuncio de cada área ya completada flota un cuarzo (el acceso sigue libre) */
   const WING_QUARTZ = [[1, -10.26, 0, Math.PI / 2], [2, 10.26, 0, -Math.PI / 2], [3, 5.0, -10.75, 0], [4, -5.0, -10.75, 0]];   // [actividad, x, z, giro]
@@ -4211,10 +4211,10 @@ renderLyrics();
     if (z === 'atrium') questWingQuartz();
     if (z === 'atrium' && [0, 1, 2, 3, 4].every(qRunePlaced) && !QUEST.elevOn) QUEST.pending = { type: 'elev' };
     if (z === 'floor1' && QUEST.elevOn && !QUEST.won[5]) QUEST.pending = { type: 'rise', k: 5 };
-    if (z === 'lab' || z === 'academic' || z === 'cinema' || z === 'elevcab') return;
+    if (z === 'lab' || z === 'academic' || z === 'elevcab') return;
     if (z === 'exterior' && exteriorJourney !== 'return') return;
-    if (z === 'formative' && typeof QF !== 'undefined' && QF.noCine && QF.noCine()) return;
-    const f = CINE_CENTER[z]; cineEntry(f ? f() : null);
+    /* v17: también al entrar a cada sala de cine del Área Formativa y al salir de ella al corredor */
+    const f = CINE_CENTER[z]; cineEntry(f ? f() : null, z === 'cinema' ? { back: 2.6 } : {});
   }
 
   /* ---------- llegada por el portal (primera vez de cada visita) ---------- */
@@ -5172,7 +5172,7 @@ renderLyrics();
       colliders.push({ box: [-6.6, -.85, -3.55, 5.1] }, { box: [.85, 6.6, -3.55, 5.1] }, { box: [-7, 7, -L / 2, -L / 2 + 1.7] });
       flushFire(world);
       zoneBounds = { minX: -6.6, maxX: 6.6, minZ: -L / 2 + 1.8, maxZ: L / 2 - .8 };
-      setCamera(0, 1.72, 6.6, 0, .05);
+      setCamera(2.6, 1.72, 6.4, .7, 0);   // v17: la cinemática de entrada parte de la puerta (4.3, 8.4) y avanza hasta aquí
       zoneTitle.textContent = `Sala ${pad2(a + 1)} · ${A.short}`;
       setCaption(`<strong>Sala ${pad2(a + 1)} · ${esc(A.name)}</strong>. ${esc(FD(a).intro)} Toca la <strong>pantalla</strong> para abrir el programa formativo; cada lección se proyecta aquí, con su audio y su lectura.`);
       $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
