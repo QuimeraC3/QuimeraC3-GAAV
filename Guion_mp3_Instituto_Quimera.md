@@ -2213,3 +2213,8 @@ Pregunta 5. La Ley de IA de la UE entró en vigor el… Opción A: 1 de enero de
 
 La respuesta correcta es la opción B: 1 de agosto de 2024. Sus obligaciones se aplican de forma escalonada.
 
+
+
+## SOTANO_01_TERE.mp3 · Sótano 01 (voz del Dr. Cesar Cerezo)
+
+«Bienvenida al corazón del Instituto Quimera, bienvenida a mi corazón mi amada esposa Tere: éste es un sueño, un sueño que tuve, un sueño que has tenido, un sueño que hemos tenido, desde el último renacimiento, y desde hace varias vidas. Bienvenida a nuestro recuerdo, amor de todas mis vidas. Sube a esta barca ancestral que nos llevará al lugar donde comenzó todo.»

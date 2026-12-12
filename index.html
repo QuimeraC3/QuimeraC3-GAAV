@@ -544,6 +544,51 @@
     body.cine-seated #scene-caption, body.cine-seated #iq-logout, body.cine-seated #prompt { opacity: 0; pointer-events: none; }
     #cine-ui ol button.seen { border-left-color: rgba(255,255,255,.35); }
     @media (max-width: 560px) { #cine-player .cp-time { width: 100%; margin: 4px 0 0; text-align: center; } }
+
+    /* v23 · modo de supervisión: acertijo del guardián y Encrypting PIN Pad */
+    #qs-modal { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,.55); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .4s; }
+    #qs-modal.open { opacity: 1; pointer-events: auto; }
+    #qs-modal .qs-card { position: relative; width: min(440px, 100%); max-height: calc(100vh - 28px); overflow-y: auto; padding: 20px 20px 16px; border: 1px solid #c79a55; border-radius: 16px; background: rgba(10,10,14,.97); color: #efe6d6; font: 400 .86rem/1.45 var(--sans, Manrope, Arial); text-align: center; box-shadow: 0 0 60px rgba(199,154,85,.2); transition: opacity .6s, transform .6s; }
+    #qs-modal .qs-card.fade { opacity: 0; transform: scale(.97); }
+    #qs-modal .qs-x { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #c9bba3; font-size: 1.45rem; cursor: pointer; } #qs-modal .qs-x:hover { background: rgba(255,255,255,.08); color: #fff; }
+    #qs-modal .qs-k { margin: 0; color: #c79a55; font: 700 .7rem/1.2 var(--sans, Arial); letter-spacing: .16em; text-transform: uppercase; }
+    #qs-modal h2 { margin: 6px 0 6px; font: 600 1.4rem/1.2 Cinzel, Georgia, serif; color: #fff4dc; }
+    #qs-modal .qs-sub { color: #d6cbb6; margin: 6px 0 12px; } #qs-modal .qs-sub code, #qs-modal .qs-key code { color: #ffe0a0; }
+    #qs-modal .qs-qr { width: 200px; height: 200px; margin: 6px auto 8px; padding: 8px; border-radius: 10px; background: #fff; } #qs-modal .qs-qr svg { width: 100%; height: 100%; display: block; }
+    #qs-modal .qs-key { font-size: .76rem; color: #bfb39c; word-break: break-all; }
+    #qs-modal .qs-f { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
+    #qs-modal .qs-code { width: 150px; padding: 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.45); color: #ffe7b0; font: 700 1.4rem/1 Consolas, monospace; letter-spacing: .3em; text-align: center; }
+    #qs-modal .qs-code:focus { outline: 2px solid #8fd5e1; }
+    #qs-modal .qs-btn { padding: 10px 16px; border-radius: 9px; border: 1px solid #e3c27f; background: linear-gradient(180deg, #c79a55, #9c7438); color: #140d05; font: 700 .82rem/1 inherit; font-family: inherit; cursor: pointer; } #qs-modal .qs-btn:disabled { opacity: .5; }
+    #qs-modal .qs-err { min-height: 1.2em; margin: 8px 0 0; color: #ff9a8a; font-size: .78rem; }
+    /* PIN Pad */
+    #qs-modal .qs-epp { width: min(470px, 100%); padding: 16px 16px 12px; border-color: #6d6f74; border-radius: 18px; background: linear-gradient(160deg, #2b2d31, #121316 60%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 60px rgba(0,0,0,.6); }
+    #qs-modal .qs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 34px 10px 2px; } #qs-modal .qs-epp .qs-k { color: #b9bcc2; font-size: .62rem; text-align: left; }
+    #qs-modal .qs-tog { display: flex; gap: 6px; } #qs-modal .qs-tog button { min-width: 50px; padding: 7px 10px; border-radius: 7px; border: 1px solid #555a60; background: #1a1c1f; color: #6f757c; font: 700 .9rem/1 Consolas, "Segoe UI Historic", monospace; cursor: pointer; }
+    #qs-modal .qs-tog button.on { border-color: #36d27a; color: #062b14; background: linear-gradient(180deg, #5ff59c, #23b25f); box-shadow: 0 0 14px rgba(70,240,140,.55); }
+    #qs-modal .qs-screen { display: grid; gap: 4px; padding: 10px; margin-bottom: 12px; border-radius: 8px; border: 2px solid #3c3f44; background: #000; box-shadow: inset 0 0 18px rgba(0,0,0,.9); transition: background .08s; }
+    #qs-modal .qs-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 6px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: #e3b44f; font: 700 1.02rem/1.15 Consolas, "Segoe UI Historic", "Noto Sans Runic", monospace; cursor: pointer; text-align: left; }
+    #qs-modal .qs-row.sel { border-color: rgba(227,180,79,.45); background: rgba(227,180,79,.06); }
+    #qs-modal .qs-row .qs-n { flex: none; width: 16px; color: #6d5a2c; font-size: .7rem; } #qs-modal .qs-row .qs-v { display: flex; flex-wrap: wrap; gap: 1px 2px; }
+    #qs-modal .qs-row i { font-style: normal; min-width: .72em; text-align: center; } #qs-modal .qs-row i.cur { animation: qsCur 1s steps(1) infinite; } #qs-modal .qs-row b { color: inherit; padding: 0 2px; }
+    #qs-modal .qs-row.rune { font-size: .82rem; letter-spacing: -.02em; } #qs-modal .qs-row.rune .qs-v { flex-wrap: nowrap; gap: 0; } #qs-modal .qs-row.rune i { min-width: .74em; } #qs-modal .qs-row.rune b { padding: 0 1px; }
+    @keyframes qsCur { 50% { background: rgba(227,180,79,.55); color: #000; } }
+    #qs-modal .qs-row.ok { color: #3bf07f; } #qs-modal .qs-row.bad { color: #ff4a4a; }
+    #qs-modal .qs-screen.flipA { background: #22e070; } #qs-modal .qs-screen.flipA .qs-row, #qs-modal .qs-screen.flipA .qs-n { color: #000 !important; border-color: transparent; background: transparent; }
+    #qs-modal .qs-screen.flipB { background: #000; } #qs-modal .qs-screen.flipB .qs-row { color: #3bf07f !important; border-color: transparent; }
+    #qs-modal .qs-screen.white { background: #fff; } #qs-modal .qs-screen.white .qs-row, #qs-modal .qs-screen.white .qs-n { color: #c79a55 !important; border-color: transparent; background: transparent; }
+    #qs-modal .qs-screen.shake { animation: qsShake .3s; } @keyframes qsShake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    #qs-modal .qs-keys { display: grid; gap: 7px; } #qs-modal .qs-keys.num { grid-template-columns: repeat(3, 1fr); } #qs-modal .qs-keys.rune { grid-template-columns: repeat(8, 1fr); }
+    #qs-modal .qs-keys button { padding: 12px 0; border-radius: 8px; border: 1px solid #4a4e54; background: linear-gradient(180deg, #4a4d52, #2a2c30); color: #f2f2f2; font: 700 1.15rem/1 Consolas, "Segoe UI Historic", "Noto Sans Runic", monospace; cursor: pointer; box-shadow: 0 2px 0 #0c0d0f; }
+    #qs-modal .qs-keys.rune button { padding: 10px 0; font-size: 1.15rem; } #qs-modal .qs-keys.rune button.fn { grid-column: span 4; }
+    #qs-modal .qs-keys button:active { transform: translateY(2px); box-shadow: none; } #qs-modal .qs-keys button.fn { color: #ffcf7a; }
+    #qs-modal .qs-hint { margin: 10px 0 0; color: #8d9096; font-size: .7rem; }
+    #qs-rain { position: fixed; inset: 0; z-index: 96; pointer-events: none; }
+
+    /* v23b · franjas cinematográficas durante las cinemáticas del Sótano 01 */
+    body::before, body::after { content: ''; position: fixed; left: 0; right: 0; height: 0; background: #000; z-index: 40; pointer-events: none; transition: height .9s cubic-bezier(.6,0,.2,1); }
+    body::before { top: 0; } body::after { bottom: 0; }
+    body.qb-cine::before, body.qb-cine::after { height: 9vh; }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -3091,7 +3136,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   const BASE_EYE = 1.72, WALK = 4.1, RUN = 7.4;
   function updateMovement(dt) {
     if (!camera) return;
-    const blocked = transitionBusy || overlayOpen() || !appReady || (typeof QF !== 'undefined' && QF.seated && QF.seated());
+    const blocked = transitionBusy || overlayOpen() || !appReady || (typeof QF !== 'undefined' && QF.seated && QF.seated()) || (typeof QB !== 'undefined' && QB.locked());
     let ix = 0, iz = 0;
     if (!blocked) {
       if (keys.has('w') || keys.has('arrowup') || touchDir.forward) iz += 1; if (keys.has('s') || keys.has('arrowdown') || touchDir.back) iz -= 1;
@@ -3227,7 +3272,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     lastZoneChange = performance.now(); hintHidden = true; $('controls-hint').classList.remove('show');
     try { renderer.compile(scene, camera); } catch (e) { /* sin precompilación */ }
   }
-  function runBuild(fn) { cineStop(true); if (currentZone === 'cinema') QF.onLeave(); if (currentZone === 'elevcab') QE.musicStop(); fn(); afterBuild(); questAfterBuild(); }
+  function runBuild(fn) { cineStop(true); if (currentZone === 'cinema') QF.onLeave(); if (currentZone === 'sotano') QB.onLeave(); if (currentZone === 'elevcab') QE.musicStop(); fn(); afterBuild(); questAfterBuild(); }
 
   function doorTransition(portal, destination) {
     if (transitionBusy) return;
@@ -3269,7 +3314,7 @@ else setCamera(0, 1.72, 60, 0, 0);
 
   function handleAction(action, data, portal) {
     if (!action || transitionBusy) return;
-    { const _ql = questLockFor(action, data); if (_ql) { questDeny(_ql); return; } }
+    { const _ql = questLockFor(action, data); if (_ql) { if (action === 'elevator' && currentZone === 'atrium') QS.press(); questDeny(_ql); return; } }
     if (action === 'questTake') { questTake(data.k); return; }
     if (action === 'elevBtn') { QE.cabPress(data.to); return; }
     if (action === 'audio') enterAudio(portal);
@@ -3279,6 +3324,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     else if (action === 'questPillar') questPillar(data.i);
     else if (action === 'formCinema') QF.enterCinema(data.a, portal);
     else if (action === 'elevator') QE.onElevator(data);
+    else if (action === 'sotanoBoat') QB.board();
     else if (action === 'f1Door') QE.enterKind(data.k, portal);
     else if (action === 'f1Area') QE.openArea(data.k, data.a);
     else if (action === 'formScreen') QF.openProgram();
@@ -3297,6 +3343,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   else if (zone === 'formative') QF.buildFormative({ from: fromZone });
   else if (zone === 'cinema') QF.buildCinema(0);
   else if (zone === 'floor1') QE.buildFloor1({ from: fromZone });
+  else if (zone === 'sotano') QB.build({ from: fromZone });
   else if (zone === 'f1room') QE.buildF1Room(QE.kind());
   else if (zone === 'academic') labWing.buildAcademic();
   else if (zone === 'atrium') {
@@ -4275,8 +4322,8 @@ renderLyrics();
     const z = currentZone; questRepoSpawn(z); questHUD();
     if (z === 'atrium') questWingQuartz();
     if (z === 'atrium' && [0, 1, 2, 3, 4].every(qRunePlaced) && !QUEST.elevOn) QUEST.pending = { type: 'elev' };
-    if (z === 'floor1' && QUEST.elevOn && !QUEST.won[5]) QUEST.pending = { type: 'rise', k: 5 };
-    if (z === 'lab' || z === 'academic' || z === 'elevcab') return;
+    if (z === 'floor1' && QUEST.elevOn && !QUEST.won[5] && !QS.on()) QUEST.pending = { type: 'rise', k: 5 };
+    if (z === 'lab' || z === 'academic' || z === 'elevcab' || z === 'sotano') return;
     if (z === 'exterior' && exteriorJourney !== 'return') return;
     /* v17: también al entrar a cada sala de cine del Área Formativa y al salir de ella al corredor */
     if (z === 'cinema') { questCinemaCine(); return; }
@@ -4462,7 +4509,8 @@ renderLyrics();
       const msg = `Llevas el cristal de la runa ${QRUNES[QUEST.held[0]].name}: primero colócalo en su pilar del portal, al inicio del sendero.`;
       if (ENTRY_ACTIONS.includes(action) || (action === 'atrium' && currentZone === 'exterior') || (action === 'elevator' && data && data.to === 'floor1') || (action === 'elevBtn' && data && data.to === 1)) return msg;
     }
-    if (action === 'elevator' && data && data.to === 'floor1' && !QUEST.elevOn) return 'Los elevadores se habilitarán cuando completes la exploración de la planta baja (cinco cristales colocados en el portal).';
+    if (action === 'elevator' && data && data.to === 'sotano' && !QS.allowed()) return 'Este elevador desciende al Sótano 01, de acceso reservado.';
+    if (action === 'elevator' && data && data.to === 'floor1' && !QUEST.elevOn && !QS.on()) return 'Los elevadores se habilitarán cuando completes la exploración de la planta baja (cinco cristales colocados en el portal).';
     return null;
   }
   let qDenyT = 0;
@@ -4709,7 +4757,7 @@ renderLyrics();
       'auth/email-already-in-use': 'Ya existe una cuenta con ese correo: inicia sesión.', 'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.', 'auth/invalid-email': 'El correo no es válido.', 'auth/missing-email': 'Escribe tu correo.',
       'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.', 'auth/network-request-failed': 'Sin conexión a internet.', 'auth/unauthorized-domain': 'Este sitio aún no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).', 'auth/operation-not-allowed': 'El acceso con correo y contraseña no está activado en Firebase.' })[c] || 'No se pudo completar la operación. Inténtalo de nuevo.';
   }
-  const RESUME_ZONE = { exterior: 'exterior', atrium: 'atrium', academic: 'academic', lab: 'lab', formative: 'formative', cinema: 'formative', artgallery: 'artgallery', audio: 'audio', visualHub: 'visualHub', collection: 'visualHub', floor1: 'floor1', f1room: 'floor1', elevcab: 'atrium' };
+  const RESUME_ZONE = { exterior: 'exterior', atrium: 'atrium', sotano: 'atrium', academic: 'academic', lab: 'lab', formative: 'formative', cinema: 'formative', artgallery: 'artgallery', audio: 'audio', visualHub: 'visualHub', collection: 'visualHub', floor1: 'floor1', f1room: 'floor1', elevcab: 'atrium' };
   const RESUME_STACK = { exterior: [], atrium: ['exterior'], academic: ['exterior', 'atrium'], lab: ['exterior', 'atrium'], formative: ['exterior', 'atrium'], artgallery: ['exterior', 'atrium'], floor1: ['exterior', 'atrium'], audio: ['exterior', 'atrium', 'artgallery'], visualHub: ['exterior', 'atrium', 'artgallery'] };
   const ZONE_NAME = { exterior: 'el sendero', atrium: 'el vestíbulo central', academic: 'el Área Académica', lab: 'el Área de Investigación', formative: 'el Área Formativa', artgallery: 'la Galería de Arte', audio: 'el Ala de Audio', visualHub: 'el Ala Visual', floor1: 'el primer piso' };
 
@@ -5101,6 +5149,180 @@ renderLyrics();
     else if (v === 'reset') loginShow('reset');
   }
   saveBoot();
+  /* ==================================================================
+     v23 · MODO DE SUPERVISIÓN (acceso oculto a los elevadores)
+     · Cinco «ENTER» seguidos frente a un elevador cerrado del vestíbulo central.
+     · Solo para dos cuentas: dr.cerezo@hotmail.com y kemamialma@hotmail.com.
+     · Paso 1: código de 6 dígitos de una app autenticadora (TOTP, RFC 6238). La clave secreta vive en
+       Firestore (supervision/{uid}) y solo esa misma cuenta puede leerla (reglas en el LEEME).
+     · Paso 2: Encrypting PIN Pad con cinco códigos (3 numéricos y 2 en runas del Futhark antiguo).
+       En la página solo hay huellas SHA-256 de los códigos, nunca los códigos en claro.
+     · Al terminar: los elevadores se habilitan durante esta sesión, sin cambiar el porcentaje de
+       exploración y sin la cinemática del último cuarzo en el primer piso.
+     ================================================================== */
+  const QS = (() => {
+    const ALLOWED = ['dr.cerezo@hotmail.com', 'kemamialma@hotmail.com'];
+    const KEY = 'institutoQuimera.supervision.v1';
+    const HASH = ['c64c39e173d0abafd0b94d6688ea1fc206cdf4a578cfdcabc601587f4df25247', 'a786ddd89e81e15ca8fc2e88450fd38c4aa486e5e6335438ba12632151a41dfe', '7ec26e8c6c72a7dd164f3cd0d99ce179835d3642f1daee35d28061286314444e', '2de62d38dd5680c97995e58b9efd2cc35dd3ff6d5139577845fe304f4b19bf86', '48ef9f33def0ee7b2de46dc3ead0a49f98092e67228384bbf4f9425b917304c6'];
+    const ROWS = [{ kind: 'num', seg: [8] }, { kind: 'num', seg: [8] }, { kind: 'num', seg: [8] }, { kind: 'rune', seg: [5, 6, 6, 7] }, { kind: 'rune', seg: [5, 6, 7] }];
+    const FUTHARK = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ', 'ᛇ', 'ᛈ', 'ᛉ', 'ᛊ', 'ᛏ', 'ᛒ', 'ᛖ', 'ᛗ', 'ᛚ', 'ᛜ', 'ᛞ', 'ᛟ'];
+    const S = { on: false, presses: [], el: null, row: 0, val: ['', '', '', '', ''], st: ['', '', '', '', ''], pad: 'num', busy: false, secret: null };
+    try { S.on = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const email = () => (CLOUD && CLOUD.user && CLOUD.user.email ? CLOUD.user.email.toLowerCase() : '');
+    const allowed = () => ALLOWED.includes(email());
+
+    /* ---------- disparador: cinco ENTER frente a un elevador cerrado ---------- */
+    function press() {
+      if (S.el || S.on || currentZone !== 'atrium') return;
+      const now = performance.now(); S.presses = S.presses.filter((t) => now - t < 4000); S.presses.push(now);
+      if (S.presses.length >= 5) { S.presses = []; if (allowed()) open(); }
+    }
+
+    /* ---------- TOTP (RFC 6238 · HMAC-SHA1 · 6 dígitos · 30 s) ---------- */
+    const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    function b32enc(u8) { let bits = 0, v = 0, out = ''; u8.forEach((b) => { v = (v << 8) | b; bits += 8; while (bits >= 5) { out += B32[(v >>> (bits - 5)) & 31]; bits -= 5; } }); if (bits) out += B32[(v << (5 - bits)) & 31]; return out; }
+    function b32dec(s) { s = s.replace(/[\s=]/g, '').toUpperCase(); let bits = 0, v = 0; const out = []; for (const ch of s) { const i = B32.indexOf(ch); if (i < 0) continue; v = (v << 5) | i; bits += 5; if (bits >= 8) { out.push((v >>> (bits - 8)) & 255); bits -= 8; } } return new Uint8Array(out); }
+    async function totp(secret, step) {
+      const key = await crypto.subtle.importKey('raw', b32dec(secret), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+      const msg = new ArrayBuffer(8), dv = new DataView(msg); dv.setUint32(0, Math.floor(step / 4294967296)); dv.setUint32(4, step >>> 0);
+      const h = new Uint8Array(await crypto.subtle.sign('HMAC', key, msg)), o = h[19] & 15;
+      const n = ((h[o] & 127) << 24 | h[o + 1] << 16 | h[o + 2] << 8 | h[o + 3]) % 1e6; return String(n).padStart(6, '0');
+    }
+    async function totpOk(secret, code) { const st = Math.floor(Date.now() / 30000); for (const d of [0, -1, 1]) if (await totp(secret, st + d) === code) return true; return false; }
+    const supRef = () => CLOUD.F.doc(CLOUD.db, 'supervision', CLOUD.user.uid);
+    async function loadSecret() { const snap = await CLOUD.F.getDoc(supRef()); return snap.exists() && snap.data().totp ? snap.data().totp : null; }
+    function loadQR() { return window.qrcode ? Promise.resolve(window.qrcode) : new Promise((res) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; s.onload = () => res(window.qrcode || null); s.onerror = () => res(null); document.head.appendChild(s); }); }
+
+    /* ---------- modal ---------- */
+    function shell(html) {
+      if (!S.el) {
+        S.el = document.createElement('div'); S.el.id = 'qs-modal'; S.el.setAttribute('role', 'dialog'); S.el.setAttribute('aria-modal', 'true'); document.body.appendChild(S.el);
+        ['pointerdown', 'mousedown', 'touchstart', 'wheel', 'click'].forEach((ev) => S.el.addEventListener(ev, (e) => e.stopPropagation(), { passive: ev !== 'click' }));
+        S.el.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') close(); }, false);
+        window.addEventListener('keydown', onKey, true);
+      }
+      S.el.innerHTML = html; S.el.classList.add('open'); document.body.classList.add('lab-ui-open');
+      const x = S.el.querySelector('.qs-x'); if (x) x.addEventListener('click', close);
+    }
+    function close() { if (!S.el || S.busy) return; S.el.classList.remove('open'); document.body.classList.remove('lab-ui-open'); setTimeout(() => { if (S.el && !S.el.classList.contains('open')) { S.el.remove(); S.el = null; window.removeEventListener('keydown', onKey, true); } }, 400); }
+    async function open() {
+      initSFX(); labWing.tone([523, 659, 784], 'sine', 1.4, .03);
+      shell(`<div class="qs-card qs-auth"><button type="button" class="qs-x" aria-label="Cerrar">×</button><p class="qs-k">Instituto Quimera · Supervisión</p><h2>Acertijo del guardián</h2><p class="qs-sub">Consultando tu llave de acceso…</p></div>`);
+      let secret = null;
+      try { secret = await loadSecret(); } catch (e) { authMsg('No fue posible leer la llave de supervisión en Firestore. Revisa que las reglas de la colección <code>supervision</code> estén publicadas (ver LEEME).'); return; }
+      if (secret) { S.secret = secret; authAsk(false); } else enroll();
+    }
+    function authMsg(t) { const c = S.el && S.el.querySelector('.qs-sub'); if (c) c.innerHTML = t; }
+    async function enroll() {
+      const raw = crypto.getRandomValues(new Uint8Array(20)), secret = b32enc(raw), label = encodeURIComponent('Instituto Quimera:' + email()), uri = `otpauth://totp/${label}?secret=${secret}&issuer=${encodeURIComponent('Instituto Quimera')}&algorithm=SHA1&digits=6&period=30`;
+      S.secret = null; S.pending = secret;
+      shell(`<div class="qs-card qs-auth"><button type="button" class="qs-x" aria-label="Cerrar">×</button><p class="qs-k">Instituto Quimera · Supervisión</p><h2>Vincula tu autenticador</h2>
+        <p class="qs-sub">Primera vez con esta cuenta. Escanea el código con <b>Microsoft Authenticator</b>, <b>Google Authenticator</b> u otra app compatible, y escribe el código de 6 dígitos que te muestre.</p>
+        <div class="qs-qr" aria-label="Código QR"></div><p class="qs-key">Clave manual: <code>${secret.replace(/(.{4})/g, '$1 ').trim()}</code></p>
+        <form class="qs-f"><input class="qs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" aria-label="Código de 6 dígitos"><button type="submit" class="qs-btn">Vincular</button></form><p class="qs-err" role="alert"></p></div>`);
+      const q = await loadQR(), box = S.el && S.el.querySelector('.qs-qr');
+      if (box) { if (q) { const qr = q(0, 'M'); qr.addData(uri); qr.make(); box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } else box.innerHTML = '<p class="qs-sub">No se pudo dibujar el QR: usa la clave manual.</p>'; }
+      bindCode(async (code) => {
+        if (!(await totpOk(secret, code))) return 'El código no coincide. Espera el siguiente código y vuelve a intentarlo.';
+        try { await CLOUD.F.setDoc(supRef(), { totp: secret, email: email(), creado: CLOUD.F.serverTimestamp() }); } catch (e) { return 'No se pudo guardar la llave en Firestore (revisa las reglas de la colección supervision).'; }
+        S.secret = secret; pinPad(); return null;
+      });
+    }
+    function authAsk() {
+      shell(`<div class="qs-card qs-auth"><button type="button" class="qs-x" aria-label="Cerrar">×</button><p class="qs-k">Instituto Quimera · Supervisión</p><h2>Acertijo del guardián</h2>
+        <p class="qs-sub">Escribe el código de 6 dígitos que muestra tu app autenticadora para <b>${esc(email())}</b>.</p>
+        <form class="qs-f"><input class="qs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" aria-label="Código de 6 dígitos"><button type="submit" class="qs-btn">Verificar</button></form><p class="qs-err" role="alert"></p></div>`);
+      bindCode(async (code) => (await totpOk(S.secret, code)) ? (pinPad(), null) : 'Código incorrecto o vencido.');
+    }
+    function bindCode(fn) {
+      const f = S.el.querySelector('.qs-f'), inp = f.querySelector('.qs-code'), err = S.el.querySelector('.qs-err');
+      setTimeout(() => inp.focus(), 60); inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); });
+      f.addEventListener('submit', async (e) => { e.preventDefault(); if (inp.value.length !== 6) { err.textContent = 'Son seis dígitos.'; return; } const b = f.querySelector('button'); b.disabled = true; const m = await fn(inp.value); if (m && err.isConnected) { err.textContent = m; b.disabled = false; inp.select(); } });
+    }
+
+    /* ---------- Encrypting PIN Pad ---------- */
+    const total = (r) => ROWS[r].seg.reduce((a, b) => a + b, 0);
+    function rowHTML(r) {
+      const R = ROWS[r], v = [...S.val[r]]; let i = 0, h = '';
+      R.seg.forEach((n, si) => { for (let k = 0; k < n; k++, i++) h += `<i class="${i === v.length && r === S.row && S.st[r] !== 'ok' ? 'cur' : ''}">${v[i] ? esc(v[i]) : '·'}</i>`; if (si < R.seg.length - 1) h += '<b>:</b>'; });
+      return `<button type="button" class="qs-row ${R.kind} ${S.st[r]} ${r === S.row ? 'sel' : ''}" data-r="${r}" aria-label="Renglón ${r + 1}"><span class="qs-n">${r + 1}</span><span class="qs-v">${h}</span></button>`;
+    }
+    function pinPad() {
+      S.row = 0; S.val = ['', '', '', '', '']; S.st = ['', '', '', '', '']; S.pad = 'num';
+      initSFX(); playChimeSFX();
+      shell(`<div class="qs-card qs-epp"><button type="button" class="qs-x" aria-label="Cerrar">×</button>
+        <div class="qs-head"><p class="qs-k">Encrypting PIN Pad · Instituto Quimera</p><div class="qs-tog" role="group" aria-label="Teclado"><button type="button" data-pad="num" aria-pressed="true">0-9</button><button type="button" data-pad="rune" aria-pressed="false" title="Futhark antiguo">ᚠ</button></div></div>
+        <div class="qs-screen" aria-live="polite"></div>
+        <div class="qs-keys"></div>
+        <p class="qs-hint">Toca un renglón para elegirlo. Cada código se comprueba al completarse.</p></div>`);
+      S.el.querySelector('.qs-tog').addEventListener('click', (e) => { const b = e.target.closest('[data-pad]'); if (b) setPad(b.dataset.pad); });
+      S.el.querySelector('.qs-screen').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b || S.busy) return; S.row = +b.dataset.r; setPad(ROWS[S.row].kind); draw(); });
+      S.el.querySelector('.qs-keys').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) key(b.dataset.k); });
+      setPad('num'); draw();
+    }
+    function setPad(p) {
+      S.pad = p; const k = S.el.querySelector('.qs-keys'); S.el.querySelectorAll('.qs-tog [data-pad]').forEach((b) => { const on = b.dataset.pad === p; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); });
+      const ks = p === 'num' ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'clr'] : [...FUTHARK, 'del', 'clr'];
+      k.className = 'qs-keys ' + p; k.innerHTML = ks.map((x) => `<button type="button" data-k="${x}" class="${x === 'del' || x === 'clr' ? 'fn' : ''}" aria-label="${x === 'del' ? 'Borrar un carácter' : x === 'clr' ? 'Borrar el renglón' : x}">${x === 'del' ? '⌫' : x === 'clr' ? 'C' : x}</button>`).join('');
+    }
+    function draw() { const s = S.el && S.el.querySelector('.qs-screen'); if (s) s.innerHTML = ROWS.map((_, r) => rowHTML(r)).join(''); }
+    function blip(ok) { try { labWing.tone(ok ? [1046] : [330], ok ? 'sine' : 'square', ok ? .09 : .14, ok ? .03 : .02); } catch (e) {} }
+    async function sha(t) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('IQ-EPP|' + t)); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
+    function joined(r) { const v = [...S.val[r]]; let i = 0; return ROWS[r].seg.map((n) => v.slice(i, i += n).join('')).join(':'); }
+    async function key(k) {
+      if (S.busy || !S.el) return; const r = S.row, R = ROWS[r];
+      if (S.st[r] === 'ok') return;
+      if (S.st[r] === 'bad') { S.st[r] = ''; S.val[r] = ''; }
+      if (k === 'clr') { S.val[r] = ''; blip(true); draw(); return; }
+      if (k === 'del') { S.val[r] = [...S.val[r]].slice(0, -1).join(''); blip(true); draw(); return; }
+      const isNum = /^[0-9]$/.test(k); if ((R.kind === 'num') !== isNum) { blip(false); const s = S.el.querySelector('.qs-screen'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); return; }
+      if ([...S.val[r]].length >= total(r)) return;
+      S.val[r] += k; blip(true); draw();
+      if ([...S.val[r]].length === total(r)) {
+        const ok = (await sha(joined(r))) === HASH[r]; S.st[r] = ok ? 'ok' : 'bad'; labWing.tone(ok ? [784, 1046] : [196, 147], ok ? 'sine' : 'sawtooth', .35, .035);
+        if (ok) { const nx = S.st.findIndex((s) => s !== 'ok'); if (nx >= 0) { S.row = nx; setPad(ROWS[nx].kind); } }
+        draw(); if (S.st.every((s) => s === 'ok')) win();
+      }
+    }
+    function onKey(e) {
+      if (!S.el || !S.el.classList.contains('open')) return; if (e.target && e.target.classList && e.target.classList.contains('qs-code')) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+      if (!S.el.querySelector('.qs-epp')) return;
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); if (S.pad !== 'num') setPad('num'); key(e.key); }
+      else if (e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); key('del'); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); S.row = (S.row + (e.key === 'ArrowUp' ? 4 : 1)) % 5; setPad(ROWS[S.row].kind); draw(); }
+      else e.stopPropagation();
+    }
+
+    /* ---------- desenlace: parpadeo verde/negro, blanco y dorado, lluvia matrix dorada, elevadores en verde ---------- */
+    async function win() {
+      S.busy = true; const sc = S.el.querySelector('.qs-screen'), card = S.el.querySelector('.qs-card');
+      initSFX(); playChimeSFX();
+      await sleep(250);
+      for (let i = 0; i < 10; i++) { sc.classList.toggle('flipA', i % 2 === 0); sc.classList.toggle('flipB', i % 2 === 1); await sleep(200); }
+      sc.classList.remove('flipA', 'flipB'); sc.classList.add('white'); playPortalSFX(); await sleep(1000);
+      const rain = matrixRain(); card.classList.add('fade'); await sleep(650);
+      S.el.classList.remove('open'); document.body.classList.remove('lab-ui-open'); S.busy = false; S.el.remove(); S.el = null; window.removeEventListener('keydown', onKey, true);
+      rain.fade(1000);
+      S.on = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      QE.superUnlock();
+      showToast('Modo de supervisión activo: elevadores habilitados durante esta sesión.');
+      setCaption('<strong>Modo de supervisión.</strong> Los elevadores se habilitan: el de la <strong>derecha</strong> sube al primer piso. Tu porcentaje de exploración no cambia.');
+    }
+    function matrixRain() {
+      const c = document.createElement('canvas'); c.id = 'qs-rain'; document.body.appendChild(c); const x = c.getContext('2d'); let W, H, cols, drops, alive = true, op = 1;
+      const fit = () => { W = c.width = innerWidth; H = c.height = innerHeight; cols = Math.ceil(W / 18); drops = Array.from({ length: cols }, () => Math.random() * -40); }; fit();
+      const glyphs = FUTHARK.join('') + '0123456789';
+      const loop = () => { if (!alive) return; x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.16)'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; x.font = '700 17px Consolas, monospace';
+        for (let i = 0; i < cols; i++) { const ch = glyphs[(Math.random() * glyphs.length) | 0], y = drops[i] * 18; x.fillStyle = Math.random() < .1 ? '#fff6d0' : '#e6b84f'; x.fillText(ch, i * 18, y); if (y > H && Math.random() > .95) drops[i] = 0; drops[i] += 1; }
+        c.style.opacity = op; requestAnimationFrame(loop); };
+      loop();
+      return { fade: (ms) => { const t0 = performance.now(); const f = () => { op = Math.max(0, 1 - (performance.now() - t0) / ms); if (op > 0) requestAnimationFrame(f); else { alive = false; c.remove(); } }; requestAnimationFrame(f); } };
+    }
+    return { press, on: () => S.on, allowed, isOpen: () => !!(S.el && S.el.classList.contains('open')) };
+  })();
+  if (DEBUG) window.__QS = QS;
   /* ==================================================================
      ÁREA FORMATIVA · programa audiovisual de las diez salas de cine (una por área del conocimiento)
      Formato: { id, intro, mods: [[título del módulo, [[título de la lección, contenidos clave], …]], …] }
@@ -5708,10 +5930,14 @@ renderLyrics();
     const _el = new THREE.Vector3();
     function elevUpdate(t, dt) {
       S.elev.forEach((E) => {
-        const lock = questLockFor('elevator', E.data), busy = overlayOpen() || document.body.classList.contains('lab-intro');
-        E.ledMat.color.setRGB(lock ? 2.2 : .18, lock ? .16 : 2.1, lock ? .12 : .55).multiplyScalar(lock ? .7 + .3 * Math.sin(t * 3.1) : .85 + .15 * Math.sin(t * 2.2));
+        const lock = (E.unlockT >= 0) || questLockFor('elevator', E.data), busy = overlayOpen() || document.body.classList.contains('lab-intro');
+        if (E.unlockT >= 0) {   // v23: parpadeo rojo → verde, como las puertas al completar el acertijo del ADN/ARN
+          E.unlockT += dt; const k = Math.min(1, E.unlockT / 1.8), fl = Math.sin(E.unlockT * 38) > 0;
+          if (k < .65) E.ledMat.color.setRGB(fl ? .18 : 2.2, fl ? 2.1 : .16, fl ? .55 : .12); else { const u = Math.min(1, (k - .65) / .2); E.ledMat.color.setRGB(2.2 + (.18 - 2.2) * u, .16 + (2.1 - .16) * u, .12 + (.55 - .12) * u); }
+          if (k >= 1) E.unlockT = -1;
+        } else E.ledMat.color.setRGB(lock ? 2.2 : .18, lock ? .16 : 2.1, lock ? .12 : .55).multiplyScalar(lock ? .7 + .3 * Math.sin(t * 3.1) : .85 + .15 * Math.sin(t * 2.2));
         _el.copy(camera.position).applyMatrix4(E.inv); const d = Math.hypot(_el.x, _el.z - .6);
-        if (lock) { if (d < 2.6 && !E.warned && !busy) { E.warned = true; questDeny(lock); } if (d > 3.6) E.warned = false; }
+        if (lock && E.unlockT < 0) { if (d < 2.6 && !E.warned && !busy) { E.warned = true; questDeny(lock); } if (d > 3.6) E.warned = false; }
         const target = (!lock && d < 4.0) || E.force ? 1 : 0; E.open += Math.sign(target - E.open) * Math.min(Math.abs(target - E.open), dt / .9);
         if (!lock && E.open > .85 && _el.z < 2.5 && Math.abs(_el.x) < 1.1 && !transitionBusy && !busy && !E.fired) { E.fired = true; onElevator(E.data); }
         const e = E.open * E.open * (3 - 2 * E.open); E.leaves.forEach((L, i) => { L.position.x = (i ? 1 : -1) * (E.EW / 4 + e * (E.EW / 2 - .06)); });
@@ -5720,15 +5946,18 @@ renderLyrics();
     }
     function ding() { initSFX(); labWing.tone([1318, 1046], 'sine', .9, .05); }
     function onElevator(data) {
-      if (transitionBusy) return; const lock = questLockFor('elevator', data); if (lock) { questDeny(lock); return; }
-      ding(); if (data.to === 'floor1') S.side = data.side;
-      fadeTransition(() => buildCab(data.to === 'floor1' ? 0 : 1));
+      if (transitionBusy) return; const lock = questLockFor('elevator', data);
+      if (lock) { if (currentZone === 'atrium') QS.press(); questDeny(lock); return; }
+      ding(); if (data.side) S.side = data.side; if (data.to === 'down') S.side = 1; if (data.to === 'up') S.side = -1;
+      fadeTransition(() => buildCab(data.to === 'down' ? 1 : data.to === 'up' ? -1 : 0));
     }
     function addAtriumElevators() {
       S.elev = [];
-      [-1, 1].forEach((side) => addElevator(side * 10.26, 6.6, side < 0 ? Math.PI / 2 : -Math.PI / 2, { to: 'floor1', side }, 'Tomar el elevador', 'PB'));
+      /* v23: el elevador de la derecha (visto desde la entrada del sendero) solo sube al primer piso; el de la izquierda solo baja al Sótano 01 */
+      [-1, 1].forEach((side) => addElevator(side * 10.26, 6.6, side < 0 ? Math.PI / 2 : -Math.PI / 2, side > 0 ? { to: 'floor1', side } : { to: 'sotano', side }, side > 0 ? 'Tomar el elevador · sube al primer piso' : 'Tomar el elevador · baja al Sótano 01', 'PB'));
       updaters.push((t, dt) => elevUpdate(t, dt));
     }
+    function superUnlock() { initSFX(); playChimeSFX(); setTimeout(() => playPortalSFX(), 600); S.elev.forEach((E) => { E.unlockT = 0; E.warned = false; }); if (gradePass) gradePass.uniforms.uFlash.value = .3; }
 
     /* ---------- cabina del elevador: botonera, indicador de piso y música de elevador ---------- */
     const CAB = { floor: 0, moving: false, open: 0, target: 0, ind: null, indC: null, view: null, leaves: [], music: null };
@@ -5737,7 +5966,13 @@ renderLyrics();
       x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ffb347'; x.shadowColor = '#ff8a1e'; x.shadowBlur = 18; x.font = '700 96px "Orbitron", Consolas, monospace'; x.fillText(txt, 300, 86);
       if (dir) { x.font = '700 80px Arial'; x.fillText(dir > 0 ? '▲' : '▼', 130, 86); } x.shadowBlur = 0; CAB.ind.needsUpdate = true;
     }
-    function landingTex(f) { return f === 0 ? labWing.corridorTexPublic(true) : labWing.corridorTexPublic(false); }
+    const FTXT = (f) => (f === 1 ? '1' : f === 0 ? 'PB' : 'S1');
+    function caveTex() {
+      const c = makeCanvas(256, 384), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 384); g.addColorStop(0, '#05070d'); g.addColorStop(.6, '#0b1a24'); g.addColorStop(1, '#030405'); x.fillStyle = g; x.fillRect(0, 0, 256, 384);
+      [['#7ff3ff', 60, 120], ['#ff8ad8', 190, 90], ['#b48cff', 130, 200], ['#8affb0', 40, 260], ['#ffd27a', 210, 250]].forEach(([col, px, py]) => { const r = x.createRadialGradient(px, py, 0, px, py, 46); r.addColorStop(0, col); r.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = r; x.fillRect(px - 46, py - 46, 92, 92); });
+      x.fillStyle = 'rgba(80,200,230,.35)'; x.fillRect(0, 330, 256, 54); return canvasTex(c, true, false);
+    }
+    function landingTex(f) { return f === 0 ? labWing.corridorTexPublic(true) : f === -1 ? caveTex() : labWing.corridorTexPublic(false); }
     function buildCab(floor) {
       currentZone = 'elevcab'; CAB.floor = floor; CAB.moving = false; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x0b0906, .002); S.elev = [];
@@ -5757,12 +5992,12 @@ renderLyrics();
       CAB.view = new THREE.Mesh(new THREE.PlaneGeometry(EW, EH), new THREE.MeshBasicMaterial({ map: landingTex(floor) })); CAB.view.position.set(0, EH / 2, -D / 2 - .3); world.add(CAB.view);
       CAB.leaves = [-1, 1].map((k) => { const L = new THREE.Mesh(new THREE.BoxGeometry(EW / 2, EH, .05), steel); L.position.set(k * EW / 4, EH / 2, -D / 2 - .1); world.add(L);
         const em = makeEmblemPlane(.62, .65, .9); em.position.set(-k * 0, .4, .028); L.add(em); return L; });
-      CAB.indC = makeCanvas(512, 160); CAB.ind = canvasTex(CAB.indC, true, false); cabIndicator(floor ? '1' : 'PB', 0);
+      CAB.indC = makeCanvas(512, 160); CAB.ind = canvasTex(CAB.indC, true, false); cabIndicator(FTXT(floor), 0);
       const ind = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .31), new THREE.MeshBasicMaterial({ map: CAB.ind, toneMapped: false })); ind.position.set(0, EH + .15, -D / 2 + .08); world.add(ind);
-      [[1, '1'], [0, 'PB']].forEach(([f, txt], i) => {
+      (S.side < 0 ? [[0, 'PB'], [-1, 'S1']] : [[1, '1'], [0, 'PB']]).forEach(([f, txt], i) => {
         const c = makeCanvas(128, 128), x = c.getContext('2d'); x.fillStyle = '#20160c'; x.fillRect(0, 0, 128, 128); x.beginPath(); x.arc(64, 64, 52, 0, 7); x.fillStyle = '#d9b46a'; x.fill(); x.fillStyle = '#20160c'; x.font = '700 46px Manrope, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 64, 66);
         const bm = new THREE.Mesh(new THREE.CircleGeometry(.12, 24), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); bm.position.set(EW / 2 + .2, 1.75 - i * .4, -D / 2 + .13); world.add(bm);
-        bm.userData = { action: 'elevBtn', data: { to: f }, label: f ? 'Subir al primer piso' : 'Bajar a la planta baja' }; interactables.push(bm);
+        bm.userData = { action: 'elevBtn', data: { to: f }, label: f === 1 ? 'Subir al primer piso' : f === -1 ? 'Bajar al Sótano 01' : (S.side < 0 ? 'Subir a la planta baja' : 'Bajar a la planta baja') }; interactables.push(bm);
         const halo = new THREE.Mesh(new THREE.RingGeometry(.12, .15, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.2, .4), transparent: true, opacity: .0, toneMapped: false })); halo.position.copy(bm.position); halo.position.z += .002; world.add(halo); bm.userData.halo = halo;
       });
       zoneBounds = { minX: -1.25, maxX: 1.25, minZ: -D / 2 + .25, maxZ: D / 2 - .45 };
@@ -5770,7 +6005,8 @@ renderLyrics();
       CAB.open = 1; CAB.target = 1; setTimeout(() => { if (currentZone === 'elevcab' && !CAB.moving) CAB.target = 0; }, 1300);
       updaters.push((t, dt) => cabUpdate(t, dt));
       zoneTitle.textContent = 'Elevador';
-      setCaption(`Estás en el <strong>elevador</strong> (${floor ? 'primer piso' : 'planta baja'}). Pulsa el botón <strong>${floor ? 'PB' : '1'}</strong> en la botonera, a la derecha de la puerta.`);
+      const fname = (f) => (f === 1 ? 'primer piso' : f === 0 ? 'planta baja' : 'Sótano 01'), dest = S.side < 0 ? (floor === 0 ? 'S1' : 'PB') : (floor ? 'PB' : '1');
+      setCaption(`Estás en el <strong>elevador</strong> (${fname(floor)}). Pulsa el botón <strong>${dest}</strong> en la botonera, a la derecha de la puerta.`);
       $('back-button').style.visibility = 'hidden';
       musicStart();
     }
@@ -5787,16 +6023,17 @@ renderLyrics();
       if (f === CAB.floor) { CAB.target = 1; return; }
       CAB.moving = true; CAB.target = 0; const dir = f > CAB.floor ? 1 : -1;
       setCaption(`Las puertas se cierran… el elevador ${dir > 0 ? '<strong>sube</strong>' : '<strong>baja</strong>'}.`);
-      setTimeout(() => { labWing.rumble(.6); cabIndicator(CAB.floor ? '1' : 'PB', dir); }, 1000);
-      const seq = dir > 0 ? ['PB', '·', '1'] : ['1', '·', 'PB'];
+      setTimeout(() => { labWing.rumble(.6); cabIndicator(FTXT(CAB.floor), dir); }, 1000);
+      const seq = [FTXT(CAB.floor), '·', FTXT(f)];
       seq.forEach((tx, i) => setTimeout(() => { if (currentZone === 'elevcab') cabIndicator(tx, i < 2 ? dir : 0); }, 1800 + i * 1500));
       setTimeout(() => { if (currentZone !== 'elevcab') return; CAB.floor = f; CAB.moving = false; camera.position.y = 1.72; CAB.view.material.map = landingTex(f); CAB.view.material.needsUpdate = true; ding(); CAB.target = 1;
         interactables.forEach((o) => { if (o.userData.action === 'elevBtn') o.userData.halo.material.opacity = 0; });
-        setCaption(`Has llegado al <strong>${f ? 'primer piso' : 'vestíbulo central (planta baja)'}</strong>. Sal del elevador cuando las puertas terminen de abrirse.`); }, 5000);
+        setCaption(`Has llegado ${f === 1 ? 'al <strong>primer piso</strong>' : f === -1 ? 'al <strong>Sótano 01</strong>' : 'al <strong>vestíbulo central (planta baja)</strong>'}. Sal del elevador cuando las puertas terminen de abrirse.`); }, 5000);
     }
     function cabExit() {
       musicStop(); const f = CAB.floor;
       if (f === 1) { zoneStack.length = 0; zoneStack.push('exterior', 'atrium'); fadeTransition(() => buildFloor1({ from: 'elevcab' })); }
+      else if (f === -1) { zoneStack.length = 0; zoneStack.push('exterior', 'atrium'); fadeTransition(() => QB.build({ from: 'elevcab' })); }
       else { zoneStack.length = 0; zoneStack.push('exterior'); fadeTransition(() => buildAtrium({ spawnX: S.side * 7.66, spawnZ: 6.6, spawnYaw: S.side < 0 ? -Math.PI / 2 : Math.PI / 2 })); }
     }
     /* música de elevador: bossa suave sintetizada (Fmaj7 · Em7 · Dm7 · G7) */
@@ -5900,9 +6137,344 @@ renderLyrics();
     }
     function closeArea() { if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); }
     function manifest() { const rows = []; KINDS.forEach((K) => ACAD.forEach((A) => rows.push([K.name, A.name]))); return rows; }
-    return { addAtriumElevators, onElevator, cabPress, buildCab, musicStop, buildFloor1, buildF1Room, enterKind, openArea, closeArea, KINDS, side: () => S.side, kind: () => S.kind };
+    return { addAtriumElevators, onElevator, superUnlock, addElevator, elevUpdate, elevReset: () => { S.elev = []; }, cabPress, buildCab, musicStop, buildFloor1, buildF1Room, enterKind, openArea, closeArea, KINDS, side: () => S.side, kind: () => S.kind };
   })();
   if (DEBUG) window.__QE = QE;
+  /* ==================================================================
+     v23 · SÓTANO 01 · «El corazón del Instituto Quimera» (creado para Tere)
+     Caverna con cuarzos luminosos, estalactitas y estalagmitas de colores, flores de loto y un río
+     central que nace a media caverna y corre hacia el fondo. A unos diez pasos del elevador espera un
+     bote vikingo con runas talladas. Cinemática: pasos, mirada alrededor, el bote, abordar, levar el
+     ancla, soltar la amarra y comenzar a navegar con la corriente.
+     Etapa 1: la travesía llega hasta la boca del túnel del fondo (la capilla y la cascada llegarán en la etapa 2).
+     ================================================================== */
+  const QB = (() => {
+    const S = { boat: null, ride: null, lock: false, t: 0, water: null, done: false };
+    const NARR_FILE = 'SOTANO_01_TERE.mp3';
+    const RIVER_Z0 = 6, RIVER_Z1 = -78, RIVER_W = 6.2, DOCK = new THREE.Vector3(0, 0, 3.0);
+    const rnd = (() => { let s = 20130523; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+    const CRYS = [0x7ff3ff, 0xff8ad8, 0xb48cff, 0x8affb0, 0xffd27a, 0x6fa8ff, 0xff9a6a];
+
+    function waterTex() {
+      const c = makeCanvas(256, 256), x = c.getContext('2d'); x.fillStyle = '#0d3a46'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 260; i++) { const px = rnd() * 256, py = rnd() * 256, w = 10 + rnd() * 40; x.strokeStyle = `rgba(${140 + rnd() * 80},${230 + rnd() * 25},255,${.08 + rnd() * .2})`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + w / 2, py - 3, px + w, py); x.stroke(); }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 22); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+    function runeBandTex() {
+      const c = makeCanvas(1024, 64), x = c.getContext('2d'); x.fillStyle = '#4a2d16'; x.fillRect(0, 0, 1024, 64); x.strokeStyle = '#2a170a'; x.lineWidth = 3; x.strokeRect(2, 4, 1020, 56);
+      x.fillStyle = '#e8b866'; x.shadowColor = '#ffcf7a'; x.shadowBlur = 6; x.font = '700 40px "Segoe UI Historic", "Noto Sans Runic", serif'; x.textBaseline = 'middle';
+      const txt = 'ᛗᚨᚱᛁᚨ ᛏᛖᚱᛖᛊᚨ ᛫ ᛊᛖᛊᚨᚱ ᛫ ᛗᚨᚱᛁᚨ ᛏᛖᚱᛖᛊᚨ ᛫ ᛊᛖᛊᚨᚱ ᛫ '; x.fillText(txt, 12, 34); return canvasTex(c, true, false);
+    }
+
+    /* ---------- v23b · efectos de calidad AAA: agua física, cáusticas, rayos de luz, niebla, chispas, estela y sonido envolvente ---------- */
+    function noiseNormalTex(size, scale, seed) {
+      const c = makeCanvas(size, size), x = c.getContext('2d'), h = new Float32Array(size * size); let s0 = seed;
+      const r = () => (s0 = (s0 * 16807) % 2147483647) / 2147483647, waves = Array.from({ length: 14 }, () => [Math.floor(1 + r() * scale), Math.floor(1 + r() * scale), r() * 6.28, .3 + r()]);
+      for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) { let v = 0; waves.forEach(([a, b, ph, w]) => { v += w * Math.sin((i * a + j * b) / size * 6.2832 + ph); }); h[j * size + i] = v; }
+      const img = x.createImageData(size, size);
+      for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) { const k = j * size + i, dx = h[j * size + (i + 1) % size] - h[j * size + (i - 1 + size) % size], dy = h[((j + 1) % size) * size + i] - h[((j - 1 + size) % size) * size + i], nz = 1, l = Math.hypot(dx, dy, nz);
+        img.data[k * 4] = (dx / l * .5 + .5) * 255; img.data[k * 4 + 1] = (dy / l * .5 + .5) * 255; img.data[k * 4 + 2] = (nz / l * .5 + .5) * 255; img.data[k * 4 + 3] = 255; }
+      x.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+    }
+    function causticTex() {
+      const N = 256, c = makeCanvas(N, N), x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, N, N); const pts = Array.from({ length: 26 }, () => [rnd() * N, rnd() * N]);
+      const img = x.getImageData(0, 0, N, N);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let d1 = 1e9, d2 = 1e9; pts.forEach(([px, py]) => { for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { const d = Math.hypot(i - px - ox, j - py - oy); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; } });
+        const e = Math.max(0, 1 - (d2 - d1) / 7), v = Math.pow(e, 2.2) * 255, k = (j * N + i) * 4; img.data[k] = img.data[k + 1] = img.data[k + 2] = v; }
+      x.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+    }
+    function puffTex() { const c = makeCanvas(128, 128), x = c.getContext('2d'); for (let i = 0; i < 9; i++) { const px = 34 + rnd() * 60, py = 40 + rnd() * 48, r = 22 + rnd() * 26, g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); } return canvasTex(c, true, false); }
+    function buildFX() {
+      const FX = { t: 0 };
+      /* cáusticas bioluminiscentes que bailan sobre el lecho y las orillas del río */
+      const ct = causticTex(), cm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+        uniforms: { uT: { value: ct }, uTime: { value: 0 }, uCol: { value: new THREE.Color(0x58e6ff) } },
+        vertexShader: 'varying vec2 vUv; varying vec3 vW; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+        fragmentShader: 'uniform sampler2D uT; uniform float uTime; uniform vec3 uCol; varying vec2 vUv; varying vec3 vW; void main(){ vec2 a = vW.xz * .18 + vec2(.0, uTime * .05); vec2 b = vW.xz * .23 + vec2(uTime * .03, uTime * .07); float c = min(texture2D(uT, a).r, texture2D(uT, b).r) * 2.2; float edge = smoothstep(0., .12, vUv.x) * smoothstep(1., .88, vUv.x) * smoothstep(0., .03, vUv.y) * smoothstep(1., .97, vUv.y); gl_FragColor = vec4(uCol * c * edge * .55, 1.); }' });
+      FX.cm = cm; const cp = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_W + 7, RIVER_Z0 - RIVER_Z1 + 4, 1, 1), cm); cp.rotation.x = -Math.PI / 2; cp.position.set(0, .04, (RIVER_Z0 + RIVER_Z1) / 2 - 1); world.add(cp); keep(cm);
+      const cp2 = cp.clone(); cp2.position.y = -.5; cp2.scale.set(.7, 1, 1); world.add(cp2);
+      /* rayos de luz que caen desde grietas del techo (volumen aditivo con polvo) */
+      const rayM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+        uniforms: { uTime: { value: 0 }, uCol: { value: new THREE.Color(0x9fd8ff) } },
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+        fragmentShader: 'uniform float uTime; uniform vec3 uCol; varying vec2 vUv; float h(float n){ return fract(sin(n)*43758.5453); } void main(){ float s = sin(vUv.x * 40. + uTime * .6) * .5 + .5; s = mix(.55, 1., s * h(floor(vUv.x * 12.))); float a = pow(vUv.y, 1.6) * smoothstep(0., .3, vUv.x) * smoothstep(1., .7, vUv.x) * s; gl_FragColor = vec4(uCol * a * .22, 1.); }' });
+      keep(rayM); FX.rays = [];
+      [[-4, -8], [5, -22], [-3, -36], [4, -52], [-1, 2]].forEach(([x, z], i) => { const g = new THREE.CylinderGeometry(.6, 2.6, 13, 24, 1, true); const m = new THREE.Mesh(g, rayM); m.position.set(x, 6, z); m.rotation.z = (i % 2 ? 1 : -1) * .08; world.add(m); FX.rays.push(m);
+        const gl = makeGlowSprite(0xbfe6ff, 3.6, .35); gl.position.set(x * .9, 12.4, z); world.add(gl); const pool = makeGlowSprite(0x9fd8ff, 6, .16); pool.position.set(x * 1.05, .1, z); world.add(pool); addEmitter(new THREE.Vector3(x, 3, z), 0x9fd8ff, 10, 10, 0); });
+      /* niebla baja sobre el río */
+      const pt = puffTex(); FX.mist = [];
+      for (let i = 0; i < 70; i++) { const m = new THREE.SpriteMaterial({ map: pt, color: 0xbfe9ff, transparent: true, opacity: .0, depthWrite: false, fog: true }); keep(m); const sp = new THREE.Sprite(m); const sc2 = 3 + rnd() * 5; sp.scale.set(sc2, sc2 * .45, 1);
+        sp.position.set((rnd() - .5) * (RIVER_W + 8), .1 + rnd() * .9, RIVER_Z0 - rnd() * (RIVER_Z0 - RIVER_Z1)); world.add(sp); FX.mist.push({ sp, ph: rnd() * 6, base: .07 + rnd() * .08, v: .2 + rnd() * .3 }); }
+      /* chispas en las puntas de los cuarzos */
+      const sg = new THREE.BufferGeometry(), sp2 = new Float32Array(260 * 3), sc3 = new Float32Array(260 * 3);
+      for (let i = 0; i < 260; i++) { sp2[i * 3] = (rnd() - .5) * 40; sp2[i * 3 + 1] = .3 + rnd() * 3; sp2[i * 3 + 2] = 6 - rnd() * 86; const c = new THREE.Color(CRYS[i % CRYS.length]); sc3[i * 3] = c.r; sc3[i * 3 + 1] = c.g; sc3[i * 3 + 2] = c.b; }
+      sg.setAttribute('position', new THREE.BufferAttribute(sp2, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sc3, 3));
+      FX.spark = new THREE.Points(sg, new THREE.PointsMaterial({ size: .16, vertexColors: true, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false })); world.add(FX.spark); keep(FX.spark.material);
+      /* gotas que caen de las estalactitas y anillos en el agua */
+      FX.drops = Array.from({ length: 8 }, () => { const d = makeGlowSprite(0xcff6ff, .25, .9); d.visible = false; world.add(d); const ring = new THREE.Mesh(new THREE.RingGeometry(.05, .09, 32), new THREE.MeshBasicMaterial({ color: 0xbff3ff, transparent: true, opacity: 0, depthWrite: false })); ring.rotation.x = -Math.PI / 2; world.add(ring); keep(ring.material); return { d, ring, t: -rnd() * 6, x: 0, z: 0, y0: 9 }; });
+      /* estela del bote: espuma en V */
+      const ft = puffTex(); FX.wake = Array.from({ length: 46 }, () => { const m = new THREE.SpriteMaterial({ map: ft, color: 0xe8fbff, transparent: true, opacity: 0, depthWrite: false }); keep(m); const s3 = new THREE.Sprite(m); s3.visible = false; world.add(s3); return { s: s3, life: 0, vx: 0 }; });
+      FX.wakeT = 0;
+      return FX;
+    }
+    function fxUpdate(FX, t, dt) {
+      if (!FX) return; FX.t += dt;
+      FX.rays[0].material.uniforms.uTime.value = t; FX.cm.uniforms.uTime.value = t;
+      FX.mist.forEach((m) => { m.sp.position.z -= m.v * dt * .6; if (m.sp.position.z < RIVER_Z1) m.sp.position.z = RIVER_Z0; m.sp.material.opacity = m.base * (.6 + .4 * Math.sin(t * .5 + m.ph)); m.sp.material.rotation = Math.sin(t * .1 + m.ph) * .3; });
+      FX.spark.material.opacity = .55 + .45 * Math.sin(t * 7.3) * Math.sin(t * 3.1); FX.spark.material.size = .12 + .06 * Math.sin(t * 5.1);
+      FX.drops.forEach((D) => { D.t += dt; if (D.t < 0) return; if (!D.d.visible && D.t < .05) { D.x = (rnd() - .5) * (RIVER_W - 1); D.z = RIVER_Z0 - 4 - rnd() * 60; D.d.visible = true; }
+        const y = D.y0 - 9.8 * D.t * D.t / 2; if (D.d.visible) { D.d.position.set(D.x, y, D.z); if (y < -.25) { D.d.visible = false; D.ring.position.set(D.x, -.27, D.z); D.rt = 0; if (Math.hypot(camera.position.x - D.x, camera.position.z - D.z) < 22) dripSfx(); } }
+        if (D.rt !== undefined && D.rt >= 0) { D.rt += dt; const k = D.rt / 1.6; D.ring.scale.setScalar(1 + k * 14); D.ring.material.opacity = .6 * (1 - k); if (k >= 1) { D.rt = -1; D.t = -2 - rnd() * 5; } } });
+      const B = S.boat; if (B && S.ride && S.ride.v > .2) { FX.wakeT -= dt; if (FX.wakeT <= 0) { FX.wakeT = .09; for (const side of [-1, 1]) { const w = FX.wake.find((q) => q.life <= 0); if (!w) break; w.life = 2.4; w.vx = side * (.35 + rnd() * .2); w.s.visible = true; w.s.position.set(side * .7, -.2, B.z + 2.6); w.s.scale.set(.5, .22, 1); } } }
+      FX.wake.forEach((w) => { if (w.life <= 0) return; w.life -= dt; const k = 1 - w.life / 2.4; w.s.position.x += w.vx * dt; w.s.scale.set(.5 + k * 2.2, .22 + k * .5, 1); w.s.material.opacity = .45 * (1 - k); if (w.life <= 0) w.s.visible = false; });
+    }
+    /* sonido envolvente: corriente del río, zumbido de los cristales, goteos con eco y crujir del bote */
+    const SND = { nodes: [] };
+    function caveAudioStart() {
+      try { initSFX(); if (!audioCtx || SND.on) return; const ctx = audioCtx, out = ctx.createGain(); out.gain.value = 0; out.connect(sfxBus || ctx.destination); out.gain.linearRampToValueAtTime(1, ctx.currentTime + 3); SND.out = out; SND.on = true;
+        if (noiseBuf) { const n = ctx.createBufferSource(); n.buffer = noiseBuf; n.loop = true; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650; const bp = ctx.createBiquadFilter(); bp.type = 'peaking'; bp.frequency.value = 220; bp.gain.value = 6; const g = ctx.createGain(); g.gain.value = .085; n.connect(lp); lp.connect(bp); bp.connect(g); g.connect(out); n.start(); SND.nodes.push(n); SND.river = g;
+          const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .13; lg.gain.value = .025; lfo.connect(lg); lg.connect(g.gain); lfo.start(); SND.nodes.push(lfo); }
+        [[55, .035], [82.4, .022], [110, .015], [164.8, .01]].forEach(([f, v], i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; o.detune.value = (i - 1.5) * 4; g.gain.value = v; o.connect(g); g.connect(out); o.start(); SND.nodes.push(o); });
+        const dl = ctx.createDelay(1.5), fb = ctx.createGain(), wet = ctx.createGain(); dl.delayTime.value = .37; fb.gain.value = .42; wet.gain.value = .5; dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(out); SND.echo = dl;
+      } catch (e) {}
+    }
+    function dripSfx() { try { if (!SND.on) return; const ctx = audioCtx, now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; const f = 1300 + Math.random() * 1500; o.frequency.setValueAtTime(f, now); o.frequency.exponentialRampToValueAtTime(f * .55, now + .12); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.05, now + .005); g.gain.exponentialRampToValueAtTime(.0001, now + .25); o.connect(g); g.connect(SND.out); g.connect(SND.echo); o.start(now); o.stop(now + .3); } catch (e) {} }
+    function creakSfx() { try { if (!SND.on || !noiseBuf) return; const ctx = audioCtx, now = ctx.currentTime, n = ctx.createBufferSource(); n.buffer = noiseBuf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 340 + Math.random() * 200; bp.Q.value = 12; const g = ctx.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.08, now + .15); g.gain.exponentialRampToValueAtTime(.0001, now + .7); n.connect(bp); bp.connect(g); g.connect(SND.out); n.start(now, Math.random(), .8); } catch (e) {} }
+    function caveAudioStop() { if (!SND.on) return; try { const ctx = audioCtx; SND.out.gain.linearRampToValueAtTime(0, ctx.currentTime + .8); const nodes = SND.nodes.slice(); setTimeout(() => nodes.forEach((n) => { try { n.stop(); } catch (e) {} }), 1000); } catch (e) {} SND.nodes = []; SND.on = false; }
+
+    /* ---------- caverna ---------- */
+    function buildCave() {
+      const rock = keep(M.caveRock || (M.caveRock = new THREE.MeshStandardMaterial({ color: 0x2b2724, roughness: .96, metalness: 0, flatShading: true })));
+      const rockD = keep(M.caveRockD || (M.caveRockD = new THREE.MeshStandardMaterial({ color: 0x2a2730, emissive: 0x0a0f1e, emissiveIntensity: 1, roughness: 1, metalness: 0, flatShading: true, side: THREE.BackSide })));
+      /* bóveda irregular */
+      const dome = new THREE.SphereGeometry(1, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), P = dome.attributes.position;
+      for (let i = 0; i < P.count; i++) { const vx = P.getX(i), vy = P.getY(i), vz = P.getZ(i), n = 1 + .08 * Math.sin(vx * 13 + vz * 7) + .06 * Math.sin(vz * 21 - vy * 9) + .05 * (rnd() - .5); P.setXYZ(i, vx * n, vy * n, vz * n); }
+      dome.computeVertexNormals(); const dm = new THREE.Mesh(dome, rockD); dm.scale.set(24, 15, 52); dm.position.set(0, -1, -30); world.add(dm);
+      /* suelo con desniveles y cauce del río */
+      const fl = new THREE.PlaneGeometry(52, 110, 104, 220); fl.rotateX(-Math.PI / 2); const F = fl.attributes.position;
+      for (let i = 0; i < F.count; i++) { const x = F.getX(i), z = F.getZ(i) - 30; let y = .12 * Math.sin(x * .9) * Math.cos(z * .7) + .25 * Math.max(0, Math.abs(x) - 14) ** 1.2 / 6;
+        if (z < RIVER_Z0 + 1 && z > RIVER_Z1 - 4) { const d = Math.abs(x) / (RIVER_W / 2); if (d < 1.35) y = Math.min(y, -.55 * Math.max(0, 1 - Math.max(0, d - .1) ** 2)); }
+        F.setY(i, y); F.setZ(i, z); }
+      fl.computeVertexNormals(); world.add(new THREE.Mesh(fl, rock));
+      /* río (agua que corre hacia el fondo) */
+      const wt = waterTex(), n1 = noiseNormalTex(256, 7, 11), n2 = noiseNormalTex(256, 11, 29); n1.repeat.set(1.5, 14); n2.repeat.set(2.4, 20);
+      const wm = envMat(new THREE.MeshPhysicalMaterial({ map: wt, color: 0x3fb7d6, emissive: 0x06303c, emissiveIntensity: 1.1, roughness: .06, metalness: .1, clearcoat: 1, clearcoatRoughness: .04, normalMap: n1, normalScale: new THREE.Vector2(.55, .55), clearcoatNormalMap: n2, clearcoatNormalScale: new THREE.Vector2(.35, .35), transparent: true, opacity: .93, ior: 1.33, specularIntensity: 1 }), 1.6); S.n1 = n1; S.n2 = n2;
+      const water = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_W + 1.6, RIVER_Z0 - RIVER_Z1 + 6), wm); water.rotation.x = -Math.PI / 2; water.position.set(0, -.3, (RIVER_Z0 + RIVER_Z1) / 2 - 2); world.add(water); S.water = wt;
+      /* manantial donde nace el río */
+      const spring = makeGlowSprite(0x7ff3ff, 5, .35); spring.position.set(0, .2, RIVER_Z0 + .6); world.add(spring); addEmitter(new THREE.Vector3(0, 1.2, RIVER_Z0), 0x7ff3ff, 16, 12, .15);
+      /* estalactitas y estalagmitas */
+      const cone = new THREE.ConeGeometry(1, 1, 7, 1);
+      const sMat = keep(M.stalac || (M.stalac = new THREE.MeshStandardMaterial({ color: 0x8f8476, roughness: .7, metalness: .05, flatShading: true })));
+      const N = 260, inst = new THREE.InstancedMesh(cone, sMat, N), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3(); let n = 0;
+      for (let i = 0; i < N; i++) {
+        const up = i % 2 === 0, x = (rnd() - .5) * 42, z = 8 - rnd() * 92; if (!up && Math.abs(x) < RIVER_W / 2 + .8 && z < RIVER_Z0 + 1) { if (rnd() < .7) continue; }
+        if (up && (Math.abs(x) < RIVER_W / 2 + 1.2 || Math.hypot(x - 8, z - 12) < 4 || Math.hypot(x - 3, z - 5) < 5)) continue;
+        const r = .12 + rnd() * .5, h = (up ? .6 : 1.2) + rnd() * (up ? 2.4 : 4.5), ceil = 15 * Math.sqrt(Math.max(.05, 1 - (x / 24) ** 2 - ((z + 30) / 52) ** 2)) - 1.2;
+        ps.set(x, up ? h / 2 - .1 : ceil - h / 2, z); q.setFromEuler(new THREE.Euler(up ? 0 : Math.PI, rnd() * 6, 0)); sc.set(r, h, r); m4.compose(ps, q, sc); inst.setMatrixAt(n++, m4);
+      }
+      inst.count = n; inst.instanceMatrix.needsUpdate = true; world.add(inst);
+      /* cuarzos luminosos de colores (racimos) */
+      const prism = new THREE.CylinderGeometry(.5, .5, 1, 6, 1); prism.translate(0, .5, 0); const tip = new THREE.ConeGeometry(.5, .5, 6); tip.translate(0, 1.25, 0);
+      const clusters = [];
+      for (let i = 0; i < 46; i++) {
+        let x = (rnd() - .5) * 40, z = 6 - rnd() * 86; if (Math.abs(x) < RIVER_W / 2 + 1.4 && z < RIVER_Z0 + 2) x += Math.sign(x || 1) * (RIVER_W / 2 + 2);
+        if (Math.hypot(x - 8, z - 10) < 6 || Math.hypot(x - 5, z - 5) < 5 || Math.hypot(x - 3, z - 3) < 4) continue;
+        const hex = CRYS[i % CRYS.length], mat = envMat(new THREE.MeshPhysicalMaterial({ color: hex, emissive: hex, emissiveIntensity: 1.4, roughness: .08, metalness: .05, clearcoat: 1, clearcoatRoughness: .05, iridescence: .9, iridescenceIOR: 1.6, sheen: .4, sheenColor: new THREE.Color(0xffffff), transparent: true, opacity: .86 }), 1.4); keep(mat);
+        const g = new THREE.Group(); g.position.set(x, 0, z); world.add(g); const k = 3 + (rnd() * 5 | 0), s0 = .25 + rnd() * .5;
+        for (let j = 0; j < k; j++) { const h = s0 * (1 + rnd() * 3), w = s0 * (.25 + rnd() * .25), c = new THREE.Group(); c.rotation.set((rnd() - .5) * 1.1, rnd() * 6, (rnd() - .5) * 1.1); c.position.set((rnd() - .5) * s0, 0, (rnd() - .5) * s0); [prism, tip].forEach((gg) => { const mm = new THREE.Mesh(gg, mat); mm.scale.set(w, h, w); c.add(mm); }); g.add(c); }
+        const gl = makeGlowSprite(hex, 2.4 + s0 * 3, .28); gl.position.set(0, s0 * 1.6, 0); g.add(gl); clusters.push({ gl, mat, ph: rnd() * 6 });
+        if (i % 3 === 0) addEmitter(new THREE.Vector3(x, 1.4, z), hex, 7 + s0 * 8, 9, .1);
+        colliders.push({ x, z, r: .7 + s0 });
+      }
+      /* cuarzos que cuelgan de las estalactitas */
+      for (let i = 0; i < 26; i++) { const x = (rnd() - .5) * 34, z = 4 - rnd() * 80, hex = CRYS[(i + 3) % CRYS.length], y = 10 + rnd() * 3; const gl = makeGlowSprite(hex, 1.6, .5); gl.position.set(x, y, z); world.add(gl); clusters.push({ gl, ph: rnd() * 6, hang: true }); }
+      /* flores de loto sobre el río y en las orillas */
+      const petal = new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2); petal.scale(.16, .22, .42); petal.translate(0, 0, .32); petal.rotateX(-.55);
+      const lotusPetals = []; for (let k = 0; k < 8; k++) { const g2 = petal.clone(); g2.rotateY(k * Math.PI / 4); lotusPetals.push(g2); }
+      for (let k = 0; k < 6; k++) { const g2 = petal.clone(); g2.scale(.7, 1.2, .7); g2.rotateX(-.35); g2.rotateY(k * Math.PI / 3 + .3); lotusPetals.push(g2); }
+      const lotusGeo = mergeGeos(lotusPetals), padGeo = new THREE.CircleGeometry(.55, 18); padGeo.rotateX(-Math.PI / 2);
+      const lotusM = keep(M.lotus || (M.lotus = new THREE.MeshStandardMaterial({ color: 0xffc6e0, emissive: 0xff7ab8, emissiveIntensity: .55, roughness: .5, side: THREE.DoubleSide })));
+      const padM = keep(M.lotusPad || (M.lotusPad = new THREE.MeshStandardMaterial({ color: 0x2f7a46, emissive: 0x0b2a14, roughness: .7, side: THREE.DoubleSide })));
+      const LN = 120, li = new THREE.InstancedMesh(lotusGeo, lotusM, LN), pi = new THREE.InstancedMesh(padGeo, padM, LN); S.lotus = [];
+      for (let i = 0; i < LN; i++) {
+        const onRiver = i < 70; let x, z, y;
+        if (onRiver) { x = (rnd() - .5) * (RIVER_W - .6); z = RIVER_Z0 - 2 - rnd() * (RIVER_Z0 - RIVER_Z1); if (Math.abs(x) < 1.6 && rnd() < .6) x = Math.sign(x || 1) * (1.6 + rnd() * 1.2); y = -.26; }
+        else { x = (rnd() < .5 ? -1 : 1) * (RIVER_W / 2 + 1 + rnd() * 12); z = 6 - rnd() * 84; y = .02; }
+        const s1 = .6 + rnd() * .7, ry = rnd() * 6; ps.set(x, y + .02, z); q.setFromEuler(new THREE.Euler(0, ry, 0)); sc.set(s1, s1, s1); m4.compose(ps, q, sc); li.setMatrixAt(i, m4);
+        ps.set(x, y, z); sc.set(s1 * 1.3, 1, s1 * 1.3); m4.compose(ps, q, sc); pi.setMatrixAt(i, m4); S.lotus.push({ x, y, z, s1, ry, onRiver, ph: rnd() * 6 });
+      }
+      li.instanceMatrix.needsUpdate = true; pi.instanceMatrix.needsUpdate = true; world.add(pi); world.add(li); S.li = li; S.pi = pi;
+      for (let i = 0; i < 12; i++) { const L = S.lotus[i * 9]; const gl = makeGlowSprite(0xff8ac8, 1.4, .25); gl.position.set(L.x, L.y + .25, L.z); world.add(gl); }
+      /* luciérnagas de cristal flotando */
+      const motes = new THREE.BufferGeometry(), mp = new Float32Array(400 * 3); for (let i = 0; i < 400; i++) { mp[i * 3] = (rnd() - .5) * 40; mp[i * 3 + 1] = .5 + rnd() * 9; mp[i * 3 + 2] = 8 - rnd() * 90; } motes.setAttribute('position', new THREE.BufferAttribute(mp, 3));
+      const mm = new THREE.Points(motes, new THREE.PointsMaterial({ color: 0xbff6ff, size: .07, transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false })); world.add(mm); S.motes = mm;
+      [[-10, 9, -10, 0x6fa8ff], [9, 10, -26, 0xb48cff], [-6, 11, -44, 0x7ff3ff], [7, 9, -60, 0xff8ad8]].forEach(([x, y, z, c]) => { const gl = makeGlowSprite(c, 16, .12); gl.position.set(x, y, z); world.add(gl); });
+      /* boca del túnel al fondo (por donde seguirá la travesía) */
+      const tun = new THREE.Mesh(new THREE.CircleGeometry(5.5, 32, 0, Math.PI), new THREE.MeshBasicMaterial({ color: 0x000000 })); tun.position.set(0, -.3, RIVER_Z1 - 3); world.add(tun);
+      const tg = makeGlowSprite(0x7fd8ff, 9, .12); tg.position.set(0, 2.5, RIVER_Z1 - 2.6); world.add(tg);
+      return clusters;
+    }
+    function mergeGeos(list) {
+      const pos = [], nor = []; list.forEach((g) => { const gg = g.index ? g.toNonIndexed() : g; pos.push(...gg.attributes.position.array); nor.push(...gg.attributes.normal.array); });
+      const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return out;
+    }
+
+    /* ---------- bote vikingo con runas talladas, ancla y amarra ---------- */
+    function buildBoat() {
+      const wood = keep(M.vikWood || (M.vikWood = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: .8, metalness: 0 })));
+      const woodD = keep(M.vikWoodD || (M.vikWoodD = new THREE.MeshStandardMaterial({ color: 0x3f2814, roughness: .85, metalness: 0 })));
+      const iron = keep(M.vikIron || (M.vikIron = new THREE.MeshStandardMaterial({ color: 0x3a3c40, roughness: .55, metalness: .8 })));
+      const g = new THREE.Group(); g.position.copy(DOCK); g.position.y = -.28; world.add(g);
+      /* casco: caja deformada, afilada en proa y popa que se curva hacia arriba */
+      const L = 6.4, Wd = 2.0, Hh = .9, hull = new THREE.BoxGeometry(Wd, Hh, L, 8, 4, 40), P = hull.attributes.position;
+      for (let i = 0; i < P.count; i++) { let x = P.getX(i), y = P.getY(i), z = P.getZ(i); const u = z / (L / 2), taper = Math.pow(Math.max(0, 1 - u * u), .55), lift = Math.pow(Math.abs(u), 4) * .9, bottom = (y + Hh / 2) / Hh;
+        x *= taper * (.55 + .45 * bottom); y += lift + Hh / 2; if (bottom < .01) x *= .5; P.setXYZ(i, x, y, z); }
+      hull.computeVertexNormals(); const hm = new THREE.Mesh(hull, wood); g.add(hm);
+      /* tablas (tracas) y franja de runas a lo largo de la borda */
+      const band = runeBandTex(); band.wrapS = THREE.RepeatWrapping; band.repeat.set(1, 1);
+      [-1, 1].forEach((s) => { const bm = new THREE.Mesh(new THREE.PlaneGeometry(L * .78, .22), new THREE.MeshStandardMaterial({ map: band, roughness: .7, emissive: 0x3a2008, emissiveIntensity: .6 })); bm.position.set(s * (Wd / 2 * .98), Hh * .78, 0); bm.rotation.y = s * Math.PI / 2; g.add(bm); keep(bm.material);
+        for (let k = -2; k <= 2; k++) { const sh = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .05, 18), new THREE.MeshStandardMaterial({ color: [0xb5332a, 0xe8d9b0, 0x2a5aa8][(k + 3) % 3], roughness: .6, metalness: .2 })); sh.rotation.z = Math.PI / 2; sh.position.set(s * (Wd / 2 * .9), Hh * .62, k * 1.0); g.add(sh); keep(sh.material);
+          const boss = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), iron); boss.position.set(s * (Wd / 2 * .9 + .03), Hh * .62, k * 1.0); g.add(boss); } });
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(Wd * .78, .05, L * .7), woodD); deck.position.y = .42; g.add(deck);
+      [-1.6, 0, 1.6].forEach((z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(Wd * .8, .06, .28), woodD); b.position.set(0, .72, z); g.add(b); });
+      /* proa con cabeza de dragón y popa en espiral */
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(.09, .16, 1.0, 8), wood); neck.position.set(0, Hh + 1.25, -L / 2 - .05); neck.rotation.x = -.35; g.add(neck);
+      const head = new THREE.Mesh(new THREE.ConeGeometry(.17, .55, 8), wood); head.rotation.x = -Math.PI / 2 - .2; head.position.set(0, Hh + 1.72, -L / 2 - .38); g.add(head);
+      [-1, 1].forEach((s) => { const eye = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(2, 1.4, .4), toneMapped: false })); eye.position.set(s * .1, Hh + 1.78, -L / 2 - .25); g.add(eye); });
+      const curl = new THREE.Mesh(new THREE.TorusGeometry(.32, .07, 8, 20, Math.PI * 1.5), wood); curl.position.set(0, Hh + 1.3, L / 2 + .1); curl.rotation.y = Math.PI / 2; g.add(curl);
+      /* mástil y vela a rayas (plegada) */
+      const mast = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, 4.2, 10), woodD); mast.position.set(0, 2.4, .2); g.add(mast);
+      const yard = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 2.6, 8), woodD); yard.rotation.z = Math.PI / 2; yard.position.set(0, 3.9, .2); g.add(yard);
+      const sc = makeCanvas(128, 128), sx = sc.getContext('2d'); for (let i = 0; i < 8; i++) { sx.fillStyle = i % 2 ? '#e9dcc0' : '#a8262a'; sx.fillRect(i * 16, 0, 16, 128); }
+      const sail = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, 2.5, 12, 1, false), new THREE.MeshStandardMaterial({ map: canvasTex(sc, true, false), roughness: .9 })); sail.rotation.z = Math.PI / 2; sail.position.set(0, 3.68, .2); g.add(sail); keep(sail.material);
+      /* farol en la popa */
+      const lan = makeGlowSprite(0xffc070, 1.6, .55); lan.position.set(0, 1.9, 2.4); g.add(lan); const lp = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, 1.1, 6), iron); lp.position.set(0, 1.4, 2.4); g.add(lp);
+      /* ancla (cuelga por la borda de estribor hacia el agua) */
+      const anchor = new THREE.Group(); const sh2 = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .9, 8), iron); anchor.add(sh2);
+      const arm = new THREE.Mesh(new THREE.TorusGeometry(.28, .04, 6, 16, Math.PI), iron); arm.rotation.z = Math.PI; arm.position.y = -.3; anchor.add(arm);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.08, .025, 6, 12), iron); ring.position.y = .5; anchor.add(ring);
+      anchor.position.set(Wd / 2 + .15, -.6, -1.6); g.add(anchor);
+      const chainGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(Wd / 2 - .05, Hh, -1.6), new THREE.Vector3(Wd / 2 + .15, -.1, -1.6)]);
+      const chain = new THREE.Line(chainGeo, new THREE.LineBasicMaterial({ color: 0x9a9ea6 })); g.add(chain);
+      /* amarra: poste en la orilla y cuerda hasta la popa */
+      const post = new THREE.Group(); post.position.set(RIVER_W / 2 + .8, 0, DOCK.z + 2.2); world.add(post);
+      const pb = new Batch(); pb.cyl(.16, .2, 1.1, 10, woodD, 0, .55, 0); pb.cyl(.22, .22, .08, 10, iron, 0, .95, 0); pb.build(post); colliders.push({ x: post.position.x, z: post.position.z, r: .35 });
+      const ropeGeo = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 16 }, () => new THREE.Vector3()));
+      const rope = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0xd8c08a })); world.add(rope);
+      /* muelle de tablas */
+      const db = new Batch(); db.box(2.4, .14, 4.2, woodD, RIVER_W / 2 - .2, .02, DOCK.z + .4); [-1.6, 0, 1.6].forEach((z) => db.cyl(.1, .1, 1.2, 8, woodD, RIVER_W / 2 + .9, -.4, DOCK.z + .4 + z)); db.build(world);
+      S.boat = { g, anchor, chain, rope, post, deckY: .55, L, ropeOn: 1, anchorUp: 0, z: DOCK.z, sway: 0 };
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.2, 6.6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 1; g.add(hit); hit.userData = { action: 'sotanoBoat', data: {}, label: 'Subir al bote vikingo' }; interactables.push(hit); S.boat.hit = hit;
+      boatRope();
+      return S.boat;
+    }
+    function boatRope() {
+      const B = S.boat; if (!B) return; const P = B.rope.geometry.attributes.position, a = new THREE.Vector3(B.post.position.x, 1.0, B.post.position.z), b = new THREE.Vector3(.9, .95, B.L / 2 - .8).applyMatrix4(B.g.matrixWorld);
+      for (let i = 0; i < 16; i++) { const u = i / 15, v = new THREE.Vector3().lerpVectors(a, b, u); v.y -= Math.sin(u * Math.PI) * (.25 + (1 - B.ropeOn) * .2); if (B.ropeOn < 1) v.lerpVectors(a, v, B.ropeOn); P.setXYZ(i, v.x, v.y, v.z); }
+      P.needsUpdate = true; B.rope.visible = B.ropeOn > .02;
+    }
+
+    /* ---------- elevador de regreso (en el muro posterior, a la extrema izquierda al mirar hacia atrás) ---------- */
+    function buildLanding() {
+      const wallM = keep(M.caveRock), b = new Batch();
+      b.box(9, 7, 1, M.stoneLight, 8, 3.5, 14.6, { tile: 2 }); b.box(9.4, .3, 1.2, M.gold, 8, 7.1, 14.6); b.build(world);
+      QE.elevReset(); const E = QE.addElevator(8, 14.05, Math.PI, { to: 'up', side: -1 }, 'Tomar el elevador · sube a la planta baja', 'S1');
+      updaters.push((t, dt) => QE.elevUpdate(t, dt));
+      const lamp = makeGlowSprite(0xffd9a0, 4, .4); lamp.position.set(8, 6.4, 13.6); world.add(lamp); addEmitter(new THREE.Vector3(8, 5.4, 12.6), 0xffe2b8, 18, 12, 0);
+      return E;
+    }
+
+    /* ---------- zona ---------- */
+    function build(o = {}) {
+      currentZone = 'sotano'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
+      newWorld('interior', 0x04080c, .012); S.ride = null; S.lock = false;
+      hemi.color.set(0x6a8cff); hemi.groundColor.set(0x101a14); hemi.intensity = 1.0; renderer.toneMappingExposure = 1.12;
+      const clusters = buildCave(); buildBoat(); buildLanding(); S.fx = buildFX(); caveAudioStart(); if (bloomPass) bloomPass.strength = .85;
+      flushFire(world);
+      zoneBounds = { minX: -19, maxX: 19, minZ: -74, maxZ: 13.2 };
+      colliders.push(...Array.from({ length: 36 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (RIVER_W / 2 + .1), z: RIVER_Z0 - 1 - Math.floor(i / 2) * 2.2, r: .9 })));
+      setCamera(8, 1.72, 11.3, 0, 0);
+      zoneTitle.textContent = 'Sótano 01 · El corazón del Instituto';
+      $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'visible';
+      updaters.push((t, dt) => {
+        if (S.water) { S.water.offset.y += dt * .35; S.n1.offset.y += dt * .22; S.n2.offset.y += dt * .31; S.n2.offset.x = Math.sin(t * .2) * .05; }
+        fxUpdate(S.fx, t, dt); if (S.ride && Math.random() < dt * .35) creakSfx();
+        document.body.classList.toggle('qb-cine', !!CINE.on);
+        clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
+        if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
+        lotusBob(t); boatUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+      });
+      setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
+      setTimeout(() => { if (currentZone === 'sotano') arrivalCine(); }, 350);
+    }
+    const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _e = new THREE.Euler();
+    function lotusBob(t) {
+      if (!S.li) return; S.lotus.forEach((L, i) => { if (!L.onRiver) return; const y = L.y + Math.sin(t * 1.3 + L.ph) * .02; _q.setFromEuler(_e.set(0, L.ry + Math.sin(t * .4 + L.ph) * .2, 0));
+        _p.set(L.x, y + .02, L.z); _s.setScalar(L.s1); _m.compose(_p, _q, _s); S.li.setMatrixAt(i, _m); _p.y = y; _s.set(L.s1 * 1.3, 1, L.s1 * 1.3); _m.compose(_p, _q, _s); S.pi.setMatrixAt(i, _m); });
+      S.li.instanceMatrix.needsUpdate = true; S.pi.instanceMatrix.needsUpdate = true;
+    }
+    function boatUpdate(t, dt) {
+      const B = S.boat; if (!B) return;
+      if (S.ride) { const R = S.ride; R.v = Math.min(R.vmax, R.v + dt * .12); B.z -= R.v * dt; if (B.z < RIVER_Z1 + 4) rideEnd(); }
+      B.g.position.z = B.z; B.g.position.y = -.28 + Math.sin(t * 1.1) * .03; B.g.rotation.z = Math.sin(t * .8) * .025; B.g.rotation.x = Math.sin(t * .6 + 1) * .012;
+      B.anchor.position.y = -.6 + B.anchorUp * 1.55; B.anchor.position.x = 2.0 / 2 + .15 - B.anchorUp * .25;
+      const cp = B.chain.geometry.attributes.position; cp.setXYZ(1, 2.0 / 2 + .15 - B.anchorUp * .25, -.1 + B.anchorUp * 1.45, -1.6); cp.needsUpdate = true;
+      B.g.updateMatrixWorld(); boatRope();
+      if (S.lock && !CINE.on) { camera.position.set(S.seatX, B.g.position.y + 2.1, B.z + S.seatZ); }
+    }
+
+    /* ---------- cinemática de llegada ---------- */
+    function arrivalCine() {
+      if (S.done) { setCaption('El bote vikingo espera en el muelle. Acércate y súbete para navegar por el río.'); return; }
+      const B = S.boat, BOAT = () => new THREE.Vector3(0, 1.2, B.z), dz = B.z, deck = 2.0 - .28;
+      labWing.narrPlay(NARR_FILE, 'Bienvenida al corazón del Instituto Quimera');
+      cinePlay([
+        { t: 0, x: 8, z: 11.3, yaw: 0, pitch: 0 },
+        { t: 2.2, x: 8, z: 9.6, yaw: 0, pitch: .05 },
+        { t: 4.0, yaw: .95, pitch: .22 },
+        { t: 6.2, yaw: -.95, pitch: .3 },
+        { t: 7.6, yaw: -.4, pitch: .45 },
+        { t: 9.6, at: BOAT() },
+        { t: 14.4, x: 3.4, z: dz + 1.0, at: BOAT() },
+        { t: 15.6, x: 1.6, z: dz + .9, y: deck + .25, at: new THREE.Vector3(0, 1.4, dz - 3) },
+        { t: 16.6, x: .4, z: dz + .8, y: deck, at: new THREE.Vector3(1.1, .4, dz - 1.6) },
+        { t: 19.4, at: new THREE.Vector3(1.0, 1.2, dz - 1.6) },
+        { t: 20.6, at: new THREE.Vector3(RIVER_W / 2 + .8, 1.0, dz + 2.2) },
+        { t: 22.6, at: new THREE.Vector3(1.6, 1.0, dz + 2.0) },
+        { t: 24.2, at: new THREE.Vector3(0, 1.6, dz - 12) },
+        { t: 27.0, at: new THREE.Vector3(0, 1.6, dz - 14) }
+      ], {
+        events: [
+          { t: .2, fn: (sk) => { if (!sk) setCaption('<strong>Sótano 01.</strong> Das un par de pasos fuera del elevador y miras alrededor: cuarzos de mil colores, estalactitas, flores de loto y un río que nace a media caverna.'); } },
+          { t: 8.2, fn: (sk) => { if (!sk) setCaption('Allí, a unos diez pasos, espera un <strong>bote vikingo</strong> con runas talladas en su borda.'); } },
+          { t: 16.8, fn: (sk) => { if (!sk) setCaption('Subes a la barca ancestral y <strong>levas el ancla</strong>…'); animate01('anchorUp', 1, 2.4, sk); if (!sk) chainSfx(); } },
+          { t: 20.8, fn: (sk) => { if (!sk) setCaption('…y retiras la <strong>amarra</strong> que ata el bote al inicio de la caverna.'); animate01('ropeOn', 0, 1.6, sk); } },
+          { t: 23.0, fn: (sk) => { if (!sk) setCaption('La corriente del río, que fluye sin cesar, comienza a llevar el bote…'); } }
+        ],
+        done: () => { S.done = true; S.boat.anchorUp = 1; S.boat.ropeOn = 0; startRide(false); }
+      });
+    }
+    function animate01(k, to, dur, instant) { const B = S.boat; if (!B) return; if (instant) { B[k] = to; return; } const from = B[k], t0 = performance.now(); const f = () => { const u = Math.min(1, (performance.now() - t0) / (dur * 1000)), e = u * u * (3 - 2 * u); B[k] = from + (to - from) * e; if (u < 1 && S.boat === B) requestAnimationFrame(f); }; f(); }
+    function chainSfx() { try { initSFX(); for (let i = 0; i < 9; i++) setTimeout(() => labWing.tone([620 + Math.random() * 300], 'triangle', .07, .02), i * 230); } catch (e) {} }
+    function startRide(instant) { if (S.ride) return; if (S.boat && S.boat.hit) { const i = interactables.indexOf(S.boat.hit); if (i >= 0) interactables.splice(i, 1); } S.ride = { v: instant ? .9 : .15, vmax: 1.1 }; S.lock = true; S.seatX = .4; S.seatZ = .8; }
+    /* durante la travesía la cámara viaja en el bote (puedes mirar alrededor, no caminar) */
+    function rideEnd() {
+      if (!S.ride || S.ending) return; S.ending = true; S.ride = null;
+      setCaption('El río se adentra en un túnel… <strong>La travesía hacia la capilla continuará muy pronto.</strong>');
+      fadeTransition(() => { S.ending = false; S.lock = false; caveAudioStop(); build({ from: 'ride' }); setCaption('Has vuelto al muelle. La travesía hacia la capilla, la cascada y el bosque llegará en la siguiente etapa. El elevador te espera junto al muro.'); });
+    }
+    function board() {
+      if (S.ride || CINE.on || !S.boat) return; const B = S.boat, dz = B.z, deck = 2.0 - .28, c = camera.position;
+      cinePlay([{ t: 0, x: c.x, z: c.z, yaw, pitch }, { t: 2.2, x: 3.4, z: dz + 1.0, at: new THREE.Vector3(0, 1.2, dz) }, { t: 3.4, x: .4, z: dz + .8, y: deck, at: new THREE.Vector3(0, 1.6, dz - 12) }, { t: 6.4, at: new THREE.Vector3(0, 1.6, dz - 14) }], {
+        events: [{ t: 3.5, fn: (sk) => { animate01('anchorUp', 1, 1.4, sk); animate01('ropeOn', 0, 1.2, sk); if (!sk) { chainSfx(); setCaption('Levas el ancla, sueltas la amarra… y la corriente vuelve a llevar el bote.'); } } }],
+        done: () => { B.anchorUp = 1; B.ropeOn = 0; startRide(false); }
+      });
+    }
+    function locked() { return currentZone === 'sotano' && S.lock; }
+    function onLeave() { S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
+    return { build, board, locked, onLeave, debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+  })();
+  if (DEBUG) window.__QB = QB;
   /* ==================================================================
      ÁREA DE INVESTIGACIÓN · LABORATORIO DE BIOTECNOLOGÍA GENÓMICA
      Inventario de equipamiento por departamento (síntesis de revisión de equipamiento típico de
