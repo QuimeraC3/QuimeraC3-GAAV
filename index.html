@@ -525,6 +525,25 @@
     body.lab-intro #iq-logout, body.lab-ui-open #iq-logout { display: none; }
     @media (max-width: 760px), (pointer: coarse) { #iq-logout { bottom: calc(var(--cap-h, 55px) + 22px + 100px); right: 12px; padding: 7px 12px; } }
     #loader.saving .loader-sub { font-size: 0; } #loader.saving .loader-sub::after { content: 'Guardando sesión'; font-size: .7rem; letter-spacing: .34em; }
+
+    /* v21 · reproductor de las lecciones del Área Formativa (sentado en la butaca) */
+    #cine-player { position: fixed; z-index: 66; left: 50%; bottom: 18px; width: min(720px, calc(100vw - 24px)); transform: translate(-50%, 16px); opacity: 0; visibility: hidden; pointer-events: none; padding: 10px 14px 12px; border: 1px solid var(--area, #c79a55); border-radius: 14px; background: rgba(6, 6, 10, .86); backdrop-filter: blur(8px); color: #efe6d6; font: 400 .8rem/1.3 var(--sans, Manrope, Arial); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: opacity .35s, transform .35s, visibility 0s .35s; }
+    #cine-player.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; transition: opacity .35s, transform .35s; }
+    #cine-player.on.idle { opacity: .18; } #cine-player.on.idle:hover, #cine-player.on.idle:focus-within { opacity: 1; }
+    #cine-player .cp-top { display: flex; align-items: baseline; gap: 10px; padding-right: 40px; margin-bottom: 6px; min-width: 0; }
+    #cine-player .cp-k { flex: none; color: var(--area, #c79a55); font-weight: 700; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; } #cine-player .cp-t { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #fff; font-size: .86rem; }
+    #cine-player .cp-x { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: #fff; font-size: .95rem; cursor: pointer; }
+    #cine-player .cp-x:hover { background: rgba(255,90,90,.25); border-color: #ff8a8a; }
+    #cine-player .cp-msg { margin: 0 0 6px; color: #ffd27a; font-size: .74rem; } #cine-player .cp-msg code { font-size: .68rem; color: #ffe7b0; }
+    #cine-player .cp-bar { width: 100%; margin: 2px 0 8px; accent-color: var(--area, #c79a55); cursor: pointer; }
+    #cine-player .cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    #cine-player .cp-row button { min-width: 40px; padding: 7px 11px; border: 1px solid var(--area, #c79a55); border-radius: 8px; background: rgba(255,255,255,.05); color: #fff4dc; font: 600 .78rem/1 inherit; font-family: inherit; cursor: pointer; }
+    #cine-player .cp-row button:hover:not(:disabled) { background: rgba(255,255,255,.14); } #cine-player .cp-row button:disabled, #cine-player .cp-bar:disabled { opacity: .4; cursor: default; }
+    #cine-player .cp-pp { min-width: 54px !important; background: var(--area, #c79a55) !important; color: #0b0b10 !important; }
+    #cine-player .cp-time { margin-left: auto; color: #cdbfa6; font-variant-numeric: tabular-nums; font-size: .76rem; } #cine-player [data-p="next"] { margin-left: 4px; }
+    body.cine-seated #scene-caption, body.cine-seated #iq-logout, body.cine-seated #prompt { opacity: 0; pointer-events: none; }
+    #cine-ui ol button.seen { border-left-color: rgba(255,255,255,.35); }
+    @media (max-width: 560px) { #cine-player .cp-time { width: 100%; margin: 4px 0 0; text-align: center; } }
     /* ===== Área Académica: estaciones, cuestionarios, libros y catálogo ===== */
     #acad-panel, #acad-book, #acad-opac { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: clamp(8px, 2.4vw, 28px); background: radial-gradient(ellipse at 50% 40%, rgba(40,24,12,.86), rgba(10,6,3,.94)); opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility .32s; }
     #acad-panel.open, #acad-book.open, #acad-opac.open { opacity: 1; visibility: visible; }
@@ -3072,7 +3091,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   const BASE_EYE = 1.72, WALK = 4.1, RUN = 7.4;
   function updateMovement(dt) {
     if (!camera) return;
-    const blocked = transitionBusy || overlayOpen() || !appReady;
+    const blocked = transitionBusy || overlayOpen() || !appReady || (typeof QF !== 'undefined' && QF.seated && QF.seated());
     let ix = 0, iz = 0;
     if (!blocked) {
       if (keys.has('w') || keys.has('arrowup') || touchDir.forward) iz += 1; if (keys.has('s') || keys.has('arrowdown') || touchDir.back) iz -= 1;
@@ -4169,10 +4188,10 @@ renderLyrics();
   /* ---------- cinemáticas ---------- */
   const CINE = { on: false };
   const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-  function cineAngles(px, pz, at) { const p = typeof at === 'function' ? at() : at; const dx = p.x - px, dz = p.z - pz; return [Math.atan2(-dx, -dz), Math.max(-1.2, Math.min(1.2, Math.atan2(p.y - BASE_EYE, Math.hypot(dx, dz))))]; }
+  function cineAngles(px, pz, at, py = BASE_EYE) { const p = typeof at === 'function' ? at() : at; const dx = p.x - px, dz = p.z - pz; return [Math.atan2(-dx, -dz), Math.max(-1.2, Math.min(1.2, Math.atan2(p.y - py, Math.hypot(dx, dz))))]; }
   function cinePlay(keys, opts = {}) {
     cineStop(true);
-    CINE.on = true; CINE.keys = keys; CINE.t = 0; CINE.opts = opts; CINE.events = (opts.events || []).map((e) => ({ ...e, fired: false })); CINE.lastStep = null; CINE.world = world;
+    CINE.on = true; CINE.keys = keys; CINE.useY = keys.some((k) => k.y != null); CINE.py = BASE_EYE; CINE.t = 0; CINE.opts = opts; CINE.events = (opts.events || []).map((e) => ({ ...e, fired: false })); CINE.lastStep = null; CINE.world = world;
     document.body.classList.add('lab-intro', 'cine-on');
     CINE.skip = null;   // v10.1: ya no se interrumpe al caminar, mirar o tocar; solo con el botón «Saltar» o Esc
     updaters.push((t, dt) => cineUpdate(dt));
@@ -4183,12 +4202,13 @@ renderLyrics();
     const A = K[k], B = K[Math.min(k + 1, K.length - 1)], span = Math.max(1e-4, B.t - A.t), u0 = Math.max(0, Math.min(1, (T - A.t) / span)), u = u0 * u0 * (3 - 2 * u0);
     const ax = A.x ?? CINE.px, az = A.z ?? CINE.pz, bx = B.x ?? ax, bz = B.z ?? az; B.x = bx; B.z = bz;
     const x = ax + (bx - ax) * u, z = az + (bz - az) * u;
-    const [ya, pa] = A.at ? cineAngles(x, z, A.at) : [A.yaw, A.pitch ?? 0], [yb, pb] = B.at ? cineAngles(x, z, B.at) : [B.yaw ?? ya, B.pitch ?? pa];
-    return { x, z, yaw: ya + wrapA(yb - ya) * u, pitch: pa + (pb - pa) * u };
+    const ay = A.y ?? CINE.py ?? BASE_EYE, by = B.y ?? ay; if (CINE.useY) { A.y = ay; B.y = by; } const y = ay + (by - ay) * u;   // v21: altura de la cámara (sentarse / levantarse)
+    const [ya, pa] = A.at ? cineAngles(x, z, A.at, y) : [A.yaw, A.pitch ?? 0], [yb, pb] = B.at ? cineAngles(x, z, B.at, y) : [B.yaw ?? ya, B.pitch ?? pa];
+    return { x, y, z, yaw: ya + wrapA(yb - ya) * u, pitch: pa + (pb - pa) * u };
   }
   function cineApply(T) {
     const s = cineEval(T); CINE.px = s.x; CINE.pz = s.z;
-    camera.position.x = s.x; camera.position.z = s.z; yaw = targetYaw = s.yaw; pitch = targetPitch = s.pitch;
+    camera.position.x = s.x; camera.position.z = s.z; if (CINE.useY) camera.position.y = s.y; yaw = targetYaw = s.yaw; pitch = targetPitch = s.pitch;
     if (!CINE.lastStep) CINE.lastStep = { x: s.x, z: s.z };
     if (Math.hypot(s.x - CINE.lastStep.x, s.z - CINE.lastStep.z) > .62) { CINE.lastStep = { x: s.x, z: s.z }; playFootstepSFX(false); }
   }
@@ -4203,7 +4223,7 @@ renderLyrics();
     if (!CINE.on) return; const end = CINE.keys[CINE.keys.length - 1].t;
     CINE.events.forEach((e) => { if (!e.fired) { e.fired = true; e.fn(true); } });
     const s = cineEval(end); cineStop(false);
-    setCamera(s.x, BASE_EYE, s.z, s.yaw, s.pitch);
+    setCamera(s.x, CINE.useY ? s.y : BASE_EYE, s.z, s.yaw, s.pitch);
     if (CINE.opts.done) CINE.opts.done(skipped);
   }
   function cineStop(silent) {
@@ -4278,7 +4298,8 @@ renderLyrics();
     ], {
       events: [
         { t: 9.3, fn: (sk) => { QF.curtainOpen(sk); if (!sk) { labWing.tone([196, 247, 294], 'sine', 2.4, .03); setCaption('Se abre el <strong>telón</strong> y las luces de la sala comienzan a bajar…'); } } }
-      ]
+      ],
+      done: () => { if (currentZone === 'cinema') setTimeout(() => QF.openProgram(), 250); }   // v22: el programa formativo se abre solo
     });
   }
 
@@ -5293,7 +5314,20 @@ renderLyrics();
       for (let r = 0; r < rows; r++) [-1, 1].forEach((s) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.08, .04, .2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.1, .5) })); l.position.set(s * .78, .05, -3.2 + r * 1.35); world.add(l); });
       /* v18 · luces de sala: encendidas al entrar; se atenúan mientras se abre el telón */
       const house = { em: [], spr: [], lamps: [] };
-      [-1, 1].forEach((s) => [-5, 0, 5].forEach((z) => { const sc = makeGlowSprite(0xffb35c, 1.2, .35); sc.position.set(s * (W / 2 - .1), 4.2, z); world.add(sc); house.spr.push([sc, .35]); house.em.push([addEmitter(new THREE.Vector3(s * (W / 2 - .6), 4.2, z), 0xffb35c, 8, 7, 0), 8]); }));
+      /* v21 · lámparas arbotantes en los muros: se encienden al abrirse el telón y se apagan al comenzar cada lección */
+      const sco = { em: [], spr: [], wash: [], shade: keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(.35, .22, .1) })) };
+      const scB = new Batch();
+      [-1, 1].forEach((s) => [-5.4, -1.8, 1.8, 5.4].forEach((z) => {
+        const x = s * (W / 2 - .02);
+        scB.box(.05, .5, .26, M.gold, x - s * .02, 3.35, z);                               // placa
+        scB.cyl(.025, .025, .34, 8, M.gold, x - s * .19, 3.4, z, { rz: Math.PI / 2 });       // brazo
+        scB.cyl(.03, .05, .1, 10, M.gold, x - s * .36, 3.47, z);                            // portalámparas
+        const sh = new THREE.Mesh(new THREE.CylinderGeometry(.17, .08, .24, 18, 1, true), sco.shade); sh.position.set(x - s * .36, 3.62, z); world.add(sh);
+        const gl = makeGlowSprite(0xffc070, 1.1, 0); gl.position.set(x - s * .36, 3.62, z); world.add(gl); sco.spr.push([gl, .75]);
+        const wa = makeGlowSprite(0xffa850, 2.6, 0); wa.position.set(x - s * .06, 4.05, z); wa.scale.set(1.5, 2.6, 1); world.add(wa); sco.wash.push([wa, .32]);
+        sco.em.push([addEmitter(new THREE.Vector3(x - s * .7, 3.7, z), 0xffb35c, 9, 6.5, 0), 9]);
+      }));
+      scB.build(world);
       [-4.5, 0, 4.5].forEach((z) => [-3.2, 3.2].forEach((x) => {
         const lm = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.1) }); keep(lm); const lp = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .06, 20), lm); lp.position.set(x, H - .04, z); world.add(lp); house.lamps.push(lm);
         const gs = makeGlowSprite(0xffd9a0, 2.4, .5); gs.position.set(x, H - .25, z); world.add(gs); house.spr.push([gs, .5]);
@@ -5304,7 +5338,8 @@ renderLyrics();
       const pleat = (w, h) => { const g = new THREE.PlaneGeometry(w, h, 64, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, .06 * Math.sin(P.getX(i) * Math.PI * 2 / .38)); g.computeVertexNormals(); return g; };
       const curtM = keep(M.cineCurtain || (M.cineCurtain = new THREE.MeshStandardMaterial({ color: 0x7a1220, roughness: .85, metalness: 0, side: THREE.DoubleSide })));
       const CW = 5.65, CH = 5.78, CZ = -L / 2 + 1.0, cur = [-1, 1].map((sd) => { const m = new THREE.Mesh(pleat(CW, CH), curtM); m.position.set(sd * CW / 2, .52 + CH / 2, CZ + (sd > 0 ? .035 : 0)); world.add(m); const hem = new THREE.Mesh(new THREE.BoxGeometry(CW, .08, .1), M.gold); hem.position.set(0, -CH / 2 + .05, .02); m.add(hem); return { m, sd }; });
-      S.house = house; S.curt = { cur, k: 0, target: 0, CW, beam: null, sg: null };
+      S.house = house; S.sco = sco; S.curt = { cur, CW, beam: null, sg: null, dark: 0 };
+      S.lv = { curtain: { v: 0, t: 0, r: 1 / 5.2 }, house: { v: 1, t: 1, r: 1 / 5.2 }, sconce: { v: 0, t: 0, r: 1 / 4 } };
       /* pantalla */
       S.poster = posterTex(a, null);
       const sm = new THREE.MeshBasicMaterial({ map: S.poster, color: new THREE.Color(1.1, 1.1, 1.1), toneMapped: false });
@@ -5313,11 +5348,15 @@ renderLyrics();
       const sg = makeGlowSprite(hex, 14, .14); sg.position.set(0, 3.6, -L / 2 + 1.6); world.add(sg);
       const beam = makeBeam(.08, 2.6, L - 1.4, 0xdff2ff, .5); beam.position.set(0, 4.55, -.1); beam.rotation.x = -Math.PI / 2 + .06; world.add(beam);
       const scrEm = addEmitter(new THREE.Vector3(0, 3.6, -L / 2 + 2.4), hex, 26, 14, .1);
-      S.curt.beam = beam; S.curt.sg = sg; S.curt.scrEm = scrEm; curtainApply(0);
+      S.curt.beam = beam; S.curt.sg = sg; S.curt.scrEm = scrEm; lightsApply();
       updaters.push((t, dt) => {
-        const C = S.curt; if (!C) return;
-        if (C.k !== C.target) { C.k = C.target > C.k ? Math.min(C.target, C.k + dt / 5.2) : Math.max(C.target, C.k - dt / 2); curtainApply(C.k); }
-        const d = C.dark; beam.material.opacity = d * (.22 + .05 * Math.sin(t * 24) * Math.sin(t * 5)); sg.material.opacity = d * (.1 + .04 * Math.sin(t * 1.7));
+        const C = S.curt, LV = S.lv; if (!C || !LV) return; let ch = false;
+        for (const k in LV) { const o = LV[k]; if (o.v !== o.t) { o.v = o.t > o.v ? Math.min(o.t, o.v + dt * o.r) : Math.max(o.t, o.v - dt * o.r); ch = true; } }
+        if (ch) lightsApply();
+        const d = C.dark * (S.seat ? .35 : 1); beam.material.opacity = d * (.22 + .05 * Math.sin(t * 24) * Math.sin(t * 5)); sg.material.opacity = (S.seat ? 0 : d) * (.1 + .04 * Math.sin(t * 1.7));
+        if (S.seat) { camera.position.set(S.seat.x, S.seat.y, S.seat.z); }
+        if (S.screen) { const sc = S.seat ? .82 : 1.1; if (Math.abs(S.screen.material.color.r - sc) > .01) S.screen.material.color.setScalar(sc); }   // sin destello del bloom durante la proyección
+        if (S.cd) countdownDraw(t); if (S.fin) finDraw();
       });
       returnPortal = labWing.glassDoor({ x: 4.3, z: L / 2 - .02, ry: Math.PI, title: 'SALIDA', sub: 'Regresar al Área Formativa', action: 'back', label: 'Salir de la sala', w: 2.4, h: 4.2, signW: 3.2 });
       colliders.push({ box: [-6.6, -.85, -3.55, 5.1] }, { box: [.85, 6.6, -3.55, 5.1] }, { box: [-7, 7, -L / 2, -L / 2 + 1.7] });
@@ -5330,37 +5369,205 @@ renderLyrics();
       setTimeout(() => { if (currentZone === 'cinema' && S.a === a) trailer(a); }, 900);
     }
 
-    /* v18 · apertura del telón (k: 0 cerrado → 1 abierto) y luces de sala que bajan hasta oscurecer */
-    function curtainApply(k) {
-      const C = S.curt, H_ = S.house; if (!C) return;
-      const u = k * k * (3 - 2 * k), w0 = C.CW; if (C.scrEm) C.scrEm.intensity = 26 * u;
+    /* v21 · luces de la sala: telón (0 cerrado → 1 abierto), luces del techo (1 encendidas) y arbotantes (1 encendidos) */
+    const sm3 = (k) => k * k * (3 - 2 * k);
+    function lightsApply() {
+      const C = S.curt, LV = S.lv; if (!C || !LV) return;
+      const u = sm3(LV.curtain.v), w0 = C.CW, lit = .06 + .94 * sm3(LV.house.v), sc = sm3(LV.sconce.v);
+      if (C.scrEm) C.scrEm.intensity = 26 * u;
       C.cur.forEach(({ m, sd }) => { const inner = sd * (-.06 + u * 5.48), outer = sd * (w0 - .06 + u * 1.24), w = Math.abs(outer - inner); m.position.x = (inner + outer) / 2; m.scale.x = w / w0; m.scale.z = 1 + 2.2 * u; });
-      const lk = Math.max(0, Math.min(1, (k - .08) / .92)), lit = 1 - lk * lk * (3 - 2 * lk) * .94; C.dark = 1 - lit;
-      if (H_) { H_.em.forEach(([e, b]) => { e.intensity = b * lit; }); H_.spr.forEach(([sp, o]) => { sp.material.opacity = o * lit; }); H_.lamps.forEach((lm) => lm.color.setRGB(2.2 * lit + .05, 1.7 * lit + .04, 1.1 * lit + .03)); }
-      if (currentZone === 'cinema') { hemi.intensity = 2.0 * lit + .1 * (1 - lit); renderer.toneMappingExposure = (S.expo0 || 1.12) * (1 + .22 * lit); }
+      C.dark = (1 - lit) * u;
+      const H_ = S.house; if (H_) { H_.em.forEach(([e, b]) => { e.intensity = b * lit; }); H_.spr.forEach(([sp, o]) => { sp.material.opacity = o * lit; }); H_.lamps.forEach((lm) => lm.color.setRGB(2.2 * lit + .05, 1.7 * lit + .04, 1.1 * lit + .03)); }
+      const O = S.sco; if (O) { O.em.forEach(([e, b]) => { e.intensity = b * sc; }); O.spr.forEach(([sp, o]) => { sp.material.opacity = o * sc; }); O.wash.forEach(([sp, o]) => { sp.material.opacity = o * sc; }); O.shade.color.setRGB(.35 + 2.0 * sc, .22 + 1.45 * sc, .1 + .7 * sc); }
+      if (currentZone === 'cinema') { hemi.intensity = .1 + 1.9 * (lit - .06) / .94 + .22 * sc; renderer.toneMappingExposure = (S.expo0 || 1.12) * (1 + .22 * (lit - .06) / .94 + .05 * sc); }
     }
-    function curtainOpen(instant) { const C = S.curt; if (!C) return; C.target = 1; if (instant) { C.k = 1; curtainApply(1); } }
+    function lv(k, t, r, instant) { const o = S.lv && S.lv[k]; if (!o) return; o.t = t; if (r) o.r = r; if (instant) o.v = t; }
+    /* apertura del telón: las luces del techo bajan y los arbotantes se encienden */
+    function curtainOpen(instant) { lv('curtain', 1, 1 / 5.2, instant); lv('house', 0, 1 / 5.2, instant); lv('sconce', 1, 1 / 4, instant); if (instant) lightsApply(); }
 
     /* ---------- proyección ---------- */
     function ensureVideo() {
       if (S.video) return S.video;
       const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous'; v.setAttribute('webkit-playsinline', ''); S.video = v;
-      v.addEventListener('error', () => { if (!S.cur) return; S.cur.missing = true; showPoster(S.cur); uiNow(); });
-      v.addEventListener('playing', () => { if (!S.screen) return; if (!S.vtex) { S.vtex = new THREE.VideoTexture(v); S.vtex.colorSpace = THREE.SRGBColorSpace; } S.screen.material.map = S.vtex; S.screen.material.needsUpdate = true; uiNow(); });
-      v.addEventListener('ended', () => { uiNow(); next(); });
-      v.addEventListener('pause', uiNow);
+      v.addEventListener('error', () => { if (!S.cur) return; S.cur.missing = true; if (!S.cd) showPoster(S.cur); uiNow(); playerUI(); });
+      v.addEventListener('playing', () => { if (!S.screen) return; if (!S.vtex) { S.vtex = new THREE.VideoTexture(v); S.vtex.colorSpace = THREE.SRGBColorSpace; } if (S.cd) return; S.screen.material.map = S.vtex; S.screen.material.needsUpdate = true; uiNow(); playerUI(); });
+      v.addEventListener('ended', () => { if (S.seat) finStart(); });
+      v.addEventListener('pause', () => { uiNow(); playerUI(); }); v.addEventListener('play', () => playerUI());
       return v;
     }
     function showPoster(lesson) { if (!S.screen) return; const t = posterTex(S.a, lesson); S.screen.material.map = t; S.screen.material.needsUpdate = true; }
     function trailer(a) { const v = ensureVideo(); S.cur = null; v.muted = true; v.loop = true; v.src = 'video/' + fileBase(a) + '_TRAILER.mp4'; v.play().catch(() => {}); v.onerror = () => {}; }
     function stopVideo() { const v = S.video; if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } if (S.screen && S.poster) { S.screen.material.map = S.poster; S.screen.material.needsUpdate = true; } }
+    /* v21 · lección: cinemática de la butaca → cuenta regresiva → video → cinemática de finalización */
     function playLesson(m, l) {
+      if (S.busy || S.seat) return;
       const a = S.a, D = FD(a), mod = D.mods[m], L = mod[1][l]; labWing.narrStop(); questSee(`f:l:${a}:${m}:${l}`);
-      S.cur = { m, l, title: L[0], k: L[1], mod: `Módulo ${m + 1} · ${mod[0]}`, file: lessonFile(a, m, l, 'mp4'), missing: false };
-      showPoster(S.cur); const v = ensureVideo(); v.loop = false; v.muted = false; v.src = 'video/' + S.cur.file; v.play().catch(() => {}); uiNow(true);
-      setCamera(0, 1.72, 2.4, 0, .1);
+      S.cur = { m, l, title: L[0], k: L[1], mod: `Módulo ${m + 1} · ${mod[0]}`, file: lessonFile(a, m, l, 'mp4'), missing: false }; S.last = { m, l };
+      stopVideo(); showPoster(S.cur); const v = ensureVideo(); v.loop = false; v.muted = false; v.src = 'video/' + S.cur.file; try { v.load(); } catch (e) {}
+      if (S.ui) S.ui.classList.remove('open');   // el programa se esconde; la interfaz sigue en modo sala
+      seatCine();
     }
-    function next() { if (!S.cur) return; const D = FD(S.a); let { m, l } = S.cur; l++; if (l >= D.mods[m][1].length) { m++; l = 0; } if (m < D.mods.length) playLesson(m, l); }
+    function next() { const c = S.cur || S.last; if (!c) return; const D = FD(S.a); let { m, l } = c; l++; if (l >= D.mods[m][1].length) { m++; l = 0; } if (m < D.mods.length) playLesson(m, l); }
+    const SCR = () => new THREE.Vector3(0, 3.5, -8.4);
+    function seatCine() {
+      S.busy = true;
+      const rows = [2, 3, 4], r = rows[(Math.random() * 3) | 0], sd = Math.random() < .5 ? -1 : 1, kk = Math.random() < .6 ? 0 : 1;
+      const zr = -3.2 + r * 1.35, zl = zr - .63, sx = sd * (1.25 + kk * .82), c = camera.position;
+      const d1 = Math.hypot(c.x, c.z - zl), t1 = Math.max(1.2, d1 / 1.5), t2 = t1 + .9, t3 = t2 + Math.abs(sx) / 1.1, t4 = t3 + .7, t5 = t4 + 1.4, t6 = t5 + 3.2;
+      S.seatAt = { x: sx, y: 1.32, z: zr + .04 };
+      cinePlay([
+        { t: 0, x: c.x, z: c.z, yaw, pitch },
+        { t: t1, x: 0, z: zl, at: SCR() },
+        { t: t2, yaw: sd > 0 ? -Math.PI / 2 : Math.PI / 2, pitch: -.12 },
+        { t: t3, x: sx, z: zl, yaw: sd > 0 ? -Math.PI / 2 : Math.PI / 2, pitch: -.12 },
+        { t: t4, at: SCR() },
+        { t: t5, x: sx, z: zr + .04, y: 1.32, at: SCR() },
+        { t: t6, at: SCR() }
+      ], {
+        events: [
+          { t: .1, fn: (sk) => { if (!sk) setCaption(`<strong>${esc(S.cur ? S.cur.title : '')}</strong> · Buscas una butaca y tomas asiento; la función está por comenzar.`); } },
+          { t: t5, fn: (sk) => { lv('sconce', 0, 1 / 2.8, sk); if (sk) lightsApply(); if (!sk) setCaption('Las lámparas arbotantes se atenúan poco a poco hasta apagarse…'); } }
+        ],
+        done: () => { S.busy = false; lv('sconce', 0, 1, true); lightsApply(); S.seat = S.seatAt; playerShow(true); countdownStart(); }
+      });
+    }
+    /* cuenta regresiva clásica del cine (5 → 1) en blanco y negro */
+    function countdownStart() {
+      if (!S.screen) return;
+      if (!S.cdCanvas) { S.cdCanvas = makeCanvas(1024, 450); S.cdTex = new THREE.CanvasTexture(S.cdCanvas); S.cdTex.colorSpace = THREE.SRGBColorSpace; }
+      S.cd = { t0: performance.now(), last: -1 }; S.screen.material.map = S.cdTex; S.screen.material.needsUpdate = true; countdownDraw();
+      playerUI();
+    }
+    function cdBlip(n) {
+      try {
+        if (!audioCtx || !sfxBus) return; const ctx = audioCtx, now = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = n === 1 ? 1000 : 880;
+        g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.09, now + .01); g.gain.exponentialRampToValueAtTime(.0001, now + .16); o.connect(g); g.connect(sfxBus); o.start(now); o.stop(now + .2);
+        const src = ctx.createBufferSource(); if (noiseBuf) { src.buffer = noiseBuf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 1.4; const g2 = ctx.createGain(); g2.gain.setValueAtTime(.05, now); g2.gain.exponentialRampToValueAtTime(.0001, now + .9); src.connect(bp); bp.connect(g2); g2.connect(sfxBus); src.start(now, Math.random(), .95); }
+      } catch (e) {}
+    }
+    function countdownDraw() {
+      const C = S.cd; if (!C || !S.cdCanvas) return;
+      const el = (performance.now() - C.t0) / 1000, n = 5 - Math.floor(el), f = el % 1;
+      if (n <= 0) { S.cd = null; countdownEnd(); return; }
+      if (n !== C.last) { C.last = n; cdBlip(n); }
+      const x = S.cdCanvas.getContext('2d'), W = 1024, H = 450, cx = W / 2, cy = H / 2, R = 190, fl = .9 + Math.random() * .1;
+      const v = Math.round(150 * fl); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, 0, W, H);
+      x.save(); x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, 2000, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); x.closePath(); x.fillStyle = `rgba(40,40,40,${.55 * fl})`; x.fill(); x.restore();
+      x.strokeStyle = 'rgba(15,15,15,.9)'; x.lineWidth = 4; x.beginPath(); x.moveTo(0, cy); x.lineTo(W, cy); x.moveTo(cx, 0); x.lineTo(cx, H); x.stroke();
+      x.lineWidth = 7; x.strokeStyle = 'rgba(240,240,240,.95)'; [R, R - 26].forEach((rr) => { x.beginPath(); x.arc(cx, cy, rr, 0, Math.PI * 2); x.stroke(); });
+      x.fillStyle = '#0a0a0a'; x.font = '700 300px "Helvetica Neue", Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(n), cx, cy + 14);
+      for (let i = 0; i < 900; i++) { const g = Math.random() < .5 ? 0 : 255; x.fillStyle = `rgba(${g},${g},${g},${.12 + Math.random() * .2})`; x.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
+      x.strokeStyle = 'rgba(250,250,250,.35)'; x.lineWidth = 1.5; for (let i = 0; i < 3; i++) { if (Math.random() < .6) { const sx = Math.random() * W; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx + (Math.random() - .5) * 20, H); x.stroke(); } }
+      const vg = x.createRadialGradient(cx, cy, 120, cx, cy, 620); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+      S.cdTex.needsUpdate = true;
+    }
+    function countdownEnd() {
+      const v = S.video; if (!S.cur || !v) return;
+      if (S.cur.missing) { showPoster(S.cur); playerUI(); return; }
+      v.currentTime = 0; v.play().catch(() => { if (S.cur) { S.cur.missing = true; showPoster(S.cur); playerUI(); } }); playerUI();
+    }
+    /* v22 · tarjeta final de cine antiguo: «FIN DE LA LECCIÓN» (al terminar cada video) */
+    function finStart() {
+      if (!S.screen || !S.seat) { lessonEnd(); return; }
+      if (!S.cdCanvas) { S.cdCanvas = makeCanvas(1024, 450); S.cdTex = new THREE.CanvasTexture(S.cdCanvas); S.cdTex.colorSpace = THREE.SRGBColorSpace; }
+      S.fin = { t0: performance.now() }; S.screen.material.map = S.cdTex; S.screen.material.needsUpdate = true; finDraw(); playerUI();
+      try { if (audioCtx && sfxBus && noiseBuf) { const ctx = audioCtx, now = ctx.currentTime, src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .9; const g = ctx.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.045, now + .3); g.gain.setValueAtTime(.045, now + 4.4); g.gain.exponentialRampToValueAtTime(.0001, now + 5.4); src.connect(bp); bp.connect(g); g.connect(sfxBus); src.start(now); src.stop(now + 5.5); } } catch (e) {}
+    }
+    function finDraw() {
+      const F = S.fin; if (!F || !S.cdCanvas) return;
+      const el = (performance.now() - F.t0) / 1000, D = 5.6;
+      if (el >= D) { S.fin = null; lessonEnd(); return; }
+      const x = S.cdCanvas.getContext('2d'), W = 1024, H = 450, cx = W / 2, cy = H / 2;
+      const fadeIn = Math.min(1, el / .8), fl = .82 + Math.random() * .18, jy = (Math.random() - .5) * 3;
+      const bgv = Math.round(18 * fl); x.fillStyle = `rgb(${bgv},${bgv},${bgv})`; x.fillRect(0, 0, W, H);
+      x.save(); x.translate(0, jy); x.globalAlpha = fadeIn * fl;
+      const ink = Math.round(225 * fl); x.strokeStyle = `rgb(${ink},${ink},${ink})`; x.fillStyle = `rgb(${ink},${ink},${ink})`;
+      x.lineWidth = 3; x.strokeRect(150, 70, W - 300, H - 140); x.lineWidth = 1.5; x.strokeRect(162, 82, W - 324, H - 164);
+      [[162, 82], [W - 162, 82], [162, H - 82], [W - 162, H - 82]].forEach(([px, py]) => { x.beginPath(); x.arc(px, py, 9, 0, Math.PI * 2); x.stroke(); });
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = 'italic 400 30px Georgia, "Times New Roman", serif'; x.fillText('— Instituto Quimera —', cx, 128);
+      x.font = '700 88px "Times New Roman", Georgia, serif'; x.fillText('FIN DE LA', cx, cy - 22); x.fillText('LECCIÓN', cx, cy + 66);
+      x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 200, 332); x.lineTo(cx - 30, 332); x.moveTo(cx + 30, 332); x.lineTo(cx + 200, 332); x.stroke(); x.beginPath(); x.arc(cx, 332, 6, 0, Math.PI * 2); x.fill();
+      x.restore();
+      for (let i = 0; i < 1200; i++) { const g = Math.random() < .5 ? 0 : 255; x.fillStyle = `rgba(${g},${g},${g},${.08 + Math.random() * .18})`; x.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
+      x.strokeStyle = 'rgba(230,230,230,.28)'; x.lineWidth = 1.2; for (let i = 0; i < 3; i++) if (Math.random() < .55) { const sx = Math.random() * W; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx + (Math.random() - .5) * 18, H); x.stroke(); }
+      if (Math.random() < .08) { x.fillStyle = 'rgba(0,0,0,.55)'; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 3 + Math.random() * 7, 0, Math.PI * 2); x.fill(); }
+      const vg = x.createRadialGradient(cx, cy, 160, cx, cy, 640); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.75)'); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+      const iris = Math.max(0, (el - (D - 1.3)) / 1.3);   // cierre en iris al final, como en el cine mudo
+      if (iris > 0) { const r = Math.max(0, 1 - iris) * 640; x.save(); x.fillStyle = '#000'; x.beginPath(); x.rect(0, 0, W, H); x.arc(cx, cy, r, 0, Math.PI * 2, true); x.fill('evenodd'); x.restore(); }
+      S.cdTex.needsUpdate = true;
+    }
+
+    /* fin de la lección (video terminado o cerrado): el usuario se levanta y camina al centro del pasillo */
+    function lessonEnd() {
+      if (!S.seat) return; const st = S.seat; S.seat = null; S.cd = null; S.fin = null; playerShow(false);
+      stopVideo(); S.cur = null; S.busy = true;
+      const zl = st.z - .67, sd = Math.sign(st.x) || 1;
+      cinePlay([
+        { t: 0, x: st.x, z: st.z, y: st.y, at: SCR() },
+        { t: 1.4, x: st.x, z: zl, y: BASE_EYE, at: SCR() },
+        { t: 2.1, yaw: sd > 0 ? Math.PI / 2 : -Math.PI / 2, pitch: -.08 },
+        { t: 2.1 + Math.abs(st.x) / 1.1, x: 0, z: zl, yaw: sd > 0 ? Math.PI / 2 : -Math.PI / 2, pitch: -.08 },
+        { t: 3.3 + Math.abs(st.x) / 1.1, x: 0, z: .9, at: SCR() },
+        { t: 4.4 + Math.abs(st.x) / 1.1, at: SCR() }
+      ], {
+        events: [{ t: .05, fn: (sk) => { lv('sconce', 1, 1 / 4, sk); if (sk) lightsApply(); if (!sk) setCaption('Fin de la lección. Las lámparas arbotantes vuelven a iluminarse mientras regresas al centro del pasillo.'); } }],
+        done: () => { S.busy = false; showProgram(); }
+      });
+    }
+    /* reproductor de la lección: pausa, reinicio, adelantar, regresar, barra de avance, volumen y cierre */
+    function playerBuild() {
+      if (S.pl) return S.pl;
+      const p = document.createElement('div'); p.id = 'cine-player'; p.setAttribute('role', 'group'); p.setAttribute('aria-label', 'Controles del video');
+      p.innerHTML = `<div class="cp-top"><span class="cp-k"></span><b class="cp-t"></b><button type="button" class="cp-x" data-p="close" aria-label="Cerrar el video" title="Cerrar el video (Esc)">✕</button></div>
+        <div class="cp-msg" hidden></div>
+        <input class="cp-bar" type="range" min="0" max="1000" value="0" step="1" aria-label="Avance del video">
+        <div class="cp-row"><button type="button" data-p="restart" title="Reiniciar" aria-label="Reiniciar el video">⟲</button><button type="button" data-p="back" title="Regresar 10 s (←)" aria-label="Regresar 10 segundos">⏪ 10</button><button type="button" class="cp-pp" data-p="pp" title="Pausa / reproducir (espacio)" aria-label="Pausar o reproducir">❚❚</button><button type="button" data-p="fwd" title="Adelantar 10 s (→)" aria-label="Adelantar 10 segundos">10 ⏩</button><button type="button" data-p="mute" class="cp-mute" title="Silenciar (M)" aria-label="Silenciar">🔊</button><span class="cp-time">00:00 / 00:00</span><button type="button" data-p="next" title="Siguiente lección" aria-label="Siguiente lección">Siguiente ›</button></div>`;
+      document.body.appendChild(p); S.pl = p;
+      ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => p.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
+      p.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('[data-p]'); if (b) playerDo(b.dataset.p); });
+      const bar = p.querySelector('.cp-bar'); bar.addEventListener('input', () => { const v = S.video; if (v && isFinite(v.duration) && v.duration > 0) v.currentTime = bar.value / 1000 * v.duration; });
+      p.addEventListener('pointermove', playerWake);
+      window.addEventListener('keydown', (e) => {
+        if (!S.seat || !S.pl || !S.pl.classList.contains('on')) return; const k = e.key;
+        const map = { ' ': 'pp', k: 'pp', K: 'pp', ArrowLeft: 'back', ArrowRight: 'fwd', m: 'mute', M: 'mute', Escape: 'close' };
+        if (map[k]) { e.preventDefault(); e.stopPropagation(); playerDo(map[k]); }
+      }, true);
+      document.addEventListener('pointermove', () => { if (S.seat) playerWake(); });
+      const tick = () => { if (S.pl && S.pl.classList.contains('on')) playerUI(true); setTimeout(tick, 250); }; tick();
+      return p;
+    }
+    function playerWake() { if (!S.pl) return; S.pl.classList.remove('idle'); clearTimeout(S.plIdle); S.plIdle = setTimeout(() => { const v = S.video; if (S.pl && v && !v.paused) S.pl.classList.add('idle'); }, 3200); }
+    function playerShow(on) { const p = playerBuild(); p.classList.toggle('on', !!on); document.body.classList.toggle('cine-seated', !!on); if (on) playerWake(); }
+    const fmtT = (t) => { t = Math.max(0, t | 0); const h = (t / 3600) | 0, m = ((t % 3600) / 60) | 0, s2 = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s2).padStart(2, '0'); };
+    function playerUI(quiet) {
+      const p = S.pl; if (!p || !S.cur) return; const v = S.video, c = S.cur;
+      if (!quiet) { p.querySelector('.cp-k').textContent = c.mod; p.querySelector('.cp-t').textContent = c.title; p.style.setProperty('--area', AREA(S.a).hex); }
+      const msg = p.querySelector('.cp-msg');
+      if (S.fin) { msg.hidden = false; msg.textContent = 'Fin de la lección'; }
+      else if (S.cd) { msg.hidden = false; msg.textContent = 'La función comienza en ' + Math.max(1, 5 - Math.floor((performance.now() - S.cd.t0) / 1000)) + '…'; }
+      else if (c.missing) { msg.hidden = false; msg.innerHTML = 'Este video aún está en producción (<code>video/' + esc(c.file) + '</code>). Cierra el video con ✕ para volver al programa.'; }
+      else msg.hidden = true;
+      const ok = v && !c.missing && !S.cd && !S.fin && isFinite(v.duration) && v.duration > 0;
+      p.querySelectorAll('[data-p="restart"],[data-p="back"],[data-p="fwd"],[data-p="pp"],.cp-bar').forEach((el) => { el.disabled = !ok; });
+      p.querySelector('.cp-pp').textContent = v && !v.paused ? '❚❚' : '▶';
+      p.querySelector('.cp-mute').textContent = v && v.muted ? '🔇' : '🔊';
+      if (ok) { const bar = p.querySelector('.cp-bar'); if (document.activeElement !== bar) bar.value = Math.round(v.currentTime / v.duration * 1000); p.querySelector('.cp-time').textContent = fmtT(v.currentTime) + ' / ' + fmtT(v.duration); }
+      else p.querySelector('.cp-time').textContent = '00:00 / 00:00';
+    }
+    function playerDo(d) {
+      const v = S.video; playerWake();
+      if (d === 'close') { lessonEnd(); return; }
+      if (d === 'next') { S.wantNext = true; lessonEnd(); return; }
+      if (d === 'mute' && v) { v.muted = !v.muted; playerUI(); return; }
+      if (!v || !S.cur || S.cur.missing || S.cd || S.fin) return;
+      if (d === 'pp') { if (v.paused) v.play().catch(() => {}); else v.pause(); }
+      else if (d === 'restart') { v.currentTime = 0; v.play().catch(() => {}); }
+      else if (d === 'back') v.currentTime = Math.max(0, v.currentTime - 10);
+      else if (d === 'fwd') v.currentTime = Math.min(v.duration - .05, v.currentTime + 10);
+      playerUI();
+    }
 
     /* ---------- programa formativo (panel) ---------- */
     function buildUI() {
@@ -5370,22 +5577,38 @@ renderLyrics();
       r.addEventListener('click', (e) => {
         const t = e.target.closest('[data-l]'); if (t) { playLesson(+t.dataset.m, +t.dataset.l); return; }
         const mh = e.target.closest('[data-mh]'); if (mh) { mh.parentElement.classList.toggle('open'); mh.setAttribute('aria-expanded', mh.parentElement.classList.contains('open')); return; }
-        const b = e.target.closest('[data-do]'); if (!b) { if (e.target.closest('.cine-x')) closeUI(); return; }
+        const b = e.target.closest('[data-do]'); if (!b) return;
         const v = S.video, d = b.dataset.do;
         if (d === 'pp' && v && S.cur && !S.cur.missing) { if (v.paused) v.play().catch(() => {}); else v.pause(); }
         else if (d === 'audio' && S.cur) { if (v) v.pause(); labWing.narrPlay(lessonFile(S.a, S.cur.m, S.cur.l, 'mp3'), S.cur.title); }
         else if (d === 'next') next();
       });
-      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.ui && S.ui.classList.contains('open')) { e.stopPropagation(); closeUI(); } }, true);
+      r.querySelector('.cine-x').addEventListener('click', (e) => { e.stopPropagation(); if (!S.seat && !S.busy) closeUI(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.ui && S.ui.classList.contains('open') && !S.seat && !S.busy) { e.stopPropagation(); closeUI(); } }, true);
     }
     function openProgram() {
-      if (currentZone !== 'cinema') return; if (!S.ui) buildUI(); initSFX();
+      if (currentZone !== 'cinema' || S.busy || S.seat) return; initSFX();
+      if (S.lv && S.lv.curtain.t === 1 && S.lv.curtain.v < .98) { S.busy = true; const w = () => { if (currentZone !== 'cinema' || !S.lv) { S.busy = false; return; } if (S.lv.curtain.v >= .98) { S.busy = false; showProgram(); } else setTimeout(w, 120); }; w(); return; }   // el telón ya se está abriendo
+      if (S.lv && S.lv.curtain.v < .98) {   // telón cerrado: se abre, bajan las luces del techo y se encienden los arbotantes; después aparece el programa
+        S.busy = true; stopVideo(); const c = camera.position;
+        cinePlay([{ t: 0, x: c.x, z: c.z, yaw, pitch }, { t: 1.4, at: SCR() }, { t: 5.6, at: SCR() }], {
+          events: [{ t: .3, fn: (sk) => { curtainOpen(sk); if (!sk) setCaption('Se abre el <strong>telón</strong>: las luces del techo bajan y se encienden las lámparas arbotantes.'); } }],
+          done: () => { S.busy = false; curtainOpen(true); showProgram(); }
+        });
+        return;
+      }
+      showProgram();
+    }
+    function showProgram() {
+      if (currentZone !== 'cinema') return; if (!S.ui) buildUI();
       const a = S.a, A = AREA(a), D = FD(a), r = S.ui; r.style.setProperty('--area', A.hex);
       stopVideo(); curtainOpen(true);
       r.querySelector('.cine-head').innerHTML = `<p class="cine-k">Área Formativa · Sala ${pad2(a + 1)}</p><h3 id="cine-title">${esc(A.name)}</h3><p class="cine-intro">${esc(D.intro)}</p>`;
       r.querySelector('.cine-mods').innerHTML = D.mods.map((M_, m) => `<section class="cine-mod${m === 0 ? ' open' : ''}"><button type="button" class="cine-mh" data-mh aria-expanded="${m === 0}"><span>Módulo ${m + 1}</span>${esc(M_[0])}<em>${M_[1].length} lecciones</em></button><ol>${M_[1].map((L_, l) => `<li><button type="button" data-m="${m}" data-l="${l}"><b>${esc(L_[0])}</b><small>${esc(L_[1])}</small></button></li>`).join('')}</ol><a class="cine-doc" href="docs/${moduleDoc(a, m)}" target="_blank" rel="noopener">📄 Lectura del módulo (PDF)</a></section>`).join('');
-      S.cur = null; uiNow(); r.classList.add('open'); document.body.classList.add('lab-ui-open'); setCamera(0, 1.72, 2.4, 0, .1);
+      S.cur = null; uiNow(); r.classList.add('open'); document.body.classList.add('lab-ui-open');
+      if (S.last) { const on = r.querySelector(`[data-m="${S.last.m}"][data-l="${S.last.l}"]`); if (on) { on.classList.add('seen'); on.closest('.cine-mod').classList.add('open'); setTimeout(() => on.scrollIntoView({ block: 'nearest' }), 60); } }
       setTimeout(() => r.querySelector('.cine-x').focus({ preventScroll: true }), 40);
+      if (S.wantNext) { S.wantNext = false; setTimeout(next, 400); }
     }
     function uiNow(scroll) {
       if (!S.ui) return; const n = S.ui.querySelector('.cine-now'), c = S.cur, v = S.video;
@@ -5395,8 +5618,20 @@ renderLyrics();
       n.innerHTML = `<p class="cine-k">${esc(c.mod)}</p><h4>${esc(c.title)}</h4><p>${esc(c.k)}.</p>${c.missing ? `<p class="cine-miss">Video en producción: <code>video/${esc(c.file)}</code></p>` : ''}<div class="cine-btns"><button type="button" data-do="pp" ${c.missing ? 'disabled' : ''}>${playing ? '❚❚ Pausa' : '▶ Video'}</button><button type="button" data-do="audio">🔊 Audio</button><button type="button" data-do="next">Siguiente ›</button></div>`;
       if (scroll) { const on = S.ui.querySelector('[data-l].on'); if (on) { on.closest('.cine-mod').classList.add('open'); on.scrollIntoView({ block: 'nearest' }); } }
     }
-    function closeUI() { if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); labWing.narrStop(); stopVideo(); S.cur = null; }
-    function onLeave() { if (S.ui && S.ui.classList.contains('open')) closeUI(); else stopVideo(); S.screen = null; S.vtex = null; S.curt = null; S.house = null; }
+    /* cerrar el programa: cinemática de salida de la sala (arbotantes se apagan, se encienden las luces del techo y se cierra el telón) */
+    function closeUI(silent) {
+      if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); labWing.narrStop(); stopVideo(); S.cur = null;
+      if (silent || currentZone !== 'cinema' || !S.lv) return;
+      S.busy = true; const c = camera.position;
+      cinePlay([{ t: 0, x: c.x, z: c.z, yaw, pitch }, { t: 1.2, at: SCR() }, { t: 6.4, at: SCR() }], {
+        events: [
+          { t: .1, fn: (sk) => { lv('sconce', 0, 1 / 1.6, sk); lv('house', 1, 1 / 2.2, sk); if (sk) lightsApply(); if (!sk) setCaption('Las lámparas arbotantes se apagan y se encienden las luces del techo…'); } },
+          { t: 2.3, fn: (sk) => { lv('curtain', 0, 1 / 3.4, sk); if (sk) lightsApply(); if (!sk) setCaption('…y se cierra el <strong>telón</strong>. Toca la pantalla para volver al programa formativo, o sal de la sala.'); } }
+        ],
+        done: () => { S.busy = false; lv('sconce', 0, 1, true); lv('house', 1, 1, true); lv('curtain', 0, 1, true); lightsApply(); }
+      });
+    }
+    function onLeave() { S.seat = null; S.cd = null; S.fin = null; S.busy = false; if (S.pl) playerShow(false); if (S.ui && S.ui.classList.contains('open')) closeUI(true); else stopVideo(); S.screen = null; S.vtex = null; S.curt = null; S.house = null; S.sco = null; S.lv = null; }
 
     /* ---------- listado de archivos a producir ---------- */
     function manifest() {
@@ -5414,7 +5649,7 @@ renderLyrics();
       });
       return rows;
     }
-    return { buildFormative, buildCinema, enterCinema, curtainOpen, curtainK: () => S.curt ? S.curt.k : -1, openProgram, onLeave, manifest, noCine: () => S.fromCinema, isOpen: () => !!(S.ui && S.ui.classList.contains('open')) };
+    return { buildFormative, buildCinema, enterCinema, curtainOpen, curtainK: () => S.lv ? S.lv.curtain.v : -1, seated: () => !!S.seat, lightK: () => S.lv ? { c: S.lv.curtain.v, h: S.lv.house.v, s: S.lv.sconce.v } : null, openProgram, onLeave, manifest, noCine: () => S.fromCinema, isOpen: () => !!(S.ui && S.ui.classList.contains('open')) };
   })();
   if (DEBUG) window.__QF = QF;
   /* ==================================================================
