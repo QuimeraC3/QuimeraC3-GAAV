@@ -1,0 +1,36 @@
+# Instituto Quimera 3D · v24
+
+## Videos de los elevadores (los grabará el Dr. Cesar Cerezo)
+
+Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nombres exactos:
+
+| Elevador | Archivo | Contenido |
+|---|---|---|
+| Derecho (junto al Área de Investigación) · sube al primer piso | `video/ELEVADOR_01_PRIMER_PISO.mp4` | Bienvenida al primer piso, fin de la búsqueda de los seis cuarzos y qué esperar al llegar |
+| Izquierdo (junto al Área Académica) · baja al Sótano 01 | `video/ELEVADOR_02_SOTANO_01.mp4` | Bienvenida a Tere al Sótano 01 y qué encontrará al llegar |
+
+- **Formato recomendado:** MP4 (H.264 + AAC), horizontal 16:9.
+- **Cuándo se reproducen:** en las dos pantallas LED laterales de la cabina, solo en el viaje hacia el primer piso o hacia el Sótano 01. Los viajes de regreso a la planta baja no llevan video.
+- **Mientras no existan:** las pantallas muestran «Video del elevador en producción» y el viaje continúa a los pocos segundos.
+- **Saltar:** durante el video aparece el botón «Saltar video» abajo a la derecha.
+
+## Cambios de esta versión
+
+- **Acertijo del Guardián:** funciona en ambos elevadores del vestíbulo. El final ya no tiene lluvia matrix: la pantalla queda en negro con «ACCESO CONCEDIDO» y un candado verde que se abre.
+- **Mampostería:** se retiró al pie de las seis puertas del primer piso y frente a los elevadores y puertas laterales del vestíbulo central.
+- **Salas del primer piso:**
+  - A la izquierda, ÁREA 01 a ÁREA 05; a la derecha, ÁREA 06 a ÁREA 10. Ambos lados empiezan en la entrada y avanzan hacia el fondo.
+  - En lugar del reloj frente al letrero hay dos relojes/calendarios, uno a cada lado de los estandartes, a la altura de la llama de los pebeteros.
+- **Elevadores:**
+  - **Puertas:** permanecen cerradas hasta pulsar el botón de llamada.
+  - **Pantallas de piso:** sobre el botón de llamada exterior y sobre la botonera interior.
+  - **Cabina:** emblema del Instituto en el muro posterior y pantallas LED en los muros laterales.
+  - **Cinemática:**
+    1. Retrocedes al fondo de la cabina.
+    2. Miras la pantalla izquierda y luego la derecha durante el video.
+    3. Al terminar, miras el indicador del piso de llegada.
+    4. Sales caminando y empieza la cinemática de entrada del nuevo piso.
+- **Sótano 01:**
+  - **Elevador:** su puerta ya se ve completa; la roca de la bóveda no la cruza.
+  - **Salida en arco:** el río sale de la caverna por un arco de piedra hacia un prado nocturno con luna, estrellas, bosque, flores y luciérnagas.
+  - **Amarre:** el bote se detiene junto al tocón de un árbol cortado. Lanzas la cuerda del ancla al tocón, el bote se detiene y desciendes al prado.
