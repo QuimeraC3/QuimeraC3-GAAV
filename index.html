@@ -247,6 +247,7 @@
     .track-status { color: var(--cyan); text-align: right; font-size: .72rem; }
     .audio-note { margin: 12px 0 0; color: #758396; font-size: .59rem; line-height: 1.6; }
 
+    .gp-focus { outline: 3px solid #72c9d8 !important; outline-offset: 3px !important; box-shadow: 0 0 0 2px rgba(10,16,24,.9), 0 0 18px rgba(114,201,216,.85) !important; }
     #toast { position: fixed; z-index: 50; left: 50%; bottom: 76px; transform: translate(-50%, 12px); max-width: calc(100vw - 40px); padding: 10px 16px; border: 1px solid rgba(114,201,216,.4); background: rgba(4,10,18,.92); color: #dce5ed; font-size: .68rem; letter-spacing: .04em; opacity: 0; visibility: hidden; transition: .25s; text-align: center; }
     #toast.show { opacity: 1; visibility: visible; transform: translate(-50%,0); }
     #webgl-fallback { display: none; position: fixed; z-index: 10; inset: 0; place-items: center; padding: 30px; text-align: center; background: #080e18; color: var(--white); }
@@ -740,6 +741,99 @@
     @media (max-width: 760px) { .acad-card .acad-head { padding-left: 58px; } .acad-main { scrollbar-width: thin; } }
     @media (max-width: 560px) { .acad-foot { padding: 6px 8px; gap: 6px; } .acad-foot .acad-btn { padding: 7px 9px; font-size: .6rem; letter-spacing: .06em; } .acad-mid { gap: 5px; } .acad-head { padding-top: 12px; padding-bottom: 6px; } .acad-lead { font-size: .85rem; } }
   </style>
+<script>
+/* v33 · Instituto Quimera — verificación en dos pasos (opcional) con app de autenticación (TOTP nativo de Firebase Authentication con Identity Platform) */
+(function () {
+  if (window.QXMFA) return;
+  const INV = 'institutoQuimera.mfaInvite.v1', QR_URL = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+  const css = `#qxmfa{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(3,6,12,.72);backdrop-filter:blur(4px);font-family:Manrope,Inter,Arial,sans-serif}
+#qxmfa .c{width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:linear-gradient(180deg,#0f1724,#070b12);border:1px solid rgba(199,154,85,.7);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(114,201,216,.18) inset;border-radius:14px;padding:22px 22px 18px;color:#e6e9ed;text-align:center}
+#qxmfa .k{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#72c9d8;margin:0 0 6px}#qxmfa h2{font:700 1.25rem Cinzel,Georgia,serif;color:#f3dcaa;margin:0 0 10px}
+#qxmfa p{font-size:.88rem;line-height:1.5;color:#c9d2dc;margin:0 0 12px}#qxmfa .apps{font-size:.78rem;color:#9fdcea}
+#qxmfa .qr{display:inline-block;background:#fff;padding:10px;border-radius:8px;margin:4px 0 8px}#qxmfa .qr img,#qxmfa .qr canvas{display:block;width:180px;height:180px;image-rendering:pixelated}
+#qxmfa .sec{font:600 .82rem ui-monospace,Consolas,monospace;letter-spacing:.12em;background:#0a111b;border:1px dashed rgba(114,201,216,.5);padding:6px 8px;border-radius:6px;word-break:break-all;margin:0 0 12px;color:#bff4ff}
+#qxmfa input{width:100%;box-sizing:border-box;text-align:center;font:700 1.5rem ui-monospace,Consolas,monospace;letter-spacing:.42em;padding:10px;border-radius:8px;border:1px solid rgba(114,201,216,.55);background:#060a10;color:#fff;margin:2px 0 10px}
+#qxmfa .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#qxmfa button{flex:1 1 auto;min-width:110px;padding:10px 12px;border-radius:8px;border:1px solid rgba(199,154,85,.75);background:#18202c;color:#f3dcaa;font:600 .85rem Manrope,Arial,sans-serif;cursor:pointer}
+#qxmfa button.p{background:linear-gradient(180deg,#c79a55,#8f6a33);color:#0b0f16;border-color:#e3c07e}#qxmfa button.l{border:0;background:none;color:#8fa1b3;text-decoration:underline;min-width:0;flex:0 0 100%;font-weight:500}
+#qxmfa .e{min-height:1.2em;font-size:.8rem;color:#ff9a8a;margin:0 0 8px}#qxmfa .e.ok{color:#7ff0b0}`;
+  let root = null;
+  function shell(html) {
+    if (!document.getElementById('qxmfa-css')) { const s = document.createElement('style'); s.id = 'qxmfa-css'; s.textContent = css; document.head.appendChild(s); }
+    if (!root) { root = document.createElement('div'); root.id = 'qxmfa'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.className = 'open'; document.body.appendChild(root); root.addEventListener('keydown', (e) => e.stopPropagation()); }
+    root.innerHTML = `<div class="c">${html}</div>`; const i = root.querySelector('input'); if (i) setTimeout(() => i.focus(), 60); return root;
+  }
+  function close() { if (root) { root.remove(); root = null; } }
+  const $ = (s) => root.querySelector(s);
+  const msg = (t, ok) => { const e = $('.e'); if (e) { e.textContent = t || ''; e.className = 'e' + (ok ? ' ok' : ''); } };
+  const err = (x) => ({ 'auth/invalid-verification-code': 'Código incorrecto. Revisa tu app de autenticación e inténtalo otra vez.', 'auth/totp-challenge-timeout': 'El código expiró: escribe el más reciente.', 'auth/requires-recent-login': 'Por seguridad, cierra sesión y vuelve a entrar antes de activar la verificación en dos pasos.', 'auth/unverified-email': 'Primero confirma tu correo electrónico.', 'auth/operation-not-allowed': 'La verificación en dos pasos todavía no está habilitada en el Instituto. Inténtalo más tarde.', 'auth/admin-restricted-operation': 'La verificación en dos pasos todavía no está habilitada en el Instituto. Inténtalo más tarde.', 'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos.', 'auth/network-request-failed': 'Sin conexión a internet.' }[x && x.code] || 'No fue posible completar la verificación. Inténtalo de nuevo.');
+  const six = (v) => String(v || '').replace(/\D/g, '').slice(0, 6);
+  function loadQR() { return window.qrcode ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = QR_URL; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  function readInv() { try { return JSON.parse(localStorage.getItem(INV) || '{}'); } catch (e) { return {}; } }
+  function writeInv(uid, v) { try { const d = readInv(); d[uid] = v; localStorage.setItem(INV, JSON.stringify(d)); } catch (e) {} }
+
+  /* Inicio de sesión: si la cuenta tiene autenticador, pide el código de 6 dígitos */
+  async function signIn(A, auth, email, pass) {
+    try { return await A.signInWithEmailAndPassword(auth, email, pass); }
+    catch (x) {
+      if (!x || x.code !== 'auth/multi-factor-auth-required' || !A.getMultiFactorResolver) throw x;
+      const resolver = A.getMultiFactorResolver(auth, x), hint = resolver.hints.find((h) => h.factorId === (A.TotpMultiFactorGenerator && A.TotpMultiFactorGenerator.FACTOR_ID || 'totp'));
+      if (!hint) throw x;
+      return await new Promise((resolve, reject) => {
+        shell(`<p class="k">Instituto Quimera · Verificación en dos pasos</p><h2>Código del autenticador</h2><p>Abre tu app de autenticación y escribe el código de 6 dígitos de <strong>Instituto Quimera</strong>.</p><form><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Código de 6 dígitos"><p class="e"></p><div class="row"><button type="button" data-x>Cancelar</button><button class="p" type="submit">Verificar</button></div></form>`);
+        const inp = $('input'); inp.addEventListener('input', () => { inp.value = six(inp.value); if (inp.value.length === 6) $('form').requestSubmit(); });
+        $('[data-x]').onclick = () => { close(); const e = new Error('Inicio de sesión cancelado.'); e.code = 'auth/cancelled-popup-request'; reject(e); };
+        $('form').onsubmit = async (e) => { e.preventDefault(); const code = six(inp.value); if (code.length !== 6) { msg('Escribe los 6 dígitos.'); return; }
+          const b = $('button.p'); b.disabled = true; msg('');
+          try { const as = A.TotpMultiFactorGenerator.assertionForSignIn(hint.uid, code); const cr = await resolver.resolveSignIn(as); close(); resolve(cr); }
+          catch (y) { msg(err(y)); b.disabled = false; inp.select(); } };
+      });
+    }
+  }
+
+  /* Invitación (opcional) a activar el autenticador tras iniciar sesión o registrarse */
+  function enrolled(A, user) { try { return A.multiFactor(user).enrolledFactors.length > 0; } catch (e) { return true; } }
+  function invite(A, user, opts = {}) {
+    if (!user || !A || !A.multiFactor || !A.TotpMultiFactorGenerator || enrolled(A, user)) return;
+    const st = readInv()[user.uid]; if (!opts.force && st && (st.never || (st.later && Date.now() - st.later < 7 * 864e5))) return;
+    shell(`<p class="k">Instituto Quimera · Seguridad de tu cuenta</p><h2>Protege tu cuenta con un autenticador</h2><p>Te invitamos a activar la <strong>verificación en dos pasos</strong>: además de tu contraseña, al entrar escribirás un código de 6 dígitos que genera tu teléfono. Es opcional y gratuito.</p><p class="apps">Funciona con Google Authenticator, Microsoft Authenticator, Authy, 1Password y otras apps compatibles.</p><p class="e"></p><div class="row"><button data-l>Más tarde</button><button class="p" data-go>Activar ahora</button><button class="l" data-n>No volver a preguntar</button></div>`);
+    $('[data-l]').onclick = () => { writeInv(user.uid, { later: Date.now() }); close(); };
+    $('[data-n]').onclick = () => { writeInv(user.uid, { never: true }); close(); };
+    $('[data-go]').onclick = () => start(A, user);
+  }
+  async function start(A, user) {
+    try { await user.reload(); } catch (e) {}
+    if (!user.emailVerified) {
+      shell(`<p class="k">Paso 1 de 2</p><h2>Confirma tu correo</h2><p>Para activar el autenticador primero debemos confirmar que el correo <strong>${(user.email || '').replace(/</g, '&lt;')}</strong> es tuyo. Te enviamos un enlace: ábrelo y después pulsa «Ya lo confirmé».</p><p class="e"></p><div class="row"><button data-l>Más tarde</button><button class="p" data-ok>Ya lo confirmé</button><button class="l" data-r>Reenviar el correo</button></div>`);
+      const send = async () => { try { await A.sendEmailVerification(user); msg('Correo enviado. Revisa también la carpeta de spam.', true); } catch (x) { msg(err(x)); } };
+      send(); $('[data-r]').onclick = send; $('[data-l]').onclick = () => { writeInv(user.uid, { later: Date.now() }); close(); };
+      $('[data-ok]').onclick = async () => { try { await user.reload(); } catch (e) {} if (user.emailVerified) start(A, user); else msg('Aún no aparece confirmado. Abre el enlace del correo e inténtalo de nuevo.'); };
+      return;
+    }
+    shell(`<p class="k">Paso 2 de 2</p><h2>Vincula tu autenticador</h2><p>Preparando tu llave…</p><p class="e"></p>`);
+    let secret;
+    try { const session = await A.multiFactor(user).getSession(); secret = await A.TotpMultiFactorGenerator.generateSecret(session); }
+    catch (x) { shell(`<p class="k">Verificación en dos pasos</p><h2>No fue posible continuar</h2><p class="e">${err(x)}</p><div class="row"><button class="p" data-c>Entendido</button></div>`); $('[data-c]').onclick = close; return; }
+    const url = secret.generateQrCodeUrl(user.email || 'visitante', 'Instituto Quimera');
+    shell(`<p class="k">Paso 2 de 2</p><h2>Vincula tu autenticador</h2><p>Escanea el código QR con tu app de autenticación (o escribe la llave a mano) y anota el código de 6 dígitos que aparezca.</p><div class="qr" aria-label="Código QR"></div><p class="sec">${secret.secretKey}</p><form><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Código de 6 dígitos"><p class="e"></p><div class="row"><button type="button" data-l>Cancelar</button><button class="p" type="submit">Activar</button></div></form>`);
+    try { await loadQR(); const q = window.qrcode(0, 'M'); q.addData(url); q.make(); $('.qr').innerHTML = q.createImgTag(5, 0); } catch (e) { $('.qr').style.display = 'none'; }
+    const inp = $('input'); inp.addEventListener('input', () => { inp.value = six(inp.value); });
+    $('[data-l]').onclick = close;
+    $('form').onsubmit = async (e) => { e.preventDefault(); const code = six(inp.value); if (code.length !== 6) { msg('Escribe los 6 dígitos.'); return; }
+      const b = $('button.p'); b.disabled = true; msg('');
+      try { await A.multiFactor(user).enroll(A.TotpMultiFactorGenerator.assertionForEnrollment(secret, code), 'Autenticador'); writeInv(user.uid, { done: true });
+        shell(`<p class="k">Verificación en dos pasos</p><h2>¡Listo!</h2><p>Tu cuenta del Instituto Quimera ya está protegida. Desde ahora, al iniciar sesión te pediremos el código de tu autenticador.</p><div class="row"><button class="p" data-c>Continuar</button></div>`); $('[data-c]').onclick = close; }
+      catch (y) { msg(err(y)); b.disabled = false; inp.select(); } };
+  }
+  function manage(A, user) {
+    if (!user || !A || !A.multiFactor) return;
+    if (!enrolled(A, user)) { invite(A, user, { force: true }); return; }
+    shell(`<p class="k">Instituto Quimera · Seguridad de tu cuenta</p><h2>Verificación en dos pasos activa</h2><p>Al iniciar sesión te pedimos el código de 6 dígitos de tu app de autenticación.</p><p class="e"></p><div class="row"><button data-off>Desactivar</button><button class="p" data-c>Continuar</button></div>`);
+    $('[data-c]').onclick = close;
+    $('[data-off]').onclick = async () => { try { const mf = A.multiFactor(user), f = mf.enrolledFactors[0]; await mf.unenroll(f); writeInv(user.uid, { never: true }); msg('Verificación en dos pasos desactivada.', true); setTimeout(close, 1400); } catch (x) { msg(err(x)); } };
+  }
+  window.QXMFA = { signIn, invite, enroll: manage, manage, close };
+})();
+</script>
 </head>
 <body>
   <!-- Capa independiente de fundido Blanco a Negro -->
@@ -1562,11 +1656,11 @@ function drawSpectrumLoop() {
   spectrumRafId = requestAnimationFrame(loop);
 }
 
-  function showToast(message) {
+  function showToast(message, ms = 2600) {
     toast.textContent = message;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), ms);
   }
   function setCaption(html) { caption.innerHTML = html; }
   /* La rosa de movimiento táctil y el aviso de interacción se apilan sobre el texto inferior (sin taparlo). */
@@ -3039,8 +3133,21 @@ else setCamera(0, 1.72, 60, 0, 0);
     addFire(x + dir * .36, y + .12, z, { scale: .62, intensity: 16, range: 12 });
   }
 
-  function addEndEmblem(W, L, wallH, apex) {
+  /* v33 · letrero con el nombre del área o sala, sobre el emblema y los estandartes del muro del fondo */
+  function addAreaSign(title, wallH, z, sub) {
+    if (!title) return; const txt = String(title).toUpperCase(), F = '700 64px Cinzel, Georgia, serif', m = makeCanvas(8, 8).getContext('2d'); m.font = F;
+    const tw = Math.min(2400, Math.ceil(m.measureText(txt).width) + 120), H = sub ? 150 : 112, c = makeCanvas(tw, H), x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#111a28'); g.addColorStop(1, '#070b12'); x.fillStyle = g; x.fillRect(0, 0, tw, H);
+    x.strokeStyle = '#c79a55'; x.lineWidth = 6; x.strokeRect(5, 5, tw - 10, H - 10); x.strokeStyle = 'rgba(114,201,216,.6)'; x.lineWidth = 2; x.strokeRect(14, 14, tw - 28, H - 28);
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = F; x.fillStyle = '#f3dcaa'; x.shadowColor = 'rgba(255,190,100,.55)'; x.shadowBlur = 14; x.fillText(txt, tw / 2, sub ? 64 : H / 2 + 4, tw - 80);
+    if (sub) { x.shadowBlur = 0; x.font = 'italic 500 30px Georgia, serif'; x.fillStyle = '#9fdcea'; x.fillText(sub, tw / 2, 118, tw - 80); }
+    const ph = sub ? .98 : .74, pw = ph * tw / H, y = Math.max(4.85 + 2.45, wallH - .6) + ph / 2 + .22;
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false, color: new THREE.Color(1.12, 1.12, 1.12) })); pl.position.set(0, y, z + .02); world.add(pl);
+    const fb = new Batch(); fb.box(pw + .16, .07, .08, M.gold, 0, y + ph / 2 + .03, z); fb.box(pw + .16, .07, .08, M.gold, 0, y - ph / 2 - .03, z); fb.build(world);
+  }
+  function addEndEmblem(W, L, wallH, apex, title, sub) {
     const z = -L / 2 + .265, b = new Batch();
+    addAreaSign(title, wallH, z, sub);
     const emblem = makeEmblemPlane(3.55, 3.72, .95); emblem.position.set(0, 4.85, z); world.add(emblem);
     const rg = new THREE.Mesh(new THREE.TorusGeometry(2.25, .07, 10, 64), M.gold); rg.position.set(0, 4.85, z + .02); world.add(rg);
     const rg2 = new THREE.Mesh(new THREE.TorusGeometry(2.45, .025, 8, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 2, 2.4) })); rg2.position.set(0, 4.85, z + .03); world.add(rg2);
@@ -3112,11 +3219,12 @@ else setCamera(0, 1.72, 60, 0, 0);
     }
     /* Candelabros */
     const step = o.chandStep || Math.max(1, Math.round(10 / bayStep)), cb = new Batch();
-    for (let i = 0; i < pz.length - 1; i += step) { const zc = (pz[i] + pz[Math.min(i + step, pz.length - 1)]) / 2 + (step > 1 ? 0 : (pz[i + 1] - pz[i]) / 2 - (pz[Math.min(i + step, pz.length - 1)] - pz[i]) / 2); addChandelier(world, cb, 0, wallH - 1.9, (pz[i] + pz[i + 1]) / 2, 1.15, 10, 52); }
+    for (let i = 0; i < pz.length - 1; i += step) { if (o.chandSkip && o.chandSkip.includes(i)) continue; const zc = (pz[i] + pz[Math.min(i + step, pz.length - 1)]) / 2 + (step > 1 ? 0 : (pz[i + 1] - pz[i]) / 2 - (pz[Math.min(i + step, pz.length - 1)] - pz[i]) / 2); addChandelier(world, cb, 0, wallH - 1.9, (pz[i] + pz[i + 1]) / 2, 1.15, 10, 52); }
     cb.build(world);
     /* Detalles finales */
     addFloorEmblem(o.floorEmblemZ ?? 0);
-    if (o.endEmblem !== false) addEndEmblem(W, L, wallH, apex);
+    if (o.endEmblem !== false) addEndEmblem(W, L, wallH, apex, o.endTitle, o.endSub);
+    if (o.endClocks && hallEndWin) [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * hallEndWin.xc, hallEndWin.bottom - .78, -L / 2 + .3), 2.4));   // v33: un reloj bajo cada ventanal del fondo
     const fx = Q.fx[Q.level];
     world.add(makeMotes(Math.floor(o.dust ?? 170 * fx), new THREE.Vector3(-W / 2 + 1, .4, -L / 2 + 1), new THREE.Vector3(W / 2 - 1, wallH - .5, L / 2 - 1), { seed: 21, size: .04, amp: .7, speed: .22, colA: 0xffe9bf, colB: 0xbfe8ff, gain: 1.6, fade: 30 }));
     world.add(makeMist(W - .6, L, .35, 0x90a8c8, .13, 3.2));
@@ -3176,7 +3284,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     const rows = Math.ceil(collection.images.length / 2); galleryLength = Math.max(27, 8 + rows * 4.5);
     const pillarCount = rows, bayWidth = (galleryLength - 2.2) / pillarCount;
     newWorld('interior', 0x0a101c, .0072);
-    buildHall({ W: 20, L: galleryLength, wallH: 8, rise: 3.4, bays: pillarCount, pal: collections.indexOf(collection), chandStep: pillarCount > 6 ? 2 : 1, shaftEvery: pillarCount > 6 ? 2 : 1, dust: 140, winY: 4.7, winH: 4.37 , winTop: true, winKeepBottom: true, endWins: true });
+    buildHall({ W: 20, L: galleryLength, wallH: 8, rise: 3.4, bays: pillarCount, pal: collections.indexOf(collection), chandStep: pillarCount > 6 ? 2 : 1, shaftEvery: pillarCount > 6 ? 2 : 1, dust: 140, winY: 4.7, winH: 4.37 , winTop: true, endTitle: collection.title, endSub: 'Ala Visual · colección ' + String(collections.indexOf(collection) + 1).padStart(2, '0'), winKeepBottom: true, endWins: true });
     returnPortal = addReturnPortal(20, galleryLength, 'Regresar a las ocho colecciones');
     flushFire(world);
     zoneBounds = { minX: -7.6, maxX: 7.6, minZ: -galleryLength / 2 + 2, maxZ: galleryLength / 2 - 2 };
@@ -3234,6 +3342,48 @@ else setCamera(0, 1.72, 60, 0, 0);
   }
 
   /* ---------- Ala de Audio: la rockola arcana ---------- */
+  /* v33 · letrero «QUIMERA · ELECTROTANGO» grabado en curva sobre la base oscura, entre su borde y el ecualizador */
+  function addElectrotangoSign(jb) {
+    const txt = 'QUIMERA \u00b7 ELECTROTANGO', c = makeCanvas(2048, 192), x = c.getContext('2d');
+    const bg = x.createLinearGradient(0, 0, 0, 192); bg.addColorStop(0, 'rgba(10,22,34,.92)'); bg.addColorStop(1, 'rgba(4,10,16,.96)'); x.fillStyle = bg; x.fillRect(0, 0, 2048, 192); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 112px Cinzel, Georgia, serif';
+    if (x.letterSpacing !== undefined) x.letterSpacing = '12px';
+    x.shadowColor = 'rgba(88,214,238,.95)'; x.shadowBlur = 26; x.fillStyle = '#bff4ff'; x.fillText(txt, 1024, 100); x.shadowBlur = 0; x.fillStyle = '#f2fdff'; x.fillText(txt, 1024, 100);
+    x.strokeStyle = 'rgba(199,154,85,.9)'; x.lineWidth = 5; x.beginPath(); x.moveTo(40, 12); x.lineTo(2008, 12); x.moveTo(40, 182); x.lineTo(2008, 182); x.stroke();
+    const r0 = 3.0, r1 = 3.17, span = 1.24, seg = 96, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= seg; i++) { const u = i / seg, a = Math.PI / 2 + span / 2 - u * span;   // de izquierda a derecha vistos desde la entrada
+      [[r1, 0, 0], [r0, 1, .3]].forEach(([r, v, y]) => { pos.push(Math.cos(a) * r, y, Math.sin(a) * r); uv.push(u, v); }); }   // plancha curva inclinada hacia la entrada
+    for (let i = 0; i < seg; i++) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: canvasTex(c), transparent: true, depthWrite: false, side: THREE.DoubleSide, color: new THREE.Color(1.25, 1.25, 1.25) }));
+    m.position.y = .004; m.renderOrder = 4; jb.add(m);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(3.085, .012, 6, 80, span), M.gold); rim.rotation.set(-Math.PI / 2, 0, Math.PI / 2 - span / 2); rim.position.y = .3 + .004; rim.scale.set(3.0 / 3.085, 3.0 / 3.085, 1); jb.add(rim);   // jb ya está a la altura de la base (.36)
+    updaters.push((t) => { m.material.color.setScalar(1.05 + .25 * Math.sin(t * 1.6) + musicLevel * .6); });
+  }
+  /* v33 · anillos concéntricos de la máquina de «Contact»: tres aros mecánicos que giran sobre sí mismos y precesan alrededor de la rockola y su ADN */
+  function addContactRings(jb) {
+    const CY = 2.05, rigs = [], frame = new THREE.MeshStandardMaterial({ color: 0x3a4652, metalness: .85, roughness: .32 }), edge = new THREE.MeshStandardMaterial({ color: 0xc79a55, metalness: .9, roughness: .25 }),
+      lamp = new THREE.MeshBasicMaterial({ color: new THREE.Color(.4, 1.6, 2.0) }), dark = new THREE.MeshStandardMaterial({ color: 0x141a20, metalness: .6, roughness: .5 });
+    [[3.25, .41, .55, .5], [3.6, .33, -.42, -.36], [3.95, .27, .32, .26]].forEach(([R, tilt, spin, prec], k) => {   // inclinación máxima acotada: nunca tocan la base ni el ecualizador
+      const W = .24 - k * .02, D = .14;
+      const sh = new THREE.Shape(); sh.absarc(0, 0, R + W / 2, 0, Math.PI * 2, false); const hole = new THREE.Path(); hole.absarc(0, 0, R - W / 2, 0, Math.PI * 2, true); sh.holes.push(hole);
+      const ring = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: D, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 2, curveSegments: 160 }), frame); ring.geometry.translate(0, 0, -D / 2);
+      const ln = new THREE.Mesh(new THREE.TorusGeometry(R, .012, 6, 200), lamp);   // franja luminosa interior
+      const lips = [-1, 1].map((s) => { const l = new THREE.Mesh(new THREE.TorusGeometry(R + W / 2 + .004, .014, 6, 200), edge); l.position.z = s * D / 2; return l; });
+      const NS = 36 + k * 6, seg = new THREE.InstancedMesh(new THREE.BoxGeometry(.05, W + .05, D + .05), dark, NS), lights = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 8, 6), lamp, NS * 2), mm = new THREE.Matrix4(), q = new THREE.Quaternion(), zA = new THREE.Vector3(0, 0, 1);
+      for (let i = 0; i < NS; i++) { const a = i / NS * Math.PI * 2; q.setFromAxisAngle(zA, a - Math.PI / 2); mm.compose(new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R, 0), q, new THREE.Vector3(1, 1, 1)); seg.setMatrixAt(i, mm);
+        [-1, 1].forEach((s, j) => { const b = a + Math.PI / NS; mm.makeTranslation(Math.cos(b) * R, Math.sin(b) * R, s * (D / 2 + .014)); lights.setMatrixAt(i * 2 + j, mm); }); }
+      const spinG = new THREE.Group(); spinG.add(ring, ln, ...lips, seg, lights);
+      const tiltG = new THREE.Group(); tiltG.add(spinG); const precG = new THREE.Group(); precG.position.y = CY; precG.add(tiltG); jb.add(precG);
+      tiltG.rotation.x = Math.PI / 2 - tilt; precG.rotation.y = k * 2.1;
+      rigs.push({ precG, tiltG, spinG, tilt, spin, prec, k, lights });
+    });
+    /* pivotes: muñones de cardán en el aro exterior, unidos al aro intermedio por brazos */
+    return (t, dt, lv) => {
+      const boost = 1 + lv * 2.2;
+      rigs.forEach((r) => { r.spinG.rotation.z += r.spin * dt * boost; r.precG.rotation.y += r.prec * .5 * dt * boost; r.tiltG.rotation.x = Math.PI / 2 - r.tilt * (.72 + .28 * Math.sin(t * .23 + r.k * 2)); });
+      lamp.color.setRGB(.4 + lv * .8, 1.4 + lv * .8 + .2 * Math.sin(t * 3), 1.9 + lv * .6);
+    };
+  }
   function createDoubleHelix(parent) {   // v27: misma hélice detallada que la escultura de ADN del vestíbulo, a escala de la rockola
     const dna = new THREE.Group(); dna.position.y = 2.05; const r = labWing.detailedHelix(), s = 2.4 / (r.N * r.rise);
     r.helix.scale.setScalar(s); r.helix.position.y = -r.N * r.rise * s / 2; dna.add(r.helix);
@@ -3242,13 +3392,14 @@ else setCamera(0, 1.72, 60, 0, 0);
   function buildAudioWing() {
     currentZone = 'audio'; $('touch-controls').classList.add('active');
     newWorld('interior', 0x08141f, .0068);
-    buildHall({ W: 17, L: 20, wallH: 7.6, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 5.25, shaftEvery: 1 , winTop: true });
+    const JZ = -3.4;   // v33: la rockola se recorre media loseta (1 m) hacia el muro del emblema
+    buildHall({ W: 17, L: 20, wallH: 7.6, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: (10 + JZ + 3.9) / 2, shaftEvery: 1 , winTop: true, endTitle: 'Ala de Audio', endSub: 'Banda sonora · Quimera Electrotango' });   // v33: emblema y círculo de runas centrados entre la entrada y el borde de la base
     returnPortal = addReturnPortal(17, 20, 'Regresar al vestíbulo');
-    const sb = new Batch(); sb.cyl(3.7, 3.9, .14, 64, M.stoneLight, 0, .07, -2.4, { tile: 2 }); sb.cyl(3.2, 3.4, .22, 64, M.stoneDark, 0, .25, -2.4, { tile: 2 }); sb.build(world);
-    const sr = new THREE.Mesh(new THREE.TorusGeometry(3.18, .04, 10, 100), new THREE.MeshBasicMaterial({ color: new THREE.Color(.15, .8, 1.05) })); sr.rotation.x = Math.PI / 2; sr.position.set(0, .37, -2.4); world.add(sr);
+    const sb = new Batch(); sb.cyl(3.7, 3.9, .14, 64, M.stoneLight, 0, .07, JZ, { tile: 2 }); sb.cyl(3.2, 3.4, .22, 64, M.stoneDark, 0, .25, JZ, { tile: 2 }); sb.build(world);
+    const sr = new THREE.Mesh(new THREE.TorusGeometry(3.18, .04, 10, 100), new THREE.MeshBasicMaterial({ color: new THREE.Color(.15, .8, 1.05) })); sr.rotation.x = Math.PI / 2; sr.position.set(0, .37, JZ); world.add(sr);
     const runes = new THREE.Mesh(new THREE.PlaneGeometry(6.3, 6.3), new THREE.MeshBasicMaterial({ map: TEX.runes, transparent: true, opacity: .7, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(.7, 1.3, 1.5) }));
-    runes.rotation.x = -Math.PI / 2; runes.position.set(0, .375, -2.4); runes.renderOrder = 3; world.add(runes);
-    const jb = new THREE.Group(); jb.position.set(0, .36, -2.4);
+    runes.rotation.x = -Math.PI / 2; runes.position.set(0, .375, JZ); runes.renderOrder = 3; world.add(runes);
+    const jb = new THREE.Group(); jb.position.set(0, .36, JZ);
     const pb = new Batch(); pb.cyl(1.18, 1.45, .48, 48, M.bronze, 0, .24, 0); pb.cyl(1.0, 1.18, .2, 48, M.gold, 0, .58, 0); pb.cyl(.94, .94, .12, 64, M.goldBright, 0, 3.45, 0); pb.build(jb);
     const core = new THREE.Mesh(new THREE.CylinderGeometry(.72, .72, 2.8, 48, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x3d8da0, metalness: 0, roughness: .55, specularIntensity: .2, transparent: true, opacity: .2, emissive: 0x1196b3, emissiveIntensity: .42, side: THREE.DoubleSide, depthWrite: false })); core.position.y = 2.05; jb.add(core);
     const energy = makeBeam(.45, .45, 2.7, 0x58d6ee, .32); energy.position.y = 2.05; jb.add(energy);
@@ -3257,23 +3408,23 @@ else setCamera(0, 1.72, 60, 0, 0);
     const cover = new THREE.Mesh(new THREE.PlaneGeometry(1.4, .79), new THREE.MeshBasicMaterial({ map: coverTexture, color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide })); holo.add(cover);
     const hf = new Batch(); hf.box(1.52, .05, .04, M.gold, 0, .42, 0); hf.box(1.52, .05, .04, M.gold, 0, -.42, 0); hf.box(.05, .88, .04, M.gold, -.76, 0, 0); hf.box(.05, .88, .04, M.gold, .76, 0, 0); hf.build(holo);
     jb.add(holo); updaters.push((t) => { holo.position.y = 1.18 + Math.sin(t * 1.2) * .05; });
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .5), new THREE.MeshBasicMaterial({ map: makePlaqueTexture('Quimera - Electrotango', 'Archivo sonoro · 26 pistas', '#72c9d8'), color: new THREE.Color(1.3, 1.3, 1.3) })); label.position.set(0, 3.82, .1); jb.add(label);
+    addElectrotangoSign(jb); const rings = addContactRings(jb);   // v33: letrero curvo al frente de la base y anillos concéntricos tipo «Contact»
     const orbitA = new THREE.Mesh(new THREE.TorusGeometry(1.7, .045, 10, 96), new THREE.MeshStandardMaterial({ color: 0x72c9d8, emissive: 0x25a5c4, emissiveIntensity: 1.6, metalness: .5, roughness: .2 })); orbitA.position.y = 2.1; orbitA.rotation.x = Math.PI / 2.65;
     const orbitB = new THREE.Mesh(new THREE.TorusGeometry(2.05, .025, 8, 96), new THREE.MeshStandardMaterial({ color: 0xc79a55, emissive: 0xb06a22, emissiveIntensity: 1.4, metalness: .7, roughness: .2 })); orbitB.position.y = 2.1; orbitB.rotation.y = Math.PI / 2.2;
     const crown = new THREE.Mesh(new THREE.TorusGeometry(.9, .035, 8, 64), M.goldBright); crown.position.y = 3.58; crown.rotation.x = Math.PI / 2;
     jb.add(orbitA, orbitB, crown); createDoubleHelix(jb);
     const gl = makeGlowSprite(0x58d6ee, 5.2, .2); gl.position.y = 2.2; jb.add(gl);
     const beamUp = makeBeam(.2, .9, 4.6, 0x58d6ee, .26); beamUp.position.y = 5.9; jb.add(beamUp);
-    const hit = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.25, 4.7, 48), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); hit.position.y = 2.25; hit.userData = { action: 'openAudio', label: 'Abrir la rockola' }; jb.add(hit); interactables.push(hit);
-    world.add(jb); addEmitter(new THREE.Vector3(0, 4.4, -2.4), 0x58d6ee, 40, 18, .4);
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(4.1, 4.1, 4.7, 48), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); hit.position.y = 2.25; hit.userData = { action: 'openAudio', label: 'Abrir la rockola' }; jb.add(hit); interactables.push(hit);
+    world.add(jb); addEmitter(new THREE.Vector3(0, 4.4, JZ), 0x58d6ee, 40, 18, .4);
     animatedObjects.push({ object: orbitA, speed: .24, axis: 'z' }, { object: orbitB, speed: -.18, axis: 'y' }, { object: crown, speed: .38, axis: 'y' });
     /* Ecualizador circular que reacciona a la música */
     const N = 56, bars = new THREE.InstancedMesh(new THREE.BoxGeometry(.11, 1, .11), keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(.14, .85, 1.1) })), N); bars.frustumCulled = false; world.add(bars);
-    updaters.push((t) => {
-      for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, h = .12 + (Math.sin(t * 3 + i * .9) * .5 + .5) * (Math.sin(t * 1.7 + i * .35) * .5 + .5) * (.25 + musicLevel * 1.5); _m4.compose(_p3.set(Math.cos(a) * 2.85, .36 + h / 2, -2.4 + Math.sin(a) * 2.85), _qt.identity(), _s3.set(1, h, 1)); bars.setMatrixAt(i, _m4); }
-      bars.instanceMatrix.needsUpdate = true; runes.rotation.z = t * (.1 + musicLevel * .4); energy.material.uniforms.uI.value = .32 + musicLevel * .5; sr.material.color.setRGB(.15, .8 + musicLevel * .4, 1.05 + musicLevel * .4);
+    updaters.push((t, dt) => {
+      for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, h = .12 + (Math.sin(t * 3 + i * .9) * .5 + .5) * (Math.sin(t * 1.7 + i * .35) * .5 + .5) * (.25 + musicLevel * 1.5); _m4.compose(_p3.set(Math.cos(a) * 2.85, .36 + h / 2, JZ + Math.sin(a) * 2.85), _qt.identity(), _s3.set(1, h, 1)); bars.setMatrixAt(i, _m4); }
+      bars.instanceMatrix.needsUpdate = true; rings(t, dt || .016, musicLevel); runes.rotation.z = t * (.1 + musicLevel * .4); energy.material.uniforms.uI.value = .32 + musicLevel * .5; sr.material.color.setRGB(.15, .8 + musicLevel * .4, 1.05 + musicLevel * .4);
     });
-    colliders.push({ x: 0, z: -2.4, r: 1.9 });
+    colliders.push({ x: 0, z: JZ, r: 4.15 });
     flushFire(world);
     zoneBounds = { minX: -7.4, maxX: 7.4, minZ: -8.7, maxZ: 8.4 };
     setCamera(0, 1.72, 7.1, 0, 0);
@@ -3286,7 +3437,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   function buildVisualHub(returnedCollectionIndex) {
   currentZone = 'visualHub'; activeCollection = null; $('touch-controls').classList.add('active');
   newWorld('interior', 0x100d0f, .0064);
-  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.1, winH: 3.5, sconces: true, windows: false, plinthGaps: [10.2, 3.4, -3.4, -10.2], plinthGapW: 1.3 , endWins: true });
+  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.1, winH: 3.5, sconces: true, windows: false, plinthGaps: [10.2, 3.4, -3.4, -10.2], plinthGapW: 1.3 , endWins: true, endClocks: true, endTitle: 'Ala Visual', endSub: 'Las ocho colecciones' });
   returnPortal = addReturnPortal(26, 32, 'Regresar al vestíbulo');
   const zPositions = [10.2, 3.4, -3.4, -10.2];
   collections.forEach((collection, index) => {
@@ -3356,9 +3507,10 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (!blocked) {
       if (keys.has('w') || keys.has('arrowup') || touchDir.forward) iz += 1; if (keys.has('s') || keys.has('arrowdown') || touchDir.back) iz -= 1;
       if (keys.has('d') || keys.has('arrowright') || touchDir.right) ix += 1; if (keys.has('a') || keys.has('arrowleft') || touchDir.left) ix -= 1;
+      ix += GP.mx; iz += GP.mz;   // v33: stick izquierdo del control (analógico)
     }
-    const len = Math.hypot(ix, iz); if (len > 0) { ix /= len; iz /= len; }
-    const run = keys.has('shift') && len > 0, max = run ? RUN : WALK;
+    const len = Math.hypot(ix, iz); if (len > 1) { ix /= len; iz /= len; }
+    const run = (keys.has('shift') || GP.run) && len > 0, max = run ? RUN : WALK;
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
     const tvx = (fx * iz + rx * ix) * max, tvz = (fz * iz + rz * ix) * max, k = 1 - Math.exp(-dt * (len > 0 ? 8 : 9));
     vel.x += (tvx - vel.x) * k; vel.z += (tvz - vel.z) * k;
@@ -3460,6 +3612,74 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(key)) { if (key !== 'shift') event.preventDefault(); keys.add(key); }
   });
   window.addEventListener('keyup', (event) => { keys.delete(event.key.toLowerCase()); });
+
+  /* ==================================================================
+     v33 · CONTROLES DE PLAYSTATION Y XBOX (Gamepad API, mapeo estándar)
+     Stick izq.: moverse · Stick der.: mirar · ✕/A: interactuar · ○/B: regresar · R2/RT o L3: correr
+     Cruceta: en los menús mueve el foco entre botones; en el recorrido equivale a las flechas.
+     ================================================================== */
+  const GP = { mx: 0, mz: 0, run: false, idx: -1, prev: [], name: '', ps: false, focus: null, invited: false, rep: {} };
+  function gpLabels() { return GP.ps ? { a: '✕', b: '○', x: '□', y: '△', rt: 'R2', lb: 'L1', rb: 'R1', st: 'OPTIONS' } : { a: 'A', b: 'B', x: 'X', y: 'Y', rt: 'RT', lb: 'LB', rb: 'RB', st: 'MENU' }; }
+  function gpHelp() { const L = gpLabels(); return `Stick izquierdo: moverte · Stick derecho: mirar · ${L.a}: interactuar o elegir · ${L.b}: regresar o cerrar · ${L.rt} o L3: correr · Cruceta: moverte entre botones de los menús · ${L.lb}/${L.rb}: página anterior/siguiente`; }
+  function gpKey(key, type = 'keydown') { const t = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body; t.dispatchEvent(new KeyboardEvent(type, { key, code: key, bubbles: true, cancelable: true })); }
+  function gpUIRoot() {
+    const list = [...document.querySelectorAll('.open[aria-modal="true"], .open[role="dialog"], #qs-modal.open, .overlay.open, .cine-ui.open, .open.qs-modal')].filter((el) => el.offsetParent !== null || getComputedStyle(el).position === 'fixed');
+    return list.length ? list[list.length - 1] : null;
+  }
+  function gpFocusables(root) {
+    return [...root.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"]), [data-k], [data-pad], [data-r], [data-sv], .playlist-item, li[data-index]')]
+      .filter((el) => !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+  }
+  function gpSetFocus(el) { if (GP.focus) GP.focus.classList.remove('gp-focus'); GP.focus = el; if (el) { el.classList.add('gp-focus'); try { el.focus({ preventScroll: true }); } catch (e) {} el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+  function gpMoveFocus(root, dx, dy) {
+    const f = gpFocusables(root); if (!f.length) return; if (!GP.focus || !f.includes(GP.focus)) { gpSetFocus(f[0]); return; }
+    const r0 = GP.focus.getBoundingClientRect(), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2; let best = null, bs = Infinity;
+    f.forEach((el) => { if (el === GP.focus) return; const r = el.getBoundingClientRect(), ex = r.left + r.width / 2 - cx, ey = r.top + r.height / 2 - cy, along = ex * dx + ey * dy, perp = Math.abs(ex * dy - ey * dx); if (along <= 2) return; const s = along + perp * 2.2; if (s < bs) { bs = s; best = el; } });
+    if (best) gpSetFocus(best); else { const i = f.indexOf(GP.focus); gpSetFocus(f[(i + (dx + dy > 0 ? 1 : -1) + f.length) % f.length]); }
+  }
+  function gpRumble(g, s = .25, w = .45, d = 70) { try { g.vibrationActuator && g.vibrationActuator.playEffect('dual-rumble', { duration: d, strongMagnitude: s, weakMagnitude: w }); } catch (e) {} }
+  const dz = (v) => Math.abs(v) < .17 ? 0 : (v - Math.sign(v) * .17) / .83;
+  let gpLast = performance.now();
+  function gpLoop(now) {
+    requestAnimationFrame(gpLoop); const dt = Math.min(.05, (now - gpLast) / 1000); gpLast = now;
+    const pads = navigator.getGamepads ? navigator.getGamepads() : []; let g = GP.idx >= 0 ? pads[GP.idx] : null;
+    if (!g) { g = [...pads].find((p) => p && p.connected) || null; if (!g) { GP.mx = GP.mz = 0; GP.run = false; return; } GP.idx = g.index; }
+    const B = g.buttons.map((b) => b.pressed || b.value > .5), P = GP.prev, down = (i) => B[i] && !P[i];
+    const ui = gpUIRoot(), lookOnly = !appReady;
+    const ax = dz(g.axes[0] || 0), ay = dz(g.axes[1] || 0), rx = dz(g.axes[2] || 0), ry = dz(g.axes[3] || 0);
+    GP.mx = ui || lookOnly ? 0 : ax; GP.mz = ui || lookOnly ? 0 : -ay; GP.run = !!(B[7] || B[10] || (g.buttons[7] && g.buttons[7].value > .4));
+    if (!ui && appReady && (rx || ry)) { targetYaw -= rx * Math.abs(rx) * dt * 2.9; targetPitch = THREE.MathUtils.clamp(targetPitch - ry * Math.abs(ry) * dt * 2.0, -Math.PI / 3.2, Math.PI / 3.2); }
+    /* cruceta (12↑ 13↓ 14← 15→) con repetición al mantener */
+    const dirs = [[12, 0, -1, 'ArrowUp'], [13, 0, 1, 'ArrowDown'], [14, -1, 0, 'ArrowLeft'], [15, 1, 0, 'ArrowRight']];
+    dirs.forEach(([i, dx, dy, key]) => {
+      const fire = () => { if (imageOverlay.classList.contains('open') && dx) gpKey(key); else if (ui) gpMoveFocus(ui, dx, dy); };
+      if (down(i)) { GP.rep[i] = now + 380; if (ui) fire(); else { keys.add(key.toLowerCase()); } }
+      else if (B[i] && ui && now > (GP.rep[i] || 0)) { GP.rep[i] = now + 130; fire(); }
+      if (!B[i] && P[i]) keys.delete(key.toLowerCase());
+    });
+    if (ui && GP.focus && !ui.contains(GP.focus)) gpSetFocus(null);
+    if (!ui && GP.focus) gpSetFocus(null);
+    /* botones */
+    if (down(0)) {   // ✕ / A
+      if (ui) { const f = gpFocusables(ui); if (!GP.focus || !f.includes(GP.focus)) gpSetFocus(f[0] || null); else if (GP.focus.matches('input, textarea, select')) { GP.focus.focus(); gpKey('Enter'); } else GP.focus.click(); }
+      else gpKey('Enter');
+      gpRumble(g);
+    }
+    if (down(1) || down(9)) { gpKey('Escape'); gpRumble(g, .15, .3, 50); }   // ○ / B · OPTIONS / MENU
+    if (down(2) && !ui) gpKey('e');                                         // □ / X: interactuar (alternativo)
+    if (down(4)) gpKey(ui ? 'PageUp' : 'ArrowLeft'); if (down(5)) gpKey(ui ? 'PageDown' : 'ArrowRight');
+    if (!ui && imageOverlay.classList.contains('open')) {}
+    if (down(8) || down(3)) showToast(gpHelp(), 7000);                     // SHARE/VIEW o △/Y: ayuda de controles
+    GP.prev = B;
+  }
+  window.addEventListener('gamepadconnected', (e) => {
+    GP.idx = e.gamepad.index; GP.name = e.gamepad.id; GP.ps = /054c|sony|playstation|dualsense|dualshock|wireless controller/i.test(e.gamepad.id);
+    initSFX(); showToast(`🎮 Control ${GP.ps ? 'de PlayStation' : /xbox|045e|xinput/i.test(e.gamepad.id) ? 'de Xbox' : ''} conectado. ${gpHelp()}`, 9000); gpRumble(e.gamepad, .4, .6, 160);
+  });
+  window.addEventListener('gamepaddisconnected', (e) => { if (e.gamepad.index === GP.idx) { GP.idx = -1; GP.mx = GP.mz = 0; GP.run = false; gpSetFocus(null); showToast('Control desconectado. Puedes volver a conectarlo cuando quieras: presiona cualquier botón al hacerlo.', 5000); } });
+  requestAnimationFrame(gpLoop);
+  function gpInvite() { if (GP.invited) return; GP.invited = true; const has = navigator.getGamepads && [...navigator.getGamepads()].some((p) => p && p.connected); if (has || !('getGamepads' in navigator)) return;
+    showToast('🎮 ¿Tienes un control de PlayStation o Xbox? Conéctalo por USB o Bluetooth y presiona cualquier botón: podrás recorrer todo el Instituto con él. También puedes conectarlo más tarde.', 9000); }
   window.addEventListener('blur', () => { keys.clear(); Object.keys(touchDir).forEach((k) => { touchDir[k] = false; }); });
   document.querySelectorAll('[data-move]').forEach((button) => {
     const dir = button.dataset.move, on = (e) => { e.preventDefault(); initSFX(); touchDir[dir] = true; }, off = () => { touchDir[dir] = false; };
@@ -5039,7 +5259,7 @@ renderLyrics();
       if (CLOUD.user) {
         body = `<p class="iq-sub">Hola, <b>${esc_(cloudName())}</b> · ${esc_(CLOUD.user.email || '')}</p><div class="iq-list"><div class="iq-prof iq-static"><b>Tu recorrido</b><small>${esc_(saveSummary({ data: CLOUD.data, updated: CLOUD.data && CLOUD.data.t }))}</small></div></div>
           <div class="iq-grid">${CLOUD.data ? '<button type="button" class="iq-btn" data-v="cloud-reset">Reiniciar mi recorrido</button>' : '<span></span>'}<button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button>
-          <button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button><span></span><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión</button></div>`;
+          <button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button><span></span><button type="button" class="iq-link" data-v="cloud-mfa">Verificación en dos pasos</button><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión</button></div>`;
       } else {
         body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión para continuar tu recorrido desde cualquier dispositivo.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
           <div class="iq-grid"><button type="button" class="iq-btn" data-v="cloud-new">Crear una cuenta nueva</button><button type="submit" class="iq-btn iq-main">Iniciar sesión</button>
@@ -5213,6 +5433,7 @@ renderLyrics();
     if (v === 'guest') { loginClose(); saveStart(null, null); }
     else if (v === 'cloud-go') { loginClose(); saveStart('@cloud', CLOUD.data); }
     else if (v === 'cloud-fresh') { loginClose(); saveStart('@cloud', null); }
+    else if (v === 'cloud-mfa') { if (window.QXMFA && CLOUD.user) QXMFA.manage(CLOUD.A, CLOUD.user); }   // v33
     else if (v === 'cloud-out') { b.disabled = true; logoutBell(); sesClear(); try { await CLOUD.A.signOut(CLOUD.auth); } catch (er) {} setTimeout(() => location.reload(), 1600); }
     else if (v === 'cloud-reset-yes') {
       b.disabled = true; try { await CLOUD.F.setDoc(cloudRef(), { nombre: cloudName(), progreso: null, actualizado: CLOUD.F.serverTimestamp() }, { merge: true }); } catch (er) {}
@@ -5228,18 +5449,19 @@ renderLyrics();
     else if (v === 'copy') { const ta = document.querySelector('#iq-login .iq-code'); ta.select(); try { await navigator.clipboard.writeText(ta.value); showToast('Código de respaldo copiado'); } catch (er) { document.execCommand && document.execCommand('copy'); showToast('Código seleccionado: cópialo con Ctrl+C'); } }
     else loginShow(v);
   }
+  function mfaWrap() { const nx = CLOUD.next; CLOUD.next = () => { nx(); setTimeout(() => { try { window.QXMFA && QXMFA.invite(CLOUD.A, CLOUD.user); } catch (x) {} }, 900); }; }   // v33: invitación al autenticador tras entrar o registrarse
   async function loginSubmit(e) {
     e.preventDefault(); const f = e.target, fd = new FormData(f), err = f.querySelector('.iq-err'), kind = f.dataset.f;
     const btn = f.querySelector('[type=submit]'); if (btn) btn.disabled = true; const done_ = () => { if (btn) btn.disabled = false; };
     if (kind === 'cin') {
-      try { const cr = await CLOUD.A.signInWithEmailAndPassword(CLOUD.auth, String(fd.get('e')).trim(), fd.get('p')); CLOUD.user = cr.user; CLOUD.data = await cloudLoad(); }
+      try { const cr = await QXMFA.signIn(CLOUD.A, CLOUD.auth, String(fd.get('e')).trim(), fd.get('p')); CLOUD.user = cr.user; CLOUD.data = await cloudLoad(); }
       catch (er) { err.textContent = cloudErr(er); done_(); return; }
       CLOUD.next = () => {
         if (navGate()) { loginShow('gate', 'Tu cuenta aún no registra los siete códigos del Ecosistema Quimera.'); return; }
         if (!CLOUD.data && Object.values(SAVE.store.profiles).some((x) => x.data)) { loginShow('import'); return; }
         loginClose(); saveStart('@cloud', CLOUD.data);
       };
-      loginShow('cloud-dur'); return;
+      mfaWrap(); loginShow('cloud-dur'); return;
     }
     if (kind === 'cup') {
       if (fd.get('p') !== fd.get('p2')) { err.textContent = 'Las contraseñas no coinciden.'; done_(); return; }
@@ -5252,7 +5474,7 @@ renderLyrics();
       else if (Object.values(SAVE.store.profiles).some((x) => x.data)) { CLOUD.data = null; loginShow('import'); }
       else saveStart('@cloud', null);
       };
-      loginShow('cloud-dur'); return;
+      mfaWrap(); loginShow('cloud-dur'); return;
     }
     if (kind === 'cfg') {
       try { await CLOUD.A.sendPasswordResetEmail(CLOUD.auth, String(fd.get('e')).trim()); err.style.color = '#9fe3b0'; err.textContent = 'Listo: revisa tu correo (y la carpeta de spam) para crear tu contraseña nueva.'; }
@@ -5726,18 +5948,13 @@ renderLyrics();
       currentZone = 'formative'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x07080e, .0058);
       const W = 24, L = 44;
-      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 5, pal: 3, chandStep: 1, floorEmblemZ: 6, windows: false, endEmblem: false, plinthGaps: DOOR_Z, plinthGapW: 1.5 });   // v18: sin zócalo al pie de cada puerta
+      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 5, pal: 3, chandStep: 1, floorEmblemZ: 6, windows: false, endWins: true, endClocks: true, endTitle: 'Área Informativa', endSub: 'Diez salas de cine · una por cada área del conocimiento', plinthGaps: DOOR_Z, plinthGapW: 1.5 });   // v33: muro del fondo igual al del Ala Visual   // v18: sin zócalo al pie de cada puerta
       returnPortal = addReturnPortal(W, L, 'Regresar al vestíbulo central');
       ACAD.forEach((A, a) => {
         const side = a < 5 ? -1 : 1, z = DOOR_Z[a % 5], x = side * (W / 2 - .24);
         labWing.glassDoor({ x, z, ry: side < 0 ? Math.PI / 2 : -Math.PI / 2, title: 'SALA ' + pad2(a + 1), sub: A.short + ' · cine', warm: a % 2 === 0, action: 'formCinema', data: { a }, label: 'Entrar a la sala de cine · ' + A.name, w: 2.8, h: 4.2, signW: 3.9 });
         addEmitter(new THREE.Vector3(x - side * 1.4, 5.4, z), 0xffcf7a, 10, 7, .1);
       });
-      /* pantalla monumental al fondo y proyector antiguo al centro */
-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(13, 5.7), new THREE.MeshBasicMaterial({ map: hallScreenTex(), color: new THREE.Color(1.15, 1.15, 1.15) })); scr.position.set(0, 4.4, -L / 2 + .32); world.add(scr);
-      const fb = new Batch(); fb.box(13.5, .2, .2, M.gold, 0, 7.35, -L / 2 + .36); fb.box(13.5, .2, .2, M.gold, 0, 1.45, -L / 2 + .36); fb.box(.2, 6.1, .2, M.gold, -6.7, 4.4, -L / 2 + .36); fb.box(.2, 6.1, .2, M.gold, 6.7, 4.4, -L / 2 + .36);
-      fb.build(world);
-      addEmitter(new THREE.Vector3(0, 4.4, -L / 2 + 2), 0x7fd8ff, 22, 16, .2);
       flushFire(world);
       zoneBounds = { minX: -9.9, maxX: 9.9, minZ: -L / 2 + 1.4, maxZ: L / 2 - 2 };
       if (o.from === 'cinema') { const a = S.lastA, side = a < 5 ? -1 : 1; setCamera(side * (W / 2 - 3.6), 1.72, DOOR_Z[a % 5], side < 0 ? -Math.PI / 2 : Math.PI / 2, 0); }
@@ -6461,7 +6678,7 @@ renderLyrics();
       const H = F1_HALLS[h]; currentZone = 'f1hall'; S.hall = h; activeCollection = null; $('touch-controls').classList.add('active');
       newWorld('interior', 0x0a101c, .0062); S.elev = [];
       const W = 20, L = 28;
-      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 3, pal: h + 1, chandStep: 1, floorEmblemZ: 0, windows: false, endWins: true, plinthGaps: F1_Z, plinthGapW: 1.75 });
+      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 3, pal: h + 1, chandStep: 1, floorEmblemZ: 0, windows: false, endWins: true, plinthGaps: F1_Z, plinthGapW: 1.75, endTitle: H.name, endSub: 'Primer piso · Instituto Quimera' });
       returnPortal = addReturnPortal(W, L, 'Regresar al primer piso');
       [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, hallEndWin ? Math.min(2.35, hallEndWin.bottom - .5) : 2.35, -L / 2 + .3), 2.4));
       const tc = makeCanvas(1200, 300), tx = tc.getContext('2d'); tx.fillStyle = '#08101c'; tx.fillRect(0, 0, 1200, 300); tx.strokeStyle = H.hex; tx.lineWidth = 8; tx.strokeRect(8, 8, 1184, 284); tx.textAlign = 'center'; tx.fillStyle = '#f3dcaa'; tx.font = '700 110px Cinzel, Georgia, serif'; tx.fillText(H.title, 600, 150, 1120); tx.fillStyle = '#8fd5e1'; tx.font = '500 38px Manrope, Arial'; tx.fillText(H.sub, 600, 235, 1120);
@@ -6483,7 +6700,7 @@ renderLyrics();
     function buildF1Stub(h, i) {
       const H = F1_HALLS[h], d = H.doors[i]; currentZone = 'f1stub'; activeCollection = null; $('touch-controls').classList.add('active');
       newWorld('interior', 0x0a101c, .0064); S.elev = [];
-      const W = 18, L = 22; buildHall({ W, L, wallH: 7.6, rise: 3.2, bays: 3, pal: i, chandStep: 1, floorEmblemZ: 0, windows: true, winTop: true, endWins: true });
+      const W = 18, L = 22; buildHall({ W, L, wallH: 7.6, rise: 3.2, bays: 3, pal: i, chandStep: 1, floorEmblemZ: 0, windows: true, winTop: true, endWins: true, endTitle: d.charAt(0) + d.slice(1).toLowerCase(), endSub: H.name });
       returnPortal = addReturnPortal(W, L, 'Regresar a ' + H.name);
       [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, hallEndWin ? Math.min(2.35, hallEndWin.bottom - .5) : 2.35, -L / 2 + .3), 2.4));
       const c = makeCanvas(1000, 560), x = c.getContext('2d'); x.fillStyle = 'rgba(4,10,18,.92)'; x.fillRect(0, 0, 1000, 560); x.strokeStyle = H.hex; x.lineWidth = 8; x.strokeRect(8, 8, 984, 544); x.textAlign = 'center';
@@ -6509,7 +6726,7 @@ renderLyrics();
       const K = KINDS[k]; currentZone = 'f1room'; S.kind = k; activeCollection = null; $('touch-controls').classList.add('active');
       newWorld('interior', 0x0a101c, .0064); S.elev = [];
       const W = 20, L = 28;
-      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 5, pal: k, chandStep: 1, floorEmblemZ: 0, windows: true, winTop: true, endWins: true });
+      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 5, pal: k, chandStep: 1, floorEmblemZ: 0, windows: true, winTop: true, endWins: true, endTitle: K.name, endSub: 'Área Formativa · primer piso' });
       returnPortal = addReturnPortal(W, L, 'Regresar al primer piso');
       [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, hallEndWin ? Math.min(2.35, hallEndWin.bottom - .5) : 2.35, -L / 2 + .3), 2.4));   // v24: un reloj a cada lado, junto a los estandartes, a la altura de la llama
       const zs = [-9.6, -4.8, 0, 4.8, 9.6];
@@ -10277,6 +10494,7 @@ renderLyrics();
     $('loader').classList.add('done'); flashOverlay.classList.add('reveal');
     setTimeout(() => { if (!hintHidden) $('controls-hint').classList.add('show'); }, 4200);
     setTimeout(() => $('controls-hint').classList.remove('show'), 22000);
+    setTimeout(gpInvite, 6500);   // v33: invitación a conectar un control
   }
 
   await init();

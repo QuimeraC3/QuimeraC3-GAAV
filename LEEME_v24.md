@@ -112,3 +112,23 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
   - **Cuándo aparece:** solo en el Modo de Supervisión.
   - **Animación:** respira, mueve las branquias, parpadea, sigue con la mirada al visitante y lo saluda al acercarse.
   - **Interacción:** con «Saludar al Dr. GizMOgwai» (Enter) aparece su presentación.
+
+## v33
+
+- **Ala de Audio**
+  - **Anillos de la rockola:** tres anillos concéntricos mecánicos, al estilo de la máquina de «Contact», rodean la rockola y su ADN. Giran sobre sí mismos y alrededor del eje, se inclinan y aceleran con la música. Su inclinación está limitada para que nunca toquen la base ni el ecualizador.
+  - **Letrero:** «QUIMERA · ELECTROTANGO» es ahora una placa curva al frente de la base, entre el borde del círculo negro y las barras del ecualizador.
+  - **Posición:** la rockola se recorrió media loseta (1 m) hacia el muro del emblema. El emblema y el círculo de runas del piso quedan centrados entre la entrada y el borde de la base.
+- **Área Informativa:** el muro del fondo es igual al del Ala Visual, con ventanales, estandartes, braseros, emblema y placa «Instituto Quimera», más un reloj bajo cada ventanal. El Ala Visual también tiene ahora esos relojes.
+- **Letreros de sala:** sobre el emblema y los estandartes aparece el nombre del área o sala. Esto aplica al Ala Visual, las ocho colecciones, el Ala de Audio, el Área Informativa, los pasillos del primer piso, sus salas y las salas del Área Formativa.
+- **Controles de PlayStation y Xbox**
+  - **Invitación:** al cargar, se invita a conectar un control. También puede conectarse más tarde.
+  - **Movimiento:** stick izquierdo para caminar (analógico) y stick derecho para mirar.
+  - **Botones:** ✕/A interactúa o elige; ○/B regresa o cierra; R2/RT o L3 corre; △/Y muestra la ayuda.
+  - **Menús:** la cruceta mueve el foco entre botones (rockola, PIN Pad, formularios y salas de cine). L1/R1 pasan de página.
+  - **Vibración:** el control vibra al interactuar, si lo admite.
+- **Verificación en dos pasos (opcional):** usa el TOTP nativo de Firebase.
+  - **Invitación:** tras iniciar sesión o registrarse se invita a activar una app de autenticación.
+  - **Inicio de sesión:** si la cuenta ya la tiene activa, se pide el código de 6 dígitos al entrar.
+  - **Ajustes:** el botón «Verificación en dos pasos» de la ventana de cuenta permite activarla o desactivarla.
+  - **Requisito:** debe habilitarse una vez en Firebase; los pasos están en ACTIVAR_AUTENTICADOR.md.
