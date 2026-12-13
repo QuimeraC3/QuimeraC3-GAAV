@@ -93,3 +93,22 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
 
 - **Ayuda del PIN Pad:** si un renglón de runas sale en rojo, debajo de la pantalla aparece lo que se escribió en letras latinas, para encontrar la runa equivocada.
 - **Verificación:** con las cinco claves correctas el acertijo se completa. Probado de punta a punta.
+
+## v31
+
+- **Mensaje del modo de supervisión:** dice ahora «Modo de Supervisión Dr. Gizmo Mogwai…» y explica que ambos elevadores llevan a los tres pisos.
+- **Nivel S1 (Dr. Cerezo y Tere):** al elegirlo, primero se pide el código de 6 dígitos del autenticador y después aparece el Encrypting PIN Pad.
+- **Minirreproductor:**
+  - **Álbum:** «QUIMERA - ELECTROTANGO» va arriba, en un solo renglón, y se extiende sobre los botones.
+  - **Canción:** su nombre está más abajo y en letra más grande.
+  - **Espectro:** queda junto al borde inferior.
+
+## v32
+
+- **Dr. GizMOgwai:** personaje original en 3D inspirado en Xibalbá, el ajolote leucístico del Dr. Cerezo.
+  - **Aspecto:** piel blanca rosada con pecas tenues, ojos negros (no es albino) y tres branquias rosadas por lado.
+  - **Vestuario:** bata con «BUAP» e «IPN» bordados en los bolsillos, estetoscopio y espejo frontal.
+  - **Ubicación:** está en el Vestíbulo Central, sobre un estrado con su placa. Ya no tiene medallón detrás.
+  - **Cuándo aparece:** solo en el Modo de Supervisión.
+  - **Animación:** respira, mueve las branquias, parpadea, sigue con la mirada al visitante y lo saluda al acercarse.
+  - **Interacción:** con «Saludar al Dr. GizMOgwai» (Enter) aparece su presentación.
