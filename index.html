@@ -91,7 +91,7 @@
     .intro-button:hover { background: rgba(199,154,85,.27); box-shadow: 0 0 32px rgba(199,154,85,.2); transform: translateY(-2px); }
 
     /* Interfaz de navegación */
-    #topbar { position: fixed; z-index: 5; top: 22px; right: 22px; left: auto; transform: none; width: min(660px, calc(100vw - 520px)); display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 16px; border: 1px solid rgba(199,154,85,.28); background: rgba(5,10,18,.68); backdrop-filter: blur(16px); box-shadow: 0 12px 40px rgba(0,0,0,.2); opacity: 0; visibility: hidden; transition: opacity .5s ease; }
+    #topbar { position: fixed; z-index: 5; top: 22px; right: 14px; left: auto; transform: none; width: min(660px, calc(100vw - 520px)); display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 16px; border: 1px solid rgba(199,154,85,.28); background: rgba(5,10,18,.68); backdrop-filter: blur(16px); box-shadow: 0 12px 40px rgba(0,0,0,.2); opacity: 0; visibility: hidden; transition: opacity .5s ease; }
     #topbar.visible { opacity: 1; visibility: visible; }
     .topbar-brand { min-width: 0; }
     .topbar-overline { display: block; margin-bottom: 3px; color: var(--cyan); font-size: .55rem; letter-spacing: .26em; text-transform: uppercase; }
@@ -433,7 +433,7 @@
     @media (max-width: 760px) { #narr { bottom: 92px; padding: 6px 8px 6px 12px; font-size: .72rem; } }
 
     /* ===== v8 · Misión de los seis cristales ===== */
-    #quest-hud { position: fixed; z-index: 30; top: 78px; right: 14px; display: none; flex-direction: column; align-items: flex-end; gap: 4px; padding: 8px 12px; border: 1px solid rgba(127,230,246,.45); border-radius: 12px; background: rgba(4,10,20,.72); color: #dff6ff; font: 600 .72rem/1.2 var(--sans, Manrope, Arial); cursor: pointer; backdrop-filter: blur(6px); }
+    #quest-hud { position: fixed; z-index: 30; top: calc(var(--tb-b, 96px) + 10px); right: 14px; display: none; flex-direction: column; align-items: flex-end; gap: 4px; padding: 8px 12px; border: 1px solid rgba(127,230,246,.45); border-radius: 12px; background: rgba(4,10,20,.72); color: #dff6ff; font: 600 .72rem/1.2 var(--sans, Manrope, Arial); cursor: pointer; backdrop-filter: blur(6px); }
     #quest-hud.on { display: flex; }
     #quest-hud .qh-t b { color: #8ff0ff; font-size: .85rem; }
     #quest-hud .qh-r { display: flex; gap: 5px; } #quest-hud .qh-r i { font-style: normal; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(234,210,160,.35); color: rgba(234,210,160,.45); font-size: .8rem; }
@@ -441,7 +441,7 @@
     #quest-hud .qh-r i.placed { border-color: #8ff0ff; background: rgba(143,240,255,.25); color: #fff; box-shadow: 0 0 12px rgba(143,240,255,.8); }
     #quest-hud .qh-h { color: #ffd27a; font-weight: 500; font-size: .66rem; }
     body.cine-on #crosshair, body.cine-on .crosshair, body.cine-on #controls-hint { opacity: 0 !important; }
-    @media (max-width: 760px) { #quest-hud { top: 64px; right: 8px; padding: 6px 9px; } }
+    @media (max-width: 760px) { #quest-hud { top: calc(var(--tb-b, 96px) + 8px); right: 8px; padding: 6px 9px; } }
 
     /* ===== v8 · Área Informativa: programa de la sala de cine ===== */
     :is(#cine-ui, #f1-ui, #q-ui) { position: fixed; z-index: 45; top: 0; right: 0; bottom: 0; width: min(430px, 100vw); display: flex; padding: 74px 12px 14px; pointer-events: none; opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .3s; }
@@ -571,7 +571,7 @@
     #qs-modal .qs-row.sel { border-color: rgba(227,180,79,.45); background: rgba(227,180,79,.06); }
     #qs-modal .qs-row .qs-n { flex: none; width: 16px; color: #6d5a2c; font-size: .7rem; } #qs-modal .qs-row .qs-v { display: flex; flex-wrap: wrap; gap: 1px 2px; }
     #qs-modal .qs-row i { font-style: normal; min-width: .72em; text-align: center; } #qs-modal .qs-row i.cur { animation: qsCur 1s steps(1) infinite; } #qs-modal .qs-row b { color: inherit; padding: 0 2px; }
-    #qs-modal .qs-row.rune { font-size: .82rem; letter-spacing: -.02em; } #qs-modal .qs-row.rune .qs-v { flex-wrap: nowrap; gap: 0; } #qs-modal .qs-row.rune i { min-width: .74em; } #qs-modal .qs-row.rune b { padding: 0 1px; }
+    #qs-modal .qs-row.rune { font-size: 1.0rem; letter-spacing: -.02em; } #qs-modal .qs-row.rune .qs-v { flex-wrap: nowrap; gap: 0; } #qs-modal .qs-row.rune i { min-width: .74em; } #qs-modal .qs-row.rune b { padding: 0 1px; }
     @keyframes qsCur { 50% { background: rgba(227,180,79,.55); color: #000; } }
     #qs-modal .qs-row.ok { color: #3bf07f; } #qs-modal .qs-row.bad { color: #ff4a4a; }
     #qs-modal .qs-screen.flipA { background: #22e070; } #qs-modal .qs-screen.flipA .qs-row, #qs-modal .qs-screen.flipA .qs-n { color: #000 !important; border-color: transparent; background: transparent; }
@@ -582,6 +582,9 @@
     #qs-modal .qs-keys button { padding: 12px 0; border-radius: 8px; border: 1px solid #4a4e54; background: linear-gradient(180deg, #4a4d52, #2a2c30); color: #f2f2f2; font: 700 1.15rem/1 Consolas, "Segoe UI Historic", "Noto Sans Runic", monospace; cursor: pointer; box-shadow: 0 2px 0 #0c0d0f; }
     #qs-modal .qs-keys.rune button { padding: 10px 0; font-size: 1.15rem; } #qs-modal .qs-keys.rune button.fn { grid-column: span 4; }
     #qs-modal .qs-keys button:active { transform: translateY(2px); box-shadow: none; } #qs-modal .qs-keys button.fn { color: #ffcf7a; }
+    #qs-modal .qs-rn { width: .62em; height: .95em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    #qs-modal .qs-keys .qs-rn { width: 1.05rem; height: 1.6rem; stroke-width: 1.5; } #qs-modal .qs-tog .qs-rn { width: .75rem; height: 1.1rem; }
+    #qs-modal .qs-row.rune i .qs-rn { width: .58em; height: .92em; }
     #qs-modal .qs-hint { margin: 10px 0 0; color: #8d9096; font-size: .7rem; }
     #cab-skip { position: fixed; z-index: 66; right: 16px; bottom: 18px; display: none; padding: 9px 16px; border: 1px solid #c79a55; border-radius: 999px; background: rgba(10,10,14,.82); color: #fff4dc; font: 600 .78rem/1 var(--sans, Manrope, Arial); cursor: pointer; } #cab-skip.on { display: block; }
     #qs-modal .qs-screen.granted { background: #000; min-height: 196px; display: flex; align-items: center; justify-content: center; }
@@ -4517,8 +4520,7 @@ renderLyrics();
       const msg = `Llevas el cristal de la runa ${QRUNES[QUEST.held[0]].name}: primero colócalo en su pilar del portal, al inicio del sendero.`;
       if (ENTRY_ACTIONS.includes(action) || (action === 'atrium' && currentZone === 'exterior') || (action === 'elevator' && data && data.to === 'floor1') || (action === 'elevBtn' && data && data.to === 1)) return msg;
     }
-    if (action === 'elevator' && data && data.to === 'sotano' && !QS.allowed()) return 'Este elevador desciende al Sótano 01, de acceso reservado.';
-    if (action === 'elevator' && data && data.to === 'floor1' && !QUEST.elevOn && !QS.on()) return 'Los elevadores se habilitarán cuando completes la exploración de la planta baja (cinco cristales colocados en el portal).';
+    if (action === 'elevator' && data && (data.to === 'floor1' || data.to === 'sotano') && !QUEST.elevOn && !QS.on()) return 'Los elevadores se habilitarán cuando completes la exploración de la planta baja (cinco cristales colocados en el portal).';
     return null;
   }
   let qDenyT = 0;
@@ -5174,6 +5176,9 @@ renderLyrics();
     const HASH = ['c64c39e173d0abafd0b94d6688ea1fc206cdf4a578cfdcabc601587f4df25247', '1be5c6893a53f40b0d498fa3a2ec98c640a6b4c99b28389b9629598fb3d70513', '7ec26e8c6c72a7dd164f3cd0d99ce179835d3642f1daee35d28061286314444e', '2de62d38dd5680c97995e58b9efd2cc35dd3ff6d5139577845fe304f4b19bf86', '48ef9f33def0ee7b2de46dc3ead0a49f98092e67228384bbf4f9425b917304c6'];
     const ROWS = [{ kind: 'num', seg: [8] }, { kind: 'num', seg: [8] }, { kind: 'num', seg: [8] }, { kind: 'rune', seg: [5, 6, 6, 7] }, { kind: 'rune', seg: [5, 6, 7] }];
     const FUTHARK = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ', 'ᛇ', 'ᛈ', 'ᛉ', 'ᛊ', 'ᛏ', 'ᛒ', 'ᛖ', 'ᛗ', 'ᛚ', 'ᛜ', 'ᛞ', 'ᛟ'];
+    /* v28 · runas dibujadas como trazos vectoriales nítidos (ᛖ, ᛗ y ᛞ se distinguen con claridad en cualquier equipo) */
+    const RUNE_D = {'ᚠ':'M2 0V16M2 5L8 0M2 10L8 5','ᚢ':'M2 16V0L8 5V16','ᚦ':'M2 0V16M2 4L7 8L2 12','ᚨ':'M2 0V16M2 0L8 4M2 6L8 10','ᚱ':'M2 16V0L7 3.5L2 7L8 16','ᚲ':'M8 2L2 6.5L8 11','ᚷ':'M1 1L9 15M9 1L1 15','ᚹ':'M2 16V0L7 3.5L2 7','ᚺ':'M2 0V16M8 0V16M2 5L8 10','ᚾ':'M5 0V16M2 6L8 10','ᛁ':'M5 0V16','ᛃ':'M4 2L0.5 6L4 10M6 6L9.5 10L6 14','ᛇ':'M5 0V16M5 0L8.5 3.5M5 16L1.5 12.5','ᛈ':'M2 0V16M2 0L7 3.5L8 1M2 16L7 12.5L8 15','ᛉ':'M5 0V16M5 6.5L1 1.5M5 6.5L9 1.5','ᛊ':'M7.5 0L2 5L8 11L2.5 16','ᛏ':'M5 0V16M1 5L5 0L9 5','ᛒ':'M2 0V16M2 0L7 4L2 8L7 12L2 16','ᛖ':'M1 16V0L5 5L9 0V16','ᛗ':'M1 0V16M9 0V16M1 0L9 9M9 0L1 9','ᛚ':'M2 0V16M2 0L8 5','ᛜ':'M5 3L9 8L5 13L1 8Z','ᛞ':'M1 0V16M9 0V16M1 0L9 16M9 0L1 16','ᛟ':'M1 16L8.5 7L5 2L1.5 7L9 16'};
+    const glyph = (c) => RUNE_D[c] ? `<svg class="qs-rn" viewBox="-1.5 -1.5 13 19" aria-label="${c}"><path d="${RUNE_D[c]}"/></svg>` : esc(c);
     const S = { on: false, presses: [], el: null, row: 0, val: ['', '', '', '', ''], st: ['', '', '', '', ''], pad: 'num', busy: false, secret: null };
     try { S.on = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -5181,6 +5186,10 @@ renderLyrics();
     const allowed = () => ALLOWED.includes(email());
 
     /* ---------- disparador: cinco ENTER frente a un elevador cerrado ---------- */
+    const ACT = 'institutoQuimera.epp.v1';
+    const activated = () => { try { return CLOUD.user && (JSON.parse(localStorage.getItem(ACT) || '[]')).includes(CLOUD.user.uid); } catch (e) { return false; } };
+    function setActivated() { try { const a = JSON.parse(localStorage.getItem(ACT) || '[]'); if (CLOUD.user && !a.includes(CLOUD.user.uid)) { a.push(CLOUD.user.uid); localStorage.setItem(ACT, JSON.stringify(a)); } } catch (e) {} }
+    function pad(cb) { S.cb = cb; initSFX(); labWing.tone([523, 659, 784], 'sine', 1.4, .03); pinPad(); }
     function press() {
       if (S.el || S.on || currentZone !== 'atrium') return;
       const now = performance.now(); S.presses = S.presses.filter((t) => now - t < 4000); S.presses.push(now);
@@ -5213,7 +5222,7 @@ renderLyrics();
       S.el.innerHTML = html; S.el.classList.add('open'); document.body.classList.add('lab-ui-open');
       const x = S.el.querySelector('.qs-x'); if (x) x.addEventListener('click', close);
     }
-    function close() { if (!S.el || S.busy) return; S.el.classList.remove('open'); document.body.classList.remove('lab-ui-open'); setTimeout(() => { if (S.el && !S.el.classList.contains('open')) { S.el.remove(); S.el = null; window.removeEventListener('keydown', onKey, true); } }, 400); }
+    function close() { if (!S.el || S.busy) return; S.cb = null; S.el.classList.remove('open'); document.body.classList.remove('lab-ui-open'); setTimeout(() => { if (S.el && !S.el.classList.contains('open')) { S.el.remove(); S.el = null; window.removeEventListener('keydown', onKey, true); } }, 400); }
     async function open() {
       initSFX(); labWing.tone([523, 659, 784], 'sine', 1.4, .03);
       shell(`<div class="qs-card qs-auth"><button type="button" class="qs-x" aria-label="Cerrar">×</button><p class="qs-k">Instituto Quimera · Supervisión</p><h2>Acertijo del guardián</h2><p class="qs-sub">Consultando tu llave de acceso…</p></div>`);
@@ -5253,14 +5262,14 @@ renderLyrics();
     const total = (r) => ROWS[r].seg.reduce((a, b) => a + b, 0);
     function rowHTML(r) {
       const R = ROWS[r], v = [...S.val[r]]; let i = 0, h = '';
-      R.seg.forEach((n, si) => { for (let k = 0; k < n; k++, i++) h += `<i class="${i === v.length && r === S.row && S.st[r] !== 'ok' ? 'cur' : ''}">${v[i] ? esc(v[i]) : '·'}</i>`; if (si < R.seg.length - 1) h += '<b>:</b>'; });
+      R.seg.forEach((n, si) => { for (let k = 0; k < n; k++, i++) h += `<i class="${i === v.length && r === S.row && S.st[r] !== 'ok' ? 'cur' : ''}">${v[i] ? glyph(v[i]) : '·'}</i>`; if (si < R.seg.length - 1) h += '<b>:</b>'; });
       return `<button type="button" class="qs-row ${R.kind} ${S.st[r]} ${r === S.row ? 'sel' : ''}" data-r="${r}" aria-label="Renglón ${r + 1}"><span class="qs-n">${r + 1}</span><span class="qs-v">${h}</span></button>`;
     }
     function pinPad() {
       S.row = 0; S.val = ['', '', '', '', '']; S.st = ['', '', '', '', '']; S.pad = 'num';
       initSFX(); playChimeSFX();
       shell(`<div class="qs-card qs-epp"><button type="button" class="qs-x" aria-label="Cerrar">×</button>
-        <div class="qs-head"><p class="qs-k">Encrypting PIN Pad · Instituto Quimera</p><div class="qs-tog" role="group" aria-label="Teclado"><button type="button" data-pad="num" aria-pressed="true">0-9</button><button type="button" data-pad="rune" aria-pressed="false" title="Futhark antiguo">ᚠ</button></div></div>
+        <div class="qs-head"><p class="qs-k">Encrypting PIN Pad · Instituto Quimera</p><div class="qs-tog" role="group" aria-label="Teclado"><button type="button" data-pad="num" aria-pressed="true">0-9</button><button type="button" data-pad="rune" aria-pressed="false" title="Futhark antiguo">${glyph('ᚠ')}</button></div></div>
         <div class="qs-screen" aria-live="polite"></div>
         <div class="qs-keys"></div>
         <p class="qs-hint">Toca un renglón para elegirlo. Cada código se comprueba al completarse.</p></div>`);
@@ -5272,7 +5281,7 @@ renderLyrics();
     function setPad(p) {
       S.pad = p; const k = S.el.querySelector('.qs-keys'); S.el.querySelectorAll('.qs-tog [data-pad]').forEach((b) => { const on = b.dataset.pad === p; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); });
       const ks = p === 'num' ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'clr'] : [...FUTHARK, 'del', 'clr'];
-      k.className = 'qs-keys ' + p; k.innerHTML = ks.map((x) => `<button type="button" data-k="${x}" class="${x === 'del' || x === 'clr' ? 'fn' : ''}" aria-label="${x === 'del' ? 'Borrar un carácter' : x === 'clr' ? 'Borrar el renglón' : x}">${x === 'del' ? '⌫' : x === 'clr' ? 'C' : x}</button>`).join('');
+      k.className = 'qs-keys ' + p; k.innerHTML = ks.map((x) => `<button type="button" data-k="${x}" class="${x === 'del' || x === 'clr' ? 'fn' : ''}" aria-label="${x === 'del' ? 'Borrar un carácter' : x === 'clr' ? 'Borrar el renglón' : x}">${x === 'del' ? '⌫' : x === 'clr' ? 'C' : glyph(x)}</button>`).join('');
     }
     function draw() { const s = S.el && S.el.querySelector('.qs-screen'); if (s) s.innerHTML = ROWS.map((_, r) => rowHTML(r)).join(''); }
     function blip(ok) { try { labWing.tone(ok ? [1046] : [330], ok ? 'sine' : 'square', ok ? .09 : .14, ok ? .03 : .02); } catch (e) {} }
@@ -5314,6 +5323,8 @@ renderLyrics();
       await sleep(2000);
       card.classList.add('fade'); await sleep(650);
       S.el.classList.remove('open'); document.body.classList.remove('lab-ui-open'); S.busy = false; S.el.remove(); S.el = null; window.removeEventListener('keydown', onKey, true);
+      if (S.cb) { const cb = S.cb; S.cb = null; cb(); return; }   // v28: acceso al S1 desde la cabina
+      setActivated();
       S.on = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
       QE.superUnlock();
       showToast('Modo de supervisión activo: elevadores habilitados durante esta sesión.');
@@ -5329,7 +5340,7 @@ renderLyrics();
       loop();
       return { fade: (ms) => { const t0 = performance.now(); const f = () => { op = Math.max(0, 1 - (performance.now() - t0) / ms); if (op > 0) requestAnimationFrame(f); else { alive = false; c.remove(); } }; requestAnimationFrame(f); } };
     }
-    return { press, on: () => S.on, allowed, isOpen: () => !!(S.el && S.el.classList.contains('open')) };
+    return { press, pad, activated, on: () => S.on, allowed, isOpen: () => !!(S.el && S.el.classList.contains('open')) };
   })();
   if (DEBUG) window.__QS = QS;
   /* ==================================================================
@@ -5936,7 +5947,7 @@ renderLyrics();
       const hit = new THREE.Mesh(new THREE.BoxGeometry(EW + .6, EH, .6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(.15, EH / 2, .4); g.add(hit);
       hit.userData = { action: 'elevator', data, label: 'Llamar al elevador' + (label.includes('·') ? ' ·' + label.split('·')[1] : '') }; interactables.push(hit);
       const E = { g, leaves, btn, ledMat, open: 0, EW, data, warned: false, inv: new THREE.Matrix4().copy(g.matrixWorld).invert(), called: false, arriveT: 0, awayT: 0, dC, dT, floorTxt, dispK: '' }; S.elev.push(E);
-      if (S.arriveAny && (data.side === undefined || data.side === S.side || data.to === 'up' || data.to === 'down')) { E.open = 1; E.called = true; E.fired = true; }
+      if (S.arriveAny && (data.side === undefined || data.side === S.side || data.to === 'up' || data.to === 'down')) { E.open = 1; E.called = true; E.fired = true; E.arrClose = 2.6; }   // v28: al salir, se cierra y regresa a PB
       elevDisp(E, floorTxt, 0);
       [-1, 1].forEach((k) => { const q = new THREE.Vector3(k * (EW / 2 + .2), 0, .4).applyMatrix4(g.matrixWorld); colliders.push({ x: q.x, z: q.z, r: .32 }); });
       return E;
@@ -5948,9 +5959,9 @@ renderLyrics();
       if (dir) { x.font = '700 52px Arial'; x.fillText(dir > 0 ? '▲' : '▼', 52, 68); } x.shadowBlur = 0; E.dT.needsUpdate = true;
     }
     function callElev(E) {
-      if (E.called) return; E.called = true; E.arriveT = 1.6; E.awayT = 0; ding();
-      const other = E.floorTxt === '1' ? 'PB' : E.floorTxt === 'S1' ? 'PB' : (E.data.to === 'sotano' ? 'S1' : '1'), dir = E.floorTxt === '1' ? 1 : E.floorTxt === 'S1' ? -1 : (E.data.to === 'sotano' ? 1 : -1);
-      elevDisp(E, other, dir); setTimeout(() => elevDisp(E, '·', dir), 700); setTimeout(() => { elevDisp(E, E.floorTxt, 0); ding(); }, 1500);
+      if (E.called) return; E.called = true; E.awayT = 0; E.arrClose = 0; ding();
+      if (E.floorTxt === 'PB') { E.arriveT = .25; elevDisp(E, 'PB', 0); }   // v28: el elevador espera en planta baja: abre de inmediato
+      else { const dir = E.floorTxt === '1' ? 1 : -1; E.arriveT = 5.5; elevDisp(E, 'PB', dir); setTimeout(() => elevDisp(E, '·', dir), 2600); setTimeout(() => { elevDisp(E, E.floorTxt, 0); ding(); }, 5200); }
       setCaption('Llamaste al <strong>elevador</strong>. Espera a que se abran las puertas y entra.');
     }
     const _el = new THREE.Vector3();
@@ -5964,6 +5975,7 @@ renderLyrics();
         } else E.ledMat.color.setRGB(lock ? 2.2 : .18, lock ? .16 : 2.1, lock ? .12 : .55).multiplyScalar(lock ? .7 + .3 * Math.sin(t * 3.1) : .85 + .15 * Math.sin(t * 2.2));
         _el.copy(camera.position).applyMatrix4(E.inv); const d = Math.hypot(_el.x, _el.z - .6);
         if (lock && E.unlockT < 0) { if (d < 2.6 && !E.warned && !busy) { E.warned = true; questDeny(lock); } if (d > 3.6) E.warned = false; }
+        if (E.arrClose > 0) { E.arrClose -= dt; if (E.arrClose <= 0) { E.called = false; if (E.floorTxt !== 'PB') { elevDisp(E, E.floorTxt, E.floorTxt === 'S1' ? 1 : -1); setTimeout(() => elevDisp(E, '·', E.floorTxt === 'S1' ? 1 : -1), 1500); setTimeout(() => elevDisp(E, 'PB', 0), 3200); } } }
         if (E.called) { E.arriveT -= dt; E.awayT = d > 5 ? E.awayT + dt : 0; if (E.awayT > 4) { E.called = false; E.fired = false; } }   // v24: se cierran si te alejas
         if (E.fired && d > 4.2 && !E.called) E.fired = false;
         const target = (!lock && E.called && E.arriveT <= 0) || E.force ? 1 : 0; E.open += Math.sign(target - E.open) * Math.min(Math.abs(target - E.open), dt / .9);
@@ -5988,7 +6000,7 @@ renderLyrics();
       S.elev = [];
       /* v23: el elevador de la derecha (visto desde la entrada del sendero) solo sube al primer piso; el de la izquierda solo baja al Sótano 01 */
       [-1, 1].forEach((side) => elevPlate(side * 10.2, 6.6, side));   // v27: mismas placas que en el primer piso
-      [-1, 1].forEach((side) => addElevator(side * 10.26, 6.6, side < 0 ? Math.PI / 2 : -Math.PI / 2, side > 0 ? { to: 'floor1', side } : { to: 'sotano', side }, side > 0 ? 'Tomar el elevador · sube al primer piso' : 'Tomar el elevador · baja al Sótano 01', 'PB'));
+      [-1, 1].forEach((side) => addElevator(side * 10.26, 6.6, side < 0 ? Math.PI / 2 : -Math.PI / 2, side > 0 ? { to: 'floor1', side } : { to: 'sotano', side }, side > 0 ? 'Tomar el elevador 01' : 'Tomar el elevador 02', 'PB'));
       updaters.push((t, dt) => elevUpdate(t, dt));
     }
     function superUnlock() { initSFX(); playChimeSFX(); setTimeout(() => playPortalSFX(), 600); S.elev.forEach((E) => { E.unlockT = 0; E.warned = false; }); if (gradePass) gradePass.uniforms.uFlash.value = .3; }
@@ -6035,10 +6047,10 @@ renderLyrics();
       CAB.indC = makeCanvas(512, 160); CAB.ind = canvasTex(CAB.indC, true, false); cabIndicator(FTXT(floor), 0);
       const ind = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .31), new THREE.MeshBasicMaterial({ map: CAB.ind, toneMapped: false })); ind.position.set(0, EH + .15, -D / 2 + .08); world.add(ind);
       const ind2 = new THREE.Mesh(new THREE.PlaneGeometry(.38, .12), new THREE.MeshBasicMaterial({ map: CAB.ind, toneMapped: false })); ind2.position.set(EW / 2 + .2, 2.12, -D / 2 + .13); world.add(ind2);   // v24: pantalla de piso sobre la botonera interior
-      (S.side < 0 && floor !== 1 ? [[0, 'PB'], [-1, 'S1']] : [[1, '1'], [0, 'PB']]).forEach(([f, txt], i) => {
+      CAB.s1ok = false; [[1, '1'], [0, 'PB'], [-1, 'S1']].forEach(([f, txt], i) => {
         const c = makeCanvas(128, 128), x = c.getContext('2d'); x.fillStyle = '#20160c'; x.fillRect(0, 0, 128, 128); x.beginPath(); x.arc(64, 64, 52, 0, 7); x.fillStyle = '#d9b46a'; x.fill(); x.fillStyle = '#20160c'; x.font = '700 46px Manrope, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 64, 66);
         const bm = new THREE.Mesh(new THREE.CircleGeometry(.12, 24), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); bm.position.set(EW / 2 + .2, 1.75 - i * .4, -D / 2 + .13); world.add(bm);
-        bm.userData = { action: 'elevBtn', data: { to: f }, label: f === 1 ? 'Subir al primer piso' : f === -1 ? 'Bajar al Sótano 01' : (S.side < 0 ? 'Subir a la planta baja' : 'Bajar a la planta baja') }; interactables.push(bm);
+        bm.userData = { action: 'elevBtn', data: { to: f }, label: f === 1 ? 'Subir al primer piso' : f === -1 ? 'Bajar al Sótano 01' : (floor === -1 ? 'Subir a la planta baja' : 'Bajar a la planta baja') }; interactables.push(bm);
         const halo = new THREE.Mesh(new THREE.RingGeometry(.12, .15, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.2, .4), transparent: true, opacity: .0, toneMapped: false })); halo.position.copy(bm.position); halo.position.z += .002; world.add(halo); bm.userData.halo = halo;
       });
       zoneBounds = { minX: -1.25, maxX: 1.25, minZ: -D / 2 + .25, maxZ: D / 2 - .45 };
@@ -6083,6 +6095,10 @@ renderLyrics();
       if (currentZone !== 'elevcab' || CAB.moving || CAB.cine) return; initSFX(); labWing.tone([880], 'sine', .12, .03);
       interactables.forEach((o) => { if (o.userData.action === 'elevBtn') o.userData.halo.material.opacity = o.userData.data.to === f ? .9 : 0; });
       if (f === CAB.floor) { CAB.target = 1; return; }
+      if (f === -1 && !CAB.s1ok) {   // v28: el Sótano 01 siempre pide el Encrypting PIN Pad
+        if (QS.allowed() && !QS.activated()) { questDeny('Antes de usar el nivel S1, activa por primera vez el acertijo del guardián en el vestíbulo central.'); return; }
+        QS.pad(() => { CAB.s1ok = true; cabPress(-1); }); return;
+      }
       CAB.moving = true; CAB.cine = true; CAB.target = 0; CAB.dest = f; const dir = f > CAB.floor ? 1 : -1, from = CAB.floor, c = camera.position;
       const SL = new THREE.Vector3(-1.64, 2.4, 0), SR = new THREE.Vector3(1.64, 2.4, 0);
       cabPoster(f, f === 1 ? 'Rumbo al primer piso' : f === -1 ? 'Rumbo al Sótano 01' : 'Rumbo a la planta baja');

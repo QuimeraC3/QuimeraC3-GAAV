@@ -72,3 +72,15 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
   - Hay uno nuevo bajo el emblema de la Galería de Arte.
   - Los relojes bajan cuando se enciman con un ventanal.
 - **Rockola del Ala de Audio:** su doble hélice es ahora la misma hélice detallada de la escultura de ADN del vestíbulo central.
+
+## v28
+
+- **Regreso del elevador:** al salir del elevador, sus puertas se cierran durante la cinemática de llegada y vuelve solo a la planta baja.
+  - Al llamarlo desde la planta baja, abre de inmediato.
+  - Al llamarlo desde el primer piso o el Sótano 01, tarda unos 5 segundos en llegar; la pantalla de piso muestra el recorrido.
+- **Botones:** ambos elevadores tienen tres: 1, PB y S1.
+  - **Acceso:** los usuarios comunes pueden usar los elevadores cuando completan la búsqueda de los seis cristales.
+  - **Nivel S1:** siempre abre el Encrypting PIN Pad, para todos.
+  - **Dr. Cerezo y Tere:** la primera vez deben activar el acertijo con las cinco pulsaciones de Enter en el vestíbulo. Desde entonces, el PIN Pad se abre directamente al elegir S1 (queda recordado en ese navegador).
+- **Runas del Futhark:** se dibujan con trazos vectoriales nítidos en el teclado y en la pantalla del PIN Pad, para que ᛖ, ᛗ y ᛞ se distingan con claridad.
+- **Recuadro «Cristales de cuarzo»:** queda debajo de la barra superior, y la barra queda en la extrema derecha.
