@@ -88,3 +88,8 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
 ## v29
 
 - **Teclado de runas:** cada tecla muestra debajo su letra latina (f, u, th, a, r, k…), para no confundir runas parecidas como ᚠ (f) y ᚨ (a). Las claves no cambiaron.
+
+## v30
+
+- **Ayuda del PIN Pad:** si un renglón de runas sale en rojo, debajo de la pantalla aparece lo que se escribió en letras latinas, para encontrar la runa equivocada.
+- **Verificación:** con las cinco claves correctas el acertijo se completa. Probado de punta a punta.

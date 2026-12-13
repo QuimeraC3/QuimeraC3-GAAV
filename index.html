@@ -586,6 +586,7 @@
     #qs-modal .qs-keys .qs-rn { width: 1.05rem; height: 1.6rem; stroke-width: 1.5; } #qs-modal .qs-tog .qs-rn { width: .75rem; height: 1.1rem; }
     #qs-modal .qs-row.rune i .qs-rn { width: .58em; height: .92em; }
     #qs-modal .qs-keys.rune button:not(.fn) { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 5px; } #qs-modal .qs-lat { color: #e3b44f; font: 700 .62rem/1 Manrope, Arial, sans-serif; letter-spacing: .04em; }
+    #qs-modal .qs-fb { min-height: 1.1em; margin: -6px 0 8px; color: #ff9a8a; font: 600 .72rem/1.3 Manrope, Arial, sans-serif; letter-spacing: .03em; }
     #qs-modal .qs-hint { margin: 10px 0 0; color: #8d9096; font-size: .7rem; }
     #cab-skip { position: fixed; z-index: 66; right: 16px; bottom: 18px; display: none; padding: 9px 16px; border: 1px solid #c79a55; border-radius: 999px; background: rgba(10,10,14,.82); color: #fff4dc; font: 600 .78rem/1 var(--sans, Manrope, Arial); cursor: pointer; } #cab-skip.on { display: block; }
     #qs-modal .qs-screen.granted { background: #000; min-height: 196px; display: flex; align-items: center; justify-content: center; }
@@ -5273,6 +5274,7 @@ renderLyrics();
       shell(`<div class="qs-card qs-epp"><button type="button" class="qs-x" aria-label="Cerrar">×</button>
         <div class="qs-head"><p class="qs-k">Encrypting PIN Pad · Instituto Quimera</p><div class="qs-tog" role="group" aria-label="Teclado"><button type="button" data-pad="num" aria-pressed="true">0-9</button><button type="button" data-pad="rune" aria-pressed="false" title="Futhark antiguo">${glyph('ᚠ')}</button></div></div>
         <div class="qs-screen" aria-live="polite"></div>
+        <p class="qs-fb" aria-live="polite"></p>
         <div class="qs-keys"></div>
         <p class="qs-hint">Toca un renglón para elegirlo. Cada código se comprueba al completarse.</p></div>`);
       S.el.querySelector('.qs-tog').addEventListener('click', (e) => { const b = e.target.closest('[data-pad]'); if (b) setPad(b.dataset.pad); });
@@ -5285,7 +5287,13 @@ renderLyrics();
       const ks = p === 'num' ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'clr'] : [...FUTHARK, 'del', 'clr'];
       k.className = 'qs-keys ' + p; k.innerHTML = ks.map((x) => `<button type="button" data-k="${x}" class="${x === 'del' || x === 'clr' ? 'fn' : ''}" aria-label="${x === 'del' ? 'Borrar un carácter' : x === 'clr' ? 'Borrar el renglón' : x}">${x === 'del' ? '⌫' : x === 'clr' ? 'C' : glyph(x) + (LAT[x] ? `<small class="qs-lat">${LAT[x]}</small>` : '')}</button>`).join('');
     }
-    function draw() { const s = S.el && S.el.querySelector('.qs-screen'); if (s) s.innerHTML = ROWS.map((_, r) => rowHTML(r)).join(''); }
+    function draw() {
+      const s = S.el && S.el.querySelector('.qs-screen'); if (s) s.innerHTML = ROWS.map((_, r) => rowHTML(r)).join('');
+      const fb = S.el && S.el.querySelector('.qs-fb'); if (!fb) return;   // v30: lo que se escribió en letras latinas, para encontrar la runa equivocada
+      const bad = S.st.findIndex((st, r) => st === 'bad' && ROWS[r].kind === 'rune');
+      if (bad < 0) { fb.textContent = ''; return; }
+      const v = [...S.val[bad]]; let i = 0; fb.textContent = `Renglón ${bad + 1} — escribiste: ` + ROWS[bad].seg.map((n) => v.slice(i, i += n).map((c) => LAT[c] || c).join(' ')).join('  :  ');
+    }
     function blip(ok) { try { labWing.tone(ok ? [1046] : [330], ok ? 'sine' : 'square', ok ? .09 : .14, ok ? .03 : .02); } catch (e) {} }
     async function sha(t) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('IQ-EPP|' + t)); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
     function joined(r) { const v = [...S.val[r]]; let i = 0; return ROWS[r].seg.map((n) => v.slice(i, i += n).join('')).join(':'); }
