@@ -2844,6 +2844,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     addBanner(world, -3.6, wallH - .6, z + .12, 0, 1.3, 4.6); addBanner(world, 3.6, wallH - .6, z + .12, 0, 1.3, 4.6);
   }
 
+  let hallEndWin = null;
   function buildHall(o) {
     const W = o.W, L = o.L, wallH = o.wallH ?? 8, rise = o.rise ?? 3.4, apex = wallH + rise, a = W / 2 - .24, bays = o.bays || Math.max(2, Math.floor(L / 8));
     aoU.uAOCeil.value = apex; aoU.uAOFloorK.value = 1; aoU.uAOCeilK.value = 1;
@@ -2886,11 +2887,17 @@ else setCamera(0, 1.72, 60, 0, 0);
     }
     b.cyl(.13, .13, L, 8, ribMat, 0, apex - .03, 0, { rx: Math.PI / 2 });
     /* Columnas y antorchas */
+    if (o.endWins) {   // v27: un ventanal de vitral a cada lado de los estandartes del muro del fondo, centrado entre el estandarte y la columna
+      const ewb = new Batch(), inner = 3.6 + .65, outer = W / 2 - .52 - .34, xc = (inner + outer) / 2, ew = Math.min(1.9, outer - inner - .45), top = wallH - .6, eh = Math.min(o.endWinH || 4.4, top - 1.2);
+      [-1, 1].forEach((s, k) => addLancetWindow(world, ewb, s * xc, top - eh, -L / 2 + .27, 0, ew, eh, (k + (o.pal || 0) + 2) & 3)); ewb.build(world);
+      hallEndWin = { xc, bottom: top - eh };
+    } else hallEndWin = null;
     const colX = W / 2 - .52; pz.forEach((z, i) => { [-1, 1].forEach((s) => { addColumn(b, s * colX, z, wallH, .3, M.stoneLight, { cast: false }); if (o.sconces !== false && (bays < 8 || i % 2 === 0)) addSconce(b, s * (colX - .34), 2.5, z, -s); }); });
     b.build(world);
     /* Vitrales y haces de luz */
     if (o.windows !== false) {
-      const wb = new Batch(), wy = o.winY ?? (wallH - 3.9), wh = o.winH ?? (3.1 + rise * .55);
+      const wb = new Batch(), wTop = o.winTop === true ? wallH - .6 : o.winTop, wy0 = o.winY ?? (wallH - 3.9), wh0 = o.winH ?? (3.1 + rise * .55);
+      const wy = wTop != null ? (o.winKeepBottom ? wy0 : wTop - wh0) : wy0, wh = wTop != null && o.winKeepBottom ? Math.max(1.6, wTop - wy0) : wh0;   // v27: la parte superior se alinea con lo alto de los estandartes
       for (let i = 0; i < pz.length - 1; i++) { if (o.skipWin && o.skipWin.includes(i)) continue; const zc = (pz[i] + pz[i + 1]) / 2; [-1, 1].forEach((s) => { const pal = (i + (s > 0 ? 1 : 0) + (o.pal || 0)) & 3; addLancetWindow(world, wb, s * (W / 2 - .26), wy, zc, s < 0 ? Math.PI / 2 : -Math.PI / 2, Math.min(1.9, bayStep - 1.6), wh, pal); if (Q.level > 0 && (i % (o.shaftEvery || 1) === 0)) addWindowShaft(s * (W / 2 - .3), wy + wh * .55, zc, s, [0xffb25a, 0x58c8e6, 0xb06bff, 0x5ad89a][pal], W, pal); }); }
       wb.build(world);
     }
@@ -2960,7 +2967,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     const rows = Math.ceil(collection.images.length / 2); galleryLength = Math.max(27, 8 + rows * 4.5);
     const pillarCount = rows, bayWidth = (galleryLength - 2.2) / pillarCount;
     newWorld('interior', 0x0a101c, .0072);
-    buildHall({ W: 20, L: galleryLength, wallH: 8, rise: 3.4, bays: pillarCount, pal: collections.indexOf(collection), chandStep: pillarCount > 6 ? 2 : 1, shaftEvery: pillarCount > 6 ? 2 : 1, dust: 140, winY: 4.7, winH: 4.37 });
+    buildHall({ W: 20, L: galleryLength, wallH: 8, rise: 3.4, bays: pillarCount, pal: collections.indexOf(collection), chandStep: pillarCount > 6 ? 2 : 1, shaftEvery: pillarCount > 6 ? 2 : 1, dust: 140, winY: 4.7, winH: 4.37 , winTop: true, winKeepBottom: true, endWins: true });
     returnPortal = addReturnPortal(20, galleryLength, 'Regresar a las ocho colecciones');
     flushFire(world);
     zoneBounds = { minX: -7.6, maxX: 7.6, minZ: -galleryLength / 2 + 2, maxZ: galleryLength / 2 - 2 };
@@ -2993,7 +3000,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   opts = opts || {};
   currentZone = 'atrium'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
   newWorld('interior', 0x0a1224, .0066);
-  buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 0, chandStep: 1, endEmblem: false, floorEmblemZ: 4.7, skipWin: [1, 2], sideDoor: 3.4, sideDoorH: 4.7, endHoles: [[-5.0, 3.4, 4.7], [5.0, 3.4, 4.7]], plinthGaps: [0, 6.6], plinthGapW: 1.75 });
+  buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 0, chandStep: 1, endEmblem: false, floorEmblemZ: 4.7, skipWin: [1, 2], sideDoor: 3.4, sideDoorH: 4.7, endHoles: [[-5.0, 3.4, 4.7], [5.0, 3.4, 4.7]], plinthGaps: [0, 6.6], plinthGapW: 1.75 , winTop: 4.7 + .5 + 4.4 * .2175 });
     returnPortal = addReturnPortal(21, 22, 'Regresar al sendero');
     const em = makeEmblemPlane(3.2, 3.35, .95); em.position.set(0, 4.3, -10.49); world.add(em);
     const rg = new THREE.Mesh(new THREE.TorusGeometry(2.0, .06, 10, 64), M.gold); rg.position.set(0, 4.3, -10.47); world.add(rg);
@@ -3017,25 +3024,15 @@ else setCamera(0, 1.72, 60, 0, 0);
   }
 
   /* ---------- Ala de Audio: la rockola arcana ---------- */
-  function createDoubleHelix(parent) {
-    const dna = new THREE.Group(); dna.position.y = 2.05;
-    const radius = .34, halfHeight = 1.18, turns = 3.1, pointsA = [], pointsB = [], samples = 220;
-    for (let i = 0; i <= samples; i++) { const t = i / samples, ang = t * Math.PI * 2 * turns, y = -halfHeight + t * halfHeight * 2; pointsA.push(new THREE.Vector3(Math.cos(ang) * radius, y, Math.sin(ang) * radius)); pointsB.push(new THREE.Vector3(Math.cos(ang + Math.PI) * radius, y, Math.sin(ang + Math.PI) * radius)); }
-    const mA = new THREE.MeshStandardMaterial({ color: 0x78d8e4, emissive: 0x1fb4d0, emissiveIntensity: 1.9, metalness: .5, roughness: .22 }), mB = new THREE.MeshStandardMaterial({ color: 0xe1b66f, emissive: 0xc08225, emissiveIntensity: 1.6, metalness: .6, roughness: .2 });
-    dna.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pointsA), 260, .035, 8, false), mA), new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pointsB), 260, .035, 8, false), mB));
-    const rungMat = new THREE.MeshStandardMaterial({ color: 0xe9dfc9, emissive: 0x9bd8e8, emissiveIntensity: .9, metalness: .5, roughness: .25 });
-    for (let i = 0; i <= 27; i++) {
-      const t = i / 27, ang = t * Math.PI * 2 * turns, y = -halfHeight + t * halfHeight * 2;
-      const a = new THREE.Vector3(Math.cos(ang) * radius, y, Math.sin(ang) * radius), bb = new THREE.Vector3(Math.cos(ang + Math.PI) * radius, y, Math.sin(ang + Math.PI) * radius), d = new THREE.Vector3().subVectors(bb, a);
-      const rung = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, d.length(), 8), rungMat); rung.position.copy(a).add(bb).multiplyScalar(.5); rung.quaternion.setFromUnitVectors(_up, d.normalize()); dna.add(rung);
-    }
+  function createDoubleHelix(parent) {   // v27: misma hélice detallada que la escultura de ADN del vestíbulo, a escala de la rockola
+    const dna = new THREE.Group(); dna.position.y = 2.05; const r = labWing.detailedHelix(), s = 2.4 / (r.N * r.rise);
+    r.helix.scale.setScalar(s); r.helix.position.y = -r.N * r.rise * s / 2; dna.add(r.helix);
     parent.add(dna); animatedObjects.push({ object: dna, speed: .46, axis: 'y' }); return dna;
   }
-
   function buildAudioWing() {
     currentZone = 'audio'; $('touch-controls').classList.add('active');
     newWorld('interior', 0x08141f, .0068);
-    buildHall({ W: 17, L: 20, wallH: 7.6, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 5.25, shaftEvery: 1 });
+    buildHall({ W: 17, L: 20, wallH: 7.6, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 5.25, shaftEvery: 1 , winTop: true });
     returnPortal = addReturnPortal(17, 20, 'Regresar al vestíbulo');
     const sb = new Batch(); sb.cyl(3.7, 3.9, .14, 64, M.stoneLight, 0, .07, -2.4, { tile: 2 }); sb.cyl(3.2, 3.4, .22, 64, M.stoneDark, 0, .25, -2.4, { tile: 2 }); sb.build(world);
     const sr = new THREE.Mesh(new THREE.TorusGeometry(3.18, .04, 10, 100), new THREE.MeshBasicMaterial({ color: new THREE.Color(.15, .8, 1.05) })); sr.rotation.x = Math.PI / 2; sr.position.set(0, .37, -2.4); world.add(sr);
@@ -3079,7 +3076,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   function buildVisualHub(returnedCollectionIndex) {
   currentZone = 'visualHub'; activeCollection = null; $('touch-controls').classList.add('active');
   newWorld('interior', 0x100d0f, .0064);
-  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.1, winH: 3.5, sconces: true, windows: false, plinthGaps: [10.2, 3.4, -3.4, -10.2], plinthGapW: 1.3 });
+  buildHall({ W: 26, L: 32, wallH: 8.4, rise: 3.8, bays: 4, pal: 2, chandStep: 1, floorEmblemZ: 0, winY: 6.1, winH: 3.5, sconces: true, windows: false, plinthGaps: [10.2, 3.4, -3.4, -10.2], plinthGapW: 1.3 , endWins: true });
   returnPortal = addReturnPortal(26, 32, 'Regresar al vestíbulo');
   const zPositions = [10.2, 3.4, -3.4, -10.2];
   collections.forEach((collection, index) => {
@@ -5990,6 +5987,7 @@ renderLyrics();
     function addAtriumElevators() {
       S.elev = [];
       /* v23: el elevador de la derecha (visto desde la entrada del sendero) solo sube al primer piso; el de la izquierda solo baja al Sótano 01 */
+      [-1, 1].forEach((side) => elevPlate(side * 10.2, 6.6, side));   // v27: mismas placas que en el primer piso
       [-1, 1].forEach((side) => addElevator(side * 10.26, 6.6, side < 0 ? Math.PI / 2 : -Math.PI / 2, side > 0 ? { to: 'floor1', side } : { to: 'sotano', side }, side > 0 ? 'Tomar el elevador · sube al primer piso' : 'Tomar el elevador · baja al Sótano 01', 'PB'));
       updaters.push((t, dt) => elevUpdate(t, dt));
     }
@@ -6179,7 +6177,7 @@ renderLyrics();
       currentZone = 'floor1'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x0a1020, .0058); S.elev = [];
       const W = 22, L = 30, EZ = (L - 2.2) / 3;   // v26: elevadores centrados en su tramo entre columnas
-      buildHall({ W, L, wallH: 8.6, rise: 3.8, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: L / 4, windows: false, endEmblem: false, plinthGaps: [0, EZ], plinthGapW: 1.75, noEndStrip: true });   // v26: emblema del piso entre el ventanal y la escultura
+      buildHall({ W, L, wallH: 8.6, rise: 3.8, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: L / 4, windows: true, skipWin: [1, 2], winTop: 4.7 + .5 + 4.8 * .2175, endEmblem: false, plinthGaps: [0, EZ], plinthGapW: 1.75, noEndStrip: true });   // v26: emblema del piso entre el ventanal y la escultura
       questFloor1Sculpture(0, 0);
       returnPortal = null;
       { const em = makeEmblemPlane(3.2, 3.35, .95); em.position.set(0, 4.3, -L / 2 + .51); world.add(em); const rg = new THREE.Mesh(new THREE.TorusGeometry(2.0, .06, 10, 64), M.gold); rg.position.set(0, 4.3, -L / 2 + .53); world.add(rg);
@@ -6192,9 +6190,14 @@ renderLyrics();
       /* elevadores: 02 a la izquierda y 01 a la derecha, junto al ventanal */
       addElevator(-(W / 2 - .24), EZ, Math.PI / 2, { to: 'down', side: -1 }, 'Tomar el elevador 02', '1');
       addElevator(W / 2 - .24, EZ, -Math.PI / 2, { to: 'down', side: 1 }, 'Tomar el elevador 01', '1');
-      [-1, 1].forEach((s) => { const txt = 'ELEVADOR ' + (s < 0 ? '02' : '01'), m = makeCanvas(8, 8).getContext('2d'); m.font = '700 46px Cinzel, Georgia, serif'; const tw = Math.ceil(m.measureText(txt).width) + 56, c = makeCanvas(tw, 84), x = c.getContext('2d');   // v26: placa ajustada al texto
+      [-1, 1].forEach((s) => elevPlate(s * (W / 2 - .3), EZ, s));
+      _f1rest(W, L, EZ, o);
+    }
+    function elevPlate(px, pzz, s) { { const txt = 'ELEVADOR ' + (s < 0 ? '02' : '01'), m = makeCanvas(8, 8).getContext('2d'); m.font = '700 46px Cinzel, Georgia, serif'; const tw = Math.ceil(m.measureText(txt).width) + 56, c = makeCanvas(tw, 84), x = c.getContext('2d');   // v26: placa ajustada al texto
         x.fillStyle = '#0a0f18'; x.fillRect(0, 0, tw, 84); x.strokeStyle = '#c79a55'; x.lineWidth = 5; x.strokeRect(4, 4, tw - 8, 76); x.fillStyle = '#f3dcaa'; x.font = '700 46px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, tw / 2, 45);
-        const ph = .5, pl = new THREE.Mesh(new THREE.PlaneGeometry(ph * tw / 84, ph), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); pl.position.set(s * (W / 2 - .3), 5.6, EZ); pl.rotation.y = -s * Math.PI / 2; world.add(pl); });
+        const ph = .5, pl = new THREE.Mesh(new THREE.PlaneGeometry(ph * tw / 84, ph), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); pl.position.set(px, 5.6, pzz); pl.rotation.y = -s * Math.PI / 2; world.add(pl); }
+    }
+    function _f1rest(W, L, EZ, o) {
       updaters.push((t, dt) => elevUpdate(t, dt));
       /* gran ventanal de vitrales en el muro del fondo (+z) con el reloj vitral de la Biblioteca General y el anuncio */
       const wb = new Batch(); [-8.2, -4.3, 4.3, 8.2].forEach((x, i) => { addLancetWindow(world, wb, x, 1.0, L / 2 - .27, Math.PI, 2.7, 6.9, i + 1);
@@ -6221,9 +6224,9 @@ renderLyrics();
       const H = F1_HALLS[h]; currentZone = 'f1hall'; S.hall = h; activeCollection = null; $('touch-controls').classList.add('active');
       newWorld('interior', 0x0a101c, .0062); S.elev = [];
       const W = 20, L = 28;
-      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 3, pal: h + 1, chandStep: 1, floorEmblemZ: 0, windows: true, plinthGaps: F1_Z, plinthGapW: 1.75 });
+      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 3, pal: h + 1, chandStep: 1, floorEmblemZ: 0, windows: false, endWins: true, plinthGaps: F1_Z, plinthGapW: 1.75 });
       returnPortal = addReturnPortal(W, L, 'Regresar al primer piso');
-      [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, 2.35, -L / 2 + .3), 2.4));
+      [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, hallEndWin ? Math.min(2.35, hallEndWin.bottom - .5) : 2.35, -L / 2 + .3), 2.4));
       const tc = makeCanvas(1200, 300), tx = tc.getContext('2d'); tx.fillStyle = '#08101c'; tx.fillRect(0, 0, 1200, 300); tx.strokeStyle = H.hex; tx.lineWidth = 8; tx.strokeRect(8, 8, 1184, 284); tx.textAlign = 'center'; tx.fillStyle = '#f3dcaa'; tx.font = '700 110px Cinzel, Georgia, serif'; tx.fillText(H.title, 600, 150, 1120); tx.fillStyle = '#8fd5e1'; tx.font = '500 38px Manrope, Arial'; tx.fillText(H.sub, 600, 235, 1120);
       const ts = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.4), new THREE.MeshBasicMaterial({ map: canvasTex(tc, true, false), toneMapped: false, color: new THREE.Color(1.05, 1.05, 1.05) })); ts.position.set(0, 8.35, -L / 2 + .3); world.add(ts);
       H.doors.forEach((d, i) => {
@@ -6243,9 +6246,9 @@ renderLyrics();
     function buildF1Stub(h, i) {
       const H = F1_HALLS[h], d = H.doors[i]; currentZone = 'f1stub'; activeCollection = null; $('touch-controls').classList.add('active');
       newWorld('interior', 0x0a101c, .0064); S.elev = [];
-      const W = 18, L = 22; buildHall({ W, L, wallH: 7.6, rise: 3.2, bays: 3, pal: i, chandStep: 1, floorEmblemZ: 0, windows: true });
+      const W = 18, L = 22; buildHall({ W, L, wallH: 7.6, rise: 3.2, bays: 3, pal: i, chandStep: 1, floorEmblemZ: 0, windows: true, winTop: true, endWins: true });
       returnPortal = addReturnPortal(W, L, 'Regresar a ' + H.name);
-      [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, 2.35, -L / 2 + .3), 2.4));
+      [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, hallEndWin ? Math.min(2.35, hallEndWin.bottom - .5) : 2.35, -L / 2 + .3), 2.4));
       const c = makeCanvas(1000, 560), x = c.getContext('2d'); x.fillStyle = 'rgba(4,10,18,.92)'; x.fillRect(0, 0, 1000, 560); x.strokeStyle = H.hex; x.lineWidth = 8; x.strokeRect(8, 8, 984, 544); x.textAlign = 'center';
       x.fillStyle = H.hex; x.font = '700 40px Manrope, Arial'; x.fillText(H.title, 500, 90); x.fillStyle = '#fff4dc'; x.font = '700 88px Cinzel, Georgia, serif'; x.fillText(d, 500, 250, 920);
       if (H.subs && H.subs[i]) { x.fillStyle = '#bfe8ff'; x.font = '500 36px Manrope, Arial'; x.fillText(H.subs[i], 500, 320); } x.fillStyle = '#8fd5e1'; x.font = '500 34px Manrope, Arial'; x.fillText('Sala en preparación · Instituto Quimera', 500, 440);
@@ -6269,9 +6272,9 @@ renderLyrics();
       const K = KINDS[k]; currentZone = 'f1room'; S.kind = k; activeCollection = null; $('touch-controls').classList.add('active');
       newWorld('interior', 0x0a101c, .0064); S.elev = [];
       const W = 20, L = 28;
-      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 5, pal: k, chandStep: 1, floorEmblemZ: 0, windows: true });
+      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 5, pal: k, chandStep: 1, floorEmblemZ: 0, windows: true, winTop: true, endWins: true });
       returnPortal = addReturnPortal(W, L, 'Regresar al primer piso');
-      [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, 2.35, -L / 2 + .3), 2.4));   // v24: un reloj a cada lado, junto a los estandartes, a la altura de la llama
+      [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, hallEndWin ? Math.min(2.35, hallEndWin.bottom - .5) : 2.35, -L / 2 + .3), 2.4));   // v24: un reloj a cada lado, junto a los estandartes, a la altura de la llama
       const zs = [-9.6, -4.8, 0, 4.8, 9.6];
       ACAD.forEach((A, a) => {
         const side = a < 5 ? -1 : 1, z = zs[4 - (a % 5)], x = side * 7.4,   /* v24: izquierda 01→05 y derecha 06→10, desde la entrada hacia el fondo */ hex = parseInt(A.hex.slice(1), 16), g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; world.add(g);
@@ -7503,19 +7506,9 @@ renderLyrics();
     }
 
     let sculpt = null;
-    function addDNASculpture(x, z) {
-      const g = new THREE.Group(); g.position.set(x, 0, z);
-      const b = new Batch();
-      b.cyl(1.5, 1.7, .3, 8, M.stoneDark, 0, .15, 0, { tile: 1 }); b.cyl(1.1, 1.3, .35, 8, M.stoneLight, 0, .47, 0); b.cyl(.55, .8, 1.0, 8, M.gold, 0, 1.15, 0); b.cyl(.82, .62, .2, 8, M.goldBright, 0, 1.75, 0);
-      b.cyl(.78, .78, .04, 40, M.silver, 0, 1.87, 0);
-      /* atril con la leyenda */
-      b.cyl(.05, .07, 1.0, 10, M.gold, 0, .5, 2.05); b.box(1.62, .86, .05, M.bronze, 0, 1.03, 2.05, { rx: -.62 });
-      b.build(g);
-      /* disco proyector */
-      const disc = new THREE.Mesh(new THREE.CircleGeometry(.72, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(.35, 1.5, 1.9), transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
-      disc.rotation.x = -Math.PI / 2; disc.position.y = 1.895; g.add(disc);
-      /* doble hélice */
-      const helix = new THREE.Group(); helix.position.y = 2.1; g.add(helix);
+    /* v27 · hélice de ADN detallada (bases, azúcares, fosfatos y puentes de hidrógeno), reutilizable */
+    function detailedHelix() {
+      const helix = new THREE.Group();
       const N = 30, rise = .125, twist = Math.PI / 5, R = .64, DPH = Math.PI * .8;
       const seq = 'ATGCGTACCGATTGCAGTCAGGCTTAACGT';
       const sugarSz = .075, stem = .05, gap = .1;
@@ -7551,7 +7544,21 @@ renderLyrics();
       hb.add(tubeA, mStrandA); hb.add(tubeB, mStrandB); tubeA.dispose(); tubeB.dispose();
       hb.build(helix); helix.children.forEach((m) => { m.renderOrder = 6; m.castShadow = false; m.receiveShadow = false; });
       [purG, pyrG, sugG, phG, stemG, hbG].forEach((gg) => gg.dispose());
-      helix.position.y = 2.1; helix.userData.h = N * rise;
+      helix.userData.h = N * rise; return { helix, N, rise, R };
+    }
+    function addDNASculpture(x, z) {
+      const g = new THREE.Group(); g.position.set(x, 0, z);
+      const b = new Batch();
+      b.cyl(1.5, 1.7, .3, 8, M.stoneDark, 0, .15, 0, { tile: 1 }); b.cyl(1.1, 1.3, .35, 8, M.stoneLight, 0, .47, 0); b.cyl(.55, .8, 1.0, 8, M.gold, 0, 1.15, 0); b.cyl(.82, .62, .2, 8, M.goldBright, 0, 1.75, 0);
+      b.cyl(.78, .78, .04, 40, M.silver, 0, 1.87, 0);
+      /* atril con la leyenda */
+      b.cyl(.05, .07, 1.0, 10, M.gold, 0, .5, 2.05); b.box(1.62, .86, .05, M.bronze, 0, 1.03, 2.05, { rx: -.62 });
+      b.build(g);
+      /* disco proyector */
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(.72, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(.35, 1.5, 1.9), transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
+      disc.rotation.x = -Math.PI / 2; disc.position.y = 1.895; g.add(disc);
+      /* doble hélice */
+      const { helix, N, rise, R } = detailedHelix(); g.add(helix); helix.position.y = 2.1;
       /* anillos de barrido, haz y resplandor */
       const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(.4, 1.7, 2.1), transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false });
       const scan = new THREE.Mesh(new THREE.TorusGeometry(R + .18, .012, 6, 64), ringMat); scan.rotation.x = Math.PI / 2; g.add(scan);
@@ -7870,10 +7877,11 @@ renderLyrics();
       opts = opts || {};
       currentZone = 'artgallery'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x0a1224, .0066);
-      buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 2, chandStep: 1, endEmblem: false, floorEmblemZ: 3.2, endHoles: [[-5.0, 3.4, 4.7], [5.0, 3.4, 4.7]], plinthGaps: [0, 6.6], plinthGapW: 1.75 });   // v24: sin mampostería al pie de puertas y elevadores
+      buildHall({ W: 21, L: 22, wallH: 7.4, rise: 3.8, bays: 3, pal: 2, chandStep: 1, endEmblem: false, floorEmblemZ: 3.2, endHoles: [[-5.0, 3.4, 4.7], [5.0, 3.4, 4.7]], plinthGaps: [0, 6.6], plinthGapW: 1.75 , winTop: true });   // v24: sin mampostería al pie de puertas y elevadores
       returnPortal = addReturnPortal(21, 22, 'Regresar al vestíbulo central');
       const em = makeEmblemPlane(2.6, 2.72, .95); em.position.set(0, 4.3, -10.49); world.add(em);
       const rg = new THREE.Mesh(new THREE.TorusGeometry(1.62, .05, 10, 64), M.gold); rg.position.set(0, 4.3, -10.47); world.add(rg);
+      addHoloClock(new THREE.Matrix4().makeTranslation(0, 1.7, -10.45), 2.4);   // v27: reloj bajo el emblema, entre las alas de Audio y Visual
       addGlassDoors(ART_DOORS);
       const bb = new Batch(); [-1, 1].forEach((s) => { bb.box(.5, 1.2, .5, M.stoneLight, s * 8.4, .6, -9.4, { tile: 1.2 }); addBrazier(bb, s * 8.4, 1.2, -9.4, .95, { intensity: 34, range: 16 }); }); bb.build(world);
       flushFire(world);
@@ -9895,7 +9903,7 @@ renderLyrics();
       add(new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: canvasTex(tc, true, false), color: new THREE.Color(1.15, 1.15, 1.15) })), 0, LY, .07);
       return g;
     }
-    return { vitralClockAt, isSolved: () => solved, setSolved: (v) => { solved = !!v; }, skipIntros: () => { if (INTRO) endIntro(); if (ACAD_INTRO) ACAD_INTRO.done(); }, corridorTexPublic: (w) => corridorTex(w), glassDoor, tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
+    return { vitralClockAt, detailedHelix, isSolved: () => solved, setSolved: (v) => { solved = !!v; }, skipIntros: () => { if (INTRO) endIntro(); if (ACAD_INTRO) ACAD_INTRO.done(); }, corridorTexPublic: (w) => corridorTex(w), glassDoor, tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
   })();
 
   /* ==================================================================

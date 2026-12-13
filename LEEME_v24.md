@@ -59,3 +59,16 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
   - **Muro del fondo:** reloj/calendario debajo del emblema, entre la Galería de Arte y el Área Informativa.
   - **Entrada:** dos ventanales de vitrales, uno a cada lado de la puerta principal.
 - **Fachada exterior:** se retiraron las columnas junto al portón y las dos ventanitas. En su lugar hay dos ventanales de vitrales del mismo tamaño y en el mismo lugar que los interiores.
+
+## v27
+
+- **Ventanales:** se reubicaron en el vestíbulo, el primer piso, el Ala de Audio, la Galería de Arte, las ocho colecciones, el Ala Visual y los salones y subsalas del primer piso.
+  - **Su parte superior** queda alineada con lo alto de los anuncios (vestíbulo y primer piso) o de los estandartes (en los demás salones).
+  - **Junto a los estandartes del muro del fondo** se agregó un ventanal a cada lado, centrado entre el estandarte y la columna.
+  - **En las colecciones** la base de los ventanales se queda donde estaba: solo bajan su parte superior y se acortan.
+  - **En los salones del primer piso** se retiraron los ventanales que quedaban sobre las puertas.
+- **Placas de los elevadores:** los elevadores del vestíbulo central llevan las mismas placas que los del primer piso.
+- **Relojes/calendario:**
+  - Hay uno nuevo bajo el emblema de la Galería de Arte.
+  - Los relojes bajan cuando se enciman con un ventanal.
+- **Rockola del Ala de Audio:** su doble hélice es ahora la misma hélice detallada de la escultura de ADN del vestíbulo central.
