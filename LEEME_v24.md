@@ -84,3 +84,7 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
   - **Dr. Cerezo y Tere:** la primera vez deben activar el acertijo con las cinco pulsaciones de Enter en el vestíbulo. Desde entonces, el PIN Pad se abre directamente al elegir S1 (queda recordado en ese navegador).
 - **Runas del Futhark:** se dibujan con trazos vectoriales nítidos en el teclado y en la pantalla del PIN Pad, para que ᛖ, ᛗ y ᛞ se distingan con claridad.
 - **Recuadro «Cristales de cuarzo»:** queda debajo de la barra superior, y la barra queda en la extrema derecha.
+
+## v29
+
+- **Teclado de runas:** cada tecla muestra debajo su letra latina (f, u, th, a, r, k…), para no confundir runas parecidas como ᚠ (f) y ᚨ (a). Las claves no cambiaron.

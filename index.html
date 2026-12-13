@@ -585,6 +585,7 @@
     #qs-modal .qs-rn { width: .62em; height: .95em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
     #qs-modal .qs-keys .qs-rn { width: 1.05rem; height: 1.6rem; stroke-width: 1.5; } #qs-modal .qs-tog .qs-rn { width: .75rem; height: 1.1rem; }
     #qs-modal .qs-row.rune i .qs-rn { width: .58em; height: .92em; }
+    #qs-modal .qs-keys.rune button:not(.fn) { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 5px; } #qs-modal .qs-lat { color: #e3b44f; font: 700 .62rem/1 Manrope, Arial, sans-serif; letter-spacing: .04em; }
     #qs-modal .qs-hint { margin: 10px 0 0; color: #8d9096; font-size: .7rem; }
     #cab-skip { position: fixed; z-index: 66; right: 16px; bottom: 18px; display: none; padding: 9px 16px; border: 1px solid #c79a55; border-radius: 999px; background: rgba(10,10,14,.82); color: #fff4dc; font: 600 .78rem/1 var(--sans, Manrope, Arial); cursor: pointer; } #cab-skip.on { display: block; }
     #qs-modal .qs-screen.granted { background: #000; min-height: 196px; display: flex; align-items: center; justify-content: center; }
@@ -5178,6 +5179,7 @@ renderLyrics();
     const FUTHARK = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ', 'ᛇ', 'ᛈ', 'ᛉ', 'ᛊ', 'ᛏ', 'ᛒ', 'ᛖ', 'ᛗ', 'ᛚ', 'ᛜ', 'ᛞ', 'ᛟ'];
     /* v28 · runas dibujadas como trazos vectoriales nítidos (ᛖ, ᛗ y ᛞ se distinguen con claridad en cualquier equipo) */
     const RUNE_D = {'ᚠ':'M2 0V16M2 5L8 0M2 10L8 5','ᚢ':'M2 16V0L8 5V16','ᚦ':'M2 0V16M2 4L7 8L2 12','ᚨ':'M2 0V16M2 0L8 4M2 6L8 10','ᚱ':'M2 16V0L7 3.5L2 7L8 16','ᚲ':'M8 2L2 6.5L8 11','ᚷ':'M1 1L9 15M9 1L1 15','ᚹ':'M2 16V0L7 3.5L2 7','ᚺ':'M2 0V16M8 0V16M2 5L8 10','ᚾ':'M5 0V16M2 6L8 10','ᛁ':'M5 0V16','ᛃ':'M4 2L0.5 6L4 10M6 6L9.5 10L6 14','ᛇ':'M5 0V16M5 0L8.5 3.5M5 16L1.5 12.5','ᛈ':'M2 0V16M2 0L7 3.5L8 1M2 16L7 12.5L8 15','ᛉ':'M5 0V16M5 6.5L1 1.5M5 6.5L9 1.5','ᛊ':'M7.5 0L2 5L8 11L2.5 16','ᛏ':'M5 0V16M1 5L5 0L9 5','ᛒ':'M2 0V16M2 0L7 4L2 8L7 12L2 16','ᛖ':'M1 16V0L5 5L9 0V16','ᛗ':'M1 0V16M9 0V16M1 0L9 9M9 0L1 9','ᛚ':'M2 0V16M2 0L8 5','ᛜ':'M5 3L9 8L5 13L1 8Z','ᛞ':'M1 0V16M9 0V16M1 0L9 16M9 0L1 16','ᛟ':'M1 16L8.5 7L5 2L1.5 7L9 16'};
+    const LAT = { 'ᚠ': 'f', 'ᚢ': 'u', 'ᚦ': 'th', 'ᚨ': 'a', 'ᚱ': 'r', 'ᚲ': 'k', 'ᚷ': 'g', 'ᚹ': 'w', 'ᚺ': 'h', 'ᚾ': 'n', 'ᛁ': 'i', 'ᛃ': 'j', 'ᛇ': 'ei', 'ᛈ': 'p', 'ᛉ': 'z', 'ᛊ': 's', 'ᛏ': 't', 'ᛒ': 'b', 'ᛖ': 'e', 'ᛗ': 'm', 'ᛚ': 'l', 'ᛜ': 'ng', 'ᛞ': 'd', 'ᛟ': 'o' };   // v29: letra latina bajo cada tecla
     const glyph = (c) => RUNE_D[c] ? `<svg class="qs-rn" viewBox="-1.5 -1.5 13 19" aria-label="${c}"><path d="${RUNE_D[c]}"/></svg>` : esc(c);
     const S = { on: false, presses: [], el: null, row: 0, val: ['', '', '', '', ''], st: ['', '', '', '', ''], pad: 'num', busy: false, secret: null };
     try { S.on = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
@@ -5281,7 +5283,7 @@ renderLyrics();
     function setPad(p) {
       S.pad = p; const k = S.el.querySelector('.qs-keys'); S.el.querySelectorAll('.qs-tog [data-pad]').forEach((b) => { const on = b.dataset.pad === p; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); });
       const ks = p === 'num' ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'clr'] : [...FUTHARK, 'del', 'clr'];
-      k.className = 'qs-keys ' + p; k.innerHTML = ks.map((x) => `<button type="button" data-k="${x}" class="${x === 'del' || x === 'clr' ? 'fn' : ''}" aria-label="${x === 'del' ? 'Borrar un carácter' : x === 'clr' ? 'Borrar el renglón' : x}">${x === 'del' ? '⌫' : x === 'clr' ? 'C' : glyph(x)}</button>`).join('');
+      k.className = 'qs-keys ' + p; k.innerHTML = ks.map((x) => `<button type="button" data-k="${x}" class="${x === 'del' || x === 'clr' ? 'fn' : ''}" aria-label="${x === 'del' ? 'Borrar un carácter' : x === 'clr' ? 'Borrar el renglón' : x}">${x === 'del' ? '⌫' : x === 'clr' ? 'C' : glyph(x) + (LAT[x] ? `<small class="qs-lat">${LAT[x]}</small>` : '')}</button>`).join('');
     }
     function draw() { const s = S.el && S.el.querySelector('.qs-screen'); if (s) s.innerHTML = ROWS.map((_, r) => rowHTML(r)).join(''); }
     function blip(ok) { try { labWing.tone(ok ? [1046] : [330], ok ? 'sine' : 'square', ok ? .09 : .14, ok ? .03 : .02); } catch (e) {} }
