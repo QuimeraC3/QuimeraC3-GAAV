@@ -2718,12 +2718,9 @@ else setCamera(0, 1.72, 60, 0, 0);
     st.box(.34, fy1 - fy0 + .3, .3, M.gold, -fx, (fy0 + fy1) / 2, GATE_Z + .4); st.box(.34, fy1 - fy0 + .3, .3, M.gold, fx, (fy0 + fy1) / 2, GATE_Z + .4);
     st.box(fx * 2 + .34, .34, .3, M.gold, 0, fy1 + .12, GATE_Z + .4); st.box(fx * 2 + .34, .34, .3, M.gold, 0, fy0 - .1, GATE_Z + .4);
     [[-fx, fy1], [fx, fy1], [-fx, fy0], [fx, fy0]].forEach(([x, y]) => { const s = new THREE.OctahedronGeometry(.42, 0); st.add(s, M.goldBright, x, y, GATE_Z + .5); s.dispose(); });
-    /* Contrafuertes y pilastras junto al portón */
-    [-1, 1].forEach((s) => {
-      st.box(1.7, 8.4, 2.4, M.stoneLight, s * 6.55, 4.2, -57.3, { tile: 2.4, cast: true }); st.box(2.1, .5, 2.8, M.gold, s * 6.55, 8.5, -57.2);
-      st.box(1.2, 1.6, 1.2, M.stoneLight, s * 6.55, 9.3, -56.9, { tile: 2 });
-      const sp = new THREE.ConeGeometry(.6, 2.6, 6); st.add(sp, M.roof, s * 6.55, 11.2, -56.9, { cast: true }); sp.dispose();
-    });
+    /* v26 · junto al portón: en lugar de contrafuertes y ventanitas, dos ventanales de vitrales (mismo tamaño y lugar que por dentro) */
+    [-1, 1].forEach((s, i) => { addLancetWindow(g, st, s * ENTRY_WIN_X, ENTRY_WIN_Y, -56.46, 0, ENTRY_WIN_W, ENTRY_WIN_H, i + 1);
+      const wl = makeGlowSprite(i ? 0x9fd0ff : 0xffc98a, 6, .22); wl.position.set(s * ENTRY_WIN_X, ENTRY_WIN_Y + ENTRY_WIN_H * .55, -56.1); g.add(wl); });
     /* Torres redondas con tejados cónicos */
     const towers = [[-15.6, -57.8, 3.6, 25, 9.5], [15.6, -57.8, 3.6, 25, 9.5], [-22.6, -58.5, 2.6, 19, 7], [22.6, -58.5, 2.6, 19, 7], [-28, -62, 3.4, 17, 6.5], [28, -62, 3.4, 17, 6.5]];
     const flagSpots = [];
@@ -2753,7 +2750,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     /* Ventanas encendidas (instanciadas) */
     const wGeo = new THREE.ShapeGeometry(lancetShape(.62, 1.5, .34), 6), spots = [];
     towers.forEach(([x, z, r, h]) => { for (let row = 0; row < 5; row++) { const y = 5 + row * (h - 8) / 4; for (const a of [-52, -17, 17, 52]) { if (Math.random() < .35) continue; const t = a * Math.PI / 180; spots.push([x + Math.sin(t) * (r * 1.04 + .03 + (1 - row / 4) * r * .04), y, z + Math.cos(t) * (r * 1.04 + .03), t]); } } });
-    [[-8.4, 11.2], [-11.2, 11.2], [8.4, 11.2], [11.2, 11.2], [-8.4, 3.2], [8.4, 3.2], [-19, 9], [19, 9], [-24.2, 6], [24.2, 6], [-24.2, 11], [24.2, 11]].forEach(([x, y]) => spots.push([x, y, -56.46, 0]));
+    [[-8.4, 11.2], [-11.2, 11.2], [8.4, 11.2], [11.2, 11.2], [-19, 9], [19, 9], [-24.2, 6], [24.2, 6], [-24.2, 11], [24.2, 11]].forEach(([x, y]) => spots.push([x, y, -56.46, 0]));
     keepBlocks.forEach(([x, z, w, h, d]) => { for (let r2 = 0; r2 < 7; r2++) for (let c = -3; c <= 3; c++) { if (Math.random() < .45) continue; const px = x + c * (w / 7.6), py = 6 + r2 * (h - 9) / 6; if (Math.abs(px) < 10 && z > -81 && py < 26) continue; spots.push([px, py, z + d / 2 + .03, 0]); } });
     const wm = keep(new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })), wInst = new THREE.InstancedMesh(wGeo, wm, spots.length), col = new THREE.Color();
     spots.forEach(([x, y, z, t], i) => { _m4.compose(_p3.set(x, y, z), _qt.setFromEuler(_eu.set(0, t, 0)), _s3.set(1, 1, 1)); wInst.setMatrixAt(i, _m4); const k = Math.random(); col.setRGB(...(k < .62 ? [2.6, 1.35, .45] : k < .84 ? [2.2, 1.0, .35] : k < .94 ? [.7, 1.7, 2.4] : [1.6, .6, 2.2])).multiplyScalar(.55 + Math.random() * .6); wInst.setColorAt(i, col); });
@@ -2991,6 +2988,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     updaters.push((t) => { cr.rotation.y = t * .5; core.rotation.y = -t * .8; r1.rotation.z = t * .45; r2.rotation.x = t * .35; g.position.y = Math.sin(t * .8) * .04; });
   }
 
+  const ENTRY_WIN_X = 6.6, ENTRY_WIN_Y = .9, ENTRY_WIN_W = 2.4, ENTRY_WIN_H = 5.0;   // v26: ventanales junto a la puerta principal (dentro y fuera, mismo tamaño y lugar)
   function buildAtrium(opts) {
   opts = opts || {};
   currentZone = 'atrium'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
@@ -2999,6 +2997,10 @@ else setCamera(0, 1.72, 60, 0, 0);
     returnPortal = addReturnPortal(21, 22, 'Regresar al sendero');
     const em = makeEmblemPlane(3.2, 3.35, .95); em.position.set(0, 4.3, -10.49); world.add(em);
     const rg = new THREE.Mesh(new THREE.TorusGeometry(2.0, .06, 10, 64), M.gold); rg.position.set(0, 4.3, -10.47); world.add(rg);
+    labWing.addHoloClock(new THREE.Matrix4().makeTranslation(0, 1.5, -10.45), 2.4);   // v26: reloj bajo el emblema, entre la Galería de Arte y el Área Informativa
+    { const wb = new Batch(); [-1, 1].forEach((s, i) => { addLancetWindow(world, wb, s * ENTRY_WIN_X, ENTRY_WIN_Y, 11 - .27, Math.PI, ENTRY_WIN_W, ENTRY_WIN_H, i + 1);   // v26: ventanales de vitrales junto a la puerta principal
+        if (Q.level >= 1) { const bm = makeBeam(1.0, 2.2, 8.5, i ? 0x9fd0ff : 0xffc98a, .05); bm.position.set(s * ENTRY_WIN_X * .92, 3.0, 11 - 3.6); bm.rotation.x = .95; world.add(bm); }
+        addEmitter(new THREE.Vector3(s * ENTRY_WIN_X, 3.6, 11 - 1.3), i ? 0xa8d4ff : 0xffd2a0, 12, 10, .05); }); wb.build(world); }
     labWing.addDNASculpture(0, -3.6);
     labWing.addWingDoors();
     QE.addAtriumElevators();
@@ -6172,14 +6174,16 @@ renderLyrics();
       { id: 'SMART', title: 'SMART', name: 'SMART', sub: 'Descripción · Scanning · Mapping · Analysis · Revision · Transfer', hex: '#5fe0b0', doors: ['DESCRIPCIÓN', 'SCANNING', 'MAPPING', 'ANALYSIS', 'REVISION', 'TRANSFER'] },
       { id: 'NEXUS', title: 'C³ NEXUS', name: 'C³ Nexus', sub: 'Biblioteca y Laboratorio Digital · Herramientas · Recursos · CCC', hex: '#c58cff', doors: ['DESCRIPCIÓN', 'BIBLIOTECA DIGITAL', 'LABORATORIO DIGITAL', 'HERRAMIENTAS', 'RECURSOS', 'CCC'], subs: { 5: 'Centro de Comunicación Clínica' } }
     ];
-    const F1_DOOR = [{ x: -5.6, z: null, ry: 0 }, { x: 5.6, z: null, ry: 0 }, { x: null, z: -2.4, ry: Math.PI / 2 }, { x: null, z: -2.4, ry: -Math.PI / 2 }];
+    const F1_DOOR = [{ x: -5.6, z: null, ry: 0 }, { x: 5.6, z: null, ry: 0 }, { x: null, z: 0, ry: Math.PI / 2 }, { x: null, z: 0, ry: -Math.PI / 2 }];   // v26: centradas entre columnas
     function buildFloor1(o = {}) {
       currentZone = 'floor1'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x0a1020, .0058); S.elev = [];
-      const W = 22, L = 30, EZ = 8.6;
-      buildHall({ W, L, wallH: 8.6, rise: 3.8, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 3.2, windows: false, endEmblem: false, plinthGaps: [-2.4, EZ], plinthGapW: 1.75, noEndStrip: true });
+      const W = 22, L = 30, EZ = (L - 2.2) / 3;   // v26: elevadores centrados en su tramo entre columnas
+      buildHall({ W, L, wallH: 8.6, rise: 3.8, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: L / 4, windows: false, endEmblem: false, plinthGaps: [0, EZ], plinthGapW: 1.75, noEndStrip: true });   // v26: emblema del piso entre el ventanal y la escultura
       questFloor1Sculpture(0, 0);
       returnPortal = null;
+      { const em = makeEmblemPlane(3.2, 3.35, .95); em.position.set(0, 4.3, -L / 2 + .51); world.add(em); const rg = new THREE.Mesh(new THREE.TorusGeometry(2.0, .06, 10, 64), M.gold); rg.position.set(0, 4.3, -L / 2 + .53); world.add(rg);
+        addHoloClockSafe(new THREE.Matrix4().makeTranslation(0, 1.5, -L / 2 + .55), 2.4); }   // v26: emblema y reloj entre Producción Académica y Área Formativa
       F1_HALLS.forEach((H, h) => {
         const P = F1_DOOR[h], x = P.x ?? (P.ry > 0 ? -(W / 2 - .24) : W / 2 - .24), z = P.z ?? (-L / 2 + .24);
         labWing.glassDoor({ x, z, ry: P.ry, title: H.title, sub: H.sub, warm: h % 2 === 0, action: 'f1Hall', data: { h }, label: 'Entrar a ' + H.name, w: 3.0, h: 4.7, signW: 4.8 });
@@ -6188,8 +6192,9 @@ renderLyrics();
       /* elevadores: 02 a la izquierda y 01 a la derecha, junto al ventanal */
       addElevator(-(W / 2 - .24), EZ, Math.PI / 2, { to: 'down', side: -1 }, 'Tomar el elevador 02', '1');
       addElevator(W / 2 - .24, EZ, -Math.PI / 2, { to: 'down', side: 1 }, 'Tomar el elevador 01', '1');
-      [-1, 1].forEach((s) => { const c = makeCanvas(256, 96), x = c.getContext('2d'); x.fillStyle = '#0a0f18'; x.fillRect(0, 0, 256, 96); x.strokeStyle = '#c79a55'; x.lineWidth = 5; x.strokeRect(4, 4, 248, 88); x.fillStyle = '#f3dcaa'; x.font = '700 46px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.fillText('ELEVADOR ' + (s < 0 ? '02' : '01'), 128, 64);
-        const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .56), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); pl.position.set(s * (W / 2 - .3), 5.6, EZ); pl.rotation.y = -s * Math.PI / 2; world.add(pl); });
+      [-1, 1].forEach((s) => { const txt = 'ELEVADOR ' + (s < 0 ? '02' : '01'), m = makeCanvas(8, 8).getContext('2d'); m.font = '700 46px Cinzel, Georgia, serif'; const tw = Math.ceil(m.measureText(txt).width) + 56, c = makeCanvas(tw, 84), x = c.getContext('2d');   // v26: placa ajustada al texto
+        x.fillStyle = '#0a0f18'; x.fillRect(0, 0, tw, 84); x.strokeStyle = '#c79a55'; x.lineWidth = 5; x.strokeRect(4, 4, tw - 8, 76); x.fillStyle = '#f3dcaa'; x.font = '700 46px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, tw / 2, 45);
+        const ph = .5, pl = new THREE.Mesh(new THREE.PlaneGeometry(ph * tw / 84, ph), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); pl.position.set(s * (W / 2 - .3), 5.6, EZ); pl.rotation.y = -s * Math.PI / 2; world.add(pl); });
       updaters.push((t, dt) => elevUpdate(t, dt));
       /* gran ventanal de vitrales en el muro del fondo (+z) con el reloj vitral de la Biblioteca General y el anuncio */
       const wb = new Batch(); [-8.2, -4.3, 4.3, 8.2].forEach((x, i) => { addLancetWindow(world, wb, x, 1.0, L / 2 - .27, Math.PI, 2.7, 6.9, i + 1);
@@ -6197,7 +6202,7 @@ renderLyrics();
         addEmitter(new THREE.Vector3(x, 4.2, L / 2 - 1.4), [0xffd2a0, 0xa8d4ff, 0xffb0e0, 0xc0ffd8][i], 14, 11, .05); });
       wb.build(world);
       labWing.vitralClockAt(L / 2 - .3, 6.0, 1.7, ['INSTITUTO QUIMERA', 'PRIMER PISO']);
-      [-1, 1].forEach((s) => addHoloClockSafe(new THREE.Matrix4().makeTranslation(s * 2.35, 2.25, L / 2 - .3).multiply(new THREE.Matrix4().makeRotationY(Math.PI)), 1.9));
+      addHoloClockSafe(new THREE.Matrix4().makeTranslation(0, 1.5, L / 2 - .3).multiply(new THREE.Matrix4().makeRotationY(Math.PI)), 2.3);   // v26: un solo reloj, debajo del anuncio
       /* polvo dorado en los haces de luz */
       const dg = new THREE.BufferGeometry(), dp = new Float32Array(500 * 3); for (let i = 0; i < 500; i++) { dp[i * 3] = (Math.random() - .5) * 18; dp[i * 3 + 1] = .5 + Math.random() * 7; dp[i * 3 + 2] = L / 2 - 1 - Math.random() * 12; } dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
       const dust = new THREE.Points(dg, keep(new THREE.PointsMaterial({ color: 0xffe2b0, size: .035, transparent: true, opacity: .7, blending: THREE.AdditiveBlending, depthWrite: false }))); world.add(dust);

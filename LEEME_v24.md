@@ -46,3 +46,16 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
   - **Salones:** cada puerta lleva a un salón con seis puertas automáticas.
     - **Área Formativa:** Talleres, Seminarios y Cursos a la izquierda; Certificación, Simulación y Servicios a la derecha. Cada una lleva a sus diez quioscos.
     - **Producción Académica, SMART y C³ NEXUS:** sus seis puertas llevan a salas «en preparación».
+
+## v26
+
+- **Primer piso:**
+  - **Reloj del ventanal:** queda uno solo, debajo del anuncio «INSTITUTO QUIMERA · PRIMER PISO».
+  - **Placas de los elevadores:** las de «ELEVADOR 01» y «ELEVADOR 02» se ajustan al tamaño del texto.
+  - **Puertas laterales:** SMART y C³ NEXUS quedan centradas entre sus columnas. Los elevadores también quedan centrados en su tramo.
+  - **Muro del fondo:** entre Producción Académica y el Área Formativa hay un emblema del mismo tamaño que el del vestíbulo, con un reloj/calendario debajo.
+  - **Emblema del piso:** el emblema con el círculo de runas está centrado entre el muro del ventanal y la escultura de cuarzo.
+- **Vestíbulo central:**
+  - **Muro del fondo:** reloj/calendario debajo del emblema, entre la Galería de Arte y el Área Informativa.
+  - **Entrada:** dos ventanales de vitrales, uno a cada lado de la puerta principal.
+- **Fachada exterior:** se retiraron las columnas junto al portón y las dos ventanitas. En su lugar hay dos ventanales de vitrales del mismo tamaño y en el mismo lugar que los interiores.
