@@ -34,3 +34,15 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
   - **Elevador:** su puerta ya se ve completa; la roca de la bóveda no la cruza.
   - **Salida en arco:** el río sale de la caverna por un arco de piedra hacia un prado nocturno con luna, estrellas, bosque, flores y luciérnagas.
   - **Amarre:** el bote se detiene junto al tocón de un árbol cortado. Lanzas la cuerda del ancla al tocón, el bote se detiene y desciendes al prado.
+
+## v25
+
+- **Nombre:** el área de las salas de cine de la planta baja ahora se llama **Área Informativa**.
+- **Telón y cinemática de la butaca:** van siempre a la misma velocidad que la primera vez. El telón se cierra suave, sin saltos, en todas las salas. Antes, en equipos lentos, la cinemática avanzaba al doble de velocidad que el telón y al terminar lo cerraba de golpe.
+- **Primer piso transformado:**
+  - **Puertas:** al fondo, Producción Académica y Área Formativa; a los lados, SMART y C³ NEXUS.
+  - **Elevadores:** el 02 a la izquierda y el 01 a la derecha, junto a un gran ventanal de vitrales.
+  - **Ventanal:** al centro, el reloj vitral de la Biblioteca General y el anuncio «INSTITUTO QUIMERA · PRIMER PISO». Se retiró el anuncio «PRIMER PISO» anterior.
+  - **Salones:** cada puerta lleva a un salón con seis puertas automáticas.
+    - **Área Formativa:** Talleres, Seminarios y Cursos a la izquierda; Certificación, Simulación y Servicios a la derecha. Cada una lleva a sus diez quioscos.
+    - **Producción Académica, SMART y C³ NEXUS:** sus seis puertas llevan a salas «en preparación».

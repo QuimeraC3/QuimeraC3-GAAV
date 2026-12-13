@@ -443,7 +443,7 @@
     body.cine-on #crosshair, body.cine-on .crosshair, body.cine-on #controls-hint { opacity: 0 !important; }
     @media (max-width: 760px) { #quest-hud { top: 64px; right: 8px; padding: 6px 9px; } }
 
-    /* ===== v8 · Área Formativa: programa de la sala de cine ===== */
+    /* ===== v8 · Área Informativa: programa de la sala de cine ===== */
     :is(#cine-ui, #f1-ui, #q-ui) { position: fixed; z-index: 45; top: 0; right: 0; bottom: 0; width: min(430px, 100vw); display: flex; padding: 74px 12px 14px; pointer-events: none; opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .3s; }
     :is(#cine-ui, #f1-ui, #q-ui).open { opacity: 1; transform: none; pointer-events: auto; }
     :is(#cine-ui, #f1-ui, #q-ui) .cine-card { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--area, #c79a55); border-radius: 14px; background: rgba(8,8,12,.9); box-shadow: 0 0 40px rgba(0,0,0,.6); color: #efe6d6; font: 400 .84rem/1.45 var(--sans, Manrope, Arial); overflow: hidden; }
@@ -526,7 +526,7 @@
     @media (max-width: 760px), (pointer: coarse) { #iq-logout { bottom: calc(var(--cap-h, 55px) + 22px + 100px); right: 12px; padding: 7px 12px; } }
     #loader.saving .loader-sub { font-size: 0; } #loader.saving .loader-sub::after { content: 'Guardando sesión'; font-size: .7rem; letter-spacing: .34em; }
 
-    /* v21 · reproductor de las lecciones del Área Formativa (sentado en la butaca) */
+    /* v21 · reproductor de las lecciones del Área Informativa (sentado en la butaca) */
     #cine-player { position: fixed; z-index: 66; left: 50%; bottom: 18px; width: min(720px, calc(100vw - 24px)); transform: translate(-50%, 16px); opacity: 0; visibility: hidden; pointer-events: none; padding: 10px 14px 12px; border: 1px solid var(--area, #c79a55); border-radius: 14px; background: rgba(6, 6, 10, .86); backdrop-filter: blur(8px); color: #efe6d6; font: 400 .8rem/1.3 var(--sans, Manrope, Arial); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: opacity .35s, transform .35s, visibility 0s .35s; }
     #cine-player.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; transition: opacity .35s, transform .35s; }
     #cine-player.on.idle { opacity: .18; } #cine-player.on.idle:hover, #cine-player.on.idle:focus-within { opacity: 1; }
@@ -2874,7 +2874,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     /* Zócalo dorado y friso */
     const plSeg = (segs) => { if (!o.plinthGaps) return segs; let out = segs; o.plinthGaps.forEach((zc) => { const g0 = zc - o.plinthGapW, g1 = zc + o.plinthGapW; out = out.flatMap(([a, b2]) => (b2 <= g0 || a >= g1) ? [[a, b2]] : [a < g0 ? [a, g0] : null, b2 > g1 ? [g1, b2] : null].filter(Boolean)); }); return out; };
     [-1, 1].forEach((s) => { plSeg(segZ).forEach(([z0, z1]) => { b.box(.1, .16, z1 - z0, M.gold, s * (W / 2 - .26), .1, (z0 + z1) / 2); b.box(.14, .5, z1 - z0, M.stoneLight, s * (W / 2 - .28), .55, (z0 + z1) / 2, { tile: 1.2 }); }); b.box(.12, .1, L, M.gold, s * (W / 2 - .26), wallH - .1, 0); });
-    b.box(W - .5, .035, .05, M.silver, 0, .03, -L / 2 + .34);
+    if (!o.noEndStrip) b.box(W - .5, .035, .05, M.silver, 0, .03, -L / 2 + .34);
     /* Bóveda de crucería */
     const cols = gp.length, pos = [], uvs = [], idx = [], archLen = gp.reduce((s, p, i) => i ? s + Math.hypot(p[0] - gp[i - 1][0], p[1] - gp[i - 1][1]) : 0, 0);
     let acc = 0; for (let k = 0; k < cols; k++) { if (k) acc += Math.hypot(gp[k][0] - gp[k - 1][0], gp[k][1] - gp[k - 1][1]); [-L / 2, L / 2].forEach((z, r) => { pos.push(gp[k][0], wallH + gp[k][1], z); uvs.push((z + L / 2) / (archLen * 2), acc / archLen); }); }
@@ -3010,7 +3010,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   const spawnYaw = opts.spawnYaw !== undefined ? opts.spawnYaw : 0;
   setCamera(spawnX, 1.72, spawnZ, spawnYaw, 0);
   zoneTitle.textContent = 'Vestíbulo central';
-    setCaption('Desplázate usando <strong>W/A/S/D</strong> o las <strong>flechas</strong>. Arrastra con el ratón para observar a tu alrededor. Las <strong>cuatro puertas</strong> del vestíbulo —a los lados, el <strong>Área Académica</strong> (izquierda) y el <strong>Área de Investigación</strong> (derecha); al fondo, la <strong>Galería de Arte</strong> y el <strong>Área Formativa</strong>— se desbloquean al resolver el acertijo de la escultura de ADN. La puerta a tu espalda devuelve al sendero.');
+    setCaption('Desplázate usando <strong>W/A/S/D</strong> o las <strong>flechas</strong>. Arrastra con el ratón para observar a tu alrededor. Las <strong>cuatro puertas</strong> del vestíbulo —a los lados, el <strong>Área Académica</strong> (izquierda) y el <strong>Área de Investigación</strong> (derecha); al fondo, la <strong>Galería de Arte</strong> y el <strong>Área Informativa</strong>— se desbloquean al resolver el acertijo de la escultura de ADN. La puerta a tu espalda devuelve al sendero.');
     $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'visible';
   }
 
@@ -3332,6 +3332,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     else if (action === 'elevator') QE.onElevator(data);
     else if (action === 'sotanoBoat') QB.board();
     else if (action === 'f1Door') QE.enterKind(data.k, portal);
+    else if (action === 'f1Hall') QE.enterHall(data.h, portal);
+    else if (action === 'f1Sub') QE.enterSub(data.h, data.i, portal);
     else if (action === 'f1Area') QE.openArea(data.k, data.a);
     else if (action === 'formScreen') QF.openProgram();
     else if (action === 'back') goBack();
@@ -3349,6 +3351,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   else if (zone === 'formative') QF.buildFormative({ from: fromZone });
   else if (zone === 'cinema') QF.buildCinema(0);
   else if (zone === 'floor1') QE.buildFloor1({ from: fromZone });
+  else if (zone === 'f1hall') QE.buildF1Hall(QE.hall() || 0, { from: fromZone });
   else if (zone === 'sotano') QB.build({ from: fromZone });
   else if (zone === 'f1room') QE.buildF1Room(QE.kind());
   else if (zone === 'academic') labWing.buildAcademic();
@@ -4078,7 +4081,7 @@ renderLyrics();
     { name: 'Kenaz', lines: [[.45, .85, -.35, 0], [-.35, 0, .45, -.85]] },
     { name: 'Algiz', lines: [[0, -1, 0, 1], [0, .25, -.62, 1], [0, .25, .62, 1]] }
   ];
-  const QACTS = ['Derrotar a Quimera en el sendero', 'Explorar por completo el Área Académica', 'Explorar por completo el Área de Investigación', 'Explorar por completo el Área Formativa', 'Explorar por completo la Galería de Arte (Ala de Audio y Ala Visual)', 'Subir al primer piso y recibir el cuarzo de la escultura'];
+  const QACTS = ['Derrotar a Quimera en el sendero', 'Explorar por completo el Área Académica', 'Explorar por completo el Área de Investigación', 'Explorar por completo el Área Informativa', 'Explorar por completo la Galería de Arte (Ala de Audio y Ala Visual)', 'Subir al primer piso y recibir el cuarzo de la escultura'];
   const PILLAR_RUNE = [2, 5, 0, 3, 1, 4];           // runa inscrita en cada pilar (pilar i a las 3, 1, 11, 9, 7 y 5 h)
   const QUEST = { launched: false, cineDone: false, held: [], won: [false, false, false, false, false, false], placed: [false, false, false, false, false, false], active: false, gift: false, seen: new Set(), repo: [], elevOn: false, pending: null };
   const qRunePlaced = (r) => QUEST.placed[PILLAR_RUNE.indexOf(r)];
@@ -4216,7 +4219,7 @@ renderLyrics();
   /* ---------- HUD de la misión ---------- */
   /* medidor de exploración del área actual, debajo del indicador de localización */
   const ZONE_ACT = { academic: 1, lab: 2, formative: 3, cinema: 3, artgallery: 4, audio: 4, visualHub: 4, collection: 4 };
-  const ZONE_ACT_NAME = ['', 'del Área Académica', 'del Área de Investigación', 'del Área Formativa', 'de la Galería de Arte'];
+  const ZONE_ACT_NAME = ['', 'del Área Académica', 'del Área de Investigación', 'del Área Informativa', 'de la Galería de Arte'];
   function questZoneMeter() {
     let el = document.getElementById('zone-progress');
     if (!el) { const brand = document.querySelector('#topbar .topbar-brand'); if (!brand) return; el = document.createElement('div'); el.id = 'zone-progress'; el.setAttribute('role', 'progressbar'); el.setAttribute('aria-valuemin', '0'); el.setAttribute('aria-valuemax', '100'); el.innerHTML = '<span class="zp-bar"><i></i></span><span class="zp-txt"></span>'; brand.appendChild(el); el.addEventListener('click', () => questShowStatus()); }
@@ -4267,7 +4270,7 @@ renderLyrics();
   }
   function cineUpdate(dt) {
     if (!CINE.on || CINE.world !== world) return;
-    CINE.t += Math.min(dt, .1) * ((DEBUG && window.__QSPEED) || 1); const end = CINE.keys[CINE.keys.length - 1].t;
+    CINE.t += Math.min(dt, .05) * ((DEBUG && window.__QSPEED) || 1); const end = CINE.keys[CINE.keys.length - 1].t;
     CINE.events.forEach((e) => { if (!e.fired && CINE.t >= e.t) { e.fired = true; e.fn(false); } });
     if (CINE.t >= end) { cineFinish(false); return; }
     cineApply(CINE.t);
@@ -4331,7 +4334,7 @@ renderLyrics();
     if (z === 'floor1' && QUEST.elevOn && !QUEST.won[5] && !QS.on()) QUEST.pending = { type: 'rise', k: 5 };
     if (z === 'lab' || z === 'academic' || z === 'elevcab' || z === 'sotano') return;
     if (z === 'exterior' && exteriorJourney !== 'return') return;
-    /* v17: también al entrar a cada sala de cine del Área Formativa y al salir de ella al corredor */
+    /* v17: también al entrar a cada sala de cine del Área Informativa y al salir de ella al corredor */
     if (z === 'cinema') { questCinemaCine(); return; }
     const f = CINE_CENTER[z]; cineEntry(f ? f() : null);
   }
@@ -4463,7 +4466,7 @@ renderLyrics();
     ['PORTAL_11_PUERTAS_SELLADAS.mp3', 'Al intentar entrar al castillo antes de colocar el primer cristal', 'Las puertas del Instituto Quimera permanecen selladas. Derrota a Quimera en el sendero y coloca su cristal en el portal para abrirlas.'],
     ['MISION_02_ACADEMICA_COMPLETADA.mp3', 'Al completar el Área Académica (emerge el repositorio)', 'Has explorado por completo el Área Académica: sus diez áreas del conocimiento, sus estaciones, sus libros, sus revistas, sus cuestionarios y su biblioteca. Observa: el suelo se abre y emerge el repositorio que resguarda el cristal de la runa Uruz. Tómalo.'],
     ['MISION_03_INVESTIGACION_COMPLETADA.mp3', 'Al completar el Área de Investigación (emerge el repositorio)', 'Has explorado por completo el Área de Investigación: sus seis departamentos, sus hologramas y cada uno de sus equipos. Observa: en el núcleo de la Unidad de Servicios Comunes el suelo se abre y emerge el repositorio con el cristal de la runa Ansuz. Tómalo.'],
-    ['MISION_04_FORMATIVA_COMPLETADA.mp3', 'Al completar el Área Formativa (emerge el repositorio)', 'Has recorrido todas las lecciones de las diez salas de cine del Área Formativa. Observa: al centro del corredor el suelo se abre y emerge el repositorio con el cristal de la runa Raidho. Tómalo.'],
+    ['MISION_04_FORMATIVA_COMPLETADA.mp3', 'Al completar el Área Informativa (emerge el repositorio)', 'Has recorrido todas las lecciones de las diez salas de cine del Área Informativa. Observa: al centro del corredor el suelo se abre y emerge el repositorio con el cristal de la runa Raidho. Tómalo.'],
     ['MISION_05_GALERIA_COMPLETADA.mp3', 'Al volver a la Galería de Arte tras completarla (emerge el repositorio)', 'Has escuchado todo el álbum Quimera Electrotango y has contemplado todas las obras de las ocho colecciones. Observa: el suelo de la Galería de Arte se abre y emerge el repositorio con el cristal de la runa Kenaz. Tómalo.'],
     ['MISION_06_ELEVADORES_HABILITADOS.mp3', 'Al volver al vestíbulo con los cinco primeros cristales colocados', 'Has explorado por completo la planta baja del Instituto Quimera. Mira hacia los elevadores: sus luces cambian de rojo a verde. Ya puedes subir al primer piso.'],
     ['MISION_06_ESCULTURA_CUARZO.mp3', 'Al llegar por primera vez al primer piso', 'Bienvenido al primer piso. La escultura del cuarzo despierta y se ilumina: desde una compuerta en su base te ofrece el sexto y último cristal, el de la runa Algiz. Tómalo.'],
@@ -4477,7 +4480,7 @@ renderLyrics();
   const REPO = [null,
     { zone: 'academic', x: 0, z: -32, vx: 0, vz: -26.6, name: 'Área Académica', audio: 'MISION_02_ACADEMICA_COMPLETADA.mp3' },
     { zone: 'lab', x: 0, z: 6.2, vx: 0, vz: 11.4, name: 'Área de Investigación', audio: 'MISION_03_INVESTIGACION_COMPLETADA.mp3' },
-    { zone: 'formative', x: 0, z: -6, vx: 0, vz: -.6, name: 'Área Formativa', audio: 'MISION_04_FORMATIVA_COMPLETADA.mp3' },
+    { zone: 'formative', x: 0, z: -6, vx: 0, vz: -.6, name: 'Área Informativa', audio: 'MISION_04_FORMATIVA_COMPLETADA.mp3' },
     { zone: 'artgallery', x: 0, z: -3.0, vx: 0, vz: 2.6, name: 'Galería de Arte', audio: 'MISION_05_GALERIA_COMPLETADA.mp3' }];
   let REQ = null;
   function questReq() {
@@ -4763,9 +4766,9 @@ renderLyrics();
       'auth/email-already-in-use': 'Ya existe una cuenta con ese correo: inicia sesión.', 'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.', 'auth/invalid-email': 'El correo no es válido.', 'auth/missing-email': 'Escribe tu correo.',
       'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.', 'auth/network-request-failed': 'Sin conexión a internet.', 'auth/unauthorized-domain': 'Este sitio aún no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).', 'auth/operation-not-allowed': 'El acceso con correo y contraseña no está activado en Firebase.' })[c] || 'No se pudo completar la operación. Inténtalo de nuevo.';
   }
-  const RESUME_ZONE = { exterior: 'exterior', atrium: 'atrium', sotano: 'atrium', academic: 'academic', lab: 'lab', formative: 'formative', cinema: 'formative', artgallery: 'artgallery', audio: 'audio', visualHub: 'visualHub', collection: 'visualHub', floor1: 'floor1', f1room: 'floor1', elevcab: 'atrium' };
+  const RESUME_ZONE = { exterior: 'exterior', atrium: 'atrium', sotano: 'atrium', academic: 'academic', lab: 'lab', formative: 'formative', cinema: 'formative', artgallery: 'artgallery', audio: 'audio', visualHub: 'visualHub', collection: 'visualHub', floor1: 'floor1', f1room: 'floor1', f1hall: 'floor1', f1stub: 'floor1', elevcab: 'atrium' };
   const RESUME_STACK = { exterior: [], atrium: ['exterior'], academic: ['exterior', 'atrium'], lab: ['exterior', 'atrium'], formative: ['exterior', 'atrium'], artgallery: ['exterior', 'atrium'], floor1: ['exterior', 'atrium'], audio: ['exterior', 'atrium', 'artgallery'], visualHub: ['exterior', 'atrium', 'artgallery'] };
-  const ZONE_NAME = { exterior: 'el sendero', atrium: 'el vestíbulo central', academic: 'el Área Académica', lab: 'el Área de Investigación', formative: 'el Área Formativa', artgallery: 'la Galería de Arte', audio: 'el Ala de Audio', visualHub: 'el Ala Visual', floor1: 'el primer piso' };
+  const ZONE_NAME = { exterior: 'el sendero', atrium: 'el vestíbulo central', academic: 'el Área Académica', lab: 'el Área de Investigación', formative: 'el Área Informativa', artgallery: 'la Galería de Arte', audio: 'el Ala de Audio', visualHub: 'el Ala Visual', floor1: 'el primer piso' };
 
   function saveRead() { try { const s = JSON.parse(localStorage.getItem(SAVE.KEY) || 'null'); return s && s.profiles ? s : { profiles: {}, last: '' }; } catch (e) { return { profiles: {}, last: '' }; } }
   function saveWrite() { try { localStorage.setItem(SAVE.KEY, JSON.stringify(SAVE.store)); return true; } catch (e) { return false; } }
@@ -5331,7 +5334,7 @@ renderLyrics();
   })();
   if (DEBUG) window.__QS = QS;
   /* ==================================================================
-     ÁREA FORMATIVA · programa audiovisual de las diez salas de cine (una por área del conocimiento)
+     ÁREA INFORMATIVA · programa audiovisual de las diez salas de cine (una por área del conocimiento)
      Formato: { id, intro, mods: [[título del módulo, [[título de la lección, contenidos clave], …]], …] }
      Archivos por lección: video FOR_Axx_ID_Mxx_Lxx.mp4 y audio FOR_Axx_ID_Mxx_Lxx.mp3 (carpeta video/ y audio/).
      Por módulo: lectura FOR_Axx_ID_Mxx.pdf (carpeta docs/). Por sala: tráiler FOR_Axx_ID_TRAILER.mp4 (carpeta video/).
@@ -5427,7 +5430,7 @@ renderLyrics();
     ] }
   ];
   /* ==================================================================
-     ÁREA FORMATIVA · corredor con diez salas de cine (una por área del conocimiento)
+     ÁREA INFORMATIVA · corredor con diez salas de cine (una por área del conocimiento)
      · Cada sala: butacas, telón, cabina de proyección y pantalla grande. Al tocar la pantalla se abre el
        programa formativo (módulos y lecciones); el video de cada lección se proyecta en la pantalla 3D.
      · Archivos esperados (junto a index.html): video/*.mp4, audio/*.mp3, docs/*.pdf, img/*.webp.
@@ -5459,7 +5462,7 @@ renderLyrics();
       const g = x.createLinearGradient(0, 0, 1600, 704); g.addColorStop(0, '#07090f'); g.addColorStop(1, '#101624'); x.fillStyle = g; x.fillRect(0, 0, 1600, 704);
       const rg = x.createRadialGradient(800, 330, 20, 800, 330, 760); rg.addColorStop(0, A.hex + '55'); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, 1600, 704);
       x.strokeStyle = A.hex; x.lineWidth = 6; x.strokeRect(24, 24, 1552, 656);
-      x.textAlign = 'center'; x.fillStyle = '#c9b48a'; x.font = '600 34px Manrope, Arial'; x.fillText('INSTITUTO QUIMERA · ÁREA FORMATIVA · SALA ' + pad2(a + 1), 800, 96);
+      x.textAlign = 'center'; x.fillStyle = '#c9b48a'; x.font = '600 34px Manrope, Arial'; x.fillText('INSTITUTO QUIMERA · ÁREA INFORMATIVA · SALA ' + pad2(a + 1), 800, 96);
       x.fillStyle = '#fff4dc'; x.shadowColor = A.hex; x.shadowBlur = 30; x.font = '700 76px Cinzel, Georgia, serif'; x.fillText(A.name, 800, 200, 1480); x.shadowBlur = 0;
       if (lesson) {
         x.fillStyle = A.hex; x.font = '700 40px Manrope, Arial'; x.fillText(lesson.mod, 800, 300, 1450);
@@ -5481,13 +5484,13 @@ renderLyrics();
     function hallScreenTex() {
       const c = makeCanvas(1600, 700), x = c.getContext('2d'); x.fillStyle = '#05070c'; x.fillRect(0, 0, 1600, 700);
       const rg = x.createRadialGradient(800, 350, 30, 800, 350, 800); rg.addColorStop(0, 'rgba(120,200,255,.35)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, 1600, 700);
-      x.textAlign = 'center'; x.fillStyle = '#ffe8b8'; x.shadowColor = '#7fd8ff'; x.shadowBlur = 30; x.font = '700 120px Cinzel, Georgia, serif'; x.fillText('ÁREA FORMATIVA', 800, 290);
+      x.textAlign = 'center'; x.fillStyle = '#ffe8b8'; x.shadowColor = '#7fd8ff'; x.shadowBlur = 30; x.font = '700 120px Cinzel, Georgia, serif'; x.fillText('ÁREA INFORMATIVA', 800, 290);
       x.shadowBlur = 0; x.fillStyle = '#bfe8ff'; x.font = '500 44px Manrope, Arial'; x.fillText('Diez salas de cine · una por cada área del conocimiento', 800, 390);
       x.fillStyle = '#d8c39a'; x.font = '500 34px Manrope, Arial'; x.fillText('Izquierda: salas 01–05 · Derecha: salas 06–10', 800, 470);
       return canvasTex(c, true, false);
     }
 
-    /* ---------- corredor del Área Formativa ---------- */
+    /* ---------- corredor del Área Informativa ---------- */
     function buildFormative(o = {}) {
       currentZone = 'formative'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x07080e, .0058);
@@ -5509,8 +5512,8 @@ renderLyrics();
       if (o.from === 'cinema') { const a = S.lastA, side = a < 5 ? -1 : 1; setCamera(side * (W / 2 - 3.6), 1.72, DOOR_Z[a % 5], side < 0 ? -Math.PI / 2 : Math.PI / 2, 0); }
       else setCamera(0, 1.72, L / 2 - 3.2, 0, 0);
       S.fromCinema = o.from === 'cinema';
-      zoneTitle.textContent = 'Área Formativa';
-      setCaption('Bienvenido al <strong>Área Formativa</strong>: diez <strong>salas de cine</strong>, una por cada área del conocimiento (izquierda 01–05, derecha 06–10). Entra a cualquier sala para ver su programa en video, audio y texto. La puerta a tu espalda regresa al vestíbulo central.');
+      zoneTitle.textContent = 'Área Informativa';
+      setCaption('Bienvenido al <strong>Área Informativa</strong>: diez <strong>salas de cine</strong>, una por cada área del conocimiento (izquierda 01–05, derecha 06–10). Entra a cualquier sala para ver su programa en video, audio y texto. La puerta a tu espalda regresa al vestíbulo central.');
       $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
     }
     function enterCinema(a, portal) { S.lastA = a; doorTransition(portal, () => { zoneStack.push('formative'); buildCinema(a); }); }
@@ -5587,7 +5590,7 @@ renderLyrics();
         if (S.screen) { const sc = S.seat ? .82 : 1.1; if (Math.abs(S.screen.material.color.r - sc) > .01) S.screen.material.color.setScalar(sc); }   // sin destello del bloom durante la proyección
         if (S.cd) countdownDraw(t); if (S.fin) finDraw();
       });
-      returnPortal = labWing.glassDoor({ x: 4.3, z: L / 2 - .02, ry: Math.PI, title: 'SALIDA', sub: 'Regresar al Área Formativa', action: 'back', label: 'Salir de la sala', w: 2.4, h: 4.2, signW: 3.2 });
+      returnPortal = labWing.glassDoor({ x: 4.3, z: L / 2 - .02, ry: Math.PI, title: 'SALIDA', sub: 'Regresar al Área Informativa', action: 'back', label: 'Salir de la sala', w: 2.4, h: 4.2, signW: 3.2 });
       colliders.push({ box: [-6.6, -.85, -3.55, 5.1] }, { box: [.85, 6.6, -3.55, 5.1] }, { box: [-7, 7, -L / 2, -L / 2 + 1.7] });
       flushFire(world);
       zoneBounds = { minX: -6.6, maxX: 6.6, minZ: -L / 2 + 1.8, maxZ: L / 2 - .8 };
@@ -5642,7 +5645,7 @@ renderLyrics();
       S.busy = true;
       const rows = [2, 3, 4], r = rows[(Math.random() * 3) | 0], sd = Math.random() < .5 ? -1 : 1, kk = Math.random() < .6 ? 0 : 1;
       const zr = -3.2 + r * 1.35, zl = zr - .63, sx = sd * (1.25 + kk * .82), c = camera.position;
-      const d1 = Math.hypot(c.x, c.z - zl), t1 = Math.max(1.2, d1 / 1.5), t2 = t1 + .9, t3 = t2 + Math.abs(sx) / 1.1, t4 = t3 + .7, t5 = t4 + 1.4, t6 = t5 + 3.2;
+      const d1 = Math.hypot(c.x, c.z - zl), t1 = Math.max(2.4, d1 / 1.1), t2 = t1 + 1.2, t3 = t2 + Math.max(1.4, Math.abs(sx) / .8), t4 = t3 + 1.0, t5 = t4 + 1.8, t6 = t5 + 3.6;
       S.seatAt = { x: sx, y: 1.32, z: zr + .04 };
       cinePlay([
         { t: 0, x: c.x, z: c.z, yaw, pitch },
@@ -5657,7 +5660,7 @@ renderLyrics();
           { t: .1, fn: (sk) => { if (!sk) setCaption(`<strong>${esc(S.cur ? S.cur.title : '')}</strong> · Buscas una butaca y tomas asiento; la función está por comenzar.`); } },
           { t: t5, fn: (sk) => { lv('sconce', 0, 1 / 2.8, sk); if (sk) lightsApply(); if (!sk) setCaption('Las lámparas arbotantes se atenúan poco a poco hasta apagarse…'); } }
         ],
-        done: () => { S.busy = false; lv('sconce', 0, 1, true); lightsApply(); S.seat = S.seatAt; playerShow(true); countdownStart(); }
+        done: () => { S.busy = false; S.seat = S.seatAt; playerShow(true); countdownStart(); }
       });
     }
     /* cuenta regresiva clásica del cine (5 → 1) en blanco y negro */
@@ -5822,7 +5825,7 @@ renderLyrics();
         S.busy = true; stopVideo(); const c = camera.position;
         cinePlay([{ t: 0, x: c.x, z: c.z, yaw, pitch }, { t: 1.4, at: SCR() }, { t: 5.6, at: SCR() }], {
           events: [{ t: .3, fn: (sk) => { curtainOpen(sk); if (!sk) setCaption('Se abre el <strong>telón</strong>: las luces del techo bajan y se encienden las lámparas arbotantes.'); } }],
-          done: () => { S.busy = false; curtainOpen(true); showProgram(); }
+          done: () => { S.busy = false; showProgram(); }
         });
         return;
       }
@@ -5831,8 +5834,8 @@ renderLyrics();
     function showProgram() {
       if (currentZone !== 'cinema') return; if (!S.ui) buildUI();
       const a = S.a, A = AREA(a), D = FD(a), r = S.ui; r.style.setProperty('--area', A.hex);
-      stopVideo(); curtainOpen(true);
-      r.querySelector('.cine-head').innerHTML = `<p class="cine-k">Área Formativa · Sala ${pad2(a + 1)}</p><h3 id="cine-title">${esc(A.name)}</h3><p class="cine-intro">${esc(D.intro)}</p>`;
+      stopVideo(); if (S.lv && S.lv.curtain.t !== 1) curtainOpen(false);
+      r.querySelector('.cine-head').innerHTML = `<p class="cine-k">Área Informativa · Sala ${pad2(a + 1)}</p><h3 id="cine-title">${esc(A.name)}</h3><p class="cine-intro">${esc(D.intro)}</p>`;
       r.querySelector('.cine-mods').innerHTML = D.mods.map((M_, m) => `<section class="cine-mod${m === 0 ? ' open' : ''}"><button type="button" class="cine-mh" data-mh aria-expanded="${m === 0}"><span>Módulo ${m + 1}</span>${esc(M_[0])}<em>${M_[1].length} lecciones</em></button><ol>${M_[1].map((L_, l) => `<li><button type="button" data-m="${m}" data-l="${l}"><b>${esc(L_[0])}</b><small>${esc(L_[1])}</small></button></li>`).join('')}</ol><a class="cine-doc" href="docs/${moduleDoc(a, m)}" target="_blank" rel="noopener">📄 Lectura del módulo (PDF)</a></section>`).join('');
       S.cur = null; uiNow(); r.classList.add('open'); document.body.classList.add('lab-ui-open');
       if (S.last) { const on = r.querySelector(`[data-m="${S.last.m}"][data-l="${S.last.l}"]`); if (on) { on.classList.add('seen'); on.closest('.cine-mod').classList.add('open'); setTimeout(() => on.scrollIntoView({ block: 'nearest' }), 60); } }
@@ -5852,12 +5855,12 @@ renderLyrics();
       if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); labWing.narrStop(); stopVideo(); S.cur = null;
       if (silent || currentZone !== 'cinema' || !S.lv) return;
       S.busy = true; const c = camera.position;
-      cinePlay([{ t: 0, x: c.x, z: c.z, yaw, pitch }, { t: 1.2, at: SCR() }, { t: 6.4, at: SCR() }], {
+      cinePlay([{ t: 0, x: c.x, z: c.z, yaw, pitch }, { t: 1.2, at: SCR() }, { t: 8.0, at: SCR() }], {
         events: [
           { t: .1, fn: (sk) => { lv('sconce', 0, 1 / 1.6, sk); lv('house', 1, 1 / 2.2, sk); if (sk) lightsApply(); if (!sk) setCaption('Las lámparas arbotantes se apagan y se encienden las luces del techo…'); } },
-          { t: 2.3, fn: (sk) => { lv('curtain', 0, 1 / 3.4, sk); if (sk) lightsApply(); if (!sk) setCaption('…y se cierra el <strong>telón</strong>. Toca la pantalla para volver al programa formativo, o sal de la sala.'); } }
+          { t: 2.3, fn: (sk) => { lv('curtain', 0, 1 / 5.2, sk); if (sk) lightsApply(); if (!sk) setCaption('…y se cierra el <strong>telón</strong>. Toca la pantalla para volver al programa formativo, o sal de la sala.'); } }
         ],
-        done: () => { S.busy = false; lv('sconce', 0, 1, true); lv('house', 1, 1, true); lv('curtain', 0, 1, true); lightsApply(); }
+        done: () => { S.busy = false; }   // v25: el telón termina de cerrarse a su propio ritmo (sin saltos)
       });
     }
     function onLeave() { S.seat = null; S.cd = null; S.fin = null; S.busy = false; if (S.pl) playerShow(false); if (S.ui && S.ui.classList.contains('open')) closeUI(true); else stopVideo(); S.screen = null; S.vtex = null; S.curt = null; S.house = null; S.sco = null; S.lv = null; }
@@ -5979,7 +5982,7 @@ renderLyrics();
     }
     function enterElev(data) {
       if (transitionBusy) return;
-      ding(); if (data.side) S.side = data.side; if (data.to === 'down') S.side = 1; if (data.to === 'up') S.side = -1;
+      ding(); if (data.side) S.side = data.side; if (data.to === 'down' && !data.side) S.side = 1; if (data.to === 'up') S.side = -1;
       fadeTransition(() => buildCab(data.to === 'down' ? 1 : data.to === 'up' ? -1 : 0));
     }
     function addAtriumElevators() {
@@ -6032,7 +6035,7 @@ renderLyrics();
       CAB.indC = makeCanvas(512, 160); CAB.ind = canvasTex(CAB.indC, true, false); cabIndicator(FTXT(floor), 0);
       const ind = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .31), new THREE.MeshBasicMaterial({ map: CAB.ind, toneMapped: false })); ind.position.set(0, EH + .15, -D / 2 + .08); world.add(ind);
       const ind2 = new THREE.Mesh(new THREE.PlaneGeometry(.38, .12), new THREE.MeshBasicMaterial({ map: CAB.ind, toneMapped: false })); ind2.position.set(EW / 2 + .2, 2.12, -D / 2 + .13); world.add(ind2);   // v24: pantalla de piso sobre la botonera interior
-      (S.side < 0 ? [[0, 'PB'], [-1, 'S1']] : [[1, '1'], [0, 'PB']]).forEach(([f, txt], i) => {
+      (S.side < 0 && floor !== 1 ? [[0, 'PB'], [-1, 'S1']] : [[1, '1'], [0, 'PB']]).forEach(([f, txt], i) => {
         const c = makeCanvas(128, 128), x = c.getContext('2d'); x.fillStyle = '#20160c'; x.fillRect(0, 0, 128, 128); x.beginPath(); x.arc(64, 64, 52, 0, 7); x.fillStyle = '#d9b46a'; x.fill(); x.fillStyle = '#20160c'; x.font = '700 46px Manrope, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 64, 66);
         const bm = new THREE.Mesh(new THREE.CircleGeometry(.12, 24), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); bm.position.set(EW / 2 + .2, 1.75 - i * .4, -D / 2 + .13); world.add(bm);
         bm.userData = { action: 'elevBtn', data: { to: f }, label: f === 1 ? 'Subir al primer piso' : f === -1 ? 'Bajar al Sótano 01' : (S.side < 0 ? 'Subir a la planta baja' : 'Bajar a la planta baja') }; interactables.push(bm);
@@ -6158,31 +6161,97 @@ renderLyrics();
       KINDS.forEach((K, i) => { const col = i < 3 ? 0 : 1, row = i % 3, px = col ? 860 : 340, py = 250 + row * 140; x.fillStyle = K.hex; x.font = '700 50px Cinzel, Georgia, serif'; x.fillText(K.id, px, py); x.fillStyle = '#9fb8cc'; x.font = '500 26px Manrope, Arial'; x.fillText(col ? 'derecha' : 'izquierda', px, py + 38); });
       return canvasTex(c, true, false);
     }
+    /* v25 · PRIMER PISO transformado: ventanal de vitrales con el reloj vitral, dos elevadores y cuatro puertas
+       |─[PA]────[AF]─|   fondo:  Producción Académica (izq.) · Área Formativa (der.)
+       |SMART  C³NEXUS|   muros:  SMART (izq.) · C³ NEXUS (der.)
+       |ELEV 02  ELEV 01|  junto al ventanal
+       |__Ventanal____| */
+    const F1_HALLS = [
+      { id: 'PA', title: 'PRODUCCIÓN ACADÉMICA', name: 'Producción Académica', sub: 'Artículos · Guías · Infografías · Series · Libros · Revistas', hex: '#6fb6ff', doors: ['ARTÍCULOS', 'GUÍAS', 'INFOGRAFÍAS', 'SERIES', 'LIBROS', 'REVISTAS'] },
+      { id: 'AF', title: 'ÁREA FORMATIVA', name: 'Área Formativa', sub: 'Talleres · Seminarios · Cursos · Certificación · Simulación · Servicios', hex: '#d0a23a', doors: ['TALLERES', 'SEMINARIOS', 'CURSOS', 'CERTIFICACIÓN', 'SIMULACIÓN', 'SERVICIOS'], kinds: true },
+      { id: 'SMART', title: 'SMART', name: 'SMART', sub: 'Descripción · Scanning · Mapping · Analysis · Revision · Transfer', hex: '#5fe0b0', doors: ['DESCRIPCIÓN', 'SCANNING', 'MAPPING', 'ANALYSIS', 'REVISION', 'TRANSFER'] },
+      { id: 'NEXUS', title: 'C³ NEXUS', name: 'C³ Nexus', sub: 'Biblioteca y Laboratorio Digital · Herramientas · Recursos · CCC', hex: '#c58cff', doors: ['DESCRIPCIÓN', 'BIBLIOTECA DIGITAL', 'LABORATORIO DIGITAL', 'HERRAMIENTAS', 'RECURSOS', 'CCC'], subs: { 5: 'Centro de Comunicación Clínica' } }
+    ];
+    const F1_DOOR = [{ x: -5.6, z: null, ry: 0 }, { x: 5.6, z: null, ry: 0 }, { x: null, z: -2.4, ry: Math.PI / 2 }, { x: null, z: -2.4, ry: -Math.PI / 2 }];
     function buildFloor1(o = {}) {
       currentZone = 'floor1'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
-      newWorld('interior', 0x0a1020, .0062); S.elev = [];
-      const W = 22, L = 30;
-      buildHall({ W, L, wallH: 8.4, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 7.6, windows: false, endEmblem: false, plinthGaps: F1_Z, plinthGapW: 1.75 });   // v24: sin mampostería al pie de las puertas
+      newWorld('interior', 0x0a1020, .0058); S.elev = [];
+      const W = 22, L = 30, EZ = 8.6;
+      buildHall({ W, L, wallH: 8.6, rise: 3.8, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: 3.2, windows: false, endEmblem: false, plinthGaps: [-2.4, EZ], plinthGapW: 1.75, noEndStrip: true });
       questFloor1Sculpture(0, 0);
       returnPortal = null;
-      KINDS.forEach((K, i) => {
-        const side = i < 3 ? -1 : 1, z = F1_Z[i % 3], x = side * (W / 2 - .24), ry = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-        labWing.glassDoor({ x, z, ry, title: K.id, sub: 'Diez áreas del conocimiento', warm: i % 2 === 0, action: 'f1Door', data: { k: i }, label: 'Entrar a ' + K.name, w: 3.0, h: 4.7, signW: 4.4 });
+      F1_HALLS.forEach((H, h) => {
+        const P = F1_DOOR[h], x = P.x ?? (P.ry > 0 ? -(W / 2 - .24) : W / 2 - .24), z = P.z ?? (-L / 2 + .24);
+        labWing.glassDoor({ x, z, ry: P.ry, title: H.title, sub: H.sub, warm: h % 2 === 0, action: 'f1Hall', data: { h }, label: 'Entrar a ' + H.name, w: 3.0, h: 4.7, signW: 4.8 });
+        const gl = makeGlowSprite(parseInt(H.hex.slice(1), 16), 4.2, .16); gl.position.set(x + (P.ry > 0 ? .6 : P.ry < 0 ? -.6 : 0), 2.4, z + (P.ry === 0 ? .6 : 0)); world.add(gl);
       });
-      const dir = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 3.85), new THREE.MeshBasicMaterial({ map: directoryTex(), color: new THREE.Color(1.1, 1.1, 1.1), toneMapped: false })); dir.position.set(0, 4.3, -L / 2 + .32); world.add(dir);
-      addHoloClockSafe(new THREE.Matrix4().makeTranslation(0, 1.6, -L / 2 + .32), 2.9);
-      addElevator(0, L / 2 - .25, Math.PI, { to: 'down' }, 'Tomar el elevador', '1');
+      /* elevadores: 02 a la izquierda y 01 a la derecha, junto al ventanal */
+      addElevator(-(W / 2 - .24), EZ, Math.PI / 2, { to: 'down', side: -1 }, 'Tomar el elevador 02', '1');
+      addElevator(W / 2 - .24, EZ, -Math.PI / 2, { to: 'down', side: 1 }, 'Tomar el elevador 01', '1');
+      [-1, 1].forEach((s) => { const c = makeCanvas(256, 96), x = c.getContext('2d'); x.fillStyle = '#0a0f18'; x.fillRect(0, 0, 256, 96); x.strokeStyle = '#c79a55'; x.lineWidth = 5; x.strokeRect(4, 4, 248, 88); x.fillStyle = '#f3dcaa'; x.font = '700 46px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.fillText('ELEVADOR ' + (s < 0 ? '02' : '01'), 128, 64);
+        const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .56), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); pl.position.set(s * (W / 2 - .3), 5.6, EZ); pl.rotation.y = -s * Math.PI / 2; world.add(pl); });
       updaters.push((t, dt) => elevUpdate(t, dt));
+      /* gran ventanal de vitrales en el muro del fondo (+z) con el reloj vitral de la Biblioteca General y el anuncio */
+      const wb = new Batch(); [-8.2, -4.3, 4.3, 8.2].forEach((x, i) => { addLancetWindow(world, wb, x, 1.0, L / 2 - .27, Math.PI, 2.7, 6.9, i + 1);
+        if (Q.level >= 1) { const bm = makeBeam(1.2, 2.4, 10, [0xffc98a, 0x9fd0ff, 0xffa0d8, 0xb8ffcf][i], .06); bm.position.set(x * .9, 3.4, L / 2 - 4.2); bm.rotation.x = .95; world.add(bm); }
+        addEmitter(new THREE.Vector3(x, 4.2, L / 2 - 1.4), [0xffd2a0, 0xa8d4ff, 0xffb0e0, 0xc0ffd8][i], 14, 11, .05); });
+      wb.build(world);
+      labWing.vitralClockAt(L / 2 - .3, 6.0, 1.7, ['INSTITUTO QUIMERA', 'PRIMER PISO']);
+      [-1, 1].forEach((s) => addHoloClockSafe(new THREE.Matrix4().makeTranslation(s * 2.35, 2.25, L / 2 - .3).multiply(new THREE.Matrix4().makeRotationY(Math.PI)), 1.9));
+      /* polvo dorado en los haces de luz */
+      const dg = new THREE.BufferGeometry(), dp = new Float32Array(500 * 3); for (let i = 0; i < 500; i++) { dp[i * 3] = (Math.random() - .5) * 18; dp[i * 3 + 1] = .5 + Math.random() * 7; dp[i * 3 + 2] = L / 2 - 1 - Math.random() * 12; } dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+      const dust = new THREE.Points(dg, keep(new THREE.PointsMaterial({ color: 0xffe2b0, size: .035, transparent: true, opacity: .7, blending: THREE.AdditiveBlending, depthWrite: false }))); world.add(dust);
+      updaters.push((t) => { dust.position.y = Math.sin(t * .2) * .15; dust.rotation.y = Math.sin(t * .05) * .03; });
       flushFire(world);
-      zoneBounds = { minX: -8.9, maxX: 8.9, minZ: -L / 2 + 1.5, maxZ: L / 2 - 1.2 };
-      if (o.from === 'f1room') { const k = S.kind, side = k < 3 ? -1 : 1; setCamera(side * (W / 2 - 3.6), 1.72, F1_Z[k % 3], side < 0 ? -Math.PI / 2 : Math.PI / 2, 0); }
-      else setCamera(0, 1.72, L / 2 - 3.0, 0, 0);
+      zoneBounds = { minX: -9.6, maxX: 9.6, minZ: -L / 2 + 1.5, maxZ: L / 2 - 1.4 };
+      if (o.from === 'f1hall' && S.hall != null) { const P = F1_DOOR[S.hall]; if (P.ry === 0) setCamera(P.x, 1.72, -L / 2 + 3.4, Math.PI, 0); else setCamera(P.ry > 0 ? -(W / 2 - 3.6) : W / 2 - 3.6, 1.72, P.z, P.ry > 0 ? -Math.PI / 2 : Math.PI / 2, 0); }
+      else { const s = S.side || 1; setCamera(s * (W / 2 - 2.9), 1.72, EZ, s > 0 ? Math.PI / 2 : -Math.PI / 2, 0); }
       zoneTitle.textContent = 'Primer piso';
-      setCaption('<strong>Primer piso</strong> del Instituto Quimera: a la izquierda <strong>Cursos</strong>, <strong>Seminarios</strong> y <strong>Talleres</strong>; a la derecha <strong>Certificación</strong>, <strong>Simulación</strong> y <strong>Servicios</strong>. Cada puerta reúne las diez áreas del conocimiento. Al centro, la <strong>escultura del cuarzo</strong>. El elevador a tu espalda regresa a la planta baja.');
+      setCaption('<strong>Primer piso</strong>: al fondo, <strong>Producción Académica</strong> y el <strong>Área Formativa</strong>; a los lados, <strong>SMART</strong> y <strong>C³ NEXUS</strong>. Junto al ventanal de vitrales, los elevadores 01 y 02.');
+      $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'visible';
+    }
+    /* salón de cada puerta del primer piso: seis puertas automáticas */
+    function enterHall(h, portal) { S.hall = h; doorTransition(portal, () => { zoneStack.length = 0; zoneStack.push('exterior', 'atrium', 'floor1'); buildF1Hall(h); }); }
+    function buildF1Hall(h, o = {}) {
+      const H = F1_HALLS[h]; currentZone = 'f1hall'; S.hall = h; activeCollection = null; $('touch-controls').classList.add('active');
+      newWorld('interior', 0x0a101c, .0062); S.elev = [];
+      const W = 20, L = 28;
+      buildHall({ W, L, wallH: 8, rise: 3.4, bays: 3, pal: h + 1, chandStep: 1, floorEmblemZ: 0, windows: true, plinthGaps: F1_Z, plinthGapW: 1.75 });
+      returnPortal = addReturnPortal(W, L, 'Regresar al primer piso');
+      [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, 2.35, -L / 2 + .3), 2.4));
+      const tc = makeCanvas(1200, 300), tx = tc.getContext('2d'); tx.fillStyle = '#08101c'; tx.fillRect(0, 0, 1200, 300); tx.strokeStyle = H.hex; tx.lineWidth = 8; tx.strokeRect(8, 8, 1184, 284); tx.textAlign = 'center'; tx.fillStyle = '#f3dcaa'; tx.font = '700 110px Cinzel, Georgia, serif'; tx.fillText(H.title, 600, 150, 1120); tx.fillStyle = '#8fd5e1'; tx.font = '500 38px Manrope, Arial'; tx.fillText(H.sub, 600, 235, 1120);
+      const ts = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.4), new THREE.MeshBasicMaterial({ map: canvasTex(tc, true, false), toneMapped: false, color: new THREE.Color(1.05, 1.05, 1.05) })); ts.position.set(0, 8.35, -L / 2 + .3); world.add(ts);
+      H.doors.forEach((d, i) => {
+        const side = i < 3 ? -1 : 1, z = F1_Z[2 - (i % 3)], x = side * (W / 2 - .24), ry = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+        const k = H.kinds ? KINDS.findIndex((K) => K.id === d) : -1;
+        labWing.glassDoor({ x, z, ry, title: d, sub: H.kinds ? 'Diez áreas del conocimiento' : (H.subs && H.subs[i]) || H.name, warm: i % 2 === 0, action: H.kinds ? 'f1Door' : 'f1Sub', data: H.kinds ? { k } : { h, i }, label: 'Entrar a ' + (H.kinds ? KINDS[k].name : d.charAt(0) + d.slice(1).toLowerCase()), w: 3.0, h: 4.7, signW: 4.4 });
+      });
+      flushFire(world);
+      zoneBounds = { minX: -7.6, maxX: 7.6, minZ: -L / 2 + 2, maxZ: L / 2 - 1.4 };
+      const back = o.from === 'f1room' || o.from === 'f1stub', di = back ? (o.from === 'f1room' ? H.doors.indexOf(KINDS[S.kind].id) : S.sub) : -1;
+      if (di >= 0) { const side = di < 3 ? -1 : 1; setCamera(side * (W / 2 - 3.4), 1.72, F1_Z[2 - (di % 3)], side < 0 ? -Math.PI / 2 : Math.PI / 2, 0); } else setCamera(0, 1.72, L / 2 - 3.2, 0, 0);
+      zoneTitle.textContent = 'Primer piso · ' + H.name;
+      setCaption(`<strong>${H.title}</strong>: ${H.sub}. Seis puertas automáticas; la puerta a tu espalda regresa al primer piso.`);
+      $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
+    }
+    function enterSub(h, i, portal) { S.hall = h; S.sub = i; doorTransition(portal, () => { zoneStack.push('f1hall'); buildF1Stub(h, i); }); }
+    function buildF1Stub(h, i) {
+      const H = F1_HALLS[h], d = H.doors[i]; currentZone = 'f1stub'; activeCollection = null; $('touch-controls').classList.add('active');
+      newWorld('interior', 0x0a101c, .0064); S.elev = [];
+      const W = 18, L = 22; buildHall({ W, L, wallH: 7.6, rise: 3.2, bays: 3, pal: i, chandStep: 1, floorEmblemZ: 0, windows: true });
+      returnPortal = addReturnPortal(W, L, 'Regresar a ' + H.name);
+      [-1, 1].forEach((s) => labWing.addHoloClock(new THREE.Matrix4().makeTranslation(s * 5.75, 2.35, -L / 2 + .3), 2.4));
+      const c = makeCanvas(1000, 560), x = c.getContext('2d'); x.fillStyle = 'rgba(4,10,18,.92)'; x.fillRect(0, 0, 1000, 560); x.strokeStyle = H.hex; x.lineWidth = 8; x.strokeRect(8, 8, 984, 544); x.textAlign = 'center';
+      x.fillStyle = H.hex; x.font = '700 40px Manrope, Arial'; x.fillText(H.title, 500, 90); x.fillStyle = '#fff4dc'; x.font = '700 88px Cinzel, Georgia, serif'; x.fillText(d, 500, 250, 920);
+      if (H.subs && H.subs[i]) { x.fillStyle = '#bfe8ff'; x.font = '500 36px Manrope, Arial'; x.fillText(H.subs[i], 500, 320); } x.fillStyle = '#8fd5e1'; x.font = '500 34px Manrope, Arial'; x.fillText('Sala en preparación · Instituto Quimera', 500, 440);
+      const pm = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.35), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), transparent: true, side: THREE.DoubleSide, toneMapped: false })); pm.position.set(0, 2.6, -2); world.add(pm);
+      const gl = makeGlowSprite(parseInt(H.hex.slice(1), 16), 6, .2); gl.position.set(0, 2.6, -2.2); world.add(gl); updaters.push((t) => { pm.position.y = 2.6 + Math.sin(t * 1.1) * .05; });
+      flushFire(world); zoneBounds = { minX: -6.4, maxX: 6.4, minZ: -L / 2 + 2, maxZ: L / 2 - 1.4 }; setCamera(0, 1.72, L / 2 - 3.2, 0, 0);
+      zoneTitle.textContent = H.name + ' · ' + d.charAt(0) + d.slice(1).toLowerCase(); setCaption(`<strong>${d}</strong> · ${H.title}: sala en preparación.`);
       $('back-button').style.visibility = 'visible'; $('home-button').style.visibility = 'visible';
     }
     function addHoloClockSafe(T, w) { try { labWing.addHoloClock(T, w); } catch (e) {} }
-    function enterKind(k, portal) { S.kind = k; doorTransition(portal, () => { zoneStack.push('floor1'); buildF1Room(k); }); }
+    function enterKind(k, portal) { S.kind = k; doorTransition(portal, () => { zoneStack.push('f1hall'); buildF1Room(k); }); }
 
     /* ---------- sala de cada puerta: diez quioscos, uno por área ---------- */
     function kioskTex(K, A, a) {
@@ -6221,13 +6290,13 @@ renderLyrics();
         r.querySelector('.cine-x').addEventListener('click', closeArea); window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.ui.classList.contains('open')) { e.stopPropagation(); closeArea(); } }, true); }
       const items = K.id === 'SEMINARIOS' ? D.mods.map((m) => `${K.pre}: ${m[1][0][0]}`) : K.id === 'CERTIFICACIÓN' ? D.mods.slice(0, 4).map((m) => `${K.pre} ${m[0].toLowerCase()}`) : D.mods.map((m) => `${K.pre}${K.id === 'SERVICIOS' ? ' ' + m[0].toLowerCase() : ': ' + m[0]}`);
       S.ui.style.setProperty('--area', A.hex);
-      S.ui.querySelector('.cine-head').innerHTML = `<p class="cine-k">Primer piso · ${esc(K.name)}</p><h3 id="f1-title">${esc(A.name)}</h3><p class="cine-intro">${esc(K.desc)}</p><p class="cine-miss">Catálogo en preparación · propuesta inicial basada en el programa del Área Formativa</p>`;
+      S.ui.querySelector('.cine-head').innerHTML = `<p class="cine-k">Primer piso · ${esc(K.name)}</p><h3 id="f1-title">${esc(A.name)}</h3><p class="cine-intro">${esc(K.desc)}</p><p class="cine-miss">Catálogo en preparación · propuesta inicial basada en el programa del Área Informativa</p>`;
       S.ui.querySelector('.cine-mods').innerHTML = `<ol class="f1-list">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`;
       S.ui.classList.add('open'); document.body.classList.add('lab-ui-open'); initSFX(); playChimeSFX();
     }
     function closeArea() { if (!S.ui) return; S.ui.classList.remove('open'); document.body.classList.remove('lab-ui-open'); }
     function manifest() { const rows = []; KINDS.forEach((K) => ACAD.forEach((A) => rows.push([K.name, A.name]))); return rows; }
-    return { addAtriumElevators, onElevator, superUnlock, addElevator, elevUpdate, cabLocked: () => currentZone === 'elevcab' && (CAB.moving || CAB.cine), elevReset: () => { S.elev = []; }, cabPress, buildCab, musicStop, buildFloor1, buildF1Room, enterKind, openArea, closeArea, KINDS, side: () => S.side, kind: () => S.kind };
+    return { addAtriumElevators, onElevator, superUnlock, addElevator, elevUpdate, cabLocked: () => currentZone === 'elevcab' && (CAB.moving || CAB.cine), elevReset: () => { S.elev = []; }, cabPress, buildCab, musicStop, buildFloor1, buildF1Room, enterKind, enterHall, enterSub, buildF1Hall, buildF1Stub, hall: () => S.hall, sub: () => S.sub, openArea, closeArea, KINDS, side: () => S.side, kind: () => S.kind };
   })();
   if (DEBUG) window.__QE = QE;
   /* ==================================================================
@@ -7620,7 +7689,7 @@ renderLyrics();
       academic: { name: 'Área Académica', title: 'ÁREA ACADÉMICA', sub: 'Diez áreas del conocimiento · Biblioteca General', warm: true, x: -10.26, z: 0, ry: Math.PI / 2, enter: () => buildAcademic() },
       research: { name: 'Área de Investigación', title: 'ÁREA DE INVESTIGACIÓN', sub: 'Laboratorio de Biotecnología Genómica', warm: false, x: 10.26, z: 0, ry: -Math.PI / 2, enter: () => buildLab() },
       gallery: { name: 'Galería de Arte', title: 'GALERÍA DE ARTE', sub: 'Ala de Audio · Ala Visual', warm: true, x: -5.0, z: -10.75, ry: 0, enter: () => buildArtGallery() },
-      formative: { name: 'Área Formativa', title: 'ÁREA FORMATIVA', sub: 'Diez salas de cine · formación audiovisual', warm: false, x: 5.0, z: -10.75, ry: 0, enter: () => QF.buildFormative() }
+      formative: { name: 'Área Informativa', title: 'ÁREA INFORMATIVA', sub: 'Diez salas de cine · formación audiovisual', warm: false, x: 5.0, z: -10.75, ry: 0, enter: () => QF.buildFormative() }
     };
     const ART_DOORS = {
       audio: { name: 'Ala de Audio', title: 'ALA DE AUDIO', sub: 'Banda sonora · la rockola arcana', warm: false, x: -5.0, z: -10.75, ry: 0, open: true, enter: () => buildAudioWing() },
@@ -7788,8 +7857,8 @@ renderLyrics();
     function unlockWings() {
       initSFX(); playChimeSFX(); setTimeout(() => playPortalSFX(), 600);
       WINGS.forEach((w) => { if (!w.I.open) w.unlockT = 0; }); if (gradePass) gradePass.uniforms.uFlash.value = .3;
-      showToast('¡Puertas desbloqueadas! Área Académica · Área de Investigación · Galería de Arte · Área Formativa');
-      setCaption('¡ADN y ARN completos! Las tiras LED de las <strong>cuatro puertas</strong> cambian a <strong>verde</strong>: a los lados, el <strong>Área Académica</strong> (izquierda) y el <strong>Área de Investigación</strong> (derecha); al fondo, la <strong>Galería de Arte</strong> y el <strong>Área Formativa</strong>. Acércate y se abrirán solas.');
+      showToast('¡Puertas desbloqueadas! Área Académica · Área de Investigación · Galería de Arte · Área Informativa');
+      setCaption('¡ADN y ARN completos! Las tiras LED de las <strong>cuatro puertas</strong> cambian a <strong>verde</strong>: a los lados, el <strong>Área Académica</strong> (izquierda) y el <strong>Área de Investigación</strong> (derecha); al fondo, la <strong>Galería de Arte</strong> y el <strong>Área Informativa</strong>. Acércate y se abrirán solas.');
     }
     /* ---------- Galería de Arte: antesala de las alas de Audio y Visual ---------- */
     function buildArtGallery(opts) {
@@ -9795,7 +9864,33 @@ renderLyrics();
         return { piece: pc ? proj(pc.g) : null, slot: proj(sl.ghost) };
       }
     };
-    return { isSolved: () => solved, setSolved: (v) => { solved = !!v; }, skipIntros: () => { if (INTRO) endIntro(); if (ACAD_INTRO) ACAD_INTRO.done(); }, corridorTexPublic: (w) => corridorTex(w), glassDoor, tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
+    /* v25 · reloj vitral de la Biblioteca General y anuncio de madera, reutilizables en otros pisos (centrados en x = 0, mirando a −z) */
+    function vitralClockAt(z, VY, VR, lines) {
+      const glass = keep(new THREE.MeshBasicMaterial({ map: stainedGlassTex(), color: new THREE.Color(1.55, 1.5, 1.42) })), brass = keep(new THREE.MeshStandardMaterial({ color: 0xc9a24f, roughness: .3, metalness: .9 })), wood = keep(new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: .6 }));
+      const g = new THREE.Group(); g.position.set(0, 0, z); g.rotation.y = Math.PI; world.add(g);
+      const add = (m, x, y, zz) => { m.position.set(x, y, zz); g.add(m); return m; };
+      add(new THREE.Mesh(new THREE.CircleGeometry(VR, 96), glass), 0, VY, 0);
+      add(new THREE.Mesh(new THREE.TorusGeometry(VR + .04, .11, 12, 96), wood), 0, VY, .03); add(new THREE.Mesh(new THREE.TorusGeometry(VR + .17, .035, 8, 96), brass), 0, VY, .07);
+      for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; add(new THREE.Mesh(new THREE.SphereGeometry(.045, 10, 8), brass), Math.cos(a) * (VR + .17), VY + Math.sin(a) * (VR + .17), .1); }
+      const vem = makeEmblemPlane(VR, VR * 1.81 / 1.74, 1); add(vem, 0, VY, .014);
+      const nm = add(new THREE.Mesh(new THREE.PlaneGeometry(VR * 2, VR * 2), keep(new THREE.MeshBasicMaterial({ map: vitralNumeralsTex(), transparent: true, depthWrite: false, color: new THREE.Color(1.3, 1.25, 1.15) }))), 0, VY, .012); nm.renderOrder = 2;
+      const hands = add(new THREE.Group(), 0, VY, .05), sc = VR / 1.45;
+      const hand = (len, w, mat, zz, tail) => { const h = new THREE.Group(); hands.add(h); h.position.z = zz; const b = new THREE.Mesh(new THREE.BoxGeometry(w, len + tail, .016), mat); b.position.y = (len - tail) / 2; h.add(b); return h; };
+      const hH = hand(.6 * sc, .07, brass, 0, .12), hM = hand(.98 * sc, .05, brass, .022, .16), hS = hand(1.06 * sc, .016, keep(new THREE.MeshStandardMaterial({ color: 0xb02a2a, roughness: .4, metalness: .5 })), .042, .22);
+      updaters.push(() => { const d = new Date(), s = d.getSeconds() + d.getMilliseconds() / 1000, mi = d.getMinutes() + s / 60, hr = (d.getHours() % 12) + mi / 60, T2 = Math.PI * 2; hS.rotation.z = -T2 * Math.floor(s) / 60; hM.rotation.z = -T2 * mi / 60; hH.rotation.z = -T2 * hr / 12; });
+      const em = addEmitter(new THREE.Vector3(0, VY - .6, z - 1.6), 0xffb877, 18, 12, .03);
+      /* anuncio de madera con letras doradas, como el de la Biblioteca General */
+      const tc = makeCanvas(1400, 410), tx = tc.getContext('2d'), tg = tx.createLinearGradient(0, 0, 0, 410); tg.addColorStop(0, '#2e1a0d'); tg.addColorStop(1, '#22130a'); tx.fillStyle = tg; tx.fillRect(0, 0, 1400, 410);
+      tx.strokeStyle = '#d9b46a'; tx.lineWidth = 10; tx.strokeRect(12, 12, 1376, 386); tx.strokeStyle = 'rgba(217,180,106,.45)'; tx.lineWidth = 2; tx.strokeRect(30, 30, 1340, 350);
+      tx.textAlign = 'center'; tx.shadowColor = 'rgba(0,0,0,.55)'; tx.shadowBlur = 6; tx.fillStyle = '#f3dcaa'; tx.font = '600 118px Cinzel, Georgia, serif'; tx.fillText(lines[0], 700, 180, 1300);
+      tx.fillStyle = '#d9b46a'; tx.fillRect(470, 222, 460, 3); tx.fillStyle = '#ecd3a2'; tx.font = '600 92px Cinzel, Georgia, serif'; tx.fillText(lines[1], 700, 330, 1300);
+      const LY = VY - VR - 1.45, SW = 4.8, SH = SW * 410 / 1400;
+      const bd = new THREE.Mesh(new THREE.BoxGeometry(SW + .26, SH + .22, .08), wood); add(bd, 0, LY, .02);
+      [1, -1].forEach((s) => add(new THREE.Mesh(new THREE.BoxGeometry(SW + .34, .05, .12), brass), 0, LY + s * (SH / 2 + .11), .04));
+      add(new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: canvasTex(tc, true, false), color: new THREE.Color(1.15, 1.15, 1.15) })), 0, LY, .07);
+      return g;
+    }
+    return { vitralClockAt, isSolved: () => solved, setSolved: (v) => { solved = !!v; }, skipIntros: () => { if (INTRO) endIntro(); if (ACAD_INTRO) ACAD_INTRO.done(); }, corridorTexPublic: (w) => corridorTex(w), glassDoor, tone, rumble, buildArtGallery, narrPlay, narrStop, addHoloClock, HOLE, addGallerySign, addDNASculpture, addSecretHatch, addWingDoors, buildAcademic, floorWithHole, carpetWithHole, buildLab, onAction, onKey, ambience, debug };
   })();
 
   /* ==================================================================
