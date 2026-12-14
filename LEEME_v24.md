@@ -313,3 +313,48 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - **Forma:** introducción de piano, el cello canta (Xibalbá), los violines responden (Chippewa 'Ol), puente nostálgico en Si menor, el vuelo y la despedida.
 - Suena suave en el bosque y en el lago, y se desvanece al volver a la caverna. Respeta el botón de Ambiente.
 - Es una maqueta sintetizada. Si algún día la graban músicos reales, basta reemplazar el archivo con el mismo nombre.
+
+
+## v43 · Patlānāxōlōmeh · Ajolotes en Vuelo
+
+### Pantalla de inicio (Sótano 01, en modo de supervisión)
+- Al bajar al Sótano 01 por cualquiera de los dos elevadores aparece la pantalla de inicio, de estilo arcade ochentero.
+  - Muestra el título **Patlānāxōlōmeh** y el subtítulo **Ajolotes en Vuelo**; las dos L llevan sus flechas del ciclo.
+  - Abajo parpadea el botón **▶ INICIAR**, que responde al clic, a Enter o a ✕/A.
+  - Detrás, Xibalbá y Chippewa 'Ol **bailan tango** abrazados, con ochos y una «sentada» cada 16 tiempos.
+- **Música:** suena `21._Tango_Crepuscular.mp3`, el mismo archivo de la rocola en la raíz del sitio. Se repite mientras no se elija INICIAR. Al elegirlo, la pieza sigue hasta terminar y entonces comienza el **Vals del Bosque**, que acompaña toda la travesía.
+- **Al iniciar:** la cámara se eleva alrededor de los bailarines, que se desvanecen en luz, y recorre la caverna con dos frases del despertar. Después sigue la cinemática del bote, ya sin la narración anterior. Si el bote ya se usó, quedas libre en el muelle.
+- **Imagen del título:** guarda tu imagen sin fondo como `Patlanaxolomeh_Titulo.webp` en la raíz del sitio, junto a `index.html`. Si existe, sustituye al título de texto.
+- **Mensaje para Tere:** guárdalo como `audio/MENSAJE_PARA_TERE.mp3`. Suena después de la bienvenida, solo en el perfil de Tere, y la música baja mientras se escucha. Para escucharlo desde tu cuenta, agrega `?mensaje=1` a la dirección.
+
+### Clima real del Servicio Meteorológico Nacional
+- Llueve, se nubla o sale el sol según el clima de Puebla, en el sendero de acceso y en el bosque. Dentro de la caverna y de la capilla no llueve.
+  - **Lluvia:** gotas que caen alrededor, con su sonido.
+  - **Nubes:** cielo gris, el sol se oculta y la luz baja.
+  - **Reloj holográfico:** muestra la línea «Puebla · Nublado · 18 °C · SMN».
+- **Cómo se conecta al SMN:** el SMN publica su pronóstico como un archivo comprimido de varios megas, que el navegador no puede leer directamente. Por eso van dos archivos para tu repositorio `quimerac3.github.io`:
+  1. `.github/workflows/clima-smn.yml` es una tarea de GitHub que corre cada hora.
+  2. `herramientas/clima_smn.py` descarga el pronóstico del SMN (por hora y, si falla, el diario), toma el del municipio de Puebla y guarda `clima.json` en la raíz.
+- **Para activarlo:**
+  1. Sube la carpeta `.github` y la carpeta `herramientas` a la raíz del repositorio.
+  2. En GitHub, entra a **Settings → Actions → General → Workflow permissions**, elige **Read and write permissions** y guarda.
+  3. En la pestaña **Actions**, abre «Clima SMN (Puebla)» y presiona **Run workflow** para la primera vez.
+- **Mientras no exista `clima.json`, o si tiene más de 4 horas:** el juego usa Open-Meteo como respaldo.
+- **Para probar:** agrega `?clima=lluvia`, `?clima=nublado` o `?clima=soleado` a la dirección; puedes combinarlo con `&hora=17`.
+
+### Arreglos
+- **Tere en el mapa:** su marcador ahora brilla en **verde jade**, ya no en rosa.
+- **Gotas de la caverna:** ahora son el triple. Caen de distintas alturas, con ondas de varios tamaños y pausas largas, para que no parezca lluvia.
+- **Capilla:**
+  - Las bancas miran al **norte**, hacia el altar.
+  - Las bancas, el altar y el presbiterio son sólidos: a las bancas se brinca, y a los escalones bajos se sube solo.
+  - El segundo escalón de la entrada desapareció; queda un umbral bajo y las puertas abren sin tropezar.
+- **Cascada:** se puede caer y subir por el Géiser **sin límite**.
+- **Dos elevadores en la caverna:** el **01** a la derecha y el **02** a la izquierda del manantial del río (mirando río abajo), igual que en el Instituto. Llegas por el que tomaste, y no hay cuarzos ni rocas frente a ninguno.
+- **El Instituto sobre la caverna:** la colina cubre la caverna y el castillo corona su cima, visible desde el bosque.
+- **Brazo articulado** (hombro, codo y mano):
+  - Al tocar la lámpara, la mano llega a la sien sin atravesar la cabeza.
+  - Los codos se doblan al caminar.
+  - Al ver el reloj, el brazo izquierdo se flexiona.
+- **Mapa de cuero:** ahora está a la derecha, encima de la brújula, y ya no tapa la indicación «Interactuar».
+- **Vals:** el archivo ahora se llama `audio/VALS_DEL_BOSQUE.mp3`.
