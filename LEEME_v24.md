@@ -219,3 +219,25 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
 
 ### Audio por grabar · audio/ASMA_AJOLOTE.mp3
 Respiración asmática de unos 2 s. Mientras no exista, suena una respiración sibilante sintetizada.
+
+## v40 · El bosque mágico de Tere
+
+### El ajolote en las cinemáticas
+- **Error corregido:** el ajolote ya aparece en las cinemáticas del Sótano. Antes, cualquier cinemática lo ocultaba; ahora, solo en el Sótano, camina desde el elevador hacia el bote con la cámara detrás de él.
+- **Travesía:** el ajolote va **sentado** en el bote, con la cámara un poco más alta para verlo dentro.
+- **Al bajar del bote:** sigue visible, porque en la travesía ya no queda «nadando» bajo el casco.
+
+### Sótano y bosque
+- **Cuarzo del arco:** ya no hay cuarzos flotantes junto al arco de salida. Las estalactitas siguen la forma real de la bóveda, y ninguna punta queda a la altura del bote ni del mástil.
+- **Bote vikingo:** el casco está abierto. Ahora se ven su interior más oscuro, el piso de tablones, las cuadernas, la quilla, la regala y los bancos.
+- **Cielo:** fuera de la caverna se ve el mismo cielo del sendero de acceso, con las dos lunas (la mayor al **Este**, hacia donde corre el río), estrellas, nubes y aurora.
+- **Río:** un «nado de ajolote» son 44 m, de la boca de la caverna al antiguo final del río. El río ahora se extiende **tres nados** más, hasta z −256.
+- **Acantilado y lago:** el acantilado mide **seis nados** de altura (264 m). La **cascada** cae al **lago**, que tiene los reflejos de las dos lunas, bruma al pie y un bosque lejano alrededor.
+- **Fuegos fatuos:** a un nado de la boca, a la **izquierda (Norte)**, empieza un camino de fuegos fatuos azules que lleva a la **capilla**. Está a tres nados, al pie de la colina del **Instituto Quimera**, cuya silueta se ve con sus ventanas encendidas.
+  - **La capilla** tiene rosetón, vitrales, campanario con cruz, faroles y la puerta iluminada.
+- **Luciérnagas:** hay 900 por todo el bosque y se apartan del ajolote cuando se acerca.
+
+### Brújula y reloj
+- **Brújula de oro** (abajo a la derecha, sobre «Cerrar sesión»): tiene caja de cristal, el emblema del Instituto al fondo y la aguja delante, con inercia. Aparece solo en el Sótano 01 y el bosque, y desaparece al entrar al elevador.
+  - **Orientación:** **Norte = −x** (a la izquierda del río, hacia la capilla), **Este = −z** (hacia donde corre el río y salen las lunas).
+- **Reloj holográfico:** con **H** (o **△/Y** en el control), el ajolote extiende el brazo izquierdo y de su reloj de oro emerge el holograma del Instituto, con la hora, la fecha y el calendario del mes.
