@@ -189,3 +189,7 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
 - **Código del guardián (Nivel S1).** La causa era un choque de nombres. La llave de supervisión y la verificación en dos pasos del sitio se registraban en la app autenticadora con el mismo nombre («Instituto Quimera» + tu correo). Al activar la del sitio, la app reemplazó la de supervisión o dejó dos entradas idénticas. Por eso el guardián rechazaba el código.
   - **Nombre nuevo:** la llave S1 ahora se registra como «Quimera Supervisión S1».
   - **Vincular de nuevo:** en el acertijo hay un enlace «¿Tu app ya no tiene esta llave…? Vincular de nuevo». Para usarlo hay que confirmar la identidad con la contraseña y, si la cuenta tiene la verificación en dos pasos, con el código de la entrada «Instituto Quimera» del inicio de sesión. Después se muestra un código QR nuevo.
+
+## v38
+
+- **Ojito de la contraseña:** la ventana «Confirma que eres tú» (Vincular de nuevo la llave S1) ahora tiene el ojito para ver la contraseña antes de confirmar. Es el mismo ojito del resto del Instituto, que se pone rojo al pulsarlo.
