@@ -241,3 +241,40 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - **Brújula de oro** (abajo a la derecha, sobre «Cerrar sesión»): tiene caja de cristal, el emblema del Instituto al fondo y la aguja delante, con inercia. Aparece solo en el Sótano 01 y el bosque, y desaparece al entrar al elevador.
   - **Orientación:** **Norte = −x** (a la izquierda del río, hacia la capilla), **Este = −z** (hacia donde corre el río y salen las lunas).
 - **Reloj holográfico:** con **H** (o **△/Y** en el control), el ajolote extiende el brazo izquierdo y de su reloj de oro emerge el holograma del Instituto, con la hora, la fecha y el calendario del mes.
+
+
+## v41 · Fuegos fatuos, capilla, lago, día y noche, y multijugador
+
+### Fuegos fatuos y título
+- Los fuegos fatuos aparecen **uno a la vez** en el camino. Al acercarte a uno, se apaga con un **susurro** y aparece el siguiente, más adelante.
+- Al alcanzar el **décimo**, una cinemática eleva la cámara hacia la capilla y enciende todos los fuegos, **del más cercano al más lejano**, para mostrar la profundidad del camino. Queda guardado: la siguiente visita ya encuentras el camino encendido.
+- Al salir de la caverna, el título cambia a **«Bosque de las Luciérnagas»**. Dentro del lago dice **«Lago de las Dos Lunas»**.
+
+### La capilla (ahora se puede recorrer por dentro)
+- **Portones de madera antiguos**, con herrajes y dos grandes vitrales ojivales. Se abren solos, con un crujido, al acercarte.
+  - Sobre ellos hay un **luneto de vidrio** de colores.
+- **Interior:** pasillo central con alfombra roja, **seis filas de bancas a cada lado**, presbiterio con altar dorado y siete velas, y vitrales laterales.
+- **Rosetón-reloj**, en lo alto del muro del fondo: **doce divisiones** como rebanadas de pastel, **dos círculos concéntricos** y números romanos, como antecesor de la esfera del reloj moderno.
+
+### Bajada al lago
+- Si el ajolote (supervisión) **nada hasta el borde del río**, la corriente lo lleva por la cascada en una cinemática de caída de 264 m hasta el **Lago de las Dos Lunas**.
+- En el lago se nada libremente. El agua es profunda y **rellena todos los corazones**, y hay **comida** (charales y acociles) cerca del pie de la cascada.
+- Para volver, nada al **manantial ascendente**: la columna de luz turquesa junto a la cascada. Te sube a lo alto del acantilado, a la orilla del río.
+
+### Día y noche
+- El cielo y la luz siguen la **hora real de Puebla** (posición del Sol calculada para 19.04° N, 98.2° O).
+  - **De día:** cielo azul, sol, nubes blancas, bruma clara y luz cálida.
+  - **Al amanecer y al atardecer:** horizonte anaranjado.
+  - **De noche:** las dos lunas, estrellas y aurora.
+- Aplica al **sendero exterior** y al **bosque** del Sótano. Dentro de la caverna y en las salas no cambia.
+- **Prueba de cualquier hora:** agrega `?hora=13` (o `&hora=19.5`) a la dirección.
+
+### Multijugador de supervisión (Xibalbá y Chippewa 'Ol)
+- Cuando las dos cuentas de supervisión están dentro al mismo tiempo, cada una **ve al ajolote de la otra**, con su nombre encima, en la misma zona.
+  - Se ve caminando, nadando o sentado, con movimiento suave.
+  - Al encontrarse aparece el aviso: «Chippewa 'Ol está contigo en el Sótano».
+- Usa la **misma base de Firestore** que ya tienes: no hay que activar nada nuevo.
+  - **Solo falta un paso:** publicar las reglas de `Firebase_reglas_Firestore.txt`, que agregan la colección `presencia`. En la consola de Firebase, entra a **Firestore Database → Reglas**, pega el archivo completo y presiona **Publicar**.
+  - Mientras no se publiquen, el sitio funciona igual, solo sin ver al otro ajolote.
+- **Consumo:** a lo más ~2 escrituras por segundo mientras te mueves, y una cada 4 s quieto. Al cerrar la página, tu ajolote desaparece para el otro.
+- **Limitación:** en el bote, cada quien ve su propio bote. Si la otra persona va en el suyo, verás a su ajolote sentado sobre el río, en su posición.

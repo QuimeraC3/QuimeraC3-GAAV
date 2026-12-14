@@ -17,6 +17,14 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid
         && request.auth.token.email in ['dr.cerezo@hotmail.com', 'kemamialma@hotmail.com'];
     }
+    // v41 · Multijugador de supervisión: cada ajolote publica su posición en presencia/{su uid};
+    // solo las dos cuentas de supervisión pueden ver a los demás y cada una escribe únicamente la suya
+    match /presencia/{uid} {
+      allow read: if request.auth != null
+        && request.auth.token.email in ['dr.cerezo@hotmail.com', 'kemamialma@hotmail.com'];
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email in ['dr.cerezo@hotmail.com', 'kemamialma@hotmail.com'];
+    }
     // Todo lo demás queda cerrado
     match /{document=**} {
       allow read, write: if false;
