@@ -500,6 +500,32 @@
     #iq-login .iq-grid > :nth-child(1) { grid-column: 1; justify-self: start; } #iq-login .iq-grid > :nth-child(2) { grid-column: 3; justify-self: end; }
     #iq-login .iq-grid > :nth-child(3) { grid-column: 1; justify-self: start; text-align: left; } #iq-login .iq-grid > :nth-child(4) { grid-column: 2; }
     #iq-login .iq-grid > :nth-child(5) { grid-column: 3; justify-self: end; text-align: right; } #iq-login .iq-grid .iq-link { line-height: 1.25; }
+    /* v35 · cuadro de bienvenida: tres renglones, cada texto en su extremo */
+    #iq-login .iq-grid.iq-g6 { grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+    #iq-login .iq-grid.iq-g6 > :nth-child(odd) { grid-column: 1; justify-self: start; text-align: left; margin: 0; }
+    #iq-login .iq-grid.iq-g6 > :nth-child(even) { grid-column: 2; justify-self: end; text-align: right; margin: 0; }
+    #iq-login .iq-grid.iq-g6 .iq-btn { line-height: 1.2; }
+    #iq-login .iq-grid.iq-g6 { grid-template-columns: auto auto; justify-content: space-between; } #iq-login .iq-grid.iq-g6 .iq-btn { white-space: nowrap; }
+    #iq-login .iq-btn.iq-sur { border-color: #ff9ec0; color: #ffe1ec; background: linear-gradient(180deg, rgba(255,130,175,.22), rgba(120,40,90,.18)); }
+    #iq-login .iq-btn.iq-sur:hover { box-shadow: 0 0 14px rgba(255,140,185,.55); }
+    /* v35 · ¡Sorpresa! y burbujas */
+    #qx-sorpresa { position: fixed; inset: 0; z-index: 2147482000; pointer-events: none; overflow: hidden; }
+    #qx-sorpresa .sp-word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.4); font: 800 clamp(2.6rem, 9vw, 7rem)/1 Cinzel, Georgia, serif; letter-spacing: .06em; color: #ffe9a8;
+      text-shadow: 0 0 18px rgba(255,170,90,.9), 0 0 42px rgba(255,120,180,.7), 0 4px 0 #7a3f12; opacity: 0; animation: sp-word 2.4s cubic-bezier(.2,.9,.25,1) forwards; white-space: nowrap; }
+    @keyframes sp-word { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(-6deg); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(2deg); } 30% { transform: translate(-50%, -50%) scale(1) rotate(0); }
+      62% { opacity: 1; filter: blur(0); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); filter: blur(10px); } }
+    #qx-sorpresa .sp-b { position: absolute; left: 0; top: 0; border-radius: 50%; animation: sp-in .5s cubic-bezier(.3,1.6,.5,1) both; pointer-events: auto; cursor: pointer; will-change: transform; touch-action: manipulation; }
+    @keyframes sp-in { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+    #qx-sorpresa .sp-b.thru { pointer-events: none; opacity: .42; transition: opacity .25s; }
+    #qx-sorpresa .sp-b img { position: absolute; inset: 7%; width: 86%; height: 86%; border-radius: 50%; object-fit: cover; opacity: .93; }
+    #qx-sorpresa .sp-b::after { content: ''; position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.9) 0 6%, rgba(255,255,255,.25) 11%, transparent 24%), radial-gradient(circle at 70% 78%, rgba(255,255,255,.35) 0 4%, transparent 12%),
+        radial-gradient(circle, transparent 58%, rgba(150,230,255,.22) 70%, rgba(255,170,230,.38) 86%, rgba(255,255,255,.55) 98%);
+      box-shadow: inset 0 0 18px rgba(170,235,255,.55), inset -6px -8px 22px rgba(255,150,220,.35), 0 0 16px rgba(160,230,255,.25); }
+    #qx-sorpresa .sp-b.pop { animation: sp-pop .26s ease-out forwards; pointer-events: none; }
+    @keyframes sp-pop { 0% { opacity: 1; filter: brightness(1); } 40% { opacity: .9; filter: brightness(1.6); } 100% { opacity: 0; filter: brightness(2); transform: var(--tf) scale(1.45); } }
+    #qx-sorpresa .sp-drop { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle, #fff, rgba(170,235,255,.6)); pointer-events: none; animation: sp-drop .55s ease-out forwards; }
+    @keyframes sp-drop { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
     #iq-login .iq-dur { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } #iq-login .iq-dur .iq-btn { padding: 12px 10px; }
     #iq-login h2 { margin: 4px 0 2px; font: 600 1.45rem/1.2 Cinzel, Georgia, serif; color: #fff4dc; } #iq-login .iq-motto { margin: 0 0 14px; color: #8fd5e1; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
     #iq-login .iq-sub { margin: 6px 0 10px; color: #d6cbb6; } #iq-login .iq-note { margin: 6px 0; color: #a99c86; font-size: .74rem; } #iq-login .iq-err { min-height: 1.1em; margin: 4px 0; color: #ff9a8a; font-size: .78rem; }
@@ -863,6 +889,7 @@
     <div class="topbar-actions">
       <button class="quiet-btn" id="back-button">← Regresar</button>
       <button class="quiet-btn" id="home-button" title="Volver al vestíbulo">Vestíbulo</button>
+      <button class="quiet-btn" id="xib-button" title="Xibalbá · Dr. GizMOgwai (V)" hidden>Xibalbá</button>
       <button class="quiet-btn" id="sound-button" title="Sonido ambiental">Ambiente: Sí</button>
       <button class="quiet-btn" id="quality-button" title="Calidad gráfica">Gráficos: Auto</button>
     </div>
@@ -1267,9 +1294,10 @@ async function start(THREE, A) {
     Lh.sh.rotation.set(-.25, 0, -.35);
   
     /* ---------- piernas, patas de cinco dedos y cola con aleta ---------- */
+    const legs = [];
     [-1, 1].forEach((s) => {
-      const lg = new THREE.Mesh(tint(new THREE.CapsuleGeometry(.07, .12, 8, 20), base), skin); lg.position.set(s * .13, .17, 0); body.add(lg);
-      const ft = new THREE.Group(); ft.position.set(s * .15, .03, .06); ft.rotation.y = s * .25; body.add(ft);
+      const lg = new THREE.Mesh(tint(new THREE.CapsuleGeometry(.07, .12, 8, 20), base), skin); lg.position.set(s * .13, .17, 0); body.add(lg); legs.push({ lg, s });
+      const ft = new THREE.Group(); ft.position.set(s * .15, .03, .06); ft.rotation.y = s * .25; body.add(ft); legs[legs.length - 1].ft = ft;
       const pd = new THREE.Mesh(tint(new THREE.SphereGeometry(.08, 24, 16), base), skin); pd.scale.set(1, .38, 1.15); ft.add(pd);
       for (let f = 0; f < 5; f++) { const a = (f - 2) * .36; const t = new THREE.Mesh(tint(new THREE.CapsuleGeometry(.014, .05, 6, 10), base), skin); t.rotation.x = Math.PI / 2; t.rotation.z = 0; t.position.set(Math.sin(a) * .07, -.008, .07 + Math.cos(a) * .03); t.rotation.y = a * .8; ft.add(t); }
     });
@@ -1280,9 +1308,23 @@ async function start(THREE, A) {
     const fin = new THREE.Mesh(new THREE.ShapeGeometry(fs, 40), finM); { const p = fin.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const u = Math.min(1, Math.max(0, p.getX(i) / .8)), P = tailC.getPoint(u), T = tailC.getTangent(u); const off = p.getY(i); p.setXYZ(i, P.x - T.z * 0 , P.y + off * (u < .15 ? u / .15 : 1), P.z); } fin.geometry.computeVertexNormals(); } body.add(fin);
   
     /* ---------- animación ---------- */
-    let blinkT = 2, wave = 0;
+    let blinkT = 2, wave = 0, ph = 0, walk = 0;
     const _v = new THREE.Vector3(), _q = new THREE.Quaternion();
-    function update(t, dt, cam) {
+    function update(t, dt, cam, st) {
+      if (st && st.avatar) {   // v34 · Xibalbá como avatar: camina, balancea brazos y cola, mira al frente
+        const br = Math.sin(t * 1.6); torso.scale.set(1.05 + .012 * br, 1, .9 + .015 * br);
+        walk += ((st.speed || 0) - walk) * Math.min(1, dt * 6); const w = Math.min(1.3, walk); ph += dt * (2.2 + 8.5 * w);
+        gills.forEach((g) => { g.root.rotation.z = g.s * (.12 * Math.sin(t * 2.1 + g.ph) + .05 * Math.sin(t * 5.3 + g.k) + .08 * w * Math.sin(ph * 2 + g.k)); g.root.rotation.x = .08 * Math.sin(t * 1.7 + g.ph) + .18 * w; });
+        blinkT -= dt; const bl = blinkT < .14 ? Math.sin(Math.max(0, blinkT) / .14 * Math.PI) : 0; if (blinkT < 0) blinkT = 2.5 + Math.random() * 3; head.userData.eyes.forEach((e) => { e.userData.lid.scale.z = .01 + bl; });
+        legs.forEach(({ lg, ft, s }) => { const sw = Math.sin(ph) * s; lg.position.z = sw * .05 * w; ft.position.z = .06 + sw * .1 * w; ft.position.y = .03 + Math.max(0, Math.cos(ph) * s) * .06 * w; ft.rotation.x = -sw * .3 * w; });
+        body.position.y = Math.abs(Math.sin(ph)) * .022 * w; body.rotation.z = Math.sin(ph) * .04 * w; body.rotation.x = .05 * w;
+        head.rotation.y += ((st.turn || 0) - head.rotation.y) * Math.min(1, dt * 4); head.rotation.x += ((st.pitch || 0) * .35 - head.rotation.x) * Math.min(1, dt * 4); head.rotation.z = .05 * Math.sin(t * .9) + Math.sin(ph) * .03 * w;
+        head.position.y = .98 + .006 * br + Math.abs(Math.sin(ph)) * .01 * w;
+        R.sh.rotation.set(Math.sin(ph) * .55 * w, 0, .32); R.hand.rotation.set(0, 0, 0); Lh.sh.rotation.set(-Math.sin(ph) * .55 * w, 0, -.32); Lh.hand.rotation.x = 0;
+        tail.rotation.y = fin.rotation.y = Math.sin(ph * .5) * .28 * w + .08 * Math.sin(t * 1.2);
+        return;
+      }
+      body.position.y = 0; body.rotation.set(0, 0, 0); legs.forEach(({ lg, ft }) => { lg.position.z = 0; ft.position.z = .06; ft.position.y = .03; ft.rotation.x = 0; }); Lh.sh.rotation.set(-.25, 0, -.35);
       const br = Math.sin(t * 1.6); torso.scale.set(1.05 + .012 * br, 1, .9 + .015 * br); coatMesh.scale.set(1 + .008 * br, 1, .9 + .01 * br);
       gills.forEach((g) => { g.root.rotation.z = g.s * (.12 * Math.sin(t * 2.1 + g.ph) + .05 * Math.sin(t * 5.3 + g.k)); g.root.rotation.x = .08 * Math.sin(t * 1.7 + g.ph); });
       blinkT -= dt; const bl = blinkT < .14 ? Math.sin(Math.max(0, blinkT) / .14 * Math.PI) : 0; if (blinkT < 0) blinkT = 2.5 + Math.random() * 3;
@@ -1321,6 +1363,89 @@ async function start(THREE, A) {
     G.add(rims);
     return G;
   }
+
+  /* ==================================================================
+     v34 · XIBALBÁ (Dr. GizMOgwai) COMO AVATAR DEL MODO DE SUPERVISIÓN
+     Cinemática de bienvenida con narración y, después, vista «POV» en tercera persona: la cámara
+     va detrás de su cabeza (se ven sus branquias) y el usuario lo dirige a donde quiera ir.
+     La lógica del juego (colisiones, interacción, puertas) sigue usando la posición verdadera.
+     ================================================================== */
+  const AV = { A: null, root: null, pov: true, k: 0, face: 0, cine: null, saved: new THREE.Vector3(), pushed: false, D: 1.75, UP: -.02 };
+  const AV_FILE = 'SUPERVISION_01_XIBALBA.mp3';
+  const AV_TEXT = '¡Bienvenido al Modo de Supervisión! Soy Xibalbá, el Dr. GizMOgwai, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.';
+  try { const v = localStorage.getItem('institutoQuimera.avatarPOV.v1'); if (v === '0') AV.pov = false; } catch (e) {}
+  function avEnsure() { if (AV.A) return; AV.A = makeGizmogwai(THREE); AV.A.group.scale.setScalar(1.12); AV.root = new THREE.Group(); AV.root.add(AV.A.group); AV.root.visible = false; AV.root.traverse((o) => { o.frustumCulled = false; }); scene.add(AV.root); }
+  function avBlocked() { return document.body.classList.contains('lab-ui-open') || document.body.classList.contains('lab-intro') || currentZone === 'elevcab' || currentZone === 'cinema' || (typeof CINE !== 'undefined' && CINE.on) || overlayOpen() || (typeof QF !== 'undefined' && QF.seated && QF.seated()) || (typeof QE !== 'undefined' && QE.cabLocked && QE.cabLocked()); }
+  function avWanted() { return typeof QS !== 'undefined' && QS.on() && AV.pov && !avBlocked(); }
+  const angLerp = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
+  const AV_SEEN = 'institutoQuimera.xibalba.v1';
+  const avSeen = () => { try { return sessionStorage.getItem(AV_SEEN) === '1'; } catch (e) { return false; } };
+  function avUpdate(dt) { try { avUpdate_(dt); } catch (e) { if (!AV.err) { AV.err = 1; console.warn('Xibalbá:', e); } } }
+  function avUpdate_(dt) {
+    if (!camera || !appReady) return;
+    const sup = typeof QS !== 'undefined' && QS.on(), xb = $('xib-button'); if (xb && xb.hidden === sup) { xb.hidden = !sup; }
+    if (xb && sup) { const t = AV.pov ? 'Xibalbá: sí' : 'Xibalbá: no'; if (xb.textContent !== t) xb.textContent = t; }
+    /* v35: la bienvenida ocurre sola la primera vez que se está en supervisión en esta sesión */
+    const calm = sup && !AV.cine && !avSeen() && !transitionBusy && !avBlocked() && !(typeof QS !== 'undefined' && QS.isOpen()); AV.calm = calm ? (AV.calm || 0) + dt : 0;
+    if (AV.calm > 2.2) { AV.calm = 0; avWelcome(); return; }   // espera a que la escena esté quieta y visible
+    if (AV.cine) { avCineStep(dt); return; }
+    const want = avWanted(); if (want) avEnsure(); if (!AV.A) return;
+    AV.k += ((want ? 1 : 0) - AV.k) * Math.min(1, dt * 3.2); if (!want && AV.k < .01) AV.k = 0;
+    AV.root.visible = AV.k > .02; if (!AV.root.visible) return;
+    const sp = Math.hypot(vel.x, vel.z), fwd = -Math.sin(yaw) * vel.x - Math.cos(yaw) * vel.z;
+    const faceT = sp > .35 && fwd > -.2 ? Math.atan2(vel.x, vel.z) : yaw + Math.PI;
+    AV.face = angLerp(AV.face, faceT, Math.min(1, dt * 7));
+    AV.root.position.set(camera.position.x, 0, camera.position.z); AV.root.rotation.y = AV.face; AV.root.scale.setScalar(.001 + AV.k * .999);
+    AV.A.update(simT, dt, null, { avatar: true, speed: sp / WALK, pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
+  }
+  function avPush() {
+    if (AV.cine || AV.k < .002 || !camera) return; AV.pushed = true; AV.saved.copy(camera.position);
+    const k = AV.k * AV.k * (3 - 2 * AV.k); let x = camera.position.x + Math.sin(yaw) * AV.D * k, z = camera.position.z + Math.cos(yaw) * AV.D * k;
+    if (zoneBounds) { x = Math.max(zoneBounds.minX - .9, Math.min(zoneBounds.maxX + .9, x)); z = Math.max(zoneBounds.minZ - .9, Math.min(zoneBounds.maxZ + .9, z)); }
+    camera.position.set(x, camera.position.y + AV.UP * k, z); camera.updateMatrixWorld();
+  }
+  function avPop() { if (!AV.pushed) return; AV.pushed = false; camera.position.copy(AV.saved); camera.updateMatrixWorld(); }
+  function avToggle() { if (!(typeof QS !== 'undefined' && QS.on())) return; AV.pov = !AV.pov; try { localStorage.setItem('institutoQuimera.avatarPOV.v1', AV.pov ? '1' : '0'); } catch (e) {} showToast(AV.pov ? 'Vista de Xibalbá: lo guías desde detrás de su cabeza.' : 'Vista en primera persona.'); }
+  /* cinemática de bienvenida: Xibalbá aparece frente a ti, te saluda y se coloca delante para que lo guíes */
+  function avWelcome() {
+    if (!camera || AV.cine) return; avEnsure(); try { sessionStorage.setItem(AV_SEEN, '1'); } catch (e) {} AV.pov = true;
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw), C0 = camera.position.clone();
+    const inB = (x, z) => !zoneBounds || (x > zoneBounds.minX + .6 && x < zoneBounds.maxX - .6 && z > zoneBounds.minZ + .6 && z < zoneBounds.maxZ - .6);
+    let ax = C0.x + fx * 2.5, az = C0.z + fz * 2.5;
+    if (!inB(ax, az) && zoneBounds) { const cx = (zoneBounds.minX + zoneBounds.maxX) / 2, cz = (zoneBounds.minZ + zoneBounds.maxZ) / 2; let dx = cx - C0.x, dz = cz - C0.z; const L = Math.hypot(dx, dz) || 1; ax = C0.x + dx / L * 2.5; az = C0.z + dz / L * 2.5; }
+    if (zoneBounds) { ax = Math.max(zoneBounds.minX + .5, Math.min(zoneBounds.maxX - .5, ax)); az = Math.max(zoneBounds.minZ + .5, Math.min(zoneBounds.maxZ - .5, az)); }
+    colliders.forEach((cc) => { const dx = ax - cc.x, dz = az - cc.z, d = Math.hypot(dx, dz); if (cc.r > 0 && d < cc.r + .5) { const k = (cc.r + .5) / (d || 1); ax = cc.x + dx * k; az = cc.z + dz * k; } });
+    AV.cine = { t: 0, phase: 0, C0, A: new THREE.Vector3(ax, 0, az), yaw0: Math.atan2(C0.x - ax, C0.z - az), talkEnd: 0, ended: false };
+    targetYaw = yaw = AV.cine.yaw0; targetPitch = pitch = -.08;
+    transitionBusy = true; vel.set(0, 0, 0); AV.k = 0;
+    AV.root.position.copy(AV.cine.A); AV.root.rotation.y = AV.cine.yaw0; AV.root.scale.setScalar(.001); AV.root.visible = true;
+    initSFX(); playPortalSFX(); if (gradePass) gradePass.uniforms.uFlash.value = .25;
+    setCaption('<strong>Xibalbá · Dr. GizMOgwai:</strong> «' + AV_TEXT + '»');
+    const onEnd = (e) => { if (e.detail === AV_FILE && AV.cine && !AV.cine.phase2 && !AV.cine.talkEnd) { AV.cine.talkEnd = AV.cine.t + .6; AV.cine.missing = AV.cine.t < 4; } };
+    document.addEventListener('narr-end', onEnd); AV.cine.off = () => document.removeEventListener('narr-end', onEnd);
+    setTimeout(() => { if (AV.cine) labWing.narrPlay(AV_FILE, 'Bienvenida de Xibalbá · Dr. GizMOgwai'); }, 900);
+  }
+  function avCineStep(dt) {
+    const c = AV.cine; dt *= (DEBUG && window.__QSPEED) || 1; c.t += dt; const A = c.A, sm = (u) => u * u * (3 - 2 * u);
+    const appear = Math.min(1, c.t / 1.1); AV.root.scale.setScalar(.001 + sm(appear) * .999);
+    if (!c.phase2) {
+      camera.position.set(c.C0.x, BASE_EYE, c.C0.z); yaw = targetYaw = c.yaw0;
+      AV.root.rotation.y = Math.atan2(c.C0.x - A.x, c.C0.z - A.z);
+      AV.A.update(simT, dt, camera.position, null);
+      if ((c.talkEnd && c.t >= Math.max(c.missing ? 11 : 0, c.talkEnd)) || c.t > 32 || c.skip) { c.phase2 = true; c.t2 = 0; c.r0 = AV.root.rotation.y; }
+      return;
+    }
+    c.t2 += dt; const u = Math.min(1, c.t2 / 2.6), e = sm(u);
+    const back = new THREE.Vector3(Math.sin(c.yaw0) * AV.D, 0, Math.cos(c.yaw0) * AV.D), end = new THREE.Vector3(A.x + back.x, BASE_EYE + AV.UP, A.z + back.z);
+    camera.position.set(c.C0.x + (end.x - c.C0.x) * e, BASE_EYE + (end.y - BASE_EYE) * e, c.C0.z + (end.z - c.C0.z) * e);
+    yaw = targetYaw = c.yaw0; pitch = targetPitch = -.08 - .06 * Math.sin(e * Math.PI);
+    AV.root.rotation.y = angLerp(c.r0, c.yaw0 + Math.PI, sm(Math.min(1, c.t2 / 1.6)));
+    AV.A.update(simT, dt, null, { avatar: true, speed: u < .7 ? .35 : 0, pitch: 0, turn: 0 });
+    if (u >= 1) { c.off && c.off(); AV.cine = null; camera.position.set(A.x, BASE_EYE, A.z); AV.face = c.yaw0 + Math.PI; AV.k = 1; AV.pov = true; transitionBusy = false; vel.set(0, 0, 0);
+      setCaption('<strong>Modo de Supervisión · Xibalbá.</strong> Ahora tú guías a Xibalbá: muévete con <strong>W/A/S/D</strong>, las flechas o el stick izquierdo, y mira con el ratón o el stick derecho. Pulsa <strong>V</strong> (o R3 en el control) para alternar entre su vista y la primera persona.');
+      showToast('Guía a Xibalbá a donde quieras ir dentro del Instituto Quimera.', 4200); }
+  }
+  function avSkip() { if (AV.cine && !AV.cine.phase2) { AV.cine.skip = true; try { labWing.narrStop(); } catch (e) {} } }
 
   /* v32 · Dr. GizMOgwai en el vestíbulo central: solo aparece en el Modo de Supervisión */
   function addGizmogwaiAtrium() {
@@ -3328,7 +3453,6 @@ else setCamera(0, 1.72, 60, 0, 0);
     labWing.addDNASculpture(0, -3.6);
     labWing.addWingDoors();
     QE.addAtriumElevators();
-    addGizmogwaiAtrium();
     const bb = new Batch(); [-1, 1].forEach((s) => { bb.box(.5, 1.2, .5, M.stoneLight, s * 8.0, .6, -9.6, { tile: 1.2 }); addBrazier(bb, s * 8.0, 1.2, -9.6, .95, { intensity: 34, range: 16 }); }); bb.build(world);
     flushFire(world);
     zoneBounds = { minX: -8.5, maxX: 8.5, minZ: -9.0, maxZ: 9.0 };
@@ -3558,7 +3682,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   function pickAt(clientX, clientY) {
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1; pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-    raycaster.setFromCamera(pointer, camera);
+    avPush(); raycaster.setFromCamera(pointer, camera); avPop();
     const hits = raycaster.intersectObjects(interactables, false);
     return hits.length && hits[0].object.userData.action ? hits[0].object : null;
   }
@@ -3597,6 +3721,8 @@ else setCamera(0, 1.72, 60, 0, 0);
   window.addEventListener('keydown', (event) => {
     initSFX();
     if (!appReady) return;
+    if (AV.cine) { if (['Escape', 'Enter', ' '].includes(event.key)) { event.preventDefault(); avSkip(); } return; }   // v34
+    if (event.key.toLowerCase() === 'v' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { avToggle(); }
     if (labWing.onKey(event)) return;
     if (imageOverlay.classList.contains('open')) { if (event.key === 'Escape') closeArtwork(); if (event.key === 'ArrowLeft') changeArtwork(-1); if (event.key === 'ArrowRight') changeArtwork(1); return; }
     if (audioOverlay.classList.contains('open')) {
@@ -3669,6 +3795,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (down(2) && !ui) gpKey('e');                                         // □ / X: interactuar (alternativo)
     if (down(4)) gpKey(ui ? 'PageUp' : 'ArrowLeft'); if (down(5)) gpKey(ui ? 'PageDown' : 'ArrowRight');
     if (!ui && imageOverlay.classList.contains('open')) {}
+    if (down(11)) gpKey('v');                                                // R3: vista de Xibalbá / primera persona
     if (down(8) || down(3)) showToast(gpHelp(), 7000);                     // SHARE/VIEW o △/Y: ayuda de controles
     GP.prev = B;
   }
@@ -3997,6 +4124,7 @@ drawSpectrumLoop();
 // Inicializar el panel de letras con el placeholder
 renderLyrics();
   const updateSoundButton = () => { $('sound-button').textContent = 'Ambiente: ' + (ambientOn ? 'Sí' : 'No'); };
+  $('xib-button').addEventListener('click', () => { if (!QS.on()) return; if (!avSeen()) avWelcome(); else avToggle(); });   // v35
   $('sound-button').addEventListener('click', () => {
     initSFX(); ambientOn = !ambientOn; try { localStorage.setItem('quimera.ambient', ambientOn ? '1' : '0'); } catch (e) {}
     updateSoundButton(); applyAmbientZone(); showToast(ambientOn ? 'Sonido ambiental activado.' : 'Sonido ambiental silenciado.');
@@ -5258,8 +5386,9 @@ renderLyrics();
     } else if (view === 'home' && CLOUD.ok) {
       if (CLOUD.user) {
         body = `<p class="iq-sub">Hola, <b>${esc_(cloudName())}</b> · ${esc_(CLOUD.user.email || '')}</p><div class="iq-list"><div class="iq-prof iq-static"><b>Tu recorrido</b><small>${esc_(saveSummary({ data: CLOUD.data, updated: CLOUD.data && CLOUD.data.t }))}</small></div></div>
-          <div class="iq-grid">${CLOUD.data ? '<button type="button" class="iq-btn" data-v="cloud-reset">Reiniciar mi recorrido</button>' : '<span></span>'}<button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button>
-          <button type="button" class="iq-link" data-v="guest">Explorar sin guardar el avance</button><span></span><button type="button" class="iq-link" data-v="cloud-mfa">Verificación en dos pasos</button><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión</button></div>`;
+          <div class="iq-grid iq-g6"><button type="button" class="iq-btn" data-v="guest">Explorar sin guardar el avance</button><button type="button" class="iq-btn iq-main" data-v="cloud-go">${CLOUD.data ? 'Continuar mi recorrido' : 'Comenzar mi recorrido'}</button>
+          <button type="button" class="iq-btn" data-v="cloud-mfa">Verificación en dos pasos</button>${CLOUD.data ? '<button type="button" class="iq-btn" data-v="cloud-reset">Reiniciar mi recorrido</button>' : '<span></span>'}
+          <button type="button" class="iq-btn iq-sur" data-v="surprise">Sorpresa</button><button type="button" class="iq-btn iq-out" data-v="cloud-out">Cerrar sesión</button></div>`;
       } else {
         body = `<form class="iq-form" data-f="cin"><p class="iq-sub">Inicia sesión para continuar tu recorrido desde cualquier dispositivo.</p><label>Correo electrónico<input type="email" name="e" autocomplete="email" required></label><label>Contraseña<input type="password" name="p" autocomplete="current-password" required></label><p class="iq-err" role="alert"></p>
           <div class="iq-grid"><button type="button" class="iq-btn" data-v="cloud-new">Crear una cuenta nueva</button><button type="submit" class="iq-btn iq-main">Iniciar sesión</button>
@@ -5293,7 +5422,7 @@ renderLyrics();
     r.innerHTML = `<div class="iq-card"><p class="iq-k">Instituto Quimera</p><h2 id="iq-login-title">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado' : view === 'reset' ? 'Reiniciar la visita' : view === 'backup' ? 'Código de respaldo' : view === 'cloud-new' ? 'Crear tu cuenta' : view === 'cloud-forgot' ? 'Recuperar contraseña' : view === 'cloud-dur' ? 'Mantener la sesión' : view === 'cloud-reset' ? 'Reiniciar el recorrido' : view === 'import' ? 'Recorridos guardados' : 'Bienvenido'}</h2><p class="iq-motto">${view === 'gate' || view === 'gate-cin' ? 'Acceso reservado a Navegantes que hayan reunido los siete códigos' : 'Una experiencia inmersiva · Explora a tu propio ritmo'}</p>${body}</div>`;
     r.classList.add('open'); pwEyes(r); gatePill(false);
     const f = r.querySelector('input:not([type=hidden]), textarea, button'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
-    if (!r.dataset.wired) { r.dataset.wired = 1; r.addEventListener('click', loginClick); r.addEventListener('submit', loginSubmit); r.addEventListener('keydown', (e) => e.stopPropagation()); }
+    if (!r.dataset.wired) { r.dataset.wired = 1; surpriseGate(r); r.addEventListener('click', loginClick); r.addEventListener('submit', loginSubmit); r.addEventListener('keydown', (e) => e.stopPropagation()); }
   }
 
   /* ---------- v15 · aviso del sello replegado ---------- */
@@ -5425,11 +5554,79 @@ renderLyrics();
 })();
 
   function pwEyes(root) { window.QXEye.attach(root); }
-  function loginClose() { const r = document.getElementById('iq-login'); if (r) r.classList.remove('open'); document.body.classList.remove('lab-ui-open'); }
+  /* ==================================================================
+     v35 · «SORPRESA»: la frase ¡SORPRESA! se desvanece y aparecen burbujas con drgizmogwai.webp.
+     Se pueden reventar a gusto; al elegir cualquier opción, todas revientan en desorden antes de continuar.
+     ================================================================== */
+  const SURP = (() => {
+    const S = { el: null, bubbles: [], raf: 0, active: false, img: null, passing: false, ac: null };
+    function portrait() {   // si falta drgizmogwai.webp, retrato de Xibalbá dibujado con el propio modelo 3D
+      try { const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(320, 320, false); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
+        const sc = new THREE.Scene(); sc.background = new THREE.Color(0x9fd6e6); const cam = new THREE.PerspectiveCamera(28, 1, .05, 20); cam.position.set(.25, 1.05, 2.6); cam.lookAt(0, .78, 0);
+        const d = new THREE.DirectionalLight(0xfff2e6, 2.6); d.position.set(2, 4, 3); sc.add(d, new THREE.HemisphereLight(0xdff0ff, 0x553344, 1.1));
+        const A = makeGizmogwai(THREE); sc.add(A.group); for (let i = 0; i < 40; i++) A.update(i * .05, .05, cam.position, null); r.render(sc, cam);
+        const url = r.domElement.toDataURL('image/webp', .9); r.dispose(); r.forceContextLoss && r.forceContextLoss(); return url; } catch (e) { return ''; }
+    }
+    function src() { return new Promise((res) => { if (S.img) { res(S.img); return; } const im = new Image(); im.onload = () => { S.img = 'drgizmogwai.webp'; res(S.img); }; im.onerror = () => { S.img = portrait(); res(S.img); }; im.src = encodeURI('drgizmogwai.webp'); }); }
+    function popSound(big) { try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); const ac = S.ac, t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(big ? 380 : 620, t); o.frequency.exponentialRampToValueAtTime(big ? 1100 : 1800, t + .06); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.09, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .13); } catch (e) {} }
+    function layer() { if (!S.el) { S.el = document.createElement('div'); S.el.id = 'qx-sorpresa'; document.body.appendChild(S.el); } return S.el; }
+    function spawn(n, url) {
+      const W = innerWidth, H = innerHeight, m = Math.min(W, H);
+      for (let i = 0; i < n; i++) {
+        const size = Math.round(m * (.07 + Math.random() * .2)), b = document.createElement('div'); b.className = 'sp-b'; b.style.width = b.style.height = size + 'px';
+        b.innerHTML = `<img alt="" draggable="false" src="${url}">`; layer().appendChild(b);
+        const o = { el: b, size, x: Math.random() * (W - size), y: H * (.15 + Math.random() * .95), vy: -(38 + Math.random() * 70) * (1.3 - size / m), ph: Math.random() * 6.3, amp: 10 + Math.random() * 26, sp: .6 + Math.random() * .9, rot: (Math.random() - .5) * 14, dead: false };
+        b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); ev.stopPropagation(); burst(o); });
+        S.bubbles.push(o);
+      }
+    }
+    function burst(o) {
+      if (o.dead) return; o.dead = true; popSound(o.size > 140); const r = o.el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      o.el.style.setProperty('--tf', o.el.style.transform); o.el.classList.add('pop');
+      for (let k = 0; k < 10; k++) { const d = document.createElement('i'); d.className = 'sp-drop'; const a = k / 10 * Math.PI * 2 + Math.random() * .4, R = o.size * (.45 + Math.random() * .4);
+        d.style.left = cx + 'px'; d.style.top = cy + 'px'; d.style.setProperty('--dx', Math.cos(a) * R + 'px'); d.style.setProperty('--dy', Math.sin(a) * R + 'px'); layer().appendChild(d); setTimeout(() => d.remove(), 600); }
+      setTimeout(() => { o.el.remove(); S.bubbles = S.bubbles.filter((b) => b !== o); if (!S.bubbles.length && !S.active) stop(); }, 300);
+    }
+    let last = 0;
+    function loop(now) {
+      S.raf = requestAnimationFrame(loop); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; const W = innerWidth, H = innerHeight;
+      const card = document.querySelector('#iq-login.open'), btns = card ? [...card.querySelectorAll('button, a, input, label')].map((x) => x.getBoundingClientRect()) : [];
+      S.bubbles.forEach((o) => { if (o.dead) return; o.ph += dt * o.sp; o.y += o.vy * dt; const x = o.x + Math.sin(o.ph) * o.amp, sc = 1 + Math.sin(o.ph * 1.7) * .035;
+        if (o.y < -o.size - 10) { o.y = H + 20; o.x = Math.random() * (W - o.size); }
+        o.el.style.transform = `translate(${x.toFixed(1)}px, ${o.y.toFixed(1)}px) rotate(${(Math.sin(o.ph * .8) * o.rot).toFixed(1)}deg) scale(${sc.toFixed(3)}, ${(2 - sc).toFixed(3)})`;
+        const L = x, T = o.y, R = x + o.size, B = o.y + o.size, over = btns.some((r) => r.right > L && r.left < R && r.bottom > T && r.top < B);
+        o.el.classList.toggle('thru', over);   // sobre un botón del cuadro, la burbuja deja pasar el clic
+      });
+    }
+    function stop() { cancelAnimationFrame(S.raf); S.raf = 0; last = 0; if (S.el && !S.bubbles.length) { S.el.remove(); S.el = null; } }
+    async function start() {
+      initSFX(); playChimeSFX(); const L = layer(); const w = document.createElement('div'); w.className = 'sp-word'; w.textContent = '¡SORPRESA!'; L.appendChild(w); setTimeout(() => w.remove(), 2500);
+      S.active = true; const url = await src(); if (!S.raf) S.raf = requestAnimationFrame(loop);
+      setTimeout(() => { if (S.active) spawn(Math.round(12 + Math.min(innerWidth, 1600) / 160), url); }, 1500);
+    }
+    function burstAll() {   // revientan todas, en desorden, antes de seguir
+      S.active = false; const live = S.bubbles.filter((o) => !o.dead); if (!live.length) { if (S.el && !S.bubbles.length) stop(); return Promise.resolve(); }
+      let maxD = 0; live.sort(() => Math.random() - .5).forEach((o, i) => { const d = i * (520 / live.length) + Math.random() * 120; maxD = Math.max(maxD, d); setTimeout(() => burst(o), d); });
+      return new Promise((res) => setTimeout(res, maxD + 340));
+    }
+    return { start, burstAll, get active() { return S.active && S.bubbles.some((o) => !o.dead); }, get passing() { return S.passing; }, set passing(v) { S.passing = v; } };
+  })();
+  /* interceptor: si hay burbujas, cualquier opción las revienta primero y después continúa */
+  function surpriseGate(root) {
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('button, a[data-v], [data-p]'); if (!b || SURP.passing || !SURP.active || b.dataset.v === 'surprise') return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      SURP.burstAll().then(() => { SURP.passing = true; try { b.click(); } finally { SURP.passing = false; } });
+    }, true);
+  }
+  function loginClose() { const r = document.getElementById('iq-login'); if (r) r.classList.remove('open'); document.body.classList.remove('lab-ui-open'); if (SURP.active) SURP.burstAll(); }
   async function loginClick(e) {
     const p = e.target.closest('[data-p]'); if (p) { loginShow('pass', p.dataset.p); return; }
     const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v;
     if (v.startsWith('dur-')) { if (CLOUD.user) sesSet(CLOUD.user.uid, +v.slice(4)); const n = CLOUD.next; CLOUD.next = null; if (n) n(); else loginClose(); return; }
+    if (v === 'surprise') { SURP.start(); return; }   // v35
     if (v === 'guest') { loginClose(); saveStart(null, null); }
     else if (v === 'cloud-go') { loginClose(); saveStart('@cloud', CLOUD.data); }
     else if (v === 'cloud-fresh') { loginClose(); saveStart('@cloud', null); }
@@ -5560,7 +5757,7 @@ renderLyrics();
   }
   function saveBoot() {
     SAVE.store = saveRead();
-    if (DEBUG) { SAVE.ready = true; window.__SAVE = { cloud: () => ({ ok: CLOUD.ok, user: CLOUD.user && CLOUD.user.email, data: !!CLOUD.data, err: CLOUD.err, savedAt: CLOUD.savedAt || 0 }), capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
+    if (DEBUG) { SAVE.ready = true; window.__SAVE = { cloud: () => ({ ok: CLOUD.ok, user: CLOUD.user && CLOUD.user.email, data: !!CLOUD.data, err: CLOUD.err, savedAt: CLOUD.savedAt || 0 }), capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, fake: () => { CLOUD.ok = true; CLOUD.user = { email: 'dr.cerezo@hotmail.com', uid: 'test', displayName: 'César' }; CLOUD.data = { t: Date.now() }; }, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
     let auto = null; try { auto = sessionStorage.getItem(SAVE.AUTO); sessionStorage.removeItem(SAVE.AUTO); } catch (e) {}
     const cloudP = cloudInit().then(async () => { if (CLOUD.ok && CLOUD.user) CLOUD.data = await cloudLoad(); });
     const wait = setInterval(async () => {
@@ -5771,6 +5968,7 @@ renderLyrics();
       S.on = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
       QE.superUnlock();
       showToast('Modo de Supervisión Dr. Gizmo Mogwai activo: elevadores habilitados durante esta sesión.');
+      setTimeout(() => avWelcome(), 700);   // v34: Xibalbá da la bienvenida y se convierte en tu avatar
       setCaption('<strong>Modo de Supervisión Dr. Gizmo Mogwai.</strong> Los elevadores se habilitan: ambos pueden llevarte a los tres pisos del Instituto Quimera. Tu porcentaje de exploración no cambiará dentro del Modo de Supervisión Dr. Gizmo Mogwai.');
     }
     function matrixRain() {
@@ -10393,7 +10591,7 @@ renderLyrics();
     const raw = lastT ? (now - lastT) / 1000 : .016; lastT = now;
     const dt = Math.min(raw, .05); simT += dt; timeU.value = simT;
     governor(raw);
-    updateMovement(dt); updateTargeting();
+    updateMovement(dt); avUpdate(dt); updateTargeting();
     for (let i = 0; i < animatedObjects.length; i++) { const a = animatedObjects[i]; a.object.rotation[a.axis] += a.speed * dt; }
     for (let i = 0; i < updaters.length; i++) updaters[i](simT, dt);
     // nivel musical sintético (la reproducción usa <audio>, sin análisis de espectro)
@@ -10402,9 +10600,11 @@ renderLyrics();
     updateExteriorLighting();
     updateLightPool(simT, dt);
     sky.position.copy(camera.position); updateMoon();
+    avPush();   // v34: cámara detrás de Xibalbá solo para dibujar
     if (reflection && reflection.enabled && Q.refl[Q.level] > 0 && (Q.level >= 2 || (reflTick++ & 1) === 0)) reflection.update(renderer, scene, camera, [sky]);
     if (gradePass.uniforms.uFlash.value > 0) gradePass.uniforms.uFlash.value = Math.max(0, gradePass.uniforms.uFlash.value - dt * 1.4);
     composer.render(dt);
+    avPop();
     if (DEBUG) {
       fpsAcc += raw; fpsN++;
       if (now - fpsShow > 500) { const i = renderer.info; $('fps-meter').textContent = `${(fpsN / fpsAcc).toFixed(0)} fps · Q${Q.level}${Q.auto ? 'a' : ''} · ${i.render.calls} calls · ${(i.render.triangles / 1000).toFixed(0)}k tri · ${i.memory.geometries} geo · ${i.memory.textures} tex · ${i.programs.length} prog`; fpsShow = now; fpsAcc = 0; fpsN = 0; }
@@ -10480,6 +10680,7 @@ renderLyrics();
         state: () => ({ zone: currentZone, pos: camera.position.toArray().map((v) => +v.toFixed(2)), yaw, pitch, level: Q.level, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries, tex: renderer.info.memory.textures, progs: renderer.info.programs.length, emitters: emitters.length }),
         tp: (x, y, z, yw = 0, pt = 0) => { setCamera(x, y, z, yw, pt); },
         look: (yw, pt = 0) => { yaw = targetYaw = yw; pitch = targetPitch = pt; },
+        av: { welcome: () => avWelcome(), skip: () => avSkip(), st: () => ({ k: AV.k, cine: !!AV.cine, vis: AV.root && AV.root.visible }) },
         lab: () => labWing, go: (zone, arg) => { runBuild(() => { if (zone === 'collection') { activeCollection = typeof arg === 'number' ? collections[arg] : arg; buildCollectionRoom(activeCollection); } else if (zone === 'exterior') buildExterior(arg || 'arrival'); else buildZone(zone); }); },
         act: (a, d) => handleAction(a, d, null), interactables: () => interactables.map((o) => ({ a: o.userData.action, t: o.userData.title || o.userData.label })), pool: () => lightPool.map((l) => +l.intensity.toFixed(1)),
         quality: (n) => { Q.auto = false; applyQuality(n, true); }, hold: (v) => { transitionBusy = !!v; }, qe: quimeraEncounter,

@@ -132,3 +132,35 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
   - **Inicio de sesión:** si la cuenta ya la tiene activa, se pide el código de 6 dígitos al entrar.
   - **Ajustes:** el botón «Verificación en dos pasos» de la ventana de cuenta permite activarla o desactivarla.
   - **Requisito:** debe habilitarse una vez en Firebase; los pasos están en ACTIVAR_AUTENTICADOR.md.
+
+## v34 · Xibalbá como avatar del Modo de Supervisión
+
+- **Sin estatua:** se retiró la estatua del vestíbulo. Ahora Xibalbá (Dr. GizMOgwai) es el avatar de quien está en el Modo de Supervisión.
+- **Cinemática de bienvenida:** al resolver el acertijo del guardián, Xibalbá aparece frente a ti con un destello, te mira y te saluda con la mano. Mientras tanto suena su narración, con subtítulos. Después se da la vuelta y la cámara se coloca detrás de su cabeza. Con Enter o Esc se salta la bienvenida.
+- **Vista POV:** ves la parte trasera de su cabeza y sus branquias, y tú lo guías:
+  - **Movimiento:** con W/A/S/D, las flechas o el stick izquierdo. Camina, balancea brazos, patas y cola, y sus branquias ondean al andar.
+  - **Orientación:** se gira hacia donde camina.
+- **Cambio de vista:** la tecla V (o R3 en el control) alterna entre la vista de Xibalbá y la primera persona. Se recuerda la preferencia.
+- **Primera persona automática:** en la cabina del elevador, en las butacas del cine y durante las cinemáticas, la vista pasa sola a primera persona.
+- **Al recargar:** si recargas la página dentro de una sesión de supervisión, Xibalbá ya te acompaña sin repetir la bienvenida.
+
+### Audio por grabar · audio/SUPERVISION_01_XIBALBA.mp3
+
+Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la cinemática dura 11 s y muestra el texto en subtítulos:
+
+> «¡Bienvenido al Modo de Supervisión! Soy Xibalbá, el Dr. GizMOgwai, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.»
+
+## v35
+
+- **Cuadro de bienvenida (sesión iniciada):** seis botones con el mismo estilo, en tres renglones y cada uno pegado a su extremo:
+  - Renglón 1: «Explorar sin guardar el avance» (izquierda) y «Continuar mi recorrido» (derecha).
+  - Renglón 2: «Verificación en dos pasos» (izquierda) y «Reiniciar mi recorrido» (derecha).
+  - Renglón 3: «Sorpresa» (izquierda) y «Cerrar sesión» (derecha).
+- **Sorpresa**
+  - Aparece la frase «¡SORPRESA!», que se desvanece y da paso a burbujas iridiscentes de varios tamaños con la imagen `drgizmogwai.webp`. Las burbujas flotan, ondulan y se pueden reventar con un clic o un toque, con sonido y gotitas.
+  - Cuando una burbuja pasa sobre un botón del cuadro, se vuelve semitransparente y deja pasar el clic. Así nunca hace falta reventarlas para elegir una opción.
+  - Al elegir cualquier opción, todas las burbujas revientan en desorden y después continúa la acción elegida.
+  - Coloca `drgizmogwai.webp` junto al `index.html`. Si falta, las burbujas usan un retrato de Xibalbá dibujado al momento con su propio modelo 3D.
+- **Xibalbá**
+  - La bienvenida ahora se activa sola la primera vez que estás en el Modo de Supervisión en cada sesión del navegador, aunque la supervisión se haya activado antes de cargar la página. Espera a que termine cualquier cinemática de entrada y a que la escena esté quieta.
+  - En la barra superior aparece el botón «Xibalbá: sí/no» (solo en supervisión). Si la bienvenida aún no ocurrió, la lanza; si ya ocurrió, alterna entre la vista POV y la primera persona, igual que la tecla V.
