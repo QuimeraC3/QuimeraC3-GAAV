@@ -193,3 +193,29 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
 ## v38
 
 - **Ojito de la contraseña:** la ventana «Confirma que eres tú» (Vincular de nuevo la llave S1) ahora tiene el ojito para ver la contraseña antes de confirmar. Es el mismo ojito del resto del Instituto, que se pone rojo al pulsarlo.
+
+## v39 · Sótano y ajolotes
+
+### Sótano 01
+- **Cantera:** el muro del elevador se prolonga a ambos lados como una pared de cantera, de piedra labrada en bancos escalonados con repisas. Tiene jambas y dintel tallados alrededor del elevador, escombro al pie y faroles colgados.
+- **Nacimiento del río:** el río brota de un arco al pie del muro, con una cortina de agua luminosa y espuma, y su cauce es más hondo.
+- **Corriente:** el agua corre hacia la boca de la caverna, en el mismo sentido que el bote.
+- **Cuarzo bioluminiscente:** todas las estalactitas y estalagmitas son prismas hexagonales de cuarzo que brillan con su propio color, en siete tonos. Ninguna está sin iluminar, y una de cada cuatro tiene halo en la punta.
+
+### Ajolotes (Xibalbá y Chippewa 'Ol)
+- **Nado:** en el agua nadan con el cuerpo horizontal, las patas recogidas, la cola ondulando y ondas en la superficie. Nadan normal o rápido (Shift / R2) y se oye el chapoteo. Las orillas del río solo dejan pasar a los ajolotes.
+- **Histamina:** la barra azul de abajo a la izquierda se consume al correr o nadar rápido (unos 6.5 s) y se recupera sola en 5 s, de forma proporcional.
+  - **Si se agota:** crisis de asma con sonido, 2 s sin moverse, barra roja y recarga completa en 5 s. Mientras se recarga, el ajolote puede caminar pero no correr.
+- **Corazones:** abajo al centro hay 23 corazones rosados.
+  - **Cómo se ganan:** +1 por cada charal, pececito dorado, pececito neón, acocil, gusanitos rojos o camaroncito de agua dulce que coma. En el río hay 34 criaturas luminosas, y vuelven a aparecer tras unos 30 s.
+  - **Cómo se pierden:** se pierde 1 corazón con cada crisis de asma.
+  - **Guardado:** se guardan por ajolote. Se empieza con 12.
+  - **Agua profunda:** en un lago profundo se rellenan todos en 5 s; ya está programado para cuando construyamos el lago.
+- **Sonrisa:** ahora forma parte de la piel. Está pintada en la cabeza con un ligero hundimiento, sin una pieza separada, y conserva su sonrisa amable.
+- **Lámpara de auscultación:** está encendida, con lente cálida, LED y halo.
+  - **En el Sótano:** su haz ilumina hacia donde mira el ajolote.
+  - **En la Planta Baja y el Primer Piso:** solo se ve encendida, sin cambiar la iluminación.
+- **Más detalle:** relieve sutil de la piel y branquias con fimbrias más finas y numerosas.
+
+### Audio por grabar · audio/ASMA_AJOLOTE.mp3
+Respiración asmática de unos 2 s. Mientras no exista, suena una respiración sibilante sintetizada.
