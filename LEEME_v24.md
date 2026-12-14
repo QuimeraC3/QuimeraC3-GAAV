@@ -278,3 +278,38 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
   - Mientras no se publiquen, el sitio funciona igual, solo sin ver al otro ajolote.
 - **Consumo:** a lo más ~2 escrituras por segundo mientras te mueves, y una cada 4 s quieto. Al cerrar la página, tu ajolote desaparece para el otro.
 - **Limitación:** en el bote, cada quien ve su propio bote. Si la otra persona va en el suyo, verás a su ajolote sentado sobre el río, en su posición.
+
+
+## v42 · Física, mapa de cuero y el tema de «El Último Vuelo»
+
+### Reloj holográfico
+- Ahora sale de la muñeca **izquierda**: se corrigió el lado del reloj y del brazo que se extiende.
+- Al activarlo (**H** o **△/Y**), un **haz de luz** nace del reloj y da origen al holograma.
+- El holograma queda **más adelante y más arriba**, para que la cabeza del ajolote no choque con el marco.
+
+### Mapa de cuero
+- Está a la izquierda, sobre la barra de histamina, y aparece en modo de supervisión en el Sótano 01 y en el Sendero de Acceso.
+- Es un mapa de navegante en piel curtida, con bordes tostados, costura y rosa de los vientos. Todos los trazos están **pirograbados**: caverna, río, bosque, camino de fuegos fatuos, capilla, Instituto, acantilado, lago y Géiser.
+- Lleva el **Norte arriba**, igual que la brújula.
+- El **marcador** es una cabeza de ajolote pirograbada que se mueve y gira según hacia dónde miras.
+  - Si sales del área dibujada, queda en el borde con brillo rojo.
+  - Con multijugador, el ajolote del otro aparece con brillo rosa.
+
+### Física: chocar, brincar y escalar
+- Los **árboles** del bosque, los **cuarzos** y las **estalagmitas** de la caverna ahora son sólidos, igual que los muros y la capilla.
+- **Brincar:** barra espaciadora (cuando no hay nada que abrir enfrente) o **✕/A**. Hay gravedad real: un salto mide como 1 m, y se cae al bajar de una roca.
+- **Escalar:** camina contra un cuarzo, estalagmita o árbol y el ajolote trepa con las manos. En cuarzos, estalagmitas y el tocón puedes **pararte en la cima** y saltar de uno a otro. En los árboles trepas hasta las ramas y al soltarte bajas.
+
+### Lámpara de la frente
+- Botón **«Lámpara: Sí/No»** arriba, tecla **L** o **R1/RB**.
+- Al presionarlo, el ajolote **se toca la frente con la mano derecha** y la lámpara se apaga o se enciende. La elección se recuerda.
+
+### Géiser y luciérnagas
+- El manantial ahora se llama **Géiser**. Borbotea siempre y, al tocarlo, **estalla** en una columna de agua que te lanza a lo alto del acantilado.
+- Hay **5 400 luciérnagas** en el bosque (+500 %).
+
+### Música: «El Último Vuelo de Chippewa 'Ol y Xibalbá»
+- Está en `audio/EL_ULTIMO_VUELO.mp3`: 2 min 31 s, en Re mayor y vals lento, para piano, cello y violines.
+- **Forma:** introducción de piano, el cello canta (Xibalbá), los violines responden (Chippewa 'Ol), puente nostálgico en Si menor, el vuelo y la despedida.
+- Suena suave en el bosque y en el lago, y se desvanece al volver a la caverna. Respeta el botón de Ambiente.
+- Es una maqueta sintetizada. Si algún día la graban músicos reales, basta reemplazar el archivo con el mismo nombre.
