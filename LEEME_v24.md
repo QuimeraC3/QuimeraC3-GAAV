@@ -183,3 +183,9 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
 ### Audio por grabar · audio/SUPERVISION_02_CHIPPEWA.mp3
 
 > «¡Bienvenida al Modo de Supervisión, Tere! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.»
+
+## v37
+
+- **Código del guardián (Nivel S1).** La causa era un choque de nombres. La llave de supervisión y la verificación en dos pasos del sitio se registraban en la app autenticadora con el mismo nombre («Instituto Quimera» + tu correo). Al activar la del sitio, la app reemplazó la de supervisión o dejó dos entradas idénticas. Por eso el guardián rechazaba el código.
+  - **Nombre nuevo:** la llave S1 ahora se registra como «Quimera Supervisión S1».
+  - **Vincular de nuevo:** en el acertijo hay un enlace «¿Tu app ya no tiene esta llave…? Vincular de nuevo». Para usarlo hay que confirmar la identidad con la contraseña y, si la cuenta tiene la verificación en dos pasos, con el código de la entrada «Instituto Quimera» del inicio de sesión. Después se muestra un código QR nuevo.

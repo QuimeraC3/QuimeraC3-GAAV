@@ -595,6 +595,8 @@
     #qs-modal .qs-code:focus { outline: 2px solid #8fd5e1; }
     #qs-modal .qs-btn { padding: 10px 16px; border-radius: 9px; border: 1px solid #e3c27f; background: linear-gradient(180deg, #c79a55, #9c7438); color: #140d05; font: 700 .82rem/1 inherit; font-family: inherit; cursor: pointer; } #qs-modal .qs-btn:disabled { opacity: .5; }
     #qs-modal .qs-err { min-height: 1.2em; margin: 8px 0 0; color: #ff9a8a; font-size: .78rem; }
+    #qs-modal .qs-relink { background: none; border: 0; color: #9fdcea; text-decoration: underline; font: inherit; font-size: .78rem; cursor: pointer; padding: 0; }
+    #qs-modal .qs-f2 { flex-wrap: wrap; } #qs-modal .qs-f2 .qs-pw { flex: 1 1 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(114,201,216,.55); background: #060a10; color: #fff; font-size: 1rem; }
     /* PIN Pad */
     #qs-modal .qs-epp { width: min(470px, 100%); padding: 16px 16px 12px; border-color: #6d6f74; border-radius: 18px; background: linear-gradient(160deg, #2b2d31, #121316 60%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 60px rgba(0,0,0,.6); }
     #qs-modal .qs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 34px 10px 2px; } #qs-modal .qs-epp .qs-k { color: #b9bcc2; font-size: .62rem; text-align: left; }
@@ -5896,10 +5898,10 @@ renderLyrics();
     }
     function authMsg(t) { const c = S.el && S.el.querySelector('.qs-sub'); if (c) c.innerHTML = t; }
     async function enroll() {
-      const raw = crypto.getRandomValues(new Uint8Array(20)), secret = b32enc(raw), label = encodeURIComponent('Instituto Quimera:' + email()), uri = `otpauth://totp/${label}?secret=${secret}&issuer=${encodeURIComponent('Instituto Quimera')}&algorithm=SHA1&digits=6&period=30`;
+      const raw = crypto.getRandomValues(new Uint8Array(20)), secret = b32enc(raw), label = encodeURIComponent('Quimera Supervisión S1:' + email()), uri = `otpauth://totp/${label}?secret=${secret}&issuer=${encodeURIComponent('Quimera Supervisión S1')}&algorithm=SHA1&digits=6&period=30`;   // v37: nombre distinto al del inicio de sesión para que la app no reemplace una entrada por otra
       S.secret = null; S.pending = secret;
       shell(`<div class="qs-card qs-auth"><button type="button" class="qs-x" aria-label="Cerrar">×</button><p class="qs-k">Instituto Quimera · Supervisión</p><h2>Vincula tu autenticador</h2>
-        <p class="qs-sub">Primera vez con esta cuenta. Escanea el código con <b>Microsoft Authenticator</b>, <b>Google Authenticator</b> u otra app compatible, y escribe el código de 6 dígitos que te muestre.</p>
+        <p class="qs-sub">Escanea el código con <b>Microsoft Authenticator</b>, <b>Google Authenticator</b> u otra app compatible. En tu app aparecerá como <b>«Quimera Supervisión S1»</b>, separada de la entrada «Instituto Quimera» que usas para iniciar sesión. Escribe el código de 6 dígitos que te muestre.</p>
         <div class="qs-qr" aria-label="Código QR"></div><p class="qs-key">Clave manual: <code>${secret.replace(/(.{4})/g, '$1 ').trim()}</code></p>
         <form class="qs-f"><input class="qs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" aria-label="Código de 6 dígitos"><button type="submit" class="qs-btn">Vincular</button></form><p class="qs-err" role="alert"></p></div>`);
       const q = await loadQR(), box = S.el && S.el.querySelector('.qs-qr');
@@ -5912,9 +5914,36 @@ renderLyrics();
     }
     function authAsk() {
       shell(`<div class="qs-card qs-auth"><button type="button" class="qs-x" aria-label="Cerrar">×</button><p class="qs-k">Instituto Quimera · Supervisión</p><h2>Acertijo del guardián</h2>
-        <p class="qs-sub">Escribe el código de 6 dígitos que muestra tu app autenticadora para <b>${esc(email())}</b>.</p>
-        <form class="qs-f"><input class="qs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" aria-label="Código de 6 dígitos"><button type="submit" class="qs-btn">Verificar</button></form><p class="qs-err" role="alert"></p></div>`);
-      bindCode(async (code) => (await totpOk(S.secret, code)) ? (pinPad(), null) : 'Código incorrecto o vencido.');
+        <p class="qs-sub">Escribe el código de 6 dígitos de tu llave de supervisión para <b>${esc(email())}</b> (en tu app: <b>«Quimera Supervisión S1»</b>; si la vinculaste antes de diciembre de 2026, aparece como «Instituto Quimera»).</p>
+        <form class="qs-f"><input class="qs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" aria-label="Código de 6 dígitos"><button type="submit" class="qs-btn">Verificar</button></form><p class="qs-err" role="alert"></p>
+        <p class="qs-sub qs-relink-p"><button type="button" class="qs-relink">¿Tu app ya no tiene esta llave o el código no funciona? Vincular de nuevo</button></p></div>`);
+      S.el.querySelector('.qs-relink').addEventListener('click', relink);
+      bindCode(async (code) => (await totpOk(S.secret, code)) ? (pinPad(), null) : 'Código incorrecto o vencido. Si tu app reemplazó la llave al activar la verificación en dos pasos del sitio, usa «Vincular de nuevo».');
+    }
+    /* v37 · volver a vincular la llave S1, confirmando primero la identidad con la contraseña de la cuenta (y su autenticador de inicio de sesión, si lo tiene) */
+    function relink() {
+      const mfa = (() => { try { return CLOUD.A.multiFactor(CLOUD.user).enrolledFactors.length > 0; } catch (e) { return false; } })();
+      shell(`<div class="qs-card qs-auth"><button type="button" class="qs-x" aria-label="Cerrar">×</button><p class="qs-k">Instituto Quimera · Supervisión</p><h2>Confirma que eres tú</h2>
+        <p class="qs-sub">Para generar una llave S1 nueva, escribe la contraseña de <b>${esc(email())}</b>${mfa ? ' y el código de tu entrada <b>«Instituto Quimera»</b> (la del inicio de sesión)' : ''}.</p>
+        <form class="qs-f qs-f2"><input class="qs-pw" type="password" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña">${mfa ? '<input class="qs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Código de inicio de sesión">' : ''}<button type="submit" class="qs-btn">Confirmar</button></form><p class="qs-err" role="alert"></p></div>`);
+      const f = S.el.querySelector('.qs-f2'), err = S.el.querySelector('.qs-err'), pw = f.querySelector('.qs-pw'), cd = f.querySelector('.qs-code');
+      setTimeout(() => pw.focus(), 60); if (cd) cd.addEventListener('input', () => { cd.value = cd.value.replace(/\D/g, '').slice(0, 6); });
+      f.addEventListener('submit', async (ev) => {
+        ev.preventDefault(); const b = f.querySelector('button'); if (!pw.value) { err.textContent = 'Escribe tu contraseña.'; return; } if (cd && cd.value.length !== 6) { err.textContent = 'Escribe los 6 dígitos del código.'; return; }
+        b.disabled = true; err.textContent = '';
+        try {
+          const A = CLOUD.A, cred = A.EmailAuthProvider.credential(CLOUD.user.email, pw.value);
+          try { await A.reauthenticateWithCredential(CLOUD.user, cred); }
+          catch (x) {
+            if (x && x.code === 'auth/multi-factor-auth-required' && cd) { const r = A.getMultiFactorResolver(CLOUD.auth, x), h = r.hints.find((q) => q.factorId === 'totp') || r.hints[0]; await r.resolveSignIn(A.TotpMultiFactorGenerator.assertionForSignIn(h.uid, cd.value)); }
+            else throw x;
+          }
+          enroll();
+        } catch (x) {
+          const c = x && x.code; err.textContent = c === 'auth/wrong-password' || c === 'auth/invalid-credential' ? 'Contraseña incorrecta.' : c === 'auth/invalid-verification-code' ? 'El código de inicio de sesión no es correcto.' : c === 'auth/too-many-requests' ? 'Demasiados intentos; espera unos minutos.' : 'No fue posible confirmar tu identidad. Inténtalo de nuevo.';
+          b.disabled = false;
+        }
+      });
     }
     function bindCode(fn) {
       const f = S.el.querySelector('.qs-f'), inp = f.querySelector('.qs-code'), err = S.el.querySelector('.qs-err');
@@ -6012,6 +6041,7 @@ renderLyrics();
       loop();
       return { fade: (ms) => { const t0 = performance.now(); const f = () => { op = Math.max(0, 1 - (performance.now() - t0) / ms); if (op > 0) requestAnimationFrame(f); else { alive = false; c.remove(); } }; requestAnimationFrame(f); } };
     }
+    if (DEBUG) window.__QSdbg = { ask: () => { S.secret = 'JBSWY3DPEHPK3PXP'; authAsk(); }, relink };
     return { press, pad, activated, on: () => S.on, allowed, email, isOpen: () => !!(S.el && S.el.classList.contains('open')) };
   })();
   if (DEBUG) window.__QS = QS;
