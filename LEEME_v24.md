@@ -164,3 +164,22 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
 - **Xibalbá**
   - La bienvenida ahora se activa sola la primera vez que estás en el Modo de Supervisión en cada sesión del navegador, aunque la supervisión se haya activado antes de cargar la página. Espera a que termine cualquier cinemática de entrada y a que la escena esté quieta.
   - En la barra superior aparece el botón «Xibalbá: sí/no» (solo en supervisión). Si la bienvenida aún no ocurrió, la lanza; si ya ocurrió, alterna entre la vista POV y la primera persona, igual que la tecla V.
+
+## v36
+
+- **Base:** se partió del `index.html` que enviaste, con tus cambios de redacción.
+- **Vista de reversa:** mientras mantienes **R** (o **L1** en el control), la cámara gira alrededor del ajolote y lo ves de frente, con lo que queda detrás de él. Al soltar, vuelve a la vista POV. Puedes seguir caminando mientras miras.
+- **Salas del Área Informativa:** la vista POV ya no se pierde al entrar.
+  - **Causa:** la versión anterior desactivaba a propósito el avatar dentro de las salas de cine.
+  - **Corrección:** ahora solo cambia a primera persona al sentarte en la butaca y durante las cinemáticas.
+  - **Cámara en espacios estrechos:** la cámara se acerca para no atravesar los muros. Si aun así no cabe detrás, el ajolote se adelanta un poco para que siempre se vea completo.
+- **Control:** L1/R1 ya no envían flechas fuera de los menús, lo que antes podía dejar al personaje caminando solo. Ahora L1 sostenido es la vista de reversa.
+- **Chippewa 'Ol, el ajolote de Tere:** cuando la cuenta en supervisión es kemamialma@hotmail.com, el avatar es Chippewa 'Ol.
+  - **Aspecto:** ajolote silvestre de piel verde olivo con manchas oscuras y destellos dorados, ojos con anillo dorado y branquias violáceas.
+  - **Vestuario:** bata con «TERE» en el bolsillo y gafete «Chippewa 'Ol».
+  - **Funciones:** tiene la misma cinemática, la vista POV, la vista de reversa y el botón «Chippewa: sí/no».
+- **Espejo frontal:** ahora es más pequeño e inclinado en ambos ajolotes.
+
+### Audio por grabar · audio/SUPERVISION_02_CHIPPEWA.mp3
+
+> «¡Bienvenida al Modo de Supervisión, Tere! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.»

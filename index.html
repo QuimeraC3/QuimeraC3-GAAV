@@ -1185,14 +1185,22 @@ async function start(THREE, A) {
     const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   
     /* ---------- materiales ---------- */
+    const WILD = opt.variant === 'wild';   // v36: ajolote silvestre (Chippewa 'Ol, de Tere)
     const skinC = cv(512, 512), sx = skinC.getContext('2d');   // piel leucística: blanco rosado translúcido con pecas doradas muy tenues
+    if (WILD) {   // silvestre: verde olivo-pardo con manchas oscuras y destellos dorados de iridóforos
+      sx.fillStyle = '#5d5a3c'; sx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 700; i++) { const k = Math.random(); sx.fillStyle = k < .5 ? `rgba(${70 + Math.random() * 30},${80 + Math.random() * 30},${50 + Math.random() * 20},.35)` : `rgba(${30 + Math.random() * 20},${30 + Math.random() * 20},${20 + Math.random() * 12},${.25 + Math.random() * .35})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 11, 0, 7); sx.fill(); }
+      for (let i = 0; i < 260; i++) { sx.fillStyle = `rgba(${200 + Math.random() * 40},${170 + Math.random() * 40},${90 + Math.random() * 40},${.35 + Math.random() * .4})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, .7 + Math.random() * 1.5, 0, 7); sx.fill(); }
+    } else {
     sx.fillStyle = '#f8d9d2'; sx.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 900; i++) { sx.fillStyle = `rgba(${200 + Math.random() * 40},${140 + Math.random() * 40},${130 + Math.random() * 30},${Math.random() * .10})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 7, 0, 7); sx.fill(); }
     for (let i = 0; i < 70; i++) { sx.fillStyle = `rgba(190,150,95,${.10 + Math.random() * .16})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, .8 + Math.random() * 1.6, 0, 7); sx.fill(); }
+    }
     const skinMap = tex(skinC); skinMap.wrapS = skinMap.wrapT = THREE.RepeatWrapping;
-    const skin = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: skinMap, roughness: .36, clearcoat: .85, clearcoatRoughness: .22, sheen: .7, sheenColor: new THREE.Color(0xff9fb0), sheenRoughness: .45, vertexColors: true });
-    const gillM = new THREE.MeshPhysicalMaterial({ color: 0xe2486c, roughness: .42, clearcoat: .5, sheen: 1, sheenColor: new THREE.Color(0xff8aa4), emissive: 0x3a0612, emissiveIntensity: .35 });
-    const finM = new THREE.MeshPhysicalMaterial({ color: 0xfbe2dc, roughness: .3, transmission: .45, thickness: .02, transparent: true, opacity: .82, side: THREE.DoubleSide, clearcoat: .6, sheen: .5, sheenColor: new THREE.Color(0xffb7c4) });
+    const skin = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: skinMap, roughness: .36, clearcoat: .85, clearcoatRoughness: .22, sheen: .7, sheenColor: new THREE.Color(WILD ? 0x9fa070 : 0xff9fb0), sheenRoughness: .45, vertexColors: true });
+    const gillM = WILD ? new THREE.MeshPhysicalMaterial({ color: 0x4a2c3c, roughness: .45, clearcoat: .5, sheen: 1, sheenColor: new THREE.Color(0x9a6a86), emissive: 0x140810, emissiveIntensity: .3 })
+      : new THREE.MeshPhysicalMaterial({ color: 0xe2486c, roughness: .42, clearcoat: .5, sheen: 1, sheenColor: new THREE.Color(0xff8aa4), emissive: 0x3a0612, emissiveIntensity: .35 });
+    const finM = new THREE.MeshPhysicalMaterial({ color: WILD ? 0x6d6a48 : 0xfbe2dc, roughness: .3, transmission: .45, thickness: .02, transparent: true, opacity: .82, side: THREE.DoubleSide, clearcoat: .6, sheen: .5, sheenColor: new THREE.Color(0xffb7c4) });
     const eyeM = new THREE.MeshPhysicalMaterial({ color: 0x0a0b12, roughness: .05, clearcoat: 1, clearcoatRoughness: .02 });
     const glintM = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const coatC = cv(256, 256), cx = coatC.getContext('2d'); cx.fillStyle = '#f4f5f2'; cx.fillRect(0, 0, 256, 256);
@@ -1216,10 +1224,11 @@ async function start(THREE, A) {
     head.add(new THREE.Mesh(hg, skin));
     // sonrisa
     const smile = new THREE.CatmullRomCurve3([V(-.26, -.045, .19), V(-.16, -.085, .27), V(0, -.1, .305), V(.16, -.085, .27), V(.26, -.045, .19)]);
-    head.add(new THREE.Mesh(new THREE.TubeGeometry(smile, 48, .006, 8), new THREE.MeshStandardMaterial({ color: 0x8a4a50, roughness: .5 })));
+    head.add(new THREE.Mesh(new THREE.TubeGeometry(smile, 48, .006, 8), new THREE.MeshStandardMaterial({ color: WILD ? 0x2a2418 : 0x8a4a50, roughness: .5 })));
     [-1, 1].forEach((s) => {   // ojos negros brillantes (leucístico, no albino)
       const e = new THREE.Group(); e.position.set(s * .255, .05, .2); head.add(e);
       const ball = new THREE.Mesh(new THREE.SphereGeometry(.043, 32, 24), eyeM); ball.scale.set(1, 1, .85); e.add(ball);
+      if (WILD) { const iris = new THREE.Mesh(new THREE.TorusGeometry(.03, .0065, 8, 32), new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: .3, metalness: .4, emissive: 0x2a1e06 })); iris.position.z = .032; e.add(iris); }   // anillo dorado del iris
       const gl = new THREE.Mesh(new THREE.SphereGeometry(.011, 12, 8), glintM); gl.position.set(-s * .006 + .008, .018, .034); e.add(gl);
       const lid = new THREE.Mesh(new THREE.SphereGeometry(.047, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), skin); lid.geometry = tint(lid.geometry, base); lid.rotation.x = -Math.PI / 2 + .02; lid.scale.set(1, 1, .01); e.add(lid); e.userData.lid = lid;
       (head.userData.eyes = head.userData.eyes || []).push(e);
@@ -1242,7 +1251,7 @@ async function start(THREE, A) {
   
     /* ---------- espejo frontal (instrumento de exploración) ---------- */
     const band = new THREE.Mesh(new THREE.TorusGeometry(.3, .016, 10, 96), leather); band.rotation.x = Math.PI / 2 + .32; band.scale.set(1.27, .96, 1); band.position.set(0, .085, .0); head.add(band);
-    const mir = new THREE.Group(); mir.position.set(.06, .15, .265); mir.rotation.set(-.42, .15, 0); head.add(mir);
+    const mir = new THREE.Group(); mir.position.set(.1, .17, .262); mir.rotation.set(-.62, .34, 0); mir.scale.setScalar(.8); head.add(mir);   // v36: más pequeño e inclinado, como un espejo frontal real
     mir.add(new THREE.Mesh(new THREE.CylinderGeometry(.085, .085, .012, 48).rotateX(Math.PI / 2), steel));
     const mface = new THREE.Mesh(new THREE.CircleGeometry(.078, 48), mirrorM); mface.position.z = .0065; mir.add(mface);
     const hole = new THREE.Mesh(new THREE.CircleGeometry(.012, 20), rubber); hole.position.z = .0075; mir.add(hole);
@@ -1261,11 +1270,11 @@ async function start(THREE, A) {
     for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, .006, 16).rotateX(Math.PI / 2), btnM); b.position.set(.03, .58 - i * .11, .253); body.add(b); }
     function pocket(txt, sub, col, x) {
       const c = cv(256, 220), g = c.getContext('2d'); g.fillStyle = '#f2f3f0'; g.fillRect(0, 0, 256, 220); g.strokeStyle = 'rgba(120,130,140,.5)'; g.setLineDash([5, 4]); g.lineWidth = 2; g.strokeRect(8, 8, 240, 204); g.setLineDash([]);
-      g.fillStyle = col; g.textAlign = 'center'; g.font = '800 ' + (txt.length > 3 ? 84 : 100) + 'px Georgia, serif'; g.fillText(txt, 128, 122); g.font = 'italic 600 30px Georgia, serif'; g.fillText(sub, 128, 180);
+      g.fillStyle = col; g.textAlign = 'center'; g.font = '800 ' + (txt.length > 3 ? 84 : 100) + 'px Georgia, serif'; g.fillText(txt, 128, sub ? 122 : 140); g.font = 'italic 600 30px Georgia, serif'; g.fillText(sub, 128, 180);
       const p = new THREE.Mesh(new THREE.PlaneGeometry(.12, .1), new THREE.MeshStandardMaterial({ map: tex(c), roughness: .8 })); const ang = Math.asin(x / .29); p.position.set(x, .38, Math.cos(ang) * .29 * .9 + .008); p.rotation.y = ang * .8; body.add(p);
     }
-    pocket('BUAP', 'Puebla', '#1c2f5a', -.14); pocket('IPN', 'México', '#6e1b31', .16);
-    const nm = (() => { const c = cv(256, 48), g = c.getContext('2d'); g.fillStyle = '#f2f3f0'; g.fillRect(0, 0, 256, 48); g.fillStyle = '#1c3c66'; g.font = 'italic 700 30px Georgia, serif'; g.textAlign = 'center'; g.fillText('Dr. GizMOgwai', 128, 34); return c; })();
+    (opt.pockets || [['BUAP', 'Puebla', '#1c2f5a'], ['IPN', 'México', '#6e1b31']]).forEach((p, i) => { if (p) pocket(p[0], p[1], p[2], i ? .16 : -.14); });
+    const nm = (() => { const c = cv(256, 48), g = c.getContext('2d'); g.fillStyle = '#f2f3f0'; g.fillRect(0, 0, 256, 48); g.fillStyle = '#1c3c66'; g.font = 'italic 700 30px Georgia, serif'; g.textAlign = 'center'; g.fillText(opt.name || 'Dr. GizMOgwai', 128, 34); return c; })();
     const tag = new THREE.Mesh(new THREE.PlaneGeometry(.13, .024), new THREE.MeshStandardMaterial({ map: tex(nm), roughness: .7 })); tag.scale.setScalar(.72); tag.position.set(-.075, .64, .262); tag.rotation.y = -.2; body.add(tag);
   
     /* ---------- estetoscopio ---------- */
@@ -1370,45 +1379,66 @@ async function start(THREE, A) {
      va detrás de su cabeza (se ven sus branquias) y el usuario lo dirige a donde quiera ir.
      La lógica del juego (colisiones, interacción, puertas) sigue usando la posición verdadera.
      ================================================================== */
-  const AV = { A: null, root: null, pov: true, k: 0, face: 0, cine: null, saved: new THREE.Vector3(), pushed: false, D: 1.75, UP: -.02 };
-  const AV_FILE = 'SUPERVISION_01_XIBALBA.mp3';
-  const AV_TEXT = '¡Bienvenido al Modo de Supervisión! Soy Xibalbá, el Dr. GizMOgwai, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.';
+  const AV = { A: null, root: null, pov: true, k: 0, r: 0, shift: 0, face: 0, cine: null, saved: new THREE.Vector3(), pushed: false, D: 1.75, UP: -.02 };
+  /* v36 · cada supervisor tiene su ajolote: Xibalbá (leucístico) para el Dr. Cerezo; Chippewa 'Ol (silvestre) para Tere */
+  const AV_PROFILES = {
+    xib: { who: 'Xibalbá', full: 'Xibalbá · Dr. GizMOgwai', lo: 'lo', opt: {}, file: 'SUPERVISION_01_XIBALBA.mp3',
+      text: '¡Bienvenido al Modo de Supervisión! Soy Xibalbá, el Dr. GizMOgwai, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.' },
+    chip: { who: "Chippewa 'Ol", full: "Chippewa 'Ol · ajolote silvestre", lo: 'lo', opt: { variant: 'wild', name: "Chippewa 'Ol", pockets: [['TERE', '', '#7a2a5a'], null] }, file: 'SUPERVISION_02_CHIPPEWA.mp3',
+      text: "¡Bienvenida al Modo de Supervisión, Tere! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso." } };
+  const avKey = () => { try { return (typeof QS !== 'undefined' && QS.email && QS.email() === 'kemamialma@hotmail.com') ? 'chip' : 'xib'; } catch (e) { return 'xib'; } };
+  const avP = () => AV_PROFILES[AV.key || avKey()];
   try { const v = localStorage.getItem('institutoQuimera.avatarPOV.v1'); if (v === '0') AV.pov = false; } catch (e) {}
-  function avEnsure() { if (AV.A) return; AV.A = makeGizmogwai(THREE); AV.A.group.scale.setScalar(1.12); AV.root = new THREE.Group(); AV.root.add(AV.A.group); AV.root.visible = false; AV.root.traverse((o) => { o.frustumCulled = false; }); scene.add(AV.root); }
-  function avBlocked() { return document.body.classList.contains('lab-ui-open') || document.body.classList.contains('lab-intro') || currentZone === 'elevcab' || currentZone === 'cinema' || (typeof CINE !== 'undefined' && CINE.on) || overlayOpen() || (typeof QF !== 'undefined' && QF.seated && QF.seated()) || (typeof QE !== 'undefined' && QE.cabLocked && QE.cabLocked()); }
+  function avEnsure() { const key = avKey(); if (AV.A && AV.key === key) return; if (AV.root) { scene.remove(AV.root); } AV.key = key; AV.A = makeGizmogwai(THREE, avP().opt); AV.A.group.scale.setScalar(1.12); AV.root = new THREE.Group(); AV.root.add(AV.A.group); AV.root.visible = false; AV.root.traverse((o) => { o.frustumCulled = false; }); scene.add(AV.root); }
+  function avBlocked() { return document.body.classList.contains('lab-ui-open') || document.body.classList.contains('lab-intro') || currentZone === 'elevcab' || (typeof CINE !== 'undefined' && CINE.on) || overlayOpen() || (typeof QF !== 'undefined' && QF.seated && QF.seated()) || (typeof QE !== 'undefined' && QE.cabLocked && QE.cabLocked()); }
   function avWanted() { return typeof QS !== 'undefined' && QS.on() && AV.pov && !avBlocked(); }
   const angLerp = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
   const AV_SEEN = 'institutoQuimera.xibalba.v1';
-  const avSeen = () => { try { return sessionStorage.getItem(AV_SEEN) === '1'; } catch (e) { return false; } };
+  const avSeen = () => { try { return sessionStorage.getItem(AV_SEEN + '.' + avKey()) === '1'; } catch (e) { return false; } };
   function avUpdate(dt) { try { avUpdate_(dt); } catch (e) { if (!AV.err) { AV.err = 1; console.warn('Xibalbá:', e); } } }
   function avUpdate_(dt) {
     if (!camera || !appReady) return;
     const sup = typeof QS !== 'undefined' && QS.on(), xb = $('xib-button'); if (xb && xb.hidden === sup) { xb.hidden = !sup; }
-    if (xb && sup) { const t = AV.pov ? 'Xibalbá: sí' : 'Xibalbá: no'; if (xb.textContent !== t) xb.textContent = t; }
+    if (xb && sup) { const t = avP().who.split(' ')[0] + (AV.pov ? ': sí' : ': no'); if (xb.textContent !== t) xb.textContent = t; }
     /* v35: la bienvenida ocurre sola la primera vez que se está en supervisión en esta sesión */
     const calm = sup && !AV.cine && !avSeen() && !transitionBusy && !avBlocked() && !(typeof QS !== 'undefined' && QS.isOpen()); AV.calm = calm ? (AV.calm || 0) + dt : 0;
     if (AV.calm > 2.2) { AV.calm = 0; avWelcome(); return; }   // espera a que la escena esté quieta y visible
     if (AV.cine) { avCineStep(dt); return; }
     const want = avWanted(); if (want) avEnsure(); if (!AV.A) return;
     AV.k += ((want ? 1 : 0) - AV.k) * Math.min(1, dt * 3.2); if (!want && AV.k < .01) AV.k = 0;
-    AV.root.visible = AV.k > .02; if (!AV.root.visible) return;
+    const revOn = want && AV.k > .5 && (keys.has('r') || GP.rev); AV.r += ((revOn ? 1 : 0) - AV.r) * Math.min(1, dt * 7); if (!revOn && AV.r < .005) AV.r = 0;   // v36: vista de reversa
+    AV.root.visible = AV.k > .02; if (!AV.root.visible) { AV.r = 0; return; }
     const sp = Math.hypot(vel.x, vel.z), fwd = -Math.sin(yaw) * vel.x - Math.cos(yaw) * vel.z;
     const faceT = sp > .35 && fwd > -.2 ? Math.atan2(vel.x, vel.z) : yaw + Math.PI;
     AV.face = angLerp(AV.face, faceT, Math.min(1, dt * 7));
-    AV.root.position.set(camera.position.x, 0, camera.position.z); AV.root.rotation.y = AV.face; AV.root.scale.setScalar(.001 + AV.k * .999);
+    { const bx = Math.sin(yaw), bz = Math.cos(yaw), room = avCamFit(camera.position.x, camera.position.z, bx, bz, AV.D), need = Math.min(1.6, Math.max(0, AV.D - room));
+      AV.shift += (need - AV.shift) * Math.min(1, dt * 5); }
+    AV.root.position.set(camera.position.x - Math.sin(yaw) * AV.shift * AV.k, 0, camera.position.z - Math.cos(yaw) * AV.shift * AV.k); AV.root.rotation.y = AV.face; AV.root.scale.setScalar(.001 + AV.k * .999);
     AV.A.update(simT, dt, null, { avatar: true, speed: sp / WALK, pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
   }
-  function avPush() {
-    if (AV.cine || AV.k < .002 || !camera) return; AV.pushed = true; AV.saved.copy(camera.position);
-    const k = AV.k * AV.k * (3 - 2 * AV.k); let x = camera.position.x + Math.sin(yaw) * AV.D * k, z = camera.position.z + Math.cos(yaw) * AV.D * k;
-    if (zoneBounds) { x = Math.max(zoneBounds.minX - .9, Math.min(zoneBounds.maxX + .9, x)); z = Math.max(zoneBounds.minZ - .9, Math.min(zoneBounds.maxZ + .9, z)); }
-    camera.position.set(x, camera.position.y + AV.UP * k, z); camera.updateMatrixWorld();
+  /* cámara del avatar: detrás de su cabeza (POV) o, mientras se mantiene R / L1, de frente (vista de reversa) */
+  const _avQ = new THREE.Quaternion(), _avE = new THREE.Euler(0, 0, 0, 'YXZ');
+  function avCamFit(px, pz, dx, dz, D) {   // acorta la distancia para no atravesar los muros de salas pequeñas
+    if (!zoneBounds) return D; const m = .32; let f = D;
+    if (dx > 1e-4) f = Math.min(f, (zoneBounds.maxX + m - px) / dx); else if (dx < -1e-4) f = Math.min(f, (zoneBounds.minX - m - px) / dx);
+    if (dz > 1e-4) f = Math.min(f, (zoneBounds.maxZ + m - pz) / dz); else if (dz < -1e-4) f = Math.min(f, (zoneBounds.minZ - m - pz) / dz);
+    return Math.max(.55, f);
   }
-  function avPop() { if (!AV.pushed) return; AV.pushed = false; camera.position.copy(AV.saved); camera.updateMatrixWorld(); }
-  function avToggle() { if (!(typeof QS !== 'undefined' && QS.on())) return; AV.pov = !AV.pov; try { localStorage.setItem('institutoQuimera.avatarPOV.v1', AV.pov ? '1' : '0'); } catch (e) {} showToast(AV.pov ? 'Vista de Xibalbá: lo guías desde detrás de su cabeza.' : 'Vista en primera persona.'); }
+  function avPush() {
+    if (AV.cine || AV.k < .002 || !camera) return; AV.pushed = true; AV.saved.copy(camera.position); _avQ.copy(camera.quaternion);
+    const k = AV.k * AV.k * (3 - 2 * AV.k), r = AV.r * AV.r * (3 - 2 * AV.r), th = Math.PI * r, a = yaw + th, dx = Math.sin(a), dz = Math.cos(a);
+    /* si un muro impide alejar la cámara, el ajolote se adelanta (AV.shift) para que siempre se vea completo */
+    const fx = -Math.sin(yaw) * AV.shift * k, fz = -Math.cos(yaw) * AV.shift * k, cx = camera.position.x + fx, cz = camera.position.z + fz;
+    const Dw = AV.D * (1 + .12 * r), D = avCamFit(cx, cz, dx, dz, Dw) * k;
+    camera.position.set(cx + dx * D, camera.position.y + (AV.UP + .08 * r) * k, cz + dz * D);
+    if (r > .001) { _avE.set(pitch * (1 - r) - .1 * r, yaw + th, 0); camera.quaternion.setFromEuler(_avE); }
+    camera.updateMatrixWorld();
+  }
+  function avPop() { if (!AV.pushed) return; AV.pushed = false; camera.position.copy(AV.saved); camera.quaternion.copy(_avQ); camera.updateMatrixWorld(); }
+  function avToggle() { if (!(typeof QS !== 'undefined' && QS.on())) return; AV.pov = !AV.pov; try { localStorage.setItem('institutoQuimera.avatarPOV.v1', AV.pov ? '1' : '0'); } catch (e) {} showToast(AV.pov ? 'Vista de ' + avP().who + ': lo guías desde detrás de su cabeza.' : 'Vista en primera persona.'); }
   /* cinemática de bienvenida: Xibalbá aparece frente a ti, te saluda y se coloca delante para que lo guíes */
   function avWelcome() {
-    if (!camera || AV.cine) return; avEnsure(); try { sessionStorage.setItem(AV_SEEN, '1'); } catch (e) {} AV.pov = true;
+    if (!camera || AV.cine) return; avEnsure(); try { sessionStorage.setItem(AV_SEEN + '.' + avKey(), '1'); } catch (e) {} AV.pov = true;
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw), C0 = camera.position.clone();
     const inB = (x, z) => !zoneBounds || (x > zoneBounds.minX + .6 && x < zoneBounds.maxX - .6 && z > zoneBounds.minZ + .6 && z < zoneBounds.maxZ - .6);
     let ax = C0.x + fx * 2.5, az = C0.z + fz * 2.5;
@@ -1420,10 +1450,10 @@ async function start(THREE, A) {
     transitionBusy = true; vel.set(0, 0, 0); AV.k = 0;
     AV.root.position.copy(AV.cine.A); AV.root.rotation.y = AV.cine.yaw0; AV.root.scale.setScalar(.001); AV.root.visible = true;
     initSFX(); playPortalSFX(); if (gradePass) gradePass.uniforms.uFlash.value = .25;
-    setCaption('<strong>Xibalbá · Dr. GizMOgwai:</strong> «' + AV_TEXT + '»');
-    const onEnd = (e) => { if (e.detail === AV_FILE && AV.cine && !AV.cine.phase2 && !AV.cine.talkEnd) { AV.cine.talkEnd = AV.cine.t + .6; AV.cine.missing = AV.cine.t < 4; } };
+    const P = avP(); setCaption('<strong>' + P.full + ':</strong> «' + P.text + '»');
+    const onEnd = (e) => { if (e.detail === P.file && AV.cine && !AV.cine.phase2 && !AV.cine.talkEnd) { AV.cine.talkEnd = AV.cine.t + .6; AV.cine.missing = AV.cine.t < 4; } };
     document.addEventListener('narr-end', onEnd); AV.cine.off = () => document.removeEventListener('narr-end', onEnd);
-    setTimeout(() => { if (AV.cine) labWing.narrPlay(AV_FILE, 'Bienvenida de Xibalbá · Dr. GizMOgwai'); }, 900);
+    setTimeout(() => { if (AV.cine) labWing.narrPlay(P.file, 'Bienvenida de ' + P.full); }, 900);
   }
   function avCineStep(dt) {
     const c = AV.cine; dt *= (DEBUG && window.__QSPEED) || 1; c.t += dt; const A = c.A, sm = (u) => u * u * (3 - 2 * u);
@@ -1442,8 +1472,8 @@ async function start(THREE, A) {
     AV.root.rotation.y = angLerp(c.r0, c.yaw0 + Math.PI, sm(Math.min(1, c.t2 / 1.6)));
     AV.A.update(simT, dt, null, { avatar: true, speed: u < .7 ? .35 : 0, pitch: 0, turn: 0 });
     if (u >= 1) { c.off && c.off(); AV.cine = null; camera.position.set(A.x, BASE_EYE, A.z); AV.face = c.yaw0 + Math.PI; AV.k = 1; AV.pov = true; transitionBusy = false; vel.set(0, 0, 0);
-      setCaption('<strong>Modo de Supervisión · Xibalbá.</strong> Ahora tú guías a Xibalbá: muévete con <strong>W/A/S/D</strong>, las flechas o el stick izquierdo, y mira con el ratón o el stick derecho. Pulsa <strong>V</strong> (o R3 en el control) para alternar entre su vista y la primera persona.');
-      showToast('Guía a Xibalbá a donde quieras ir dentro del Instituto Quimera.', 4200); }
+      setCaption('<strong>Modo de Supervisión · ' + avP().who + '.</strong> Ahora tú guías a ' + avP().who + ': muévete con <strong>W/A/S/D</strong>, las flechas o el stick izquierdo, y mira con el ratón o el stick derecho. Mantén <strong>R</strong> (o L1) para verlo de frente y suéltala para volver detrás de él. Pulsa <strong>V</strong> (o R3 en el control) para alternar entre su vista y la primera persona.');
+      showToast('Guía a ' + avP().who + ' a donde quieras ir dentro del Instituto Quimera.', 4200); }
   }
   function avSkip() { if (AV.cine && !AV.cine.phase2) { AV.cine.skip = true; try { labWing.narrStop(); } catch (e) {} } }
 
@@ -3735,7 +3765,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (event.key === 'Escape' || event.key === 'Backspace') { event.preventDefault(); if (currentZone !== 'exterior') goBack(); return; }
     const key = event.key.toLowerCase();
     if (event.key === 'Enter' || event.key === ' ' || key === 'e') { event.preventDefault(); if (!event.repeat) interactNearest(); return; }
-    if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(key)) { if (key !== 'shift') event.preventDefault(); keys.add(key); }
+    if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', 'r'].includes(key) && !(key === 'r' && (event.ctrlKey || event.metaKey))) { if (key !== 'shift' && key !== 'r') event.preventDefault(); keys.add(key); }
   });
   window.addEventListener('keyup', (event) => { keys.delete(event.key.toLowerCase()); });
 
@@ -3744,9 +3774,9 @@ else setCamera(0, 1.72, 60, 0, 0);
      Stick izq.: moverse · Stick der.: mirar · ✕/A: interactuar · ○/B: regresar · R2/RT o L3: correr
      Cruceta: en los menús mueve el foco entre botones; en el recorrido equivale a las flechas.
      ================================================================== */
-  const GP = { mx: 0, mz: 0, run: false, idx: -1, prev: [], name: '', ps: false, focus: null, invited: false, rep: {} };
+  const GP = { mx: 0, mz: 0, run: false, rev: false, idx: -1, prev: [], name: '', ps: false, focus: null, invited: false, rep: {} };
   function gpLabels() { return GP.ps ? { a: '✕', b: '○', x: '□', y: '△', rt: 'R2', lb: 'L1', rb: 'R1', st: 'OPTIONS' } : { a: 'A', b: 'B', x: 'X', y: 'Y', rt: 'RT', lb: 'LB', rb: 'RB', st: 'MENU' }; }
-  function gpHelp() { const L = gpLabels(); return `Stick izquierdo: moverte · Stick derecho: mirar · ${L.a}: interactuar o elegir · ${L.b}: regresar o cerrar · ${L.rt} o L3: correr · Cruceta: moverte entre botones de los menús · ${L.lb}/${L.rb}: página anterior/siguiente`; }
+  function gpHelp() { const L = gpLabels(); return `Stick izquierdo: moverte · Stick derecho: mirar · ${L.a}: interactuar o elegir · ${L.b}: regresar o cerrar · ${L.rt} o L3: correr · Cruceta: moverte entre botones de los menús · ${L.lb}/${L.rb}: página anterior/siguiente en los menús · ${L.lb} sostenido (supervisión): ver a tu ajolote de frente · R3: su vista o la primera persona`; }
   function gpKey(key, type = 'keydown') { const t = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body; t.dispatchEvent(new KeyboardEvent(type, { key, code: key, bubbles: true, cancelable: true })); }
   function gpUIRoot() {
     const list = [...document.querySelectorAll('.open[aria-modal="true"], .open[role="dialog"], #qs-modal.open, .overlay.open, .cine-ui.open, .open.qs-modal')].filter((el) => el.offsetParent !== null || getComputedStyle(el).position === 'fixed');
@@ -3793,7 +3823,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     }
     if (down(1) || down(9)) { gpKey('Escape'); gpRumble(g, .15, .3, 50); }   // ○ / B · OPTIONS / MENU
     if (down(2) && !ui) gpKey('e');                                         // □ / X: interactuar (alternativo)
-    if (down(4)) gpKey(ui ? 'PageUp' : 'ArrowLeft'); if (down(5)) gpKey(ui ? 'PageDown' : 'ArrowRight');
+    if (ui) { if (down(4)) gpKey('PageUp'); if (down(5)) gpKey('PageDown'); }
+    GP.rev = !ui && !!B[4];   // L1 sostenido: ver a tu ajolote de frente
     if (!ui && imageOverlay.classList.contains('open')) {}
     if (down(11)) gpKey('v');                                                // R3: vista de Xibalbá / primera persona
     if (down(8) || down(3)) showToast(gpHelp(), 7000);                     // SHARE/VIEW o △/Y: ayuda de controles
@@ -5757,7 +5788,7 @@ renderLyrics();
   }
   function saveBoot() {
     SAVE.store = saveRead();
-    if (DEBUG) { SAVE.ready = true; window.__SAVE = { cloud: () => ({ ok: CLOUD.ok, user: CLOUD.user && CLOUD.user.email, data: !!CLOUD.data, err: CLOUD.err, savedAt: CLOUD.savedAt || 0 }), capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, fake: () => { CLOUD.ok = true; CLOUD.user = { email: 'dr.cerezo@hotmail.com', uid: 'test', displayName: 'César' }; CLOUD.data = { t: Date.now() }; }, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
+    if (DEBUG) { SAVE.ready = true; window.__SAVE = { cloud: () => ({ ok: CLOUD.ok, user: CLOUD.user && CLOUD.user.email, data: !!CLOUD.data, err: CLOUD.err, savedAt: CLOUD.savedAt || 0 }), capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, fake: (em) => { CLOUD.ok = true; CLOUD.user = { email: em || 'dr.cerezo@hotmail.com', uid: 'test', displayName: 'César' }; CLOUD.data = { t: Date.now() }; }, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
     let auto = null; try { auto = sessionStorage.getItem(SAVE.AUTO); sessionStorage.removeItem(SAVE.AUTO); } catch (e) {}
     const cloudP = cloudInit().then(async () => { if (CLOUD.ok && CLOUD.user) CLOUD.data = await cloudLoad(); });
     const wait = setInterval(async () => {
@@ -5981,7 +6012,7 @@ renderLyrics();
       loop();
       return { fade: (ms) => { const t0 = performance.now(); const f = () => { op = Math.max(0, 1 - (performance.now() - t0) / ms); if (op > 0) requestAnimationFrame(f); else { alive = false; c.remove(); } }; requestAnimationFrame(f); } };
     }
-    return { press, pad, activated, on: () => S.on, allowed, isOpen: () => !!(S.el && S.el.classList.contains('open')) };
+    return { press, pad, activated, on: () => S.on, allowed, email, isOpen: () => !!(S.el && S.el.classList.contains('open')) };
   })();
   if (DEBUG) window.__QS = QS;
   /* ==================================================================
@@ -10680,7 +10711,7 @@ renderLyrics();
         state: () => ({ zone: currentZone, pos: camera.position.toArray().map((v) => +v.toFixed(2)), yaw, pitch, level: Q.level, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries, tex: renderer.info.memory.textures, progs: renderer.info.programs.length, emitters: emitters.length }),
         tp: (x, y, z, yw = 0, pt = 0) => { setCamera(x, y, z, yw, pt); },
         look: (yw, pt = 0) => { yaw = targetYaw = yw; pitch = targetPitch = pt; },
-        av: { welcome: () => avWelcome(), skip: () => avSkip(), st: () => ({ k: AV.k, cine: !!AV.cine, vis: AV.root && AV.root.visible }) },
+        av: { welcome: () => avWelcome(), skip: () => avSkip(), st: () => ({ k: AV.k, cine: !!AV.cine, vis: AV.root && AV.root.visible, shift: AV.shift, zb: zoneBounds, rp: AV.root && AV.root.position.toArray(), pitch, yaw }) },
         lab: () => labWing, go: (zone, arg) => { runBuild(() => { if (zone === 'collection') { activeCollection = typeof arg === 'number' ? collections[arg] : arg; buildCollectionRoom(activeCollection); } else if (zone === 'exterior') buildExterior(arg || 'arrival'); else buildZone(zone); }); },
         act: (a, d) => handleAction(a, d, null), interactables: () => interactables.map((o) => ({ a: o.userData.action, t: o.userData.title || o.userData.label })), pool: () => lightPool.map((l) => +l.intensity.toFixed(1)),
         quality: (n) => { Q.auto = false; applyQuality(n, true); }, hold: (v) => { transitionBusy = !!v; }, qe: quimeraEncounter,
