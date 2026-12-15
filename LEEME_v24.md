@@ -365,3 +365,27 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
   - En la pantalla de inicio flota suavemente sobre los bailarines.
   - La cámara se acomodó para que Xibalbá y Chippewa 'Ol bailen debajo del título, sin que los tape.
 - **`audio/VALS_DEL_BOSQUE.mp3`** es ahora la versión de Suno (3 min 19 s). Sustituye a la maqueta sintetizada en el bosque, en el lago y después del tango.
+
+
+## v45 · Final: «Sosteniendo el viento», de Tere
+- `audio/SOSTENIENDO_EL_VIENTO.mp3` es la canción de Tere para su papá, de 5 min 19 s.
+- **La cinemática dura toda la canción.** El cielo se vuelve noche sin importar la hora real, la lluvia y las nubes se retiran, y la música del bosque calla.
+  1. Empieza frente a la capilla, con las puertas abiertas y las luciérnagas encendidas. Aparece «Sosteniendo el viento · María Teresa Rivera Sánchez».
+  2. Las **5 400 luciérnagas** suben en espiral, por oleadas, y cada una se vuelve una **estrella**. La cámara sube sobre los árboles y mira al cielo.
+  3. El firmamento se llena de estrellas que titilan y crece la aurora.
+  4. Al final, las estrellas dibujan una constelación: **el ciclo sin fin**, las dos flechas del título que se persiguen. En su centro nace una **estrella dorada** que late suavemente.
+  5. Cierra con la dedicatoria: «Para su papá, en su cumpleaños · 3 de diciembre».
+- En el juego terminado sonará justo después de que el Viejo Ahuehuete florezca por última vez y se despida. Después seguirán el recuerdo mayor y los créditos.
+- **Para verla ya:** entra en modo de supervisión y baja al Sótano 01 con `?final=1` en la dirección. El botón «Saltar cinemática» la detiene.
+
+
+## v46 · La letra de Tere en el final
+- `audio/SOSTENIENDO_EL_VIENTO.lrc` (junto al mp3) tiene la letra con sus tiempos. Los versos aparecen sincronizados con la voz de Tere, al pie de la pantalla, en letra Cinzel cursiva con un brillo suave; cada verso se desvanece al llegar el siguiente.
+  - En los interludios instrumentales la pantalla queda limpia, para mirar las luciérnagas y las estrellas.
+- Al inicio aparece el título: «Sosteniendo el viento · María Teresa Rivera Sánchez».
+- La dedicatoria es la misma de la canción:
+  > A la memoria de mi padre: un hombre complejo, un gran amigo.
+  > Entre tus luces y sombras encontré una gran lección de vida.
+
+  Aparece a los 5:04, bajo la constelación del ciclo sin fin y la estrella dorada, y permanece hasta el último acorde junto con el ©2026 TRS.
+- La cinemática usa el tiempo real de la canción, así que la letra no se desfasa aunque la computadora vaya lenta.
