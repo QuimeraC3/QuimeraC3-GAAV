@@ -487,3 +487,18 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 ## v51.1 · Arreglo: el ratón no movía la vista
 - **Qué pasaba:** las pantallas del Reloj Soñado y de los recuerdos (de la v47) seguían tapando toda la ventana aunque estuvieran ocultas. Eran invisibles, pero atrapaban el ratón, y por eso arrastrar no movía la vista.
 - **Arreglo:** cuando están ocultas, ahora se quitan por completo. Arrastrar con el ratón vuelve a girar la vista.
+
+
+## v52 · Indumentarias
+- **Chippewa 'Ol, siempre (Instituto3D y Patlānāxōlōmeh):** vestido blanco holgado de estilo medieval.
+  - Corpiño con canesú de holán, cuello ruso alto con holán y botoncitos al frente.
+  - Mangas largas hasta las muñecas, con holanes en los puños.
+  - Falda amplia hasta los tobillos, con doble holán en la bastilla.
+  - Sin estetoscopio ni lámpara de frente, en ningún momento. Para ella no aparece el botón «Lámpara» ni funciona la tecla L.
+- **Xibalbá en el Instituto3D:** desde el sendero hasta el elevador sigue con su bata de siempre.
+- **Xibalbá en el Sótano 01 y en todo el videojuego:** conjunto antiguo negro.
+  - Casaca larga con ribetes dorados, cuello alto, doble fila de botones con alamares dorados y cordón dorado al pecho.
+  - Cinturón con hebilla dorada y puños dorados.
+  - Capa negra con orilla dorada, que se mueve al caminar y al volar.
+  - Guantes y botas negras, y la **espada estilo samurái** en la cadera izquierda.
+- **El cambio es automático:** cuando Xibalbá baja al Sótano 01 queda de negro, y al volver al Instituto se pone la bata. También los ven así el otro jugador (multijugador), los bailarines del tango, el sueño compartido y la caverna.
