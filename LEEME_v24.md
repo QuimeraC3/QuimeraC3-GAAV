@@ -358,3 +358,10 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
   - Al ver el reloj, el brazo izquierdo se flexiona.
 - **Mapa de cuero:** ahora está a la derecha, encima de la brújula, y ya no tapa la indicación «Interactuar».
 - **Vals:** el archivo ahora se llama `audio/VALS_DEL_BOSQUE.mp3`.
+
+
+## v44 · Título e interpretación del Vals del Bosque
+- **`Patlanaxolomeh_Titulo.webp`** va en la raíz, junto a `index.html`. Es tu imagen, con el fondo transparente intacto, reducida a 1400 px de ancho para que cargue rápido (372 KB).
+  - En la pantalla de inicio flota suavemente sobre los bailarines.
+  - La cámara se acomodó para que Xibalbá y Chippewa 'Ol bailen debajo del título, sin que los tape.
+- **`audio/VALS_DEL_BOSQUE.mp3`** es ahora la versión de Suno (3 min 19 s). Sustituye a la maqueta sintetizada en el bosque, en el lago y después del tango.

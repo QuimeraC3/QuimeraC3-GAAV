@@ -525,7 +525,8 @@
     #ptl-title.go { opacity: 0; transform: scale(1.35); filter: blur(6px); }
     #ptl-title::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 58%, transparent 38%, rgba(2,4,12,.78) 100%), repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px); pointer-events: none; }
     #ptl-title .ptl-top { position: relative; text-align: center; }
-    #ptl-title img { display: none; max-width: min(860px, 88vw); max-height: 34vh; filter: drop-shadow(0 0 18px rgba(110,220,255,.55)); }
+    #ptl-title img { display: none; width: auto; max-width: min(820px, 86vw); max-height: 40vh; filter: drop-shadow(0 6px 22px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(110,220,255,.35)); animation: ptlFloat 6s ease-in-out infinite; }
+    @keyframes ptlFloat { 50% { transform: translateY(-6px) scale(1.012); } }
     #ptl-title.has-logo img { display: block; } #ptl-title.has-logo .ptl-name, #ptl-title.has-logo .ptl-sub { display: none; }
     #ptl-title .ptl-name { margin: 0; font: 700 clamp(38px, 7.4vw, 104px)/1.05 Cinzel, Georgia, serif; letter-spacing: .04em; background: linear-gradient(180deg, #fffbe8 0%, #ffd77a 42%, #c9822a 52%, #ffe9a8 64%, #7fe6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(120,220,255,.6)) drop-shadow(0 4px 0 #3a1d08); }
     #ptl-title .ptl-l { position: relative; display: inline-block; }
@@ -8268,7 +8269,7 @@ renderLyrics();
         p.A.update(simT, dt, null, { avatar: true, dance: p.role, speed: .55 + .45 * Math.abs(Math.sin(beat * Math.PI / 2)), swim: 0, sit: 0, watch: 0, pitch: p.role > 0 ? -.1 : .15 * dip, turn: p.role * .45 });
       });
       TT.glow.material.opacity = (.25 + .1 * Math.sin(t * 2)) * TT.fade;
-      if (!TT.started) { const cx = D.x - TT.SX * .4 + Math.sin(TT.t * .12) * .8, cz = D.z + 4.4, cy = 1.45 + .15 * Math.sin(TT.t * .2), dx = C.x - cx, dz = C.z - cz; setCamera(cx, cy, cz, Math.atan2(-dx, -dz), Math.atan2(.75 - cy, Math.hypot(dx, dz))); }
+      if (!TT.started) { const cx = D.x - TT.SX * .4 + Math.sin(TT.t * .12) * .8, cz = D.z + 4.6, cy = 1.25 + .12 * Math.sin(TT.t * .2), dx = C.x - cx, dz = C.z - cz; setCamera(cx, cy, cz, Math.atan2(-dx, -dz), Math.atan2(1.55 - cy, Math.hypot(dx, dz))); /* los bailarines quedan bajo el título */ }
     }
     function titleEnd() {
       if (!TT.on) return; TT.on = false; document.body.classList.remove('ptl-on', 'ptl-ui'); const el = $('ptl-title'); el.hidden = true; el.classList.remove('show', 'go');
