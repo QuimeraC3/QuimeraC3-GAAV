@@ -558,6 +558,7 @@
     @keyframes ptlIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     #ptl-mem { position: fixed; inset: 0; z-index: 75; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at center, rgba(30,18,6,.82), rgba(4,2,0,.96)); opacity: 0; transition: opacity .9s; cursor: pointer; }
     #ptl-mem.show { opacity: 1; }
+    #ptl-mem[hidden], #ptl-clock[hidden], #ptl-title[hidden], #ptl-dlg[hidden] { display: none !important; }   /* v51.1: ocultos de verdad (no tapan el ratón) */
     #ptl-mem canvas { width: min(720px, 90vw); aspect-ratio: 16 / 9; border-radius: 10px; border: 2px solid rgba(220,180,110,.6); box-shadow: 0 0 60px rgba(255,200,120,.18); filter: sepia(.15) saturate(1.1); }
     #ptl-mem .m-h { font: 700 clamp(18px, 2.4vw, 28px) Cinzel, Georgia, serif; letter-spacing: .12em; color: #ffdf9e; text-shadow: 0 0 16px rgba(255,190,90,.5); }
     #ptl-mem .m-t { width: min(720px, 90vw); text-align: center; font: italic 400 clamp(16px, 1.9vw, 21px)/1.6 Georgia, serif; color: #f6ead2; min-height: 3.4em; }

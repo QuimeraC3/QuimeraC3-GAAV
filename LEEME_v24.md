@@ -482,3 +482,8 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 ### Voz del Ahuehuete
 - **`Guion_Voz_Ahuehuete.md`** tiene las 16 líneas fijas, con su archivo (`audio/AHUEHUETE_01.mp3` … `_16.mp3`) y sugerencias para generarlas.
 - Cada archivo que subas empieza a sonar en su línea. Las líneas que cambian (cuántos cuarzos llevas, dónde buscar) siguen solo con texto.
+
+
+## v51.1 · Arreglo: el ratón no movía la vista
+- **Qué pasaba:** las pantallas del Reloj Soñado y de los recuerdos (de la v47) seguían tapando toda la ventana aunque estuvieran ocultas. Eran invisibles, pero atrapaban el ratón, y por eso arrastrar no movía la vista.
+- **Arreglo:** cuando están ocultas, ahora se quitan por completo. Arrastrar con el ratón vuelve a girar la vista.
