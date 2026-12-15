@@ -547,6 +547,26 @@
     #fin-lyric .ded { display: block; font-style: normal; font-size: .82em; color: #ffe9c0; }
     #fin-lyric .cp { display: block; margin-top: 1em; font: 500 12px Inter, Arial, sans-serif; letter-spacing: .14em; color: rgba(255,240,220,.6); }
     body.fin-ui #topbar, body.fin-ui #quest-hud, body.fin-ui #axv-hud, body.fin-ui #qx-compass, body.fin-ui #caption { opacity: 0 !important; pointer-events: none !important; }
+    /* v47–v48 · diálogo del Ahuehuete, recuerdos del mundo antiguo y el Reloj Soñado */
+    #ptl-dlg { position: fixed; left: 50%; bottom: 7vh; z-index: 74; width: min(760px, 92vw); transform: translate(-50%, 14px); padding: 18px 24px 16px 96px; border-radius: 14px; background: linear-gradient(180deg, rgba(38,26,14,.94), rgba(20,14,8,.94)); border: 1px solid rgba(220,180,110,.55); box-shadow: 0 12px 40px rgba(0,0,0,.6), inset 0 0 30px rgba(120,80,30,.25); color: #f6ead2; opacity: 0; transition: opacity .4s, transform .4s; cursor: pointer; }
+    #ptl-dlg.show { opacity: 1; transform: translate(-50%, 0); }
+    #ptl-dlg::before { content: '🌳'; position: absolute; left: 22px; top: 16px; font-size: 48px; filter: drop-shadow(0 0 10px rgba(255,210,140,.5)); }
+    #ptl-dlg .d-n { font: 700 13px Cinzel, Georgia, serif; letter-spacing: .18em; color: #ffd98a; text-transform: uppercase; margin-bottom: 6px; }
+    #ptl-dlg .d-t { font: 400 17px/1.55 Georgia, serif; min-height: 3em; }
+    #ptl-dlg .d-t.in, #ptl-mem .m-t.in { animation: ptlIn .7s ease both; }
+    #ptl-dlg .d-k, #ptl-mem .m-k { margin-top: 8px; text-align: right; font: 500 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: rgba(255,230,190,.6); text-transform: uppercase; }
+    @keyframes ptlIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    #ptl-mem { position: fixed; inset: 0; z-index: 75; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at center, rgba(30,18,6,.82), rgba(4,2,0,.96)); opacity: 0; transition: opacity .9s; cursor: pointer; }
+    #ptl-mem.show { opacity: 1; }
+    #ptl-mem canvas { width: min(720px, 90vw); aspect-ratio: 16 / 9; border-radius: 10px; border: 2px solid rgba(220,180,110,.6); box-shadow: 0 0 60px rgba(255,200,120,.18); filter: sepia(.15) saturate(1.1); }
+    #ptl-mem .m-h { font: 700 clamp(18px, 2.4vw, 28px) Cinzel, Georgia, serif; letter-spacing: .12em; color: #ffdf9e; text-shadow: 0 0 16px rgba(255,190,90,.5); }
+    #ptl-mem .m-t { width: min(720px, 90vw); text-align: center; font: italic 400 clamp(16px, 1.9vw, 21px)/1.6 Georgia, serif; color: #f6ead2; min-height: 3.4em; }
+    #ptl-clock { position: fixed; inset: 0; z-index: 75; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(4,4,12,.78); opacity: 0; transition: opacity .4s; color: #f6ead2; }
+    #ptl-clock.show { opacity: 1; }
+    #ptl-clock h3 { margin: 0; font: 700 22px Cinzel, Georgia, serif; letter-spacing: .14em; color: #ffdf9e; }
+    #ptl-clock canvas { width: min(360px, 76vw); aspect-ratio: 1; cursor: pointer; filter: drop-shadow(0 0 22px rgba(255,210,140,.35)); }
+    #ptl-clock .c-row { display: flex; gap: 10px; } #ptl-clock button { padding: 10px 18px; border-radius: 8px; border: 1px solid rgba(220,180,110,.6); background: rgba(40,28,14,.85); color: #ffe9b8; font: 600 15px Inter, Arial, sans-serif; cursor: pointer; }
+    #ptl-clock .c-msg { font: italic 15px Georgia, serif; color: #e8dcc0; min-height: 1.4em; }
     #cine-skip { position: fixed; z-index: 70; right: 16px; bottom: 18px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(4,8,14,.7); color: #e9f6ff; font: 600 .74rem/1 var(--sans, Manrope, Arial); letter-spacing: .04em; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
     #cine-skip.on { opacity: .85; visibility: visible; } #cine-skip:hover, #cine-skip:focus-visible { opacity: 1; background: rgba(20,40,60,.9); outline: none; }
     /* ===== v12 · perfiles y guardado ===== */
@@ -1242,6 +1262,7 @@ async function start(THREE, A) {
   const animatedObjects = [];
 /* Dr. GizMOgwai · Xibalbá, ajolote leucístico (diseño original del Instituto Quimera) */
   function makeGizmogwai(THREE, opt = {}) {
+    let aura = null;
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
     const G = new THREE.Group(); G.name = 'DrGizMOgwai';
     const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -1431,6 +1452,8 @@ async function start(THREE, A) {
         const si = st.sit || 0;   // v40: sentado en la banca del bote
         if (si > .001) { legs.forEach(({ lg, ft, s }) => { lg.position.z = .1 * si; lg.position.y = .17 - .06 * si; ft.position.z = .06 + .26 * si; ft.position.y = .03 + .1 * si; ft.rotation.x = -.2 * si; }); body.position.y -= .22 * si; head.position.y -= .22 * si; R.sh.rotation.set(-.5 * si, 0, .3); Lh.sh.rotation.set(-.5 * si, 0, -.3); }
         else legs.forEach(({ lg }) => { lg.position.y = .17; });
+        if (!aura) { aura = makeGlowSprite(0x58c8ff, 2.4, 0); aura.position.y = .75; aura.material.depthWrite = false; G.add(aura); }   // v50: energía azul del vuelo
+        { const au = st.aura || 0; aura.visible = au > .01; aura.material.opacity = au * (.5 + .18 * Math.sin(t * 7)); aura.scale.setScalar(2.2 + .35 * Math.sin(t * 3.3) + .8 * au); }
         const sk = st.swim || 0;   // v39: nado — cuerpo horizontal, patas recogidas y la cola ondulando
         if (sk > .001) {
           const sw = Math.min(1.4, st.speed || 0), sp2 = t * (3 + 6 * sw);
@@ -1438,6 +1461,7 @@ async function start(THREE, A) {
           legs.forEach(({ lg, ft, s }) => { lg.position.z = -.06 * sk; ft.position.z = .06 - .16 * sk; ft.position.y = .03 + .05 * sk; ft.rotation.x = -1.1 * sk + Math.sin(sp2 + s) * .25 * sk; });
           R.sh.rotation.set(-1.0 * sk + Math.sin(sp2) * .2 * sk, 0, .32 - .2 * sk); Lh.sh.rotation.set(-1.0 * sk - Math.sin(sp2) * .2 * sk, 0, -.32 + .2 * sk);
           tail.rotation.y = fin.rotation.y = tail.rotation.y * (1 - sk) + Math.sin(sp2 * 1.2) * (.45 + .25 * sw) * sk; tail.rotation.x = fin.rotation.x = -1.25 * sk;   // la cola queda horizontal, detrás body.rotation.z = body.rotation.z * (1 - sk) + Math.sin(sp2 * 1.2 + 1.2) * .06 * sk; body.position.y *= 1 - sk;
+          if (st.fly) { G.position.y = 0; G.position.z = -.2 * sk; R.sh.rotation.set(-2.95 * sk, 0, .14); Lh.sh.rotation.set(-2.95 * sk, 0, -.14); R.el.rotation.set(0, 0, 0); Lh.el.rotation.set(0, 0, 0); if (st.hand) { R.sh.rotation.set(-1.3, 0, 1.35); } }   // v50: vuelo «de superhéroe»; de la mano, el brazo izquierdo se extiende al compañero
           head.rotation.x += (-.95 * sk - head.rotation.x) * Math.min(1, dt * 5);   // mira hacia adelante, no hacia el fondo
           gills.forEach((g) => { g.root.rotation.x += .35 * sk; });
         } else { G.rotation.x = 0; G.position.y = 0; G.position.z = 0; tail.rotation.x = fin.rotation.x = 0; }
@@ -1456,7 +1480,7 @@ async function start(THREE, A) {
       Lh.hand.rotation.x = .1 * Math.sin(t * 1.3);
       head.position.y = .98 + .006 * br;
     }
-    return { group: G, update, lamp: mir, led: lensM, halo, watch };
+    return { group: G, update, lamp: mir, led: lensM, halo, watch, hand: R.hand };
   }
   
   /* Medallón con borde de ADN y anillo con el nombre del Dr. Cerezo */
@@ -1568,7 +1592,7 @@ async function start(THREE, A) {
   function mapRose(x, px, py) { burn(x, () => { x.lineWidth = 1.2; x.beginPath(); x.arc(px, py, 15, 0, 7); x.stroke(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; x.beginPath(); x.moveTo(px + Math.cos(a) * 20, py + Math.sin(a) * 20); x.lineTo(px + Math.cos(a + .35) * 5, py + Math.sin(a + .35) * 5); x.lineTo(px + Math.cos(a - .35) * 5, py + Math.sin(a - .35) * 5); x.closePath(); k === 3 ? x.fill() : x.stroke(); }
     x.font = '700 11px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.fillText('N', px, py - 23); }); }
   function mapBuild(zone) {
-    const D = MAP_DEF[zone], c = mapLeather(), x = c.getContext('2d'), P = (X, Z) => mapXY(D, X, Z);
+    const D = MAP_DEF[zone], c = makeCanvas(MAPQ.W, MAPQ.H), x = c.getContext('2d'), P = (X, Z) => mapXY(D, X, Z);   // v47: trazos en una capa aparte (se revelan al explorar)
     if (zone === 'sotano' && typeof QB !== 'undefined' && QB.mapInfo) {
       const I = QB.mapInfo();
       burn(x, () => {
@@ -1598,7 +1622,6 @@ async function start(THREE, A) {
       const tp = P(0, -6); mapTitle(x, 'Caverna', tp[0], tp[1] - 34, 12); const bp = P(40, -175); mapTitle(x, 'Bosque de las Luciérnagas', bp[0], bp[1], 13);
       const chp = P(I.CHAPEL.x, I.CHAPEL.z); mapTitle(x, 'Capilla', chp[0] + 26, chp[1] + 4, 10); const ip = P(-26, -28); mapTitle(x, 'Instituto', ip[0], ip[1] - 18, 10);
       const lp = P(-40, I.EDGE_Z - 38); mapTitle(x, 'Lago de las Dos Lunas', lp[0], lp[1] + 4, 11, -Math.PI / 2);
-      mapTitle(x, 'Sótano 01 · Mundo de Tere', MAPQ.W / 2, MAPQ.H - 24, 12);
     } else if (zone === 'exterior') {
       burn(x, () => {
         x.lineWidth = 2; [-1, 1].forEach((s) => { x.beginPath(); for (let z = 70; z >= -56; z -= 4) { const p = P(s * (3.2 + (z < -40 ? 0 : 0)), z); z === 70 ? x.moveTo(...p) : x.lineTo(...p); } x.stroke(); });
@@ -1610,8 +1633,23 @@ async function start(THREE, A) {
       const em = P(0, EXTERIOR_EMBLEM_Z); mapTitle(x, 'Emblema', em[0] + 4, em[1] - 34, 11); const ca = P(0, CASTLE_Z - 6); mapTitle(x, 'Instituto Quimera', ca[0] - 6, ca[1] - 34, 12);
       mapTitle(x, 'Sendero de Acceso', MAPQ.W / 2, MAPQ.H - 24, 12);
     }
-    mapRose(x, MAPQ.W - 52, 56);
-    return c;
+    const base = mapLeather(); mapRose(base.getContext('2d'), MAPQ.W - 52, 56);
+    return { base, marks: c };
+  }
+  /* v47 · el mapa se pirograba donde has caminado; tras conocer al Ahuehuete muestra los seis cuarzos */
+  function mapCompose(D) {
+    const L = MAPQ.layers, W = MAPQ.W, H = MAPQ.H, out = makeCanvas(W, H), o = out.getContext('2d'); o.drawImage(L.base, 0, 0);
+    const X = currentZone === 'sotano' && typeof QB !== 'undefined' && QB.mapExtra ? QB.mapExtra() : null;
+    if (X && X.ex) {
+      const m = makeCanvas(W, H), mx = m.getContext('2d'); for (let cz = 0; cz < 120; cz++) for (let cx = 0; cx < 80; cx++) { if (!X.ex[cx + cz * 80]) continue; const [px, py] = mapXY(D, cx * 6 - 180 + 3, 22 - cz * 6 - 3), g = mx.createRadialGradient(px, py, 0, px, py, 13); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); mx.fillStyle = g; mx.fillRect(px - 13, py - 13, 26, 26); }
+      const t = makeCanvas(W, H), tx = t.getContext('2d'); tx.drawImage(L.marks, 0, 0); tx.globalCompositeOperation = 'destination-in'; tx.drawImage(m, 0, 0); o.drawImage(t, 0, 0);
+    } else o.drawImage(L.marks, 0, 0);
+    if (X && X.met) {
+      burn(o, () => { const [ax, ay] = mapXY(D, X.ahu.x, X.ahu.z); o.lineWidth = 1.6; o.beginPath(); o.arc(ax, ay - 6, 7, 0, 7); o.stroke(); o.fillRect(ax - 1.5, ay, 3, 7);
+        X.q.forEach((q) => { const [qx, qy] = mapXY(D, q.x, q.z), px = Math.max(22, Math.min(W - 22, qx)), py = Math.max(22, Math.min(H - 22, qy)); o.beginPath(); o.moveTo(px, py - 8); o.lineTo(px + 5, py); o.lineTo(px, py + 8); o.lineTo(px - 5, py); o.closePath(); if (q.got) o.fill(); else { o.lineWidth = 1.8; o.stroke(); } }); });
+      mapTitle(o, `Cuarzos de la Memoria · ${X.n}/6`, W / 2, H - 24, 12);
+    } else if (currentZone === 'sotano') mapTitle(o, 'Sótano 01 · Mundo de Tere', W / 2, H - 24, 12);
+    return out;
   }
   function mapMarker(x, px, py, ang, col) {   // marcador pirograbado: cabeza de ajolote con branquias que apunta hacia donde mira
     x.save(); x.translate(px, py); x.rotate(ang); x.shadowColor = col || 'rgba(255,120,30,.8)'; x.shadowBlur = 8; x.fillStyle = '#2a1004'; x.strokeStyle = '#2a1004';
@@ -1622,7 +1660,8 @@ async function start(THREE, A) {
   function mapUpdate(dt) {
     if (!AXV.el) return; if (!MAPQ.el) { MAPQ.el = AXV.el.querySelector('.axv-map'); MAPQ.cv = MAPQ.el && MAPQ.el.querySelector('canvas'); } if (!MAPQ.cv) return;
     const D = MAP_DEF[currentZone], on = !!D && typeof QS !== 'undefined' && QS.on(); MAPQ.el.classList.toggle('on', on); if (!on) return;
-    if (MAPQ.zone !== currentZone || !MAPQ.bg) { MAPQ.zone = currentZone; MAPQ.bg = mapBuild(currentZone); }
+    if (MAPQ.zone !== currentZone || !MAPQ.bg) { MAPQ.zone = currentZone; MAPQ.layers = mapBuild(currentZone); MAPQ.dirty = true; MAPQ.lastC = 0; }
+    if (MAPQ.dirty && performance.now() - (MAPQ.lastC || 0) > 900) { MAPQ.dirty = false; MAPQ.lastC = performance.now(); MAPQ.bg = mapCompose(D); }
     MAPQ.t -= dt; if (MAPQ.t > 0) return; MAPQ.t = .1;
     const x = MAPQ.cv.getContext('2d'); x.clearRect(0, 0, MAPQ.W, MAPQ.H); x.drawImage(MAPQ.bg, 0, 0);
     const pos = AV.root && AV.root.visible ? AV.root.position : camera.position;
@@ -1762,7 +1801,7 @@ async function start(THREE, A) {
     AXV.head.set(AV.root.position.x + Math.sin(AV.face) * (.35 + .75 * AXV.swimK), 0, AV.root.position.z + Math.cos(AV.face) * (.35 + .75 * AXV.swimK));
     avLamp(dt); avRipples(dt, sp); AV.root.scale.setScalar(.001 + AV.k * .999);
     lampStep(dt);
-    AV.A.update(simT, dt, null, { avatar: true, tap: AV.tap, lamp: AV.lampK, air: PHY.ground ? 0 : Math.min(1, Math.abs(PHY.vy) / 3 + .3), climb: PHY.climb, watch: HOLO.k, swim: AXV.swimK, sit: AV.sit, speed: (CINE.on ? AV.cineSp || 0 : sp / WALK), pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
+    AV.A.update(simT, dt, null, { avatar: true, tap: AV.tap, lamp: AV.lampK, air: PHY.ground || FLY.on ? 0 : Math.min(1, Math.abs(PHY.vy) / 3 + .3), climb: PHY.climb, watch: HOLO.k, fly: FLY.k > .05, aura: Math.max(FLY.k * .9, AV.powerFx || 0), hand: !!FLY.holding, swim: Math.max(AXV.swimK, FLY.k), sit: AV.sit, speed: (CINE.on ? AV.cineSp || 0 : sp / WALK), pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
   }
   /* cámara del avatar: detrás de su cabeza (POV) o, mientras se mantiene R / L1, de frente (vista de reversa) */
   const _avQ = new THREE.Quaternion(), _avE = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -1814,21 +1853,29 @@ async function start(THREE, A) {
       const now = performance.now(); if (can) { start();
       /* publica la propia posición (~2 veces por segundo al moverse, latido cada 4 s) */
       const R = AV.root && AV.root.visible ? AV.root.position : camera.position, y = AV.root && AV.root.visible ? R.y : 0;
-      const d = { k: avKey(), n: (avP() || {}).who || '', zone: currentZone, x: +R.x.toFixed(2), y: +y.toFixed(2), z: +R.z.toFixed(2), f: +(AV.face || yaw + Math.PI).toFixed(2), sw: +(AXV.swimK || 0).toFixed(2), sit: +(AV.sit || 0).toFixed(2), lake: !!(typeof QB !== 'undefined' && QB.inLake && QB.inLake()) };
-      const sig = [d.zone, d.x, d.y, d.z, d.f, d.sw > .5, d.sit > .5].join('|'), changed = sig !== S.lastSig;
+      const d = { k: avKey(), n: (avP() || {}).who || '', zone: currentZone, x: +R.x.toFixed(2), y: +y.toFixed(2), z: +R.z.toFixed(2), f: +(AV.face || yaw + Math.PI).toFixed(2), sw: +(AXV.swimK || 0).toFixed(2), sit: +(AV.sit || 0).toFixed(2), lake: !!(typeof QB !== 'undefined' && QB.inLake && QB.inLake()), fl: FLY.on ? 1 : 0, mh: FLY.on && FLY.wantHand ? 1 : 0 };
+      const sig = [d.zone, d.x, d.y, d.z, d.f, d.sw > .5, d.sit > .5, d.fl, d.mh].join('|'), changed = sig !== S.lastSig;
       if ((changed && now - S.lastW > 480) || now - S.lastW > 4000 || d.zone !== S.zone) {
         S.lastW = now; S.lastSig = sig; S.zone = d.zone; d.t = Date.now();
         try { CLOUD.F.setDoc(ref(S.uid), d).catch(fail); } catch (e) { fail(e); }
       } }
       /* dibuja a los demás ajolotes en la misma zona, con interpolación suave */
+      let holdWith = null;
       S.R.forEach((r, id) => {
         const vis = r.d.zone === currentZone && now - r.seen < 15000; r.root.visible = vis; if (!vis) return;
         if (!r.shown) { r.shown = true; r.root.position.copy(r.tgt); showToast(`${(AV_PROFILES[r.d.k] || AV_PROFILES.xib).who} está contigo en ${ZONE_NAME[currentZone] || 'esta sala'}.`, 3600); }
         const k = 1 - Math.exp(-dt * 6), p = r.root.position, dx = r.tgt.x - p.x, dz = r.tgt.z - p.z, dist = Math.hypot(dx, dz);
         if (dist > 25) p.copy(r.tgt); else { p.x += dx * k; p.y += (r.tgt.y - p.y) * k; p.z += dz * k; }
         r.face = angLerp(r.face, r.d.f || 0, Math.min(1, dt * 6)); r.root.rotation.y = r.face; r.sp += ((dist > .05 ? Math.min(1.6, dist * 1.5) : 0) - r.sp) * Math.min(1, dt * 4);
-        r.A.update(simT, dt, null, { avatar: true, watch: 0, swim: r.d.sw || 0, sit: r.d.sit || 0, speed: r.sp, pitch: 0, turn: 0 });
+        r.fk = (r.fk || 0) + ((r.d.fl ? 1 : 0) - (r.fk || 0)) * Math.min(1, dt * 3);
+        r.A.update(simT, dt, null, { avatar: true, watch: 0, swim: Math.max(r.d.sw || 0, r.fk), fly: r.fk > .05, aura: r.fk * .9, hand: !!(r.d.mh && FLY.holding), sit: r.d.sit || 0, speed: r.sp, pitch: 0, turn: 0 });
+        if (FLY.on && FLY.wantHand && r.d.fl && r.d.mh && AV.root && r.root.position.distanceTo(AV.root.position) < 3.6) holdWith = r;
       });
+      /* v50 · de la mano: si los dos vuelan, extienden la mano y están cerca, quedan unidos por un lazo de luz */
+      const was = FLY.holding; FLY.holding = !!holdWith;
+      if (FLY.holding !== was) showToast(FLY.holding ? '¡Vuelan de la mano! Cada segundo juntos, más rápido y más alto.' : 'Se soltaron de la mano.', 3200);
+      if (!S.rib) { S.rib = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); S.rib.frustumCulled = false; scene.add(S.rib); }
+      S.rib.visible = FLY.holding; if (FLY.holding && AV.A && AV.A.hand && holdWith.A.hand) { const a = S.rib.geometry.attributes.position; const p1 = AV.A.hand.getWorldPosition(new THREE.Vector3()), p2 = holdWith.A.hand.getWorldPosition(new THREE.Vector3()); a.setXYZ(0, p1.x, p1.y, p1.z); a.setXYZ(1, p2.x, p2.y, p2.z); a.needsUpdate = true; }
     }
     window.addEventListener('pagehide', bye);
     if (DEBUG) window.__MP = { st: () => ({ live: S.live, dead: S.dead, n: S.R.size, R: [...S.R.values()].map((r) => ({ z: r.d.zone, v: r.root.visible, p: r.root.position.toArray().map((v) => +v.toFixed(1)) })) }), inject: (id, d) => { S.test = true; const r = remote(id, d); r.d = d; r.tgt.set(d.x, d.y, d.z); r.seen = performance.now(); } };
@@ -2727,7 +2774,7 @@ function drawSpectrumLoop() {
     }
     async function load() {
       if (forced) { setFrom({ lluvia: 'Lluvia', tormenta: 'Tormenta', nublado: 'Nublado', soleado: 'Despejado' }[forced] || forced, null, null, null, null, 'prueba'); return; }
-      try { const r = await fetch('clima.json?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && Date.now() - Date.parse(j.actualizado) < 4 * 3600e3) { setFrom(j.desciel, j.cc, j.prec, j.probprec, j.temp, 'SMN'); return; } } } catch (e) {}
+      for (const u of ['clima.json', '/clima.json']) { try { const r = await fetch(u + '?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && Date.now() - Date.parse(j.actualizado) < 4 * 3600e3) { setFrom(j.desciel, j.cc, j.prec, j.probprec, j.temp, 'SMN'); return; } } } catch (e) {} }   // junto al juego o en la raíz del dominio
       try { const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=19.04&longitude=-98.2&current=temperature_2m,cloud_cover,precipitation,weather_code&timezone=America%2FMexico_City'); const j = await r.json(), c = j.current || {};
         const wc = c.weather_code || 0, desc = wc >= 95 ? 'Tormenta' : wc >= 61 || (wc >= 80 && wc < 95) ? 'Lluvia' : wc >= 51 ? 'Llovizna' : wc >= 3 ? 'Nublado' : wc >= 1 ? 'Medio nublado' : 'Despejado';
         setFrom(desc, c.cloud_cover, c.precipitation, null, c.temperature_2m, 'Open-Meteo'); } catch (e) {}
@@ -4139,7 +4186,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   function clampPosition(p) {
     const b = zoneBounds; let maxX = b.maxX, minX = b.minX;
     if (currentZone === 'exterior') { const k = smooth(-40, -50, p.z); maxX = mixf(b.maxX, 7.2, k); minX = -maxX; }
-    if (currentZone === 'sotano' && p.z > -80.6) { minX = Math.max(minX, -19); maxX = Math.min(maxX, 19); }   // v40: dentro de la caverna
+    if (currentZone === 'sotano' && p.z > -80.6 && !(FLY.on && PHY.foot > 24)) { minX = Math.max(minX, -19); maxX = Math.min(maxX, 19); }   // v40: dentro de la caverna
     p.x = THREE.MathUtils.clamp(p.x, minX, maxX); p.z = THREE.MathUtils.clamp(p.z, b.minZ, b.maxZ);
     for (const c of colliders) {
       if (c.h !== undefined && (PHY.foot >= c.h - .06 || (c.top && PHY.ground && c.h - PHY.foot <= .4))) continue;   // v42: ya está por encima (saltó o trepó): puede pasar o pararse encima
@@ -4164,7 +4211,7 @@ else setCamera(0, 1.72, 60, 0, 0);
       if (inside && c.h <= PHY.foot + .4 && c.h > g) g = c.h; }
     return g;
   }
-  function phyJump() { if (typeof QB !== 'undefined' && QB.titlePress && QB.titlePress()) return; if (PHY.ground || PHY.climb > .5) { PHY.jumpQ = .15; } }
+  function phyJump() { if (typeof QB !== 'undefined' && ((QB.titlePress && QB.titlePress()) || (QB.dlgAdvance && QB.dlgAdvance()))) return; if (FLY.on) return; if (FLY.learned && (!PHY.ground || AXV.swimK > .5)) { flyStart(); return; } if (PHY.ground || PHY.climb > .5) { PHY.jumpQ = .15; } }
   function phyStep(dt, p, pushing, can) {
     if (!can) { PHY.foot = 0; PHY.vy = 0; PHY.ground = true; PHY.climb = 0; PHY.jumpQ = 0; return; }
     const h = PHY.hit; PHY.hit = null;
@@ -4182,6 +4229,10 @@ else setCamera(0, 1.72, 60, 0, 0);
     }
   }
 
+  /* v50 · VUELO de los guardianes: sin gravedad mientras quede energía (histamina); Espacio sube, C baja, Shift acelera.
+     De la mano (tecla M), juntos vuelan cada vez más rápido y más alto */
+  const FLY = { learned: false, on: false, k: 0, wantHand: false, hold: 0, ceil: 120, mult: 1, ground: () => 0, onLand: null, onTake: null };
+  function flyStart() { if (!FLY.learned || FLY.on || !(FLY.can && FLY.can())) return false; PHY.foot = camera.position.y - BASE_EYE; FLY.on = true; PHY.vy = 0; PHY.ground = false; if (FLY.onTake) FLY.onTake(); try { labWing.tone([523, 784, 1047], 'sine', .1, .03); } catch (e) {} return true; }
   const BASE_EYE = 1.72, WALK = 4.1, RUN = 7.4;
   function updateMovement(dt) {
     if (!camera) return;
@@ -4193,7 +4244,7 @@ else setCamera(0, 1.72, 60, 0, 0);
       ix += GP.mx; iz += GP.mz;   // v33: stick izquierdo del control (analógico)
     }
     /* v39 · ajolotes: crisis de asma (quietos 2 s), nado y límite de carrera por histamina */
-    const inBoat = (typeof QB !== 'undefined' && QB.locked()) || CINE.on, sup = axvOn(), wv = sup && !inBoat ? waterAt(camera.position.x, camera.position.z) : null;
+    const inBoat = (typeof QB !== 'undefined' && QB.locked()) || CINE.on, sup = axvOn(); let wv = sup && !inBoat && !FLY.on ? waterAt(camera.position.x, camera.position.z) : null; if (wv && camera.position.y - (wv.y + .95) > 4 && AXV.swimK < .5) wv = null;   // v50: volando o muy arriba del agua no se nada
     if (sup && AXV.frozen()) { ix = 0; iz = 0; }
     AXV.swimK += ((wv ? 1 : 0) - AXV.swimK) * Math.min(1, dt * 4); if (wv) AXV.surf = wv.y;
     const len = Math.hypot(ix, iz); if (len > 1) { ix /= len; iz /= len; }
@@ -4201,6 +4252,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     const max = (run ? RUN : WALK) * (1 - AXV.swimK) + (run ? 4.6 : 2.5) * AXV.swimK;
     if (sup) { AXV.tick(dt, run && Math.hypot(vel.x, vel.z) > 1.5); if (wv && wv.deep) { AXV.hearts = Math.min(AXV.max, AXV.hearts + AXV.max / 5 * dt); if (Math.floor(AXV.hearts) === AXV.max && !AXV.fullT) { AXV.fullT = 1; axvSave(); } } else AXV.fullT = 0; }
     if (!sup) AXV.swimK = 0;
+    if (FLY.on) { flyMove(dt, ix, iz, len, blocked, sup); return; }
+    FLY.k = Math.max(0, FLY.k - dt * 2);
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
     const tvx = (fx * iz + rx * ix) * max, tvz = (fz * iz + rz * ix) * max, k = 1 - Math.exp(-dt * (len > 0 ? 8 : 9));
     vel.x += (tvx - vel.x) * k; vel.z += (tvz - vel.z) * k;
@@ -4219,6 +4272,29 @@ else setCamera(0, 1.72, 60, 0, 0);
     const kk = 1 - Math.exp(-dt * 16); yaw += (targetYaw - yaw) * kk; pitch += (targetPitch - pitch) * kk;
     camera.rotation.set(pitch, yaw, Math.sin(bobPhase) * .0035 * amp);
     const fov = 62 + runK * 5 + (speed / RUN) * 1.5; if (Math.abs(camera.fov - fov) > .05) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  }
+
+  /* vuelo: se avanza hacia donde se mira (con inclinación), con subir y bajar */
+  const _fv = new THREE.Vector3();
+  function flyMove(dt, ix, iz, len, blocked, sup) {
+    FLY.k = Math.min(1, FLY.k + dt * 2); const p = camera.position;
+    const up = !blocked && (keys.has(' ') || GP.up) ? 1 : 0, dn = !blocked && (keys.has('c') || keys.has('control') || GP.down) ? 1 : 0, fast = !blocked && (keys.has('shift') || GP.run);
+    const tired = sup && AXV.his < .03;
+    if (sup) AXV.tick(dt, fast && len > 0);
+    FLY.hold = FLY.holding ? Math.min(1, FLY.hold + dt / 20) : Math.max(0, FLY.hold - dt / 6);   // de la mano: cada segundo juntos, más rápido y más alto
+    FLY.mult = 1 + 1.5 * FLY.hold; FLY.ceil = 120 + 280 * FLY.hold;
+    const sp = (fast ? 16 : 9) * FLY.mult, cp = Math.cos(pitch);
+    const fx = -Math.sin(yaw) * cp, fy = Math.sin(pitch), fz = -Math.cos(yaw) * cp, rx = Math.cos(yaw), rz = -Math.sin(yaw);
+    _fv.set((fx * iz + rx * ix) * sp, (fy * iz + (up - dn)) * sp * .8, (fz * iz + rz * ix) * sp); if (tired) _fv.y = Math.min(_fv.y, -2.2);
+    const k = 1 - Math.exp(-dt * 3.2); vel.x += (_fv.x - vel.x) * k; vel.z += (_fv.z - vel.z) * k; PHY.vy += (_fv.y - PHY.vy) * k;
+    p.x += vel.x * dt; p.z += vel.z * dt; clampPosition(p); PHY.foot += PHY.vy * dt;
+    const g = FLY.ground(p.x, p.z); if (PHY.foot > FLY.ceil) { PHY.foot = FLY.ceil; PHY.vy = Math.min(0, PHY.vy); }
+    if (PHY.foot <= g + .02 && PHY.vy <= .2) { PHY.foot = g; FLY.on = false; PHY.vy = 0; PHY.ground = true; vel.multiplyScalar(.3); if (FLY.onLand) FLY.onLand(p, g); }
+    const speed = Math.hypot(vel.x, vel.z); runK += ((fast ? 1 : 0) - runK) * Math.min(1, dt * 5); bobPhase += dt * 1.3;
+    camera.position.y = BASE_EYE + PHY.foot + Math.sin(bobPhase) * .08;
+    const kk = 1 - Math.exp(-dt * 16); yaw += (targetYaw - yaw) * kk; pitch += (targetPitch - pitch) * kk;
+    camera.rotation.set(pitch, yaw, -Math.max(-.25, Math.min(.25, ix * .18)));
+    const fov = 64 + runK * 8 + Math.min(10, speed * .25); if (Math.abs(camera.fov - fov) > .05) { camera.fov = fov; camera.updateProjectionMatrix(); }
   }
 
   /* ---------- Objetivo de interacción ---------- */
@@ -4302,8 +4378,12 @@ else setCamera(0, 1.72, 60, 0, 0);
     }
     if (event.key === 'Escape' || event.key === 'Backspace') { event.preventDefault(); if (currentZone !== 'exterior') goBack(); return; }
     const key = event.key.toLowerCase();
+    if (event.key === ' ' && FLY.on) { event.preventDefault(); keys.add(' '); return; }
     if (event.key === ' ' && !targetObj) { event.preventDefault(); if (!event.repeat) phyJump(); return; }   // v42: barra espaciadora = brincar (si no hay nada que abrir enfrente)
     if (key === 'l' && !event.repeat && !event.ctrlKey && !event.metaKey) { lampToggle(); return; }       // v42: lámpara de la frente
+    if (key === 'f' && !event.repeat && !event.ctrlKey && !event.metaKey) { if (typeof QB !== 'undefined' && QB.power) QB.power(); return; }   // v49: poder azul
+    if (key === 'm' && !event.repeat && !event.ctrlKey && !event.metaKey && FLY.on) { FLY.wantHand = !FLY.wantHand; showToast(FLY.wantHand ? 'Extiendes la mano… acércate a tu compañero en el aire.' : 'Sueltas la mano.', 2600); return; }   // v50
+    if ((key === 'c' || key === 'control' || event.key === ' ') && FLY.on) { event.preventDefault(); keys.add(event.key === ' ' ? ' ' : key); return; }
     if (event.key === 'Enter' || event.key === ' ' || key === 'e') { event.preventDefault(); if (!event.repeat) interactNearest(); return; }
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', 'r'].includes(key) && !(key === 'r' && (event.ctrlKey || event.metaKey))) { if (key !== 'shift' && key !== 'r') event.preventDefault(); keys.add(key); }
   });
@@ -4362,7 +4442,9 @@ else setCamera(0, 1.72, 60, 0, 0);
       gpRumble(g);
     }
     if (down(1) || down(9)) { gpKey('Escape'); gpRumble(g, .15, .3, 50); }   // ○ / B · OPTIONS / MENU
-    if (down(2) && !ui) gpKey('e');                                         // □ / X: interactuar (alternativo)
+    GP.up = !ui && FLY.on && !!B[0]; GP.down = !ui && FLY.on && !!B[6];        // v50: en vuelo ✕/A sube y L2 baja
+    if (down(6) && !ui && !FLY.on) gpKey('f');                                // L2: poder azul (v49)
+    if (down(2) && !ui) gpKey(FLY.on ? 'm' : 'e');                           // □ / X: interactuar (alternativo); en vuelo, tomarse de la mano
     if (ui) { if (down(4)) gpKey('PageUp'); if (down(5)) gpKey('PageDown'); }
     GP.rev = !ui && !!B[4];   // L1 sostenido: ver a tu ajolote de frente
     if (!ui && imageOverlay.classList.contains('open')) {}
@@ -4451,6 +4533,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (!action || transitionBusy) return;
     { const _ql = questLockFor(action, data); if (_ql) { if (action === 'elevator' && currentZone === 'atrium') QS.press(); questDeny(_ql); return; } }
     if (action === 'questTake') { questTake(data.k); return; }
+    if (action === 'ptl') { data.fn(); return; }   // v47: Ahuehuete, cuarzos y reloj
     if (action === 'elevBtn') { QE.cabPress(data.to); return; }
     if (action === 'audio') enterAudio(portal);
     else if (action === 'visual') enterVisual(portal);
@@ -7859,7 +7942,7 @@ renderLyrics();
       /* bosque: pinos y árboles frondosos alrededor del prado */
       const trunkG = new THREE.CylinderGeometry(.18, .28, 2.4, 7); trunkG.translate(0, 1.2, 0); const pineG = new THREE.ConeGeometry(1.6, 4.6, 8); pineG.translate(0, 4.3, 0); const pine2 = new THREE.ConeGeometry(1.2, 3.4, 8); pine2.translate(0, 6.2, 0);
       const TN = 900, tr = new THREE.InstancedMesh(trunkG, keep(new THREE.MeshStandardMaterial({ color: 0x3b2716, roughness: .9 })), TN), pn = new THREE.InstancedMesh(pineG, keep(new THREE.MeshStandardMaterial({ color: 0x1d3f2a, roughness: .85, flatShading: true })), TN), pn2 = new THREE.InstancedMesh(pine2, keep(new THREE.MeshStandardMaterial({ color: 0x24503a, roughness: .85, flatShading: true })), TN); n = 0;
-      for (let i = 0; i < TN * 4 && n < TN; i++) { const x = -175 + rnd() * 245, z = z0 - 4 - rnd() * (z0 - EDGE_Z - 8); const ax = Math.abs(x); if (ax < 12 || (ax < 18 && rnd() < .5) || pathDist(x, z) < 4.5 || Math.hypot(x - CHAPEL.x, z - CHAPEL.z) < 20 || (z > -104 && ax < 16)) continue; p3.set(x, groundY(x, z), z); q.setFromEuler(new THREE.Euler(0, rnd() * 6, 0)); s3.setScalar(.8 + rnd() * 1.1 + (ax > 30 ? .6 : 0)); m4.compose(p3, q, s3); tr.setMatrixAt(n, m4); pn.setMatrixAt(n, m4); pn2.setMatrixAt(n, m4); n++; if (ax < 110) colliders.push({ x, z, r: .28 * s3.x + .14, h: 2.6 * s3.x, climb: true, top: false, name: 'árbol' }); }
+      for (let i = 0; i < TN * 4 && n < TN; i++) { const x = -175 + rnd() * 245, z = z0 - 4 - rnd() * (z0 - EDGE_Z - 8); const ax = Math.abs(x); if (ax < 12 || (ax < 18 && rnd() < .5) || pathDist(x, z) < 4.5 || Math.hypot(x - CHAPEL.x, z - CHAPEL.z) < 20 || Math.hypot(x - AHU.x, z - AHU.z) < 12 || (z > -104 && ax < 16)) continue; p3.set(x, groundY(x, z), z); q.setFromEuler(new THREE.Euler(0, rnd() * 6, 0)); s3.setScalar(.8 + rnd() * 1.1 + (ax > 30 ? .6 : 0)); m4.compose(p3, q, s3); tr.setMatrixAt(n, m4); pn.setMatrixAt(n, m4); pn2.setMatrixAt(n, m4); n++; if (ax < 110) colliders.push({ x, z, r: .28 * s3.x + .14, h: 2.6 * s3.x, climb: true, top: false, name: 'árbol' }); }
       [tr, pn, pn2].forEach((im) => { im.count = n; im.instanceMatrix.needsUpdate = true; world.add(im); });
       /* tocón del árbol cortado (donde se amarra el bote) */
       const sg2 = new THREE.Group(); sg2.position.copy(STUMP); world.add(sg2); const bark = keep(new THREE.MeshStandardMaterial({ color: 0x4a3018, roughness: .95, flatShading: true }));
@@ -7926,7 +8009,7 @@ renderLyrics();
       const flies = new THREE.Points(ff, new THREE.PointsMaterial({ color: 0xe2ff8a, size: .16, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false })); flies.frustumCulled = false; world.add(flies); keep(flies.material);
       S.flies = { flies, fp, home, vel, NF };
       /* límites: dentro de la caverna se camina entre sus muros; fuera, por todo el bosque hasta el borde del acantilado */
-      colliders.push({ box: [-70, -6.3, MOUTH_Z - .9, MOUTH_Z + .5] }, { box: [6.3, 70, MOUTH_Z - .9, MOUTH_Z + .5] });
+      colliders.push({ box: [-70, -6.3, MOUTH_Z - .9, MOUTH_Z + .5], h: 27 }, { box: [6.3, 70, MOUTH_Z - .9, MOUTH_Z + .5], h: 27 });   // v50: volando por encima de la peña se pasa
     }
     /* v41 · CAPILLA transitable: portones de madera antiguos con vitrales, bancas a ambos lados del pasillo y,
        en lo alto del muro del fondo, un rosetón de doce divisiones con dos círculos concéntricos (antecedente del reloj) */
@@ -8210,7 +8293,7 @@ renderLyrics();
       zoneBounds = { minX: -146, maxX: 62, minZ: EDGE_Z + 1.1, maxZ: 13.2 };   // v40: bosque abierto hasta el acantilado (dentro de la caverna se limita en clampPosition)
       colliders.push(...Array.from({ length: 120 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (RIVER_W / 2 + .1), z: RIVER_Z0 - 1 - Math.floor(i / 2) * 2.2, r: .9, soft: true })));   // v39: los ajolotes sí pueden entrar al agua
       waterVols.push({ x0: -RIVER_W / 2 + .15, x1: RIVER_W / 2 - .15, z0: RIVER_Z1 + 2, z1: RIVER_Z0 - .3, y: -.3, depth: 1.05, deep: false, name: 'río' });
-      buildQuarryWall(); buildFood(waterVols[waterVols.length - 1]); lakeInit();
+      buildQuarryWall(); buildFood(waterVols[waterVols.length - 1]); lakeInit(); ptlInit();
       S.side = QE.side() < 0 ? -1 : 1; setCamera(S.side * 8, 1.72, 11.3, 0, 0);
       zoneTitle.textContent = 'Sótano 01 · El corazón del Instituto';
       $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'visible';
@@ -8220,7 +8303,7 @@ renderLyrics();
         document.body.classList.toggle('qb-cine', !!CINE.on);
         clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
         if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
-        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
       });
       setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
       setTimeout(() => { if (currentZone !== 'sotano') return; const sup = typeof QS !== 'undefined' && QS.on(); if (sup && /[?&]final=1/.test(location.search)) { S.done = true; finaleStart(); return; } if ((o.from === 'elevcab' || o.title) && sup) titleStart(); else arrivalCine(); }, 350);
@@ -8245,7 +8328,7 @@ renderLyrics();
        Xibalbá y Chippewa 'Ol bailan tango bajo «21. Tango Crepuscular» (en bucle hasta que se elige INICIAR).
        Al iniciar, la pieza termina y comienza el Vals del Bosque; una cinemática sumerge al jugador en el mundo y sigue el abordaje del bote */
     const TT = { on: false, started: false };
-    window.addEventListener('keydown', (ev) => { if (TT.on && !TT.started && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ev.stopImmediatePropagation(); titlePress(); } }, true);
+    window.addEventListener('keydown', (ev) => { if (TT.on && !TT.started && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ev.stopImmediatePropagation(); titlePress(); return; } if (typeof PTL !== 'undefined' && PTL.dlgNext && (ev.key === 'Enter' || ev.key === ' ' || ev.key.toLowerCase() === 'e') && !ev.repeat) { ev.preventDefault(); ev.stopImmediatePropagation(); PTL.dlgNext(); } }, true);
     function titleStart() {
       const SX = S.side || 1; Object.assign(TT, { on: true, started: false, t: 0, D: new THREE.Vector3(SX * 5.2, 0, 4.6), SX, fade: 1 }); S.lock = true;
       document.body.classList.add('ptl-on', 'ptl-ui');
@@ -8298,6 +8381,211 @@ renderLyrics();
         { t: 10.0, fn: (sk) => { if (!sk) setCaption('<strong>Patlānāxōlōmeh</strong> · Ajolotes en Vuelo'); } }
       ], done: () => { titleEnd(); S.lock = false; teresMessage(); if (!S.done) arrivalCine(true); else setCaption('El bote vikingo espera en el muelle. Acércate y súbete para navegar por el río.'); } });
     }
+    /* =====================================================================================
+       v47–v50 · PATLĀNĀXŌLŌMEH · la misión de los seis Cuarzos de la Memoria
+       v47: el Viejo Ahuehuete, los seis cuarzos y el acertijo del Reloj Soñado (y el mapa que se pirograba al explorar)
+       v48: los recuerdos del mundo antiguo (uno por cuarzo, en orden)
+       v49: poderes azules — Destello (Xibalbá) y Burbuja (Chippewa 'Ol) — contra la Niebla del Olvido
+       v50: el salto desde el acantilado: la energía nace de las manos y los guardianes vuelan
+       ===================================================================================== */
+    const AHU = new THREE.Vector3(-106, 0, -127);
+    const PTLK = () => 'institutoQuimera.patla.v1.' + avKey();
+    const PTL = { s: null, q: [], fogs: [], bubble: 0, cool: 0, hintT: 0 };
+    function ptlLoad() { let s = null; try { s = JSON.parse(localStorage.getItem(PTLK()) || 'null'); } catch (e) {} PTL.s = Object.assign({ met: false, got: [0, 0, 0, 0, 0, 0], n: 0, clock: false, power: false, fly: false, fogGone: false, ex: '' }, s || {}); FLY.learned = !!PTL.s.fly; }
+    function ptlSave() { try { localStorage.setItem(PTLK(), JSON.stringify(PTL.s)); } catch (e) {} }
+    const isXib = () => avKey() !== 'chip';
+    const POWER = () => isXib() ? { name: 'Destello Azul', txt: 'un rayo de luz que disipa la niebla' } : { name: 'Burbuja Azul', txt: 'una esfera que te protege de la niebla y te deja flotar' };
+    /* posiciones de los seis cuarzos (el orden de los recuerdos sigue el orden en que se encuentran) */
+    const QDEF = [
+      { x: -14, y: 1.1, z: -50, w: 'en la caverna, entre los cuarzos de la orilla izquierda' },
+      { x: -62, y: 1.1, z: -205, w: 'en lo hondo del bosque, hacia el norte' },
+      { x: 38, y: LAKE_Y + 1.3, z: EDGE_Z - 58, w: 'en el Lago de las Dos Lunas, bajo la cascada' },
+      { x: CHAPEL.x - 6.4, y: 1.95, z: CHAPEL.z, w: 'sobre el altar de la capilla, cuando despierte el reloj', clock: true },
+      { x: 46, y: 1.1, z: EDGE_Z + 4.5, w: 'en el borde del acantilado, dentro de la niebla', fog: true },
+      { x: 0, y: 36, z: -46, w: 'frente al Instituto, sobre la colina: solo se llega volando', sky: true }
+    ];
+    const MEM = [
+      { t: 'Recuerdo I · Los Sabios del Vuelo', p: ['En un mundo que no es este, de torres de piedra y cielos con dos lunas, los Sabios del Vuelo enseñaban a los aprendices.', '«Para volar», decían, «hay que correr más rápido que el miedo. De las manos nace una energía azul que, si el corazón no duda, cubre todo el cuerpo y lo sostiene en el aire.»', '«Pero el cerebro solo la despierta en el límite: al borde del acantilado, cuando ya no queda suelo.»', 'Los aprendices escuchaban en silencio. Casi todos.'] },
+      { t: 'Recuerdo II · Los hermanos', p: ['Dos niños sin padres crecieron en la torre de los Sabios: el pequeño guardián y su hermano.', 'Compartían el pan, las estrellas y un mismo sueño: volar.', 'Practicaban de noche, con las manos extendidas, esperando ver el primer destello azul.', 'Esa luz vuelve hoy a tus manos.'] },
+      { t: 'Recuerdo III · La aprendiz distraída', p: ['Ella se formaba para ser la protectora del mundo antiguo. Tenía la risa más clara de la torre.', 'Mientras los Sabios hablaban, ella perseguía mariposas de luz entre las flores: prefería jugar a escuchar.', 'Su guardián la miraba de lejos, sonriendo, sin saber que algún día esa risa necesitaría alas fuertes.'] },
+      { t: 'Recuerdo IV · El juramento', p: ['Bajo un rosetón de doce horas, la protectora y su guardián hicieron un juramento.', '«Donde tú vueles, yo volaré», dijo él. «Y si algún día caigo, búscame», dijo ella.', 'El reloj marcó la hora, y sus manos unidas brillaron de azul.'] },
+      { t: 'Recuerdo V · El salto', p: ['Una mañana, el hermano del guardián corrió hacia el acantilado.', 'Corrió con todas sus fuerzas y saltó. La luz brotó de sus manos… pero no alcanzó a cubrirlo.', 'El guardián lo buscó en el cielo durante años. Desde entonces temió a las alturas, pero nunca dejó de mirarlas.', 'Ahora lo recuerdas: el vuelo nace en el borde. Corre con todas tus fuerzas hasta el final del acantilado, y salta. Esta vez la luz te alcanzará.'] },
+      { t: 'Recuerdo VI · La promesa', p: ['Volaron juntos sobre el mundo antiguo, tomados de la mano, cada vez más alto.', '«Siempre volveremos a encontrarnos», prometieron, «en esta vida o en la que sigue.»', 'Y aquí están: dos ajolotes bajo un mismo cielo. El Corazón del Instituto late otra vez.'] }
+    ];
+    /* ---------- construcción ---------- */
+    function ptlInit() {
+      ptlLoad(); PTL.q = []; PTL.fogs = [];
+      buildAhuehuete();
+      QDEF.forEach((d, i) => {
+        const g = new THREE.Group(); g.position.set(d.x, d.y, d.z); world.add(g);
+        const m = new THREE.Mesh(new THREE.OctahedronGeometry(.32, 0), keep(new THREE.MeshStandardMaterial({ color: 0xbff4ff, emissive: 0x5fd8ff, emissiveIntensity: 1.6, roughness: .15, metalness: .1, transparent: true, opacity: .92 }))); m.scale.set(1, 1.7, 1); g.add(m);
+        const gl = makeGlowSprite(0x7fe6ff, 2.4, .6); g.add(gl); const ring = makeGlowSprite(0xffffff, .8, .9); g.add(ring);
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.2, 1.4), new THREE.MeshBasicMaterial({ visible: false })); hit.userData = { action: 'ptl', data: { fn: () => takeQuartz(i) }, label: 'Tomar el Cuarzo de la Memoria' }; g.add(hit);
+        PTL.q.push({ d, g, m, gl, hit, on: false });
+      });
+      /* la Niebla del Olvido que cubre el cuarzo del acantilado */
+      if (!PTL.s.fogGone) { const F = QDEF[4], g = new THREE.Group(); g.position.set(F.x, 0, F.z); world.add(g); const sp = [];
+        for (let k = 0; k < 26; k++) { const s = makeGlowSprite(k % 3 ? 0x8a86a8 : 0xb2a8d0, 7 + Math.random() * 6, .5); s.material.blending = THREE.NormalBlending; s.material.depthWrite = false; s.position.set((Math.random() - .5) * 12, .6 + Math.random() * 4, (Math.random() - .5) * 12); s.userData.ph = Math.random() * 6; g.add(s); sp.push(s); }
+        PTL.fogs.push({ x: F.x, z: F.z, r: 8, g, sp, alive: 1, k: 1 }); }
+      if (!PTL.s.clock) { const ah = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2, 1.4), new THREE.MeshBasicMaterial({ visible: false })); ah.position.set(ALTAR.x, 1, ALTAR.z); ah.userData = { action: 'ptl', data: { fn: () => { clockOpen(); if (PTL.s.clock) { const k = interactables.indexOf(ah); if (k >= 0) interactables.splice(k, 1); } } }, label: 'Despertar el Reloj Soñado' }; world.add(ah); interactables.push(ah); PTL.altarHit = ah; }
+      ptlRefresh();
+      /* vuelo: suelo bajo el ajolote (lago más allá del acantilado), límites y aterrizajes */
+      FLY.can = () => currentZone === 'sotano' && (camera.position.z < MOUTH_Z - 1 || !!S.lake);
+      FLY.ground = (x, z) => z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
+      FLY.onTake = () => { S.lake = false; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: 19 }; AXV.swimK = 0; };
+      FLY.onLand = (p, g) => { if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
+    }
+    const hillH = (x, z) => -3 + 34 * Math.sqrt(Math.max(0, 1 - (x / 64) ** 2 - ((z + 20) / 50) ** 2)) + 1.5;   // sobre la caverna no se aterriza: se vuela por encima de la colina
+    function ptlRefresh() { PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && (!q.d.clock || PTL.s.clock); q.on = on; q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
+    function buildAhuehuete() {
+      const g = new THREE.Group(); g.position.copy(AHU); world.add(g); const bark = keep(new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: .95, flatShading: true })), leaf = keep(new THREE.MeshStandardMaterial({ color: 0x2c5a34, roughness: .9, flatShading: true, emissive: 0x0a1a0c })), moss = keep(new THREE.MeshStandardMaterial({ color: 0x8a9a7a, roughness: 1, flatShading: true }));
+      const tg = new THREE.CylinderGeometry(1.6, 2.9, 9, 11, 6); const pa = tg.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), a = Math.atan2(pa.getZ(i), pa.getX(i)), w = 1 + .18 * Math.sin(a * 5 + y) + .1 * Math.sin(a * 11 - y * 2); pa.setX(i, pa.getX(i) * w); pa.setZ(i, pa.getZ(i) * w); } tg.computeVertexNormals();
+      const trunk = new THREE.Mesh(tg, bark); trunk.position.y = 4.5; g.add(trunk);
+      for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28, r = new THREE.Mesh(new THREE.CylinderGeometry(.18, .55, 3.4, 6), bark); r.position.set(Math.cos(a) * 2.6, .5, Math.sin(a) * 2.6); r.rotation.set(Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1); g.add(r); }
+      for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28 + .4, b = new THREE.Mesh(new THREE.CylinderGeometry(.25, .6, 6, 6), bark); b.position.set(Math.cos(a) * 2.4, 9.5, Math.sin(a) * 2.4); b.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); g.add(b); }
+      const crown = new THREE.Group(); crown.position.y = 12; g.add(crown); PTL.crown = crown;
+      for (let k = 0; k < 14; k++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6 + Math.random() * 1.8, 0), leaf); s.position.set((Math.random() - .5) * 9, (Math.random() - .3) * 3, (Math.random() - .5) * 9); crown.add(s); }
+      for (let k = 0; k < 40; k++) { const a = Math.random() * 6.28, r = 2 + Math.random() * 4.2, h = 2 + Math.random() * 3, m = new THREE.Mesh(new THREE.CylinderGeometry(.04, .02, h, 4), moss); m.position.set(Math.cos(a) * r, 10.5 - h / 2, Math.sin(a) * r); g.add(m); }   // heno que cuelga de las ramas
+      /* el rostro del sabio: dos ojos de luz y una boca de corteza, mirando hacia el camino */
+      const face = new THREE.Group(); face.position.set(1.9, 5.2, 1.3); face.rotation.y = Math.atan2(1.9, 1.3); g.add(face); PTL.eyes = [];
+      [-.55, .55].forEach((dx) => { const e = makeGlowSprite(0xffe2a0, .9, .9); e.position.set(dx, 0, .35); face.add(e); PTL.eyes.push(e); });
+      const mouth = new THREE.Mesh(new THREE.TorusGeometry(.42, .07, 6, 14, Math.PI), keep(new THREE.MeshStandardMaterial({ color: 0x2a1a10 }))); mouth.rotation.set(0, 0, Math.PI); mouth.position.set(0, -.75, .38); face.add(mouth);
+      const blos = []; for (let k = 0; k < 120; k++) { const s = makeGlowSprite([0xffb8d8, 0xfff0c0, 0xd8b8ff][k % 3], .55, 0); s.position.set((Math.random() - .5) * 11, 11 + (Math.random() - .3) * 4, (Math.random() - .5) * 11); g.add(s); blos.push(s); } PTL.blos = blos;   // flores para el día en que florezca
+      colliders.push({ x: AHU.x, z: AHU.z, r: 3.4, h: 9, climb: true, top: false, name: 'Ahuehuete' });
+      addEmitter(new THREE.Vector3(AHU.x + 3, 4, AHU.z + 3), 0xffd49a, 16, 12, .2);
+      const hit = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 6, 12), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 3; hit.userData = { action: 'ptl', data: { fn: () => ahuTalk() }, label: 'Hablar con el Viejo Ahuehuete' }; g.add(hit); interactables.push(hit);
+    }
+    /* ---------- diálogo del Ahuehuete ---------- */
+    function dlg(lines, done) {
+      const el = $('ptl-dlg'), tx = el.querySelector('.d-t'); let k = 0; el.hidden = false; requestAnimationFrame(() => el.classList.add('show')); PTL.busy = true; PTL.dlgOn = true;
+      try { labWing.tone([196, 247], 'sine', .18, .04); } catch (e) {}
+      const show = () => { tx.innerHTML = lines[k]; tx.classList.remove('in'); void tx.offsetWidth; tx.classList.add('in'); };
+      const next = () => { k++; if (k < lines.length) { show(); return; } el.classList.remove('show'); setTimeout(() => { el.hidden = true; }, 400); PTL.busy = false; PTL.dlgOn = false; el.onclick = null; PTL.dlgNext = null; if (done) done(); };
+      el.onclick = next; PTL.dlgNext = next; show();
+    }
+    function nextHint() { const i = PTL.q.findIndex((q, i) => !PTL.s.got[i] && (!q.d.sky || FLY.learned) && (!q.d.fog || PTL.s.power) && (!q.d.clock || true)); return i < 0 ? null : QDEF[i]; }
+    function ahuTalk() {
+      const s = PTL.s, n = s.n;
+      if (!s.met) { dlg(['Ah… por fin despiertan. Llevo siglos escuchando el viento, esperando el aleteo de dos guardianes.', 'No me miren así: sé quiénes fueron. Ella se formaba para proteger el mundo antiguo; tú eras su guardián. Volaban tomados de la mano.', 'La Niebla del Olvido rompió el Corazón del Instituto en seis <b>Cuarzos de la Memoria</b>. Cada uno guarda un recuerdo de su vida anterior.', 'Uno duerme en la caverna, otro en lo hondo del bosque, otro en el lago bajo la cascada, otro espera a que despierte el reloj de la capilla, otro se esconde en la niebla del acantilado… y el último, donde solo llegan quienes vuelan.', 'Ya los dibujé en su <b>mapa de cuero</b>; el mapa se irá pirograbando a medida que caminen. Vayan, pequeños. Aquí estaré, con mis raíces en la tierra y mis ramas en el cielo.'], () => { s.met = true; ptlSave(); ptlRefresh(); MAPQ.zone = null; showToast('Los seis Cuarzos de la Memoria aparecen en tu mapa de cuero.', 4200); }); return; }
+      if (n >= 6) { dlg(['Los seis cuarzos han vuelto. El Corazón late otra vez, ¿lo sienten?', 'Pero hay un sueño que todavía les duele: una aldea que no se salvó, una protectora sentada en el suelo abrazando sus piernas… y un guardián inmóvil en el aire.', 'Ese sueño los espera. Cuando estén listos, aquí estaré. <i>(Continuará)</i>']); return; }
+      const L = [`Llevan <b>${n} de 6</b> Cuarzos de la Memoria.`];
+      if (!s.clock) L.push('El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora de los despiertos… la misma que guarda tu reloj de oro.');
+      if (s.power && !s.fogGone && !s.got[4]) L.push(isXib() ? 'En el borde del acantilado, la niebla esconde un cuarzo. Tu <b>Destello Azul</b> (tecla F · L2) puede disiparla.' : 'En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu <b>Burbuja Azul</b> (tecla F · L2) no podrá robarte el aliento.');
+      if (n >= 5 && !FLY.learned) L.push('Ahora recuerdas cómo vuelan los guardianes: corre con todas tus fuerzas (Shift) hasta el borde del acantilado… y salta. La energía nace de las manos cuando el corazón no duda.');
+      if (FLY.learned && !s.got[5]) L.push('El último cuarzo flota frente al Instituto, sobre la colina. Vuela: Espacio para subir, C para bajar, Shift para ir más rápido. Y si vuelan juntos, tómense de la mano (M).');
+      const h = nextHint(); if (h && L.length < 3) L.push('Busquen ' + h.w + '.');
+      dlg(L);
+    }
+    /* ---------- tomar un cuarzo → recuerdo ---------- */
+    function takeQuartz(i) {
+      const q = PTL.q[i]; if (!q || !q.on) return;
+      if (q.d.fog && PTL.fogs[0] && PTL.fogs[0].alive > .5 && !(PTL.bubble > 0)) { showToast('La Niebla del Olvido cubre el cuarzo… necesitas tu poder azul.', 3600); return; }
+      PTL.s.got[i] = 1; PTL.s.n = PTL.s.got.reduce((a, b) => a + b, 0); const k = PTL.s.n - 1; ptlSave(); ptlRefresh(); MAPQ.zone = null;
+      try { labWing.tone([659, 784, 988, 1319], 'sine', .12, .05); } catch (e) {} if (gradePass) gradePass.uniforms.uFlash.value = .4;
+      memoryShow(k, () => {
+        if (k === 1 && !PTL.s.power) { PTL.s.power = true; ptlSave(); const P = POWER(); dlgToast(`Despierta en tus manos el <b>${P.name}</b>: ${P.txt}. Úsalo con la tecla <b>F</b> o <b>L2</b>.`); }
+        if (k === 4) showToast('Ahora sabes cómo nace el vuelo: corre hasta el borde del acantilado y salta.', 5200);
+        if (k === 5) showToast('¡Los seis Cuarzos de la Memoria! Vuelve con el Viejo Ahuehuete.', 5200);
+      });
+    }
+    function dlgToast(html) { dlg([html]); }
+    /* ---------- recuerdos: un libro de luz con ilustración pintada ---------- */
+    function memoryShow(k, done) {
+      const M = MEM[k], el = $('ptl-mem'), cv = el.querySelector('canvas'), tx = el.querySelector('.m-t'), ti = el.querySelector('.m-h'); let j = 0;
+      paintMemory(cv, k); ti.textContent = M.t; el.hidden = false; requestAnimationFrame(() => el.classList.add('show')); PTL.busy = true; PTL.memOn = true;
+      const show = () => { tx.innerHTML = M.p[j]; tx.classList.remove('in'); void tx.offsetWidth; tx.classList.add('in'); };
+      const next = () => { j++; if (j < M.p.length) { show(); return; } el.classList.remove('show'); setTimeout(() => { el.hidden = true; }, 900); PTL.busy = false; PTL.memOn = false; el.onclick = null; PTL.dlgNext = null; if (done) done(); };
+      el.onclick = next; PTL.dlgNext = next; show();
+    }
+    function paintMemory(cv, k) {
+      const x = cv.getContext('2d'), W = cv.width, H = cv.height, R = (a) => Math.random() * a;
+      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a']];
+      const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, skies[k][0]); g.addColorStop(1, skies[k][1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      if (k !== 2) for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
+      const moon = (mx, my, r, c) => { x.fillStyle = c; x.shadowColor = c; x.shadowBlur = 30; x.beginPath(); x.arc(mx, my, r, 0, 7); x.fill(); x.shadowBlur = 0; };
+      if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
+      const ink = '#0d0a14', fig = (px, py, s, girl, robe) => { x.fillStyle = ink; x.beginPath(); x.arc(px, py - 22 * s, 6 * s, 0, 7); x.fill(); x.beginPath(); x.moveTo(px - (robe ? 9 : 6) * s, py); x.lineTo(px + (robe ? 9 : 6) * s, py); x.lineTo(px + 3 * s, py - 16 * s); x.lineTo(px - 3 * s, py - 16 * s); x.closePath(); x.fill(); if (girl) { x.beginPath(); x.moveTo(px - 5 * s, py - 24 * s); x.quadraticCurveTo(px - 11 * s, py - 14 * s, px - 7 * s, py - 8 * s); x.lineTo(px - 4 * s, py - 18 * s); x.fill(); } };
+      const glow = (px, py, r) => { const gg = x.createRadialGradient(px, py, 0, px, py, r); gg.addColorStop(0, 'rgba(140,220,255,.95)'); gg.addColorStop(1, 'rgba(80,160,255,0)'); x.fillStyle = gg; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
+      const ground = (yy, c) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 12; i++) x.lineTo(i / 12 * W, yy + Math.sin(i * 1.7) * 10); x.lineTo(W, H); x.fill(); };
+      const tower = (tx, ty, w, h) => { x.fillStyle = ink; x.fillRect(tx - w / 2, ty - h, w, h); x.beginPath(); x.moveTo(tx - w / 2 - 6, ty - h); x.lineTo(tx, ty - h - w * 1.1); x.lineTo(tx + w / 2 + 6, ty - h); x.fill(); x.fillStyle = '#ffd890'; x.fillRect(tx - 4, ty - h * .7, 8, 12); };
+      if (k === 0) { ground(H * .78, '#140e1c'); tower(W * .2, H * .78, 46, 170); fig(W * .45, H * .8, 1.4, 0, 1); fig(W * .52, H * .8, 1.5, 0, 1); fig(W * .59, H * .8, 1.4, 0, 1); [0, 1, 2, 3].forEach((i) => fig(W * (.4 + i * .07), H * .9, .8)); glow(W * .66, H * .38, 30); fig(W * .66, H * .43, .9); }
+      if (k === 1) { ground(H * .74, '#0a0c18'); tower(W * .82, H * .74, 40, 150); fig(W * .42, H * .76, 1.0); fig(W * .48, H * .76, 1.1); x.strokeStyle = ink; x.lineWidth = 3; x.beginPath(); x.moveTo(W * .425, H * .735); x.lineTo(W * .475, H * .735); x.stroke(); glow(W * .41, H * .7, 14); glow(W * .49, H * .7, 14); }
+      if (k === 2) { ground(H * .72, '#3e6a3a'); for (let i = 0; i < 140; i++) { x.fillStyle = ['#ff8ab8', '#ffe070', '#ffffff', '#c890ff'][i % 4]; x.beginPath(); x.arc(R(W), H * .74 + R(H * .26), 2.5 + R(2.5), 0, 7); x.fill(); } fig(W * .3, H * .86, 1.3, 1); for (let i = 0; i < 9; i++) glow(W * (.18 + R(.25)), H * (.55 + R(.2)), 6); tower(W * .85, H * .72, 36, 120); [0, 1, 2].forEach((i) => fig(W * (.66 + i * .05), H * .74, .9, 0, 1)); fig(W * .52, H * .8, 1.1); }
+      if (k === 3) { x.fillStyle = ink; x.fillRect(0, H * .82, W, H * .18); x.strokeStyle = '#3a2a50'; x.lineWidth = 3; const cx = W * .5, cy = H * .3, r = 70; ['#2f5fd8', '#c8325a', '#e6b13c', '#2fae8a', '#8a4ed0', '#e0782c'].forEach((c, i) => { for (let j2 = 0; j2 < 2; j2++) { const a0 = (i * 2 + j2) / 12 * 6.283 - 1.57; x.fillStyle = c; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, r, a0, a0 + .5236); x.fill(); } }); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.arc(cx, cy, r * .6, 0, 7); x.stroke(); fig(W * .44, H * .84, 1.5, 1); fig(W * .56, H * .84, 1.6); glow(W * .5, H * .7, 34); }
+      if (k === 4) { x.fillStyle = '#0e0a16'; x.beginPath(); x.moveTo(0, H * .7); x.lineTo(W * .58, H * .7); x.lineTo(W * .62, H); x.lineTo(0, H); x.fill(); fig(W * .3, H * .72, 1.1); x.strokeStyle = ink; x.lineWidth = 3; x.beginPath(); x.moveTo(W * .31, H * .695); x.lineTo(W * .36, H * .67); x.stroke(); fig(W * .7, H * .62, .9); glow(W * .7, H * .6, 20); for (let i = 0; i < 18; i++) { x.fillStyle = `rgba(150,220,255,${R(.7)})`; x.fillRect(W * .68 + R(60), H * .6 + R(120), 2, 2); } }
+      if (k === 5) { ground(H * .9, '#080a18'); for (let i = 0; i < 8; i++) tower(W * (.1 + i * .11), H * .9, 18, 40 + R(50)); const fx = W * .5, fy = H * .42; glow(fx, fy - 10, 60); fig(fx - 12, fy, 1.3, 1); fig(fx + 12, fy, 1.4); x.strokeStyle = 'rgba(160,230,255,.9)'; x.lineWidth = 3; x.beginPath(); x.moveTo(fx - 6, fy - 16); x.lineTo(fx + 6, fy - 16); x.stroke(); }
+      x.fillStyle = 'rgba(20,10,0,.25)'; for (let i = 0; i < 1600; i++) x.fillRect(R(W), R(H), 1, 1);   // grano de pintura antigua
+      const v = x.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .62); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,6,2,.75)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+    }
+    /* ---------- el acertijo del Reloj Soñado (en el altar de la capilla) ---------- */
+    const ALTAR = new THREE.Vector3(CHAPEL.x - 6.4, 1, CHAPEL.z);
+    function clockOpen() {
+      if (PTL.s.clock) { showToast('El Reloj Soñado ya despertó.', 2400); return; }
+      if (!PTL.s.met) { showToast('El reloj guarda silencio… quizá el viejo árbol de afuera sepa por qué.', 3600); return; }
+      const el = $('ptl-clock'), cv = el.querySelector('canvas'); let h = 0; el.hidden = false; requestAnimationFrame(() => el.classList.add('show')); PTL.busy = true; PTL.clockOn = true;
+      const ROM = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+      const draw = () => { const x = cv.getContext('2d'), C = cv.width / 2, r = C - 10; x.clearRect(0, 0, cv.width, cv.height); const cols = ['#2f5fd8', '#c8325a', '#e6b13c', '#2fae8a', '#8a4ed0', '#e0782c'];
+        for (let i = 0; i < 12; i++) { const a0 = -Math.PI / 2 + (i - .5) / 12 * 6.283; x.fillStyle = cols[i % 6]; x.globalAlpha = i === h ? 1 : .55; x.beginPath(); x.moveTo(C, C); x.arc(C, C, r, a0, a0 + .5236); x.fill(); x.globalAlpha = 1; x.fillStyle = '#fff3cf'; x.font = '700 22px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; const a = -Math.PI / 2 + i / 12 * 6.283; x.fillText(ROM[i], C + Math.cos(a) * r * .8, C + Math.sin(a) * r * .8); }
+        x.strokeStyle = '#1b1208'; x.lineWidth = 8; [r, r * .62, r * .3].forEach((rr) => { x.beginPath(); x.arc(C, C, rr, 0, 7); x.stroke(); });
+        const a = -Math.PI / 2 + h / 12 * 6.283; x.strokeStyle = '#ffe9a8'; x.lineWidth = 7; x.shadowColor = '#ffd27a'; x.shadowBlur = 14; x.beginPath(); x.moveTo(C, C); x.lineTo(C + Math.cos(a) * r * .66, C + Math.sin(a) * r * .66); x.stroke(); x.shadowBlur = 0; };
+      const close = () => { el.classList.remove('show'); setTimeout(() => { el.hidden = true; }, 400); PTL.busy = false; PTL.clockOn = false; window.removeEventListener('keydown', kd, true); };
+      const ok = () => { const hr = Math.floor(((DAY.local % 24) + 24) % 24) % 12; if (h === hr) { close(); PTL.s.clock = true; ptlSave(); ptlRefresh(); MAPQ.zone = null; try { [0, 450, 900].forEach((d) => setTimeout(() => labWing.tone([392, 523, 659], 'sine', .5, .05), d)); } catch (e) {} if (gradePass) gradePass.uniforms.uFlash.value = .5; showToast('¡El Reloj Soñado despierta! Las campanas suenan y un cuarzo aparece sobre el altar.', 5000); } else { el.querySelector('.c-msg').textContent = 'Las manecillas no despiertan… mira tu reloj de oro (H).'; try { labWing.tone([220, 196], 'triangle', .15, .04); } catch (e) {} } };
+      const kd = (ev) => { if (!PTL.clockOn) return; if (ev.key === 'ArrowLeft' || ev.key === 'a') { h = (h + 11) % 12; draw(); } else if (ev.key === 'ArrowRight' || ev.key === 'd') { h = (h + 1) % 12; draw(); } else if (ev.key === 'Enter' || ev.key === ' ') ok(); else if (ev.key === 'Escape') close(); else return; ev.preventDefault(); ev.stopImmediatePropagation(); };
+      window.addEventListener('keydown', kd, true);
+      el.querySelector('.c-l').onclick = () => { h = (h + 11) % 12; draw(); }; el.querySelector('.c-r').onclick = () => { h = (h + 1) % 12; draw(); }; el.querySelector('.c-ok').onclick = ok; el.querySelector('.c-x').onclick = close;
+      cv.onclick = (ev) => { const b = cv.getBoundingClientRect(), dx = ev.clientX - b.left - b.width / 2, dy = ev.clientY - b.top - b.height / 2; h = (Math.round((Math.atan2(dy, dx) + Math.PI / 2) / 6.283 * 12) % 12 + 12) % 12; draw(); };
+      el.querySelector('.c-msg').textContent = 'Gira la manecilla hasta la hora de los despiertos.'; draw();
+    }
+    /* ---------- poderes azules ---------- */
+    function ptlPower() {
+      if (currentZone !== 'sotano' || !PTL.s || !PTL.s.power) { showToast('Aún no despierta tu poder azul.', 2400); return; }
+      if (performance.now() < PTL.cool) return; if (AXV.his < .22) { showToast('Te falta aliento para tu poder.', 2200); return; }
+      AXV.his -= .22; PTL.cool = performance.now() + 1100; AV.powerFx = 1;
+      try { labWing.tone(isXib() ? [880, 1320, 1760] : [440, 660, 880], 'sine', .14, .04); } catch (e) {}
+      if (isXib()) destello(); else { PTL.bubble = 5; showToast('Burbuja Azul: la niebla no te alcanza y flotas al caer.', 2600); }
+    }
+    function destello() {
+      const P = AV.root && AV.root.visible ? AV.root.position.clone().add(new THREE.Vector3(0, .9, 0)) : camera.position.clone(), dir = new THREE.Vector3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)), L = 16;
+      if (!PTL.beam) { PTL.beam = new THREE.Mesh(new THREE.CylinderGeometry(.1, .32, 1, 16, 1, true).translate(0, .5, 0), new THREE.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false })); PTL.beam.frustumCulled = false; }
+      if (PTL.beam.parent !== world) world.add(PTL.beam);
+      PTL.beam.position.copy(P).addScaledVector(dir, .9); PTL.beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); PTL.beam.scale.set(1, L, 1); PTL.beamT = .8;
+      PTL.fogs.forEach((f) => { if (f.alive < .5) return; const toF = new THREE.Vector3(f.x, 2, f.z).sub(P), t = THREE.MathUtils.clamp(toF.dot(dir), 0, L + f.r), d = toF.sub(dir.clone().multiplyScalar(t)).length(); if (d < f.r) { f.alive = 0; PTL.s.fogGone = true; ptlSave(); showToast('¡El Destello Azul disipa la Niebla del Olvido!', 3200); if (gradePass) gradePass.uniforms.uFlash.value = .35; } });
+    }
+    /* ---------- cada cuadro ---------- */
+    function ptlUpdate(t, dt) {
+      if (!PTL.s) return; const P = camera.position;
+      PTL.q.forEach((q, i) => { if (!q.on) return; q.m.rotation.y += dt * .9; q.g.position.y = q.d.y + .15 * Math.sin(t * 1.4 + i); q.gl.material.opacity = .45 + .2 * Math.sin(t * 2 + i); });
+      if (PTL.eyes) PTL.eyes.forEach((e, k) => { const near = Math.hypot(P.x - AHU.x, P.z - AHU.z) < 14; e.material.opacity = (near ? .95 : .55) * (Math.sin(t * .7 + k) > -.97 ? 1 : .1); });
+      if (PTL.crown) PTL.crown.rotation.y = Math.sin(t * .15) * .05;
+      PTL.fogs.forEach((f) => { f.k += ((f.alive ? 1 : 0) - f.k) * Math.min(1, dt * .8); f.g.visible = f.k > .01; f.sp.forEach((s) => { s.material.opacity = .42 * f.k; s.position.x += Math.sin(t * .3 + s.userData.ph) * dt * .3; s.position.y += Math.cos(t * .4 + s.userData.ph) * dt * .15; });
+        if (f.alive && Math.hypot(P.x - f.x, P.z - f.z) < f.r && !(PTL.bubble > 0)) { AXV.his = Math.max(0, AXV.his - dt * .18); if (t - PTL.hintT > 6) { PTL.hintT = t; showToast('La Niebla del Olvido te roba el aliento…', 2400); } } });
+      if (PTL.beamT > 0) { PTL.beamT -= dt; PTL.beam.material.opacity = Math.max(0, PTL.beamT) * .6; } AV.powerFx = Math.max(0, (AV.powerFx || 0) - dt * 1.2);
+      if (PTL.bubble > 0) { PTL.bubble -= dt; if (!PTL.bub) { PTL.bub = new THREE.Mesh(new THREE.SphereGeometry(1.25, 24, 16), new THREE.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); } if (PTL.bub.parent !== world) world.add(PTL.bub); const A = AV.root && AV.root.visible ? AV.root.position : P; PTL.bub.position.set(A.x, A.y + .75, A.z); PTL.bub.material.opacity = .16 + .06 * Math.sin(t * 5); PTL.bub.visible = true; if (!PHY.ground && !FLY.on && PHY.vy < -1.2) PHY.vy = -1.2; }
+      else if (PTL.bub) PTL.bub.visible = false;
+      /* el salto desde el acantilado: el vuelo nace en el borde */
+      if (!CINE.on && !PTL.busy && camera.position.z < EDGE_Z + 5.2 && Math.abs(P.x) > RIVER_W / 2 + 1.2 && Math.cos(yaw) > .55 && keys.has('shift') && AXV.swimK < .2 && !FLY.on) {
+        if (!FLY.learned && PTL.s.n >= 5) leapCine(); else if (!FLY.learned && t - PTL.hintT > 6) { PTL.hintT = t; showToast('El abismo te llama… pero aún no recuerdas cómo vuelan los guardianes.', 3600); }
+      }
+      if (FLY.on && P.z > MOUTH_Z - 2) PHY.foot = Math.max(PHY.foot, hillH(P.x, P.z));
+      mapExplore(P);
+    }
+    function leapCine() {
+      const P = camera.position, x0 = P.x;
+      cinePlay([{ t: 0, x: x0, z: P.z, y: P.y, yaw: 0, pitch: -.05 }, { t: 1.0, x: x0, z: EDGE_Z - 3, y: 1.4, yaw: 0, pitch: -.35 }, { t: 2.8, x: x0, z: EDGE_Z - 9, y: -46, yaw: 0, pitch: -1.0 }, { t: 4.4, x: x0, z: EDGE_Z - 20, y: -58, yaw: 0, pitch: -.15 }, { t: 6.4, x: x0 * .6, z: EDGE_Z - 40, y: -18, yaw: 0, pitch: .25 }, { t: 8.0, x: x0 * .5, z: EDGE_Z - 56, y: 8, yaw: Math.PI, pitch: .05 }],
+        { silent: true, events: [{ t: .5, fn: (sk) => { if (!sk) setCaption('Corres con todas tus fuerzas… y saltas.'); } }, { t: 2.2, fn: (sk) => { AV.powerFx = 1; if (!sk) { setCaption('De tus manos brota la luz azul… y esta vez te cubre por completo.'); if (gradePass) gradePass.uniforms.uFlash.value = .6; try { labWing.tone([523, 659, 784, 1047, 1319], 'sine', .3, .05); } catch (e) {} } FLY.learned = true; PTL.s.fly = true; ptlSave(); FLY.k = 1; } }, { t: 6.0, fn: (sk) => { if (!sk) setCaption('<strong>¡Vuelas!</strong>'); } }],
+          done: () => { setCaption(''); FLY.learned = true; PTL.s.fly = true; ptlSave(); FLY.on = true; FLY.onTake(); PHY.foot = camera.position.y - BASE_EYE; PHY.vy = 0; showToast('Vuelas · Espacio: subir · C: bajar · Shift: rápido · M: tomarse de la mano', 7000); } });
+    }
+    /* el mapa se pirograba donde has caminado (celdas de 6 m, guardadas por perfil) */
+    function mapExplore(P) {
+      const s = PTL.s, cx = Math.floor((P.x + 180) / 6), cz = Math.floor((22 - P.z) / 6); if (cx < 0 || cz < 0 || cx > 79 || cz > 119) return; const key = cx + cz * 80;
+      if (!PTL.ex) { PTL.ex = new Uint8Array(80 * 120); try { const b = atob(s.ex || ''); for (let i = 0; i < b.length && i < PTL.ex.length; i++) PTL.ex[i] = b.charCodeAt(i); } catch (e) {} }
+      if (PTL.lastKey === key) return; PTL.lastKey = key; let ch = false;
+      for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dz * dz > 5) continue; const x2 = cx + dx, z2 = cz + dz; if (x2 < 0 || z2 < 0 || x2 > 79 || z2 > 119) continue; const k = x2 + z2 * 80; if (!PTL.ex[k]) { PTL.ex[k] = 1; ch = true; } }
+      if (ch) { MAPQ.dirty = true; clearTimeout(PTL.exT); PTL.exT = setTimeout(() => { let b = ''; for (let i = 0; i < PTL.ex.length; i++) b += String.fromCharCode(PTL.ex[i]); s.ex = btoa(b); ptlSave(); }, 1500); }
+    }
+    if (DEBUG) window.__PTL = { s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
+    function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: PTL.q[i] && PTL.q[i].on })), ex: PTL.ex, ahu: AHU } : null; }
+
     /* ---------- v45 · FINAL: «Sosteniendo el viento», la canción de Tere para su papá ----------
        Después de que el Viejo Ahuehuete florece por última vez y se despide, todas las luciérnagas del bosque
        suben en espiral y se vuelven estrellas que iluminan el firmamento, durante toda la canción.
@@ -8483,9 +8771,9 @@ renderLyrics();
         done: () => { B.anchorUp = 1; B.ropeOn = 0; startRide(false); }
       });
     }
-    function locked() { return currentZone === 'sotano' && S.lock; }
+    function locked() { return currentZone === 'sotano' && (S.lock || !!PTL.busy); }
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
-    return { build, board, locked, onLeave, titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+    return { build, board, locked, onLeave, power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };
@@ -11829,6 +12117,9 @@ renderLyrics();
 
 </script>
 <div id="fin-lyric" aria-live="polite"></div>
+<div id="ptl-dlg" hidden><div class="d-n">El Viejo Ahuehuete</div><div class="d-t"></div><div class="d-k">Enter · clic · ✕/A para continuar</div></div>
+<div id="ptl-mem" hidden><div class="m-h"></div><canvas width="960" height="540"></canvas><div class="m-t"></div><div class="m-k">Enter · clic · ✕/A</div></div>
+<div id="ptl-clock" hidden><h3>El Reloj Soñado</h3><canvas width="420" height="420"></canvas><div class="c-msg"></div><div class="c-row"><button class="c-l" type="button">◀</button><button class="c-ok" type="button">Despertar el reloj</button><button class="c-r" type="button">▶</button><button class="c-x" type="button">Cerrar</button></div></div>
 <div id="ptl-title" aria-live="polite" hidden>
   <div class="ptl-top">
     <img id="ptl-logo" alt="Patlānāxōlōmeh · Ajolotes en Vuelo">

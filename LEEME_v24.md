@@ -389,3 +389,68 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 
   Aparece a los 5:04, bajo la constelación del ciclo sin fin y la estrella dorada, y permanece hasta el último acorde junto con el ©2026 TRS.
 - La cinemática usa el tiempo real de la canción, así que la letra no se desfasa aunque la computadora vaya lenta.
+
+
+## v47–v50 · Patlānāxōlōmeh: la misión de los seis Cuarzos de la Memoria
+Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda por separado para Xibalbá y para Chippewa 'Ol.
+
+### v47 · El Viejo Ahuehuete, los cuarzos y el Reloj Soñado
+- **El Viejo Ahuehuete** está a unos 20 m de la capilla, al lado sur del camino de fuegos fatuos.
+  - Es un árbol milenario: tronco retorcido, raíces que salen de la tierra, heno colgando de las ramas y un rostro con dos ojos de luz que miran al camino.
+  - Acércate y presiona **Enter / ✕A** para hablar. En la primera plática cuenta quiénes fueron (la protectora y su guardián) y explica la misión.
+  - En las siguientes pláticas dice cuántos cuarzos llevas y da pistas según lo que te falte.
+- **Seis Cuarzos de la Memoria** aparecen después de conocerlo:
+  1. En la caverna.
+  2. En lo hondo del bosque, al norte.
+  3. En el Lago de las Dos Lunas.
+  4. Sobre el altar de la capilla.
+  5. En el borde del acantilado, dentro de la niebla.
+  6. Flotando sobre la colina, frente al Instituto. Solo se alcanza volando.
+- **El Reloj Soñado:** en el altar de la capilla, **gira la manecilla del rosetón de doce horas hasta la hora real de Puebla**. Se puede con las flechas, con un clic en la hora o con ◀ ▶.
+  - La pista: el reloj de oro (**H**).
+  - Al acertar suenan las campanas y aparece el cuarzo del altar.
+- **El mapa de cuero se pirograba al explorar:** al principio está en blanco y los trazos aparecen donde has caminado.
+  - Después de conocer al Ahuehuete, muestra los seis cuarzos (rombo vacío si falta, relleno si ya lo tienes), el Ahuehuete y el contador «Cuarzos de la Memoria · n/6».
+
+### v48 · Los recuerdos del mundo antiguo
+- Cada cuarzo abre un recuerdo con ilustración pintada y texto. Los recuerdos siguen siempre el orden de la historia, sin importar qué cuarzo encuentres primero:
+  1. **Los Sabios del Vuelo**: cómo se vuela, corriendo hasta el borde del acantilado.
+  2. **Los hermanos**: el pequeño guardián y su hermano, huérfanos, soñando con volar.
+  3. **La aprendiz distraída**: ella jugaba entre las flores mientras los sabios hablaban.
+  4. **El juramento**: «Donde tú vueles, yo volaré» · «Si algún día caigo, búscame».
+  5. **El salto**: el hermano saltó y la luz no alcanzó a cubrirlo.
+  6. **La promesa**: «Siempre volveremos a encontrarnos, en esta vida o en la que sigue».
+- Se avanza con **Enter, clic o ✕/A**.
+
+### v49 · Los poderes azules
+- Despiertan con el **segundo recuerdo**. Se usan con la tecla **F** o **L2**, y cada uso gasta el 22 % de la histamina.
+  - **Xibalbá · Destello Azul:** un rayo de luz que sale de las manitas hacia donde miras. Disipa la **Niebla del Olvido**, y la niebla disipada ya no vuelve.
+  - **Chippewa 'Ol · Burbuja Azul:** una esfera de energía de 5 s. Dentro de ella la niebla no te roba el aliento, puedes tomar el cuarzo escondido y, si caes, flotas suavemente.
+- **La Niebla del Olvido** rodea el cuarzo del acantilado. Si entras sin protección, te va robando la histamina.
+
+### v50 · El vuelo nace en el borde
+- Después del **quinto recuerdo** (El salto), corre con **Shift** hasta el borde del acantilado, fuera del río, mirando hacia el lago… y salta.
+  - En la cinemática caes, la luz azul brota de tus manos y esta vez te cubre por completo. **¡Vuelas!**
+  - Si todavía no has visto ese recuerdo, el borde solo te advierte.
+- **Controles de vuelo:**
+
+  | Acción | Teclado | Control |
+  | --- | --- | --- |
+  | Avanzar hacia donde miras | W | Stick |
+  | Subir | Espacio | ✕/A sostenido |
+  | Bajar | C | L2 |
+  | Más rápido | Shift | R2 |
+  | Despegar (en el aire o desde el agua) | Doble salto | Doble ✕/A |
+
+- **Aterrizaje y límites:**
+  - Aterrizas al tocar el suelo. Sobre el lago, al bajar caes al agua y nadas.
+  - Sobre la colina de la caverna no se puede aterrizar: se vuela por encima, hasta el cuarzo del cielo.
+  - Volar gasta histamina al ir rápido. Si se acaba, vas bajando poco a poco.
+- **Vuelo de la Mano (multijugador):** si los dos vuelan, presionan **M** (o □/X) y se acercan a menos de 3.5 m, quedan unidos por un lazo de luz.
+  - Cada segundo juntos vuelan más rápido (hasta ×2.5) y más alto: el techo sube de 120 a 400 m.
+  - Al soltarse, todo vuelve poco a poco a lo normal.
+- **Al reunir los seis cuarzos**, el Ahuehuete anuncia el siguiente capítulo: el sueño compartido. *(Continuará.)*
+
+### Clima
+- Los pasos para activar el clima del SMN están ahora en su propio archivo: **`ACTIVAR_CLIMA_SMN.md`**.
+- El juego busca `clima.json` junto a sí mismo y también en la raíz de `quimerac3.github.io`.
