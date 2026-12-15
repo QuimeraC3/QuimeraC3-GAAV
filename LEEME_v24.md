@@ -454,3 +454,31 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 ### Clima
 - Los pasos para activar el clima del SMN están ahora en su propio archivo: **`ACTIVAR_CLIMA_SMN.md`**.
 - El juego busca `clima.json` junto a sí mismo y también en la raíz de `quimerac3.github.io`.
+
+
+## v51 · El sueño compartido: la aldea del valle
+- **Cómo se llega:** con los seis Cuarzos de la Memoria, habla con el Viejo Ahuehuete. Él los invita a soñar juntos y el sueño comienza.
+- **El valle:** está entre montañas nevadas, con cabañas de madera alrededor de un lago que alimenta un río. Es casi medianoche, con la Luna llena en el cenit. Las cabañas arden, suben brasas y se escucha el crujir de la madera.
+- **Para Tere (Chippewa 'Ol, la Maestra de los Elementos):**
+  1. Las sombras de energía oscura avanzan desde las montañas. Con **F / L2** lanzas una onda de elementos que las deshace, y al deshacerse se vuelven la Niebla del Olvido.
+  2. Cuando son demasiadas, **mantén F** para liberar la energía de la **Flor de Loto**: florece un loto de luz enorme y una onda barre todas las sombras.
+  3. La aldea ya ardía y el Loto casi le cuesta la vida. Ella queda sentada en el suelo, abrazando sus piernas.
+- **Para ti (Xibalbá, su guardián):**
+  1. Llegas volando sobre el valle y la buscas entre las cabañas. Un brillo tenue te ayuda a encontrarla.
+  2. Cuando la encuentres, sube entre 12 y 45 m sobre ella y **quédate inmóvil**.
+- **El momento de la Luna (para los dos):**
+  1. Ella levanta la mirada y lo ve, inmóvil, con su silueta en el centro de la Luna llena.
+  2. Él desciende, la abraza y la eleva. Ella se desmaya y él la lleva volando, lejos de la aldea.
+- **La caverna:** el sueño termina en la caverna del Sótano 01, donde él vivía desde niño. Un recuerdo pintado cuenta cómo un sabio lo rescató del mar y cómo él, poco a poco, le enseñó a ella a volar de nuevo.
+- **Después:** el Ahuehuete les habla de la capilla, donde en otra vida se casaron. Ese es el próximo sueño.
+
+### Cambios en la historia y los poderes
+- **Xibalbá** no tiene poderes de energía más allá de llevar la energía a las manos. Por eso su poder ahora es el **Mandoble de Luz**: la energía de sus manos forma una espada que corta la niebla con un arco de luz.
+- **Chippewa 'Ol** es la Maestra de los Elementos. Su poder ahora es el **Escudo de los Elementos**, y en el sueño, la onda de elementos y la Flor de Loto.
+- Los recuerdos III y V se ajustaron a sus sueños:
+  - Ella jugaba en vez de aprender a dominar sus poderes.
+  - Él saltó tras su hermano, apenas frenó la caída antes del mar, y un sabio lo rescató y lo crió en una caverna.
+
+### Voz del Ahuehuete
+- **`Guion_Voz_Ahuehuete.md`** tiene las 16 líneas fijas, con su archivo (`audio/AHUEHUETE_01.mp3` … `_16.mp3`) y sugerencias para generarlas.
+- Cada archivo que subas empieza a sonar en su línea. Las líneas que cambian (cuántos cuarzos llevas, dónde buscar) siguen solo con texto.

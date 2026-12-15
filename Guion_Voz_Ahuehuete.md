@@ -1,0 +1,34 @@
+# Guion de voz del Viejo Ahuehuete
+
+Cada línea se guarda como `audio/AHUEHUETE_NN.mp3`. Si el archivo existe, suena al aparecer su texto en el diálogo; si no existe, el diálogo sigue solo con texto. No hace falta grabarlas todas a la vez.
+
+## Cómo es su voz
+Es un anciano muy sabio y tierno, de voz grave, cálida y pausada, como la madera vieja. Habla despacio, con pequeñas pausas, y casi sonríe al hablar.
+
+## En Suno
+Suno está hecho para música, así que para voz hablada los resultados varían: genera cada línea por separado y quédate con la que suene natural.
+
+- **Style:** `spoken word, a cappella, very old wise man, deep warm gentle baritone voice, slow pace, intimate close microphone, no music, no singing, no instruments, Spanish (Mexico)`
+- **Lyrics:** pega solo la línea, entre corchetes de indicación, por ejemplo: `[Spoken]` y abajo el texto.
+- Si Suno insiste en cantar o meter música, un generador de voz (texto a voz) con una voz grave de anciano en español de México da un resultado más fiel.
+
+## Las líneas
+
+| Archivo | Cuándo suena | Texto |
+| --- | --- | --- |
+| `AHUEHUETE_01.mp3` | Primera plática | Ah… por fin despiertan. Llevo siglos escuchando el viento, esperando el aleteo de dos guardianes. |
+| `AHUEHUETE_02.mp3` | Primera plática | No me miren así: sé quiénes fueron. Ella se formaba para proteger el mundo antiguo; tú eras su guardián. Volaban tomados de la mano. |
+| `AHUEHUETE_03.mp3` | Primera plática | La Niebla del Olvido rompió el Corazón del Instituto en seis Cuarzos de la Memoria. Cada uno guarda un recuerdo de su vida anterior. |
+| `AHUEHUETE_04.mp3` | Primera plática | Uno duerme en la caverna, otro en lo hondo del bosque, otro en el lago bajo la cascada, otro espera a que despierte el reloj de la capilla, otro se esconde en la niebla del acantilado… y el último, donde solo llegan quienes vuelan. |
+| `AHUEHUETE_05.mp3` | Primera plática | Ya los dibujé en su mapa de cuero; el mapa se irá pirograbando a medida que caminen. Vayan, pequeños. Aquí estaré, con mis raíces en la tierra y mis ramas en el cielo. |
+| `AHUEHUETE_06.mp3` | Pista del reloj | El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora de los despiertos… la misma que guarda tu reloj de oro. |
+| `AHUEHUETE_07.mp3` | Pista de la niebla (Xibalbá) | En el borde del acantilado, la niebla esconde un cuarzo. Tu Mandoble de Luz (tecla F · L2) puede cortarla. |
+| `AHUEHUETE_08.mp3` | Pista de la niebla (Chippewa 'Ol) | En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu Escudo de los Elementos (tecla F · L2) no podrá robarte el aliento. |
+| `AHUEHUETE_09.mp3` | Pista del salto | Ahora recuerdas cómo vuelan los guardianes: corre con todas tus fuerzas (Shift) hasta el borde del acantilado… y salta. La energía nace de las manos cuando el corazón no duda. |
+| `AHUEHUETE_10.mp3` | Pista del vuelo | El último cuarzo flota frente al Instituto, sobre la colina. Vuela: Espacio para subir, C para bajar, Shift para ir más rápido. Y si vuelan juntos, tómense de la mano (M). |
+| `AHUEHUETE_11.mp3` | Invitación al sueño compartido | Los seis cuarzos han vuelto. El Corazón late otra vez, ¿lo sienten? |
+| `AHUEHUETE_12.mp3` | Invitación al sueño compartido | Pero hay un sueño que todavía les duele: una aldea en un valle entre montañas nevadas, cabañas de madera alrededor de un lago… y sombras de energía oscura. |
+| `AHUEHUETE_13.mp3` | Invitación al sueño compartido | Cierren los ojos, pequeños. Vamos a soñarlo juntos. |
+| `AHUEHUETE_14.mp3` | Después del sueño | Ahora saben por qué ella perdió el vuelo… y quién se lo devolvió. |
+| `AHUEHUETE_15.mp3` | Después del sueño | ¿Reconocen la capilla? En otra vida, al pie de un castillo al borde de un acantilado, ahí mismo se casaron. |
+| `AHUEHUETE_16.mp3` | Después del sueño | Ese será el próximo sueño. Cuando estén listos, aquí estaré. (Continuará) |
