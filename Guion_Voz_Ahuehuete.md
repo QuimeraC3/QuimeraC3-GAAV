@@ -31,4 +31,6 @@ Suno está hecho para música, así que para voz hablada los resultados varían:
 | `AHUEHUETE_13.mp3` | Invitación al sueño compartido | Cierren los ojos, pequeños. Vamos a soñarlo juntos. |
 | `AHUEHUETE_14.mp3` | Después del sueño | Ahora saben por qué ella perdió el vuelo… y quién se lo devolvió. |
 | `AHUEHUETE_15.mp3` | Después del sueño | ¿Reconocen la capilla? En otra vida, al pie de un castillo al borde de un acantilado, ahí mismo se casaron. |
-| `AHUEHUETE_16.mp3` | Después del sueño | Ese será el próximo sueño. Cuando estén listos, aquí estaré. (Continuará) |
+| `AHUEHUETE_16.mp3` | Después de la boda (v54: texto nuevo) | Todavía queda un último recuerdo, el más grande de todos. Cuando estén listos, aquí estaré. (Continuará) |
+| `AHUEHUETE_17.mp3` | Antes del sueño de la boda | Cierren los ojos otra vez. Esta vez el sueño huele a mar y a flores. |
+| `AHUEHUETE_18.mp3` | Después de la boda | Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta. |

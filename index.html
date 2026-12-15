@@ -1331,16 +1331,18 @@ async function start(THREE, A) {
   
     /* ---------- branquias: 3 ramas por lado con fimbrias ---------- */
     const gills = [];
+    /* v54 · canas en las branquias (sin cabello: los ajolotes solo tienen branquias). Solo Xibalbá, en el sueño de la boda */
+    const fimM = WILD ? gillM : gillM.clone(); if (!WILD) fimM.color.set(0xffffff); const gBase = new THREE.Color(0xe2486c), gSilver = new THREE.Color(0xf4f6fa), _gc = new THREE.Color(); let canasK = 0;
     const fimG = new THREE.CapsuleGeometry(.0085, .078, 4, 8); fimG.translate(0, .048, 0);   // v39: fimbrias más finas y abundantes
     [-1, 1].forEach((s) => [[.55, .95], [.05, 1.12], [-.42, .95]].forEach(([ang, len], k) => {
       const root = new THREE.Group(); root.position.set(s * .36, .02 - k * .04, -.08); root.rotation.set(0, s * .22, 0); head.add(root);
       const L = .3 * len, pts = []; for (let i = 0; i <= 8; i++) { const u = i / 8; pts.push(V(s * L * u * Math.cos(ang * .6), Math.sin(ang) * L * u + .03 * Math.sin(u * 3), -L * .38 * u * u)); }
       const curve = new THREE.CatmullRomCurve3(pts); const tg = new THREE.TubeGeometry(curve, 24, .019, 10); { const p = tg.attributes.position; const n = p.count; for (let i = 0; i < n; i++) { /* afinar hacia la punta */ } }
       const stalk = new THREE.Mesh(tg, gillM); root.add(stalk);
-      const N = 30, im = new THREE.InstancedMesh(fimG, gillM, N * 2), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+      const N = 30, im = new THREE.InstancedMesh(fimG, fimM, N * 2), us = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
       for (let i = 0; i < N * 2; i++) { const u = .12 + .86 * ((i >> 1) / N), P = curve.getPoint(u), T = curve.getTangent(u); const side = i & 1 ? 1 : -1;
-        e.set(side * .9 + (Math.random() - .5) * .3, 0, Math.atan2(T.y, T.x) - Math.PI / 2 + s * .2); q.setFromEuler(e); const sc = .75 + .5 * Math.sin(u * Math.PI); m.compose(P, q, V(sc, sc * (1.1 - .4 * u), sc)); im.setMatrixAt(i, m); }
-      root.add(im); gills.push({ root, s, k, ph: Math.random() * 6 });
+        e.set(side * .9 + (Math.random() - .5) * .3, 0, Math.atan2(T.y, T.x) - Math.PI / 2 + s * .2); q.setFromEuler(e); const sc = .75 + .5 * Math.sin(u * Math.PI); m.compose(P, q, V(sc, sc * (1.1 - .4 * u), sc)); im.setMatrixAt(i, m); us.push(u); if (!WILD) im.setColorAt(i, gBase); }
+      root.add(im); gills.push({ root, s, k, ph: Math.random() * 6, im, us });
     }));
   
     /* ---------- espejo frontal (instrumento de exploración) ---------- */
@@ -1544,8 +1546,10 @@ async function start(THREE, A) {
     function updateO(t, dt, cam, st) { update0(t, dt, cam, st); if (outfit === 'black' && st && st.avatar) { const sp = Math.min(1, (st.speed || 0) * .25); cape.rotation.x = -.06 - .32 * sp - .4 * (st.swim || 0) * (st.fly ? 1 : 0) + .02 * Math.sin(t * 2.1); } }
     const wGlow = new THREE.Mesh(new THREE.CircleGeometry(.03, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.8, 2.4), toneMapped: false, transparent: true, opacity: 0 })); wGlow.rotation.y = Math.PI / 2; wGlow.position.x = .072; watch.add(wGlow);
     const wHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(haloC), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); wHalo.scale.setScalar(.3); wHalo.position.x = .09; watch.add(wHalo);
+    const setCanas = (k) => { if (WILD || Math.abs(k - canasK) < .01) return; canasK = k;
+      gills.forEach((g) => { const f = [.55, .85, 1][g.k]; g.us.forEach((u, i) => { const w = k * f * THREE.MathUtils.smoothstep(u, .3, .85); g.im.setColorAt(i, _gc.copy(gBase).lerp(gSilver, w)); }); g.im.instanceColor.needsUpdate = true; }); };
     const watchGlow = (k) => { wGlow.material.opacity = k; wHalo.material.opacity = .8 * k; };
-    return { group: G, update: updateO, setOutfit, watchGlow, outfitOf: () => outfit, lamp: mir, led: lensM, halo, watch, hand: R.hand };
+    return { group: G, head, update: updateO, setOutfit, watchGlow, setCanas, outfitOf: () => outfit, lamp: mir, led: lensM, halo, watch, hand: R.hand };
   }
   
   /* Medallón con borde de ADN y anillo con el nombre del Dr. Cerezo */
@@ -1810,7 +1814,7 @@ async function start(THREE, A) {
     const b = $('lamp-button'); if (b) b.textContent = 'Lámpara: ' + (AV.lampOn ? 'Sí' : 'No');
     if (!LAMP_ZONES.includes(currentZone)) showToast('La lámpara del reloj ilumina en el Sótano 01 y en el mundo de Patlānāxōlōmeh.', 2800);
   }
-  function lampStep(dt) { const want = AV.lampOn && LAMP_ZONES.includes(currentZone) && AXV.swimK < .5 && !FLY.on && !(AV.sit > .5); AV.lampK += ((want ? 1 : 0) - AV.lampK) * Math.min(1, dt * 6); }
+  function lampStep(dt) { const want = AV.lampOn && !AV.noLamp && LAMP_ZONES.includes(currentZone) && AXV.swimK < .5 && !FLY.on && !(AV.sit > .5); AV.lampK += ((want ? 1 : 0) - AV.lampK) * Math.min(1, dt * 6); }
   function holoToggle() { if (!(typeof QS !== 'undefined' && QS.on())) return; HOLO.on = !HOLO.on; try { initSFX(); labWing.tone(HOLO.on ? [660, 990, 1320] : [990, 660], 'sine', .12, .03); } catch (e) {} }
   function holoUpdate(dt) {
     if (!HOLO.spr) { HOLO.c = makeCanvas(512, 464); const t = canvasTex(HOLO.c, true, false); HOLO.spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); HOLO.spr.visible = false; HOLO.spr.renderOrder = 20; scene.add(HOLO.spr); }
@@ -1866,7 +1870,7 @@ async function start(THREE, A) {
     AV.root.position.set(camera.position.x - Math.sin(yaw) * AV.shift * AV.k, (AXV.surf + .2) * AXV.swimK + (landY * (1 - AV.sit) + .2 * AV.sit) * (1 - AXV.swimK), camera.position.z - Math.cos(yaw) * AV.shift * AV.k); AV.root.rotation.y = AV.face;
     AXV.head.set(AV.root.position.x + Math.sin(AV.face) * (.35 + .75 * AXV.swimK), 0, AV.root.position.z + Math.cos(AV.face) * (.35 + .75 * AXV.swimK));
     avLamp(dt); avRipples(dt, sp); AV.root.scale.setScalar(.001 + AV.k * .999);
-    lampStep(dt); if (AV.A.setOutfit) AV.A.setOutfit(currentZone === 'sotano' || (DEBUG && window.__FORCEOUT) ? 'black' : 'coat');   // v52: Xibalbá de negro desde que baja al Sótano 01
+    lampStep(dt); if (AV.A.setCanas) AV.A.setCanas(AV.canas && avKey() !== 'chip' ? 1 : 0); if (AV.A.setOutfit) AV.A.setOutfit(currentZone === 'sotano' || (DEBUG && window.__FORCEOUT) ? 'black' : 'coat');   // v52: Xibalbá de negro desde que baja al Sótano 01
     AV.A.update(simT, dt, null, { avatar: true, tap: 0, lamp: 0, lampArm: AV.lampK, air: PHY.ground || FLY.on ? 0 : Math.min(1, Math.abs(PHY.vy) / 3 + .3), climb: PHY.climb, watch: HOLO.k, fly: FLY.k > .05, aura: Math.max(FLY.k * .9, AV.powerFx || 0), hand: !!FLY.holding, swim: Math.max(AXV.swimK, FLY.k), sit: AV.sit, speed: (CINE.on ? AV.cineSp || 0 : sp / WALK), pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
   }
   /* cámara del avatar: detrás de su cabeza (POV) o, mientras se mantiene R / L1, de frente (vista de reversa) */
@@ -2803,7 +2807,7 @@ function drawSpectrumLoop() {
     D.calc = function () {
       const n = new Date(), utc = n.getUTCHours() + n.getUTCMinutes() / 60 + n.getUTCSeconds() / 3600;
       const doy = Math.floor((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()) - Date.UTC(n.getUTCFullYear(), 0, 0)) / 864e5);
-      const local = forced != null && !isNaN(forced) ? forced : ((utc - 6) % 24 + 24) % 24, solar = local + 6 + LON / 15;
+      const local = D.hourOv != null ? D.hourOv : forced != null && !isNaN(forced) ? forced : ((utc - 6) % 24 + 24) % 24, solar = local + 6 + LON / 15;
       const dec = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + doy) / 365), ha = (solar - 12) * 15 * Math.PI / 180;
       const se = Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(ha), ce = Math.sqrt(Math.max(0, 1 - se * se));
       const az = Math.atan2(-Math.sin(ha) * Math.cos(dec), Math.cos(LAT) * Math.sin(dec) - Math.sin(LAT) * Math.cos(dec) * Math.cos(ha));
@@ -5526,6 +5530,7 @@ renderLyrics();
   const CINE = { on: false };
   const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   function cineAngles(px, pz, at, py = BASE_EYE) { const p = typeof at === 'function' ? at() : at; const dx = p.x - px, dz = p.z - pz; return [Math.atan2(-dx, -dz), Math.max(-1.2, Math.min(1.2, Math.atan2(p.y - py, Math.hypot(dx, dz))))]; }
+  if (DEBUG) window.__CINET = (t) => { CINE.t = t; };
   function cinePlay(keys, opts = {}) {
     cineStop(true);
     CINE.on = true; CINE.keys = keys; CINE.useY = keys.some((k) => k.y != null); CINE.py = BASE_EYE; CINE.t = 0; CINE.opts = opts; CINE.events = (opts.events || []).map((e) => ({ ...e, fired: false })); CINE.lastStep = null; CINE.world = world;
@@ -8079,10 +8084,11 @@ renderLyrics();
     }
     /* v41 · CAPILLA transitable: portones de madera antiguos con vitrales, bancas a ambos lados del pasillo y,
        en lo alto del muro del fondo, un rosetón de doce divisiones con dos círculos concéntricos (antecedente del reloj) */
-    function buildChapel() {
-      const g = new THREE.Group(); g.position.copy(CHAPEL); g.rotation.y = Math.PI / 2; world.add(g);   // la fachada (+z local) mira al Este
+    function buildChapel(C = CHAPEL, out = null) {   // v54: también construye la capilla del sueño de la boda
+      const O = out || {};
+      const g = new THREE.Group(); g.position.copy(C); g.rotation.y = Math.PI / 2; world.add(g); O.g = g;   // la fachada (+z local) mira al Este
       const b = new Batch(), st = M.stoneLight, dk = M.stoneDark, wd = M.woodDark || dk, W = 9, L = 16, H = 7, T = .6, DW = 3.2, DH = 4.4;
-      const wbox = (x0, x1, z0, z1, p) => colliders.push({ box: [CHAPEL.x + z0, CHAPEL.x + z1, CHAPEL.z - x1, CHAPEL.z - x0], ...(p || {}) });   // local → mundo (giro de 90°)
+      const wbox = (x0, x1, z0, z1, p) => colliders.push({ box: [C.x + z0, C.x + z1, C.z - x1, C.z - x0], ...(p || {}) });   // local → mundo (giro de 90°)
       /* muros: fachada con vano de puerta, muro del fondo, laterales */
       b.box((W - DW) / 2, H, T, st, -(W + DW) / 4, H / 2, L / 2, { tile: 1.6 }); b.box((W - DW) / 2, H, T, st, (W + DW) / 4, H / 2, L / 2, { tile: 1.6 }); b.box(DW, H - DH - 1.6, T, st, 0, DH + 1.6 + (H - DH - 1.6) / 2, L / 2, { tile: 1.6 });
       b.box(W, H, T, st, 0, H / 2, -L / 2, { tile: 1.6 }); b.box(T, H, L, st, -W / 2, H / 2, 0, { tile: 1.6 }); b.box(T, H, L, st, W / 2, H / 2, 0, { tile: 1.6 });
@@ -8112,10 +8118,10 @@ renderLyrics();
         x.strokeStyle = '#c79a55'; x.lineWidth = 7; x.beginPath(); x.roundRect(40, 60, 176, 330, [88, 88, 8, 8]); x.stroke();
         x.fillStyle = '#1d1712'; [440, 520, 600].forEach((y) => x.fillRect(0, y, 256, 14)); x.fillStyle = '#9a8a70'; for (let i = 0; i < 9; i++) [447, 527, 607].forEach((y) => { x.beginPath(); x.arc(14 + i * 29, y, 4, 0, 7); x.fill(); });
         return canvasTex(c, true, false); })();
-      S.chapelDoors = [];
+      O.doors = [];
       [-1, 1].forEach((s) => { const piv = new THREE.Group(); piv.position.set(s * DW / 2, 0, L / 2 + .05); g.add(piv);
         const leaf = new THREE.Mesh(new THREE.BoxGeometry(DW / 2 - .04, DH, .14), [wd, wd, wd, wd, new THREE.MeshStandardMaterial({ map: doorTex, roughness: .6, emissive: 0xffffff, emissiveMap: doorTex, emissiveIntensity: .35 }), new THREE.MeshStandardMaterial({ map: doorTex, roughness: .6, emissive: 0xffffff, emissiveMap: doorTex, emissiveIntensity: .35 })]);
-        leaf.position.set(-s * (DW / 4), DH / 2, 0); piv.add(leaf); const ring = new THREE.Mesh(new THREE.TorusGeometry(.12, .025, 8, 20), M.gold); ring.position.set(-s * (DW / 2 - .35), 1.9, .12); piv.add(ring); S.chapelDoors.push({ piv, s, a: 0 }); });
+        leaf.position.set(-s * (DW / 4), DH / 2, 0); piv.add(leaf); const ring = new THREE.Mesh(new THREE.TorusGeometry(.12, .025, 8, 20), M.gold); ring.position.set(-s * (DW / 2 - .35), 1.9, .12); piv.add(ring); O.doors.push({ piv, s, a: 0 }); });
       const lun = new THREE.Mesh(new THREE.CircleGeometry(DW / 2, 32, 0, Math.PI), new THREE.MeshBasicMaterial({ map: roseTex(), toneMapped: false, side: THREE.DoubleSide })); lun.position.set(0, DH, L / 2 + .02); g.add(lun);
       /* rosetón del fondo: doce divisiones y dos círculos concéntricos, como la esfera de un reloj */
       const rose = new THREE.Mesh(new THREE.CircleGeometry(1.8, 64), new THREE.MeshBasicMaterial({ map: clockRoseTex(), toneMapped: false, side: THREE.DoubleSide })); rose.position.set(0, H - 1.95, -L / 2 + .32); g.add(rose);
@@ -8128,7 +8134,8 @@ renderLyrics();
       [-1, 1].forEach((s) => { const l = makeGlowSprite(0xffd39a, 1.8, .7); l.position.set(s * 2.3, 3.2, L / 2 + .75); g.add(l); });
       const lp = new THREE.Vector3(); g.localToWorld(lp.set(0, 3.4, 1.5)); addEmitter(lp.clone(), 0xffc888, 30, 14, .1); g.localToWorld(lp.set(0, 2.6, -L / 2 + 2.4)); addEmitter(lp.clone(), 0xffb870, 22, 10, .15);
       g.localToWorld(lp.set(0, 3, L / 2 + 4)); addEmitter(lp.clone(), 0xffc888, 12, 12, .1);
-      S.chapelDoorW = new THREE.Vector3(); g.localToWorld(S.chapelDoorW.set(0, 0, L / 2 + .3));
+      O.doorW = new THREE.Vector3(); g.localToWorld(O.doorW.set(0, 0, L / 2 + .3));
+      if (!out) { S.chapelDoors = O.doors; S.chapelDoorW = O.doorW; } return O;
     }
     function clockRoseTex() {
       const c = makeCanvas(512, 512), x = c.getContext('2d'), C = 256, cols = ['#2f5fd8', '#c8325a', '#e6b13c', '#2fae8a', '#8a4ed0', '#e0782c'];
@@ -8198,7 +8205,7 @@ renderLyrics();
     function forestUpdate(t, dt) {
       themeStep(dt, !S.fin && !THEME.mute && (camera.position.z < MOUTH_Z - 1 || !!S.lake || !!THEME.force));
       if (TT.tango) TT.tango.volume = ambientOn && !document.hidden ? (TT.duck ? .22 : .85) : 0;
-      { const outT = DR.on ? S.outTitle : S.lake ? 2 : camera.position.z < MOUTH_Z - 1 ? 1 : 0; if (outT !== S.outTitle) { S.outTitle = outT; zoneTitle.textContent = ['Sótano 01 · El corazón del Instituto', 'Bosque de las Luciérnagas', 'Lago de las Dos Lunas'][outT]; } }   // v41
+      { const outT = DR.on || WD.on ? S.outTitle : S.lake ? 2 : camera.position.z < MOUTH_Z - 1 ? 1 : 0; if (outT !== S.outTitle) { S.outTitle = outT; zoneTitle.textContent = ['Sótano 01 · El corazón del Instituto', 'Bosque de las Luciérnagas', 'Lago de las Dos Lunas'][outT]; } }   // v41
       if (S.sky) S.sky.position.copy(camera.position);
       if (S.fallTex) S.fallTex.offset.y += dt * 1.6;
       if (S.wisps) wispUpdate(t, dt); chapelUpdate(dt); lakeUpdate(t, dt);
@@ -8369,7 +8376,7 @@ renderLyrics();
         document.body.classList.toggle('qb-cine', !!CINE.on);
         clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
         if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
-        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
       });
       setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
       setTimeout(() => { if (currentZone !== 'sotano') return; const sup = typeof QS !== 'undefined' && QS.on(); if (sup && /[?&]final=1/.test(location.search)) { S.done = true; finaleStart(); return; } if ((o.from === 'elevcab' || o.title) && sup) titleStart(); else arrivalCine(); }, 350);
@@ -8497,9 +8504,9 @@ renderLyrics();
       ptlRefresh();
       /* vuelo: suelo bajo el ajolote (lago más allá del acantilado), límites y aterrizajes */
       FLY.can = () => currentZone === 'sotano' && (camera.position.z < MOUTH_Z - 1 || !!S.lake);
-      FLY.ground = (x, z) => DR.on ? phySupport(x, z) : z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
+      FLY.ground = (x, z) => DR.on || WD.on ? phySupport(x, z) : z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
       FLY.onTake = () => { S.lake = false; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: 19 }; AXV.swimK = 0; };
-      FLY.onLand = (p, g) => { if (DR.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
+      FLY.onLand = (p, g) => { if (DR.on || WD.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
     }
     const hillH = (x, z) => -3 + 34 * Math.sqrt(Math.max(0, 1 - (x / 64) ** 2 - ((z + 20) / 50) ** 2)) + 1.5;   // sobre la caverna no se aterriza: se vuela por encima de la colina
     function ptlRefresh() { PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && (!q.d.clock || PTL.s.clock); q.on = on; q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
@@ -8536,7 +8543,8 @@ renderLyrics();
       const s = PTL.s, n = s.n;
       if (!s.met) { dlg([['Ah… por fin despiertan. Llevo siglos escuchando el viento, esperando el aleteo de dos guardianes.', '01'], ['No me miren así: sé quiénes fueron. Ella se formaba para proteger el mundo antiguo; tú eras su guardián. Volaban tomados de la mano.', '02'], ['La Niebla del Olvido rompió el Corazón del Instituto en seis <b>Cuarzos de la Memoria</b>. Cada uno guarda un recuerdo de su vida anterior.', '03'], ['Uno duerme en la caverna, otro en lo hondo del bosque, otro en el lago bajo la cascada, otro espera a que despierte el reloj de la capilla, otro se esconde en la niebla del acantilado… y el último, donde solo llegan quienes vuelan.', '04'], ['Ya los dibujé en su <b>mapa de cuero</b>; el mapa se irá pirograbando a medida que caminen. Vayan, pequeños. Aquí estaré, con mis raíces en la tierra y mis ramas en el cielo.', '05']], () => { s.met = true; ptlSave(); ptlRefresh(); MAPQ.zone = null; showToast('Los seis Cuarzos de la Memoria aparecen en tu mapa de cuero.', 4200); }); return; }
       if (n >= 6 && !s.dream) { dlg([['Los seis cuarzos han vuelto. El Corazón late otra vez, ¿lo sienten?', '11'], ['Pero hay un sueño que todavía les duele: una aldea en un valle entre montañas nevadas, cabañas de madera alrededor de un lago… y sombras de energía oscura.', '12'], ['Cierren los ojos, pequeños. Vamos a soñarlo juntos.', '13']], () => dreamStart()); return; }
-      if (n >= 6 && s.dream) { dlg([['Ahora saben por qué ella perdió el vuelo… y quién se lo devolvió.', '14'], ['¿Reconocen la capilla? En otra vida, al pie de un castillo al borde de un acantilado, ahí mismo se casaron.', '15'], ['Ese será el próximo sueño. Cuando estén listos, aquí estaré. <i>(Continuará)</i>', '16']]); return; }
+      if (n >= 6 && s.dream && !s.wed) { dlg([['Ahora saben por qué ella perdió el vuelo… y quién se lo devolvió.', '14'], ['¿Reconocen la capilla? En otra vida, al pie de un castillo al borde de un acantilado, ahí mismo se casaron.', '15'], ['Cierren los ojos otra vez. Esta vez el sueño huele a mar y a flores.', '17']], () => wedStart()); return; }
+      if (n >= 6 && s.wed) { dlg([['Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta.', '18'], ['Todavía queda un último recuerdo, el más grande de todos. Cuando estén listos, aquí estaré. <i>(Continuará)</i>', '16']]); return; }
       const L = [`Llevan <b>${n} de 6</b> Cuarzos de la Memoria.`];
       if (!s.clock) L.push(['El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora de los despiertos… la misma que guarda tu reloj de oro.', '06']);
       if (s.power && !s.fogGone && !s.got[4]) L.push(isXib() ? ['En el borde del acantilado, la niebla esconde un cuarzo. Tu <b>Mandoble de Luz</b> (tecla F · L2) puede cortarla.', '07'] : ['En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu <b>Escudo de los Elementos</b> (tecla F · L2) no podrá robarte el aliento.', '08']);
@@ -8568,15 +8576,19 @@ renderLyrics();
     }
     function paintMemory(cv, k) {
       const x = cv.getContext('2d'), W = cv.width, H = cv.height, R = (a) => Math.random() * a;
-      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a'], ['#06040c', '#1a1030']];
+      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a'], ['#06040c', '#1a1030'], ['#3a2458', '#f2a35e']];
       const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, skies[k][0]); g.addColorStop(1, skies[k][1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      if (k !== 2) for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
+      if (k !== 2 && k !== 7) for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
       const moon = (mx, my, r, c) => { x.fillStyle = c; x.shadowColor = c; x.shadowBlur = 30; x.beginPath(); x.arc(mx, my, r, 0, 7); x.fill(); x.shadowBlur = 0; };
-      if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
+      if (k === 7) moon(W * .8, H * .6, 44, '#ffcf7a'); else if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
       const ink = '#0d0a14', fig = (px, py, s, girl, robe) => { x.fillStyle = ink; x.beginPath(); x.arc(px, py - 22 * s, 6 * s, 0, 7); x.fill(); x.beginPath(); x.moveTo(px - (robe ? 9 : 6) * s, py); x.lineTo(px + (robe ? 9 : 6) * s, py); x.lineTo(px + 3 * s, py - 16 * s); x.lineTo(px - 3 * s, py - 16 * s); x.closePath(); x.fill(); if (girl) { x.beginPath(); x.moveTo(px - 5 * s, py - 24 * s); x.quadraticCurveTo(px - 11 * s, py - 14 * s, px - 7 * s, py - 8 * s); x.lineTo(px - 4 * s, py - 18 * s); x.fill(); } };
       const glow = (px, py, r) => { const gg = x.createRadialGradient(px, py, 0, px, py, r); gg.addColorStop(0, 'rgba(140,220,255,.95)'); gg.addColorStop(1, 'rgba(80,160,255,0)'); x.fillStyle = gg; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
       const ground = (yy, c) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 12; i++) x.lineTo(i / 12 * W, yy + Math.sin(i * 1.7) * 10); x.lineTo(W, H); x.fill(); };
       const tower = (tx, ty, w, h) => { x.fillStyle = ink; x.fillRect(tx - w / 2, ty - h, w, h); x.beginPath(); x.moveTo(tx - w / 2 - 6, ty - h); x.lineTo(tx, ty - h - w * 1.1); x.lineTo(tx + w / 2 + 6, ty - h); x.fill(); x.fillStyle = '#ffd890'; x.fillRect(tx - 4, ty - h * .7, 8, 12); };
+      if (k === 7) { x.fillStyle = 'rgba(40,40,90,.85)'; x.fillRect(0, H * .66, W, H * .34); x.fillStyle = 'rgba(255,190,110,.5)'; for (let i = 0; i < 14; i++) x.fillRect(W * .72 + R(W * .16), H * .68 + i * 7, 20 + R(40), 2);
+        x.fillStyle = ink; x.beginPath(); x.moveTo(0, H * .64); x.quadraticCurveTo(W * .2, H * .36, W * .42, H * .58); x.lineTo(W * .56, H * .62); x.lineTo(W * .6, H); x.lineTo(0, H); x.fill(); tower(W * .12, H * .48, 26, 70); tower(W * .22, H * .44, 30, 96); tower(W * .32, H * .5, 22, 60);
+        x.fillRect(W * .4, H * .52, 50, 34); x.beginPath(); x.moveTo(W * .4 - 4, H * .52); x.lineTo(W * .4 + 25, H * .45); x.lineTo(W * .4 + 54, H * .52); x.fill(); x.fillRect(W * .4 + 22, H * .4, 6, 14); x.fillStyle = '#ffd890'; x.beginPath(); x.arc(W * .4 + 25, H * .56, 6, 0, 7); x.fill();
+        fig(W * .5, H * .66, 1.25, 0, 1); fig(W * .54, H * .665, 1.0, 1, 1); for (let i = 0; i < 30; i++) { x.fillStyle = 'rgba(255,240,245,.8)'; x.fillRect(R(W * .6), H * .3 + R(H * .4), 2, 2); } }
       if (k === 0) { ground(H * .78, '#140e1c'); tower(W * .2, H * .78, 46, 170); fig(W * .45, H * .8, 1.4, 0, 1); fig(W * .52, H * .8, 1.5, 0, 1); fig(W * .59, H * .8, 1.4, 0, 1); [0, 1, 2, 3].forEach((i) => fig(W * (.4 + i * .07), H * .9, .8)); glow(W * .66, H * .38, 30); fig(W * .66, H * .43, .9); }
       if (k === 1) { ground(H * .74, '#0a0c18'); tower(W * .82, H * .74, 40, 150); fig(W * .42, H * .76, 1.0); fig(W * .48, H * .76, 1.1); x.strokeStyle = ink; x.lineWidth = 3; x.beginPath(); x.moveTo(W * .425, H * .735); x.lineTo(W * .475, H * .735); x.stroke(); glow(W * .41, H * .7, 14); glow(W * .49, H * .7, 14); }
       if (k === 2) { ground(H * .72, '#3e6a3a'); for (let i = 0; i < 140; i++) { x.fillStyle = ['#ff8ab8', '#ffe070', '#ffffff', '#c890ff'][i % 4]; x.beginPath(); x.arc(R(W), H * .74 + R(H * .26), 2.5 + R(2.5), 0, 7); x.fill(); } fig(W * .3, H * .86, 1.3, 1); for (let i = 0; i < 9; i++) glow(W * (.18 + R(.25)), H * (.55 + R(.2)), 6); tower(W * .85, H * .72, 36, 120); [0, 1, 2].forEach((i) => fig(W * (.66 + i * .05), H * .74, .9, 0, 1)); fig(W * .52, H * .8, 1.1); }
@@ -8654,7 +8666,7 @@ renderLyrics();
       for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dz * dz > 5) continue; const x2 = cx + dx, z2 = cz + dz; if (x2 < 0 || z2 < 0 || x2 > 79 || z2 > 119) continue; const k = x2 + z2 * 80; if (!PTL.ex[k]) { PTL.ex[k] = 1; ch = true; } }
       if (ch) { MAPQ.dirty = true; clearTimeout(PTL.exT); PTL.exT = setTimeout(() => { let b = ''; for (let i = 0; i < PTL.ex.length; i++) b += String.fromCharCode(PTL.ex[i]); s.ex = btoa(b); ptlSave(); }, 1500); }
     }
-    if (DEBUG) window.__PTL = { s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
+    if (DEBUG) window.__PTL = { wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
     function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: PTL.q[i] && PTL.q[i].on })), ex: PTL.ex, ahu: AHU } : null; }
 
     /* =====================================================================================
@@ -8816,6 +8828,134 @@ renderLyrics();
       });
     }
     function memoryShowCustom(title, paras, paint, done) { MEM.push({ t: title, p: paras }); const k = MEM.length - 1; memoryShow(k, () => { MEM.pop(); if (done) done(); }); paintMemory($('ptl-mem').querySelector('canvas'), paint); }
+
+    /* ---------- v54 · EL SUEÑO DE LA BODA: la capilla al pie del castillo, al borde del acantilado ----------
+       Atardecer sobre el mar. Él camina a la izquierda de ella; ella, a su derecha, rumbo al altar.
+       A mitad del pasillo ella levanta la mirada y descubre las canas de sus branquias laterales: las de esta vida, que Xibalbá no tenía. */
+    const WV = new THREE.Vector3(-1600, 0, -1150), WEDGE = WV.z + 34;   // capilla del sueño; el borde del acantilado (al Oeste, +z)
+    const WD = { on: false, built: false, ph: '' };
+    function wedBuild() {
+      if (WD.built && WD.world === world) return; WD.built = true; WD.world = world;
+      const g = new THREE.Group(); world.add(g); WD.g = g;
+      const grass = keep(new THREE.MeshStandardMaterial({ color: 0x3c5a2c, roughness: 1 })), rock = keep(new THREE.MeshStandardMaterial({ color: 0x6a5a4c, roughness: .95, flatShading: true })), sea = keep(new THREE.MeshStandardMaterial({ color: 0x1c3c5c, roughness: .18, metalness: .55, emissive: 0x2a1408, emissiveIntensity: .5 }));
+      /* la meseta, el acantilado y el mar */
+      const gr = new THREE.Mesh(new THREE.PlaneGeometry(520, 300, 26, 15), grass); gr.rotation.x = -Math.PI / 2; gr.position.set(WV.x, -.02, WEDGE - 150); g.add(gr);
+      { const p = gr.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), wx = WV.x + x, wz = WEDGE - 150 - y, d = Math.hypot(wx - WV.x, wz - WV.z); if (d > 40) p.setZ(i, Math.min(6, (d - 40) * .03) * (1 + Math.sin(x * .05) * .5)); } gr.geometry.computeVertexNormals(); }
+      const cf = new THREE.PlaneGeometry(520, 90, 52, 9); { const p = cf.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, (Math.random() - .5) * 5 + Math.sin(p.getX(i) * .09) * 4); cf.computeVertexNormals(); }
+      const cliff = new THREE.Mesh(cf, rock); cliff.position.set(WV.x, -45, WEDGE + 1.5); cliff.rotation.y = Math.PI; g.add(cliff);
+      for (let i = 0; i < 46; i++) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(3 + Math.random() * 7, 0), rock); r.position.set(WV.x - 250 + Math.random() * 500, -70 + Math.random() * 6, WEDGE + 4 + Math.random() * 14); g.add(r); }
+      const sm = new THREE.Mesh(new THREE.PlaneGeometry(3000, 1600), sea); sm.rotation.x = -Math.PI / 2; sm.position.set(WV.x, -72, WEDGE + 790); g.add(sm); WD.sea = sm;
+      /* el sol poniéndose sobre el mar */
+      const sun = makeGlowSprite(0xffb060, 260, .95); sun.material.fog = false; sun.position.set(WV.x + 260, 70, WV.z + 1400); g.add(sun); const sun2 = makeGlowSprite(0xffe0a0, 90, 1); sun2.material.fog = false; sun2.position.copy(sun.position); g.add(sun2);
+      const glit = makeGlowSprite(0xffa050, 160, .35); glit.material.fog = false; glit.scale.set(90, 420, 1); glit.position.set(WV.x + 200, -60, WV.z + 900); g.add(glit);
+      /* el castillo sobre la colina (al Norte, detrás del altar): el que el Instituto Quimera recuerda */
+      const hg = new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2); const hill = new THREE.Mesh(hg, grass); hill.scale.set(70, 26, 60); hill.position.set(WV.x - 92, -2, WV.z - 6); g.add(hill);
+      const cb = new Batch(), wm = M.stoneLight, CX = WV.x - 92, CY = 22, CZ = WV.z - 6;
+      cb.box(40, 14, 26, wm, CX, CY + 7, CZ, { tile: 3 }); cb.box(18, 24, 14, wm, CX - 3, CY + 12, CZ + 2, { tile: 3 });
+      [[18, -12], [18, 12], [-18, -12], [-18, 12], [-8, 14]].forEach(([dx, dz], k) => { cb.cyl(3.8, 4.2, 26 + k * 3, 14, wm, CX + dx, CY + 13 + k * 1.5, CZ + dz); cb.cone(5, 9, 14, M.roof || M.stoneDark, CX + dx, CY + 30.5 + k * 3, CZ + dz); });
+      cb.build(g);
+      for (let i = 0; i < 34; i++) { const w = makeGlowSprite(Math.random() < .8 ? 0xffd08a : 0xffeecc, 2, .75); w.position.set(CX + 13.2, CY + 4 + Math.random() * 18, CZ - 12 + Math.random() * 24); w.material.fog = false; g.add(w); }
+      /* sendero de la puerta del castillo a la capilla */
+      const pathM = keep(new THREE.MeshStandardMaterial({ color: 0x8a7a62, roughness: 1 })); for (let i = 0; i < 30; i++) { const u = i / 29, s = new THREE.Mesh(new THREE.CircleGeometry(1.1 + Math.random() * .4, 7), pathM); s.rotation.x = -Math.PI / 2; s.position.set(THREE.MathUtils.lerp(CX + 30, WV.x + 12, u), .02, THREE.MathUtils.lerp(CZ - 14, WV.z, u) + Math.sin(u * 5) * 3); g.add(s); }
+      /* la capilla (la misma que guarda el Sótano 01) */
+      WD.ch = buildChapel(WV, {}); g.attach(WD.ch.g);
+      /* faroles en el camino y pétalos que caen dentro de la capilla */
+      for (let k = 0; k < 6; k++) [-1, 1].forEach((s) => { const l = makeGlowSprite(0xffcf8a, 1.4, .85); l.position.set(WV.x + 10 + k * 3.2, 1.3, WV.z + s * 2.2); g.add(l); const p = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, 1.2, 6), M.woodDark || M.stoneDark); p.position.set(l.position.x, .6, l.position.z); g.add(p); });
+      const PN = 260, pp = new Float32Array(PN * 3); for (let i = 0; i < PN; i++) { pp[i * 3] = WV.x - 7 + Math.random() * 22; pp[i * 3 + 1] = Math.random() * 6; pp[i * 3 + 2] = WV.z + (Math.random() - .5) * 7; }
+      const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); WD.pet = new THREE.Points(pg, keep(new THREE.PointsMaterial({ color: 0xfff0f4, size: .09, transparent: true, opacity: .9, depthWrite: false }))); WD.pet.frustumCulled = false; g.add(WD.pet);
+      g.visible = false;
+      /* los dos, en el recuerdo: ella de blanco; él de negro y con las canas de esta vida en las branquias */
+      WD.npc = {}; [['xib', AV_PROFILES.xib.opt], ['chip', AV_PROFILES.chip.opt]].forEach(([k, o]) => { const A = makeGizmogwai(THREE, { ...o, outfit: 'black' }); A.group.scale.setScalar(avScale(k)); if (A.setCanas && k === 'xib') A.setCanas(1); const r = new THREE.Group(); r.add(A.group); r.visible = false; r.traverse((x) => { x.frustumCulled = false; }); world.add(r); WD.npc[k] = { A, r, st: { avatar: true, speed: 0 } }; });
+      WD.hH = {}; const hv = new THREE.Vector3(); Object.entries(WD.npc).forEach(([k, n]) => { n.A.update(0, .016, null, n.st); n.r.updateMatrixWorld(true); WD.hH[k] = n.A.head ? n.A.head.getWorldPosition(hv).y - n.r.position.y : 1.4 * avScale(k); });
+    }
+    const wNpc = (k, x, y, z, face, st) => { const n = WD.npc[k]; n.r.visible = true; n.r.position.set(x, y, z); n.r.rotation.y = face; n.st = Object.assign({ avatar: true, speed: 0, lamp: 0 }, st || {}); };
+    const LANE = { xib: WV.z + .56, chip: WV.z - .56 }, WFACE = -Math.PI / 2;   // caminando hacia el altar (−x): ella a la derecha de él (−z)
+    function wedStart() {
+      wedBuild(); WD.me = avKey(); WD.on = true; WD.ph = 'llegada'; PTL.busy = false; S.wedBounds = { ...zoneBounds };
+      dreamFade(() => {
+        WD.g.visible = true; (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 17.55; DAY.last = -1e9; WX.hold = true; THEME.mute = false; THEME.force = true; AV.canas = 1; AV.noLamp = true;
+        zoneBounds = { minX: WV.x - 200, maxX: WV.x + 160, minZ: WV.z - 160, maxZ: WEDGE - 1.2 }; zoneTitle.textContent = 'Sueño compartido · La capilla del acantilado'; S.outTitle = 9;
+        document.body.classList.add('ptl-on'); const C = (x, y, z) => new THREE.Vector3(x, y, z), X0 = WV.x + 13;
+        wNpc('xib', X0, 0, LANE.xib, WFACE); wNpc('chip', X0, 0, LANE.chip, WFACE);
+        cinePlay([
+          { t: 0, x: WV.x + 70, z: WEDGE - 4, y: 9, at: C(WV.x + 300, 40, WV.z + 1400) },
+          { t: 6, x: WV.x + 60, z: WEDGE - 12, y: 14, at: C(WV.x - 60, 30, WV.z - 6) },
+          { t: 12, x: WV.x + 34, z: WV.z + 18, y: 7, at: C(WV.x + 4, 3, WV.z) },
+          { t: 17, x: X0 + 5, z: WV.z, y: 1.5, at: C(X0, 1, WV.z) }
+        ], { silent: true, events: [
+          { t: .3, fn: () => setCaption('<strong>El sueño de la boda.</strong> Atardece sobre el mar. Al borde del acantilado, el viento sube por las rocas…') },
+          { t: 6.2, fn: () => setCaption('…y en lo alto de la colina, el castillo. El mismo que, muchas vidas después, el Instituto Quimera recordaría.') },
+          { t: 12.2, fn: () => setCaption('Al pie del castillo, la capilla. Sus puertas están abiertas.') }
+        ], done: () => wedWalk() });
+      });
+    }
+    function wedWalk() {
+      WD.ph = 'pasillo'; document.body.classList.remove('ptl-on'); const me = WD.me, other = me === 'chip' ? 'xib' : 'chip'; WD.npc[me].r.visible = false;
+      setCamera(WV.x + 13, BASE_EYE, LANE[me], Math.PI / 2, -.04);
+      setCaption(me === 'chip' ? 'Él camina a tu izquierda; tú, a su derecha. <strong>Avancen juntos hacia el altar</strong> (W · stick izquierdo).' : 'Ella camina a tu derecha; tú, a su izquierda. <strong>Avancen juntos hacia el altar</strong> (W · stick izquierdo).');
+      WD.other = other;
+    }
+    function wedUpdate(t, dt) {
+      if (WD.npc) Object.values(WD.npc).forEach((n) => { if (n.r.visible) n.A.update(simT, dt, null, n.st); });
+      if (!WD.on) return; const P = camera.position; if (scene.fog && scene.fog.density !== undefined) scene.fog.density = .0022;
+      if (WD.ch && WD.ch.doors) WD.ch.doors.forEach((d) => { d.a += (1.75 - d.a) * Math.min(1, dt * 1.6); d.piv.rotation.y = d.s * d.a; });
+      if (WD.pet) { const a = WD.pet.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * (.25 + (i % 5) * .04); a[i + 2] += Math.sin(t * .8 + i) * dt * .12; if (a[i + 1] < 0) a[i + 1] = 6; } WD.pet.geometry.attributes.position.needsUpdate = true; }
+      if (WD.sea) WD.sea.position.y = -72 + Math.sin(t * .4) * .3;
+      if (WD.ph === 'pasillo' || WD.ph === 'pasillo2') {
+        const me = WD.me; P.z = LANE[me]; if (FLY.on) FLY.on = false; if (P.x > WV.x + 15) P.x = WV.x + 15;
+        const sp = Math.hypot(vel.x, vel.z), cap = 1.7; if (sp > cap) { vel.x *= cap / sp; vel.z *= cap / sp; }   // paso solemne
+        const ox = AV.root && AV.root.visible ? AV.root.position.x : P.x; wNpc(WD.other, ox, P.x < WV.x - 3.9 ? .35 : (P.x < WV.x - 3.2 ? .2 : 0), LANE[WD.other], WFACE, { speed: Math.min(1, sp / WALK), turn: WD.other === 'chip' ? .18 : -.1 });
+        if (WD.ph === 'pasillo' && P.x < WV.x + 1.2) wedLook();
+        else if (WD.ph === 'pasillo2' && P.x < WV.x - 3.0) wedAltar();
+      }
+    }
+    /* la mirada: ella levanta los ojos hacia él y descubre sus canas */
+    function wedLook() {
+      WD.ph = 'mirada'; document.body.classList.add('ptl-on'); setCaption(''); const xm = WV.x + 1.0, C = (x, y, z) => new THREE.Vector3(x, y, z);
+      const hx = WD.hH.xib, hc = WD.hH.chip, eyeC = hc + .02, headX = hx + .02;
+      wNpc('xib', xm, 0, LANE.xib, WFACE, { turn: -.3 }); wNpc('chip', xm, 0, LANE.chip, WFACE, { turn: .5, pitch: -2.2 });
+      cinePlay([
+        { t: 0, x: xm + 3.4, z: WV.z, y: 1.25, at: C(xm, 1.0, WV.z) },
+        { t: 4, x: xm + 2.2, z: WV.z - .2, y: 1.15, at: C(xm, 1.1, WV.z) },
+        { t: 5.5, x: xm + .9, z: LANE.chip - .1, y: eyeC - .05, at: C(xm + .05, headX + .15, LANE.xib - .3) },
+        { t: 12.5, x: xm + .75, z: LANE.chip - .02, y: eyeC - .02, at: C(xm + .05, headX + .17, LANE.xib - .3) },
+        { t: 13.5, x: xm - 1.9, z: WV.z - 2.6, y: 1.05, at: C(xm, 1.05, WV.z) },
+        { t: 19, x: xm - 1.5, z: WV.z - 2.3, y: 1.1, at: C(xm, 1.1, WV.z) }
+      ], { silent: true, events: [
+        { t: .3, fn: () => setCaption('A mitad del pasillo, ella levanta la mirada hacia él…') },
+        { t: 5.8, fn: () => setCaption('…y descubre en sus branquias laterales unas hebras plateadas: las canas que Xibalbá nunca tuvo. Las de esta vida.') },
+        { t: 13.6, fn: () => { wNpc('chip', xm, 0, LANE.chip, WFACE, { turn: .35, pitch: -1.2 }); setCaption('Ella sonríe. Él camina a su izquierda; ella, a su derecha. Siguen juntos hacia el altar.'); } }
+      ], done: () => { WD.ph = 'pasillo2'; document.body.classList.remove('ptl-on'); WD.npc[WD.me].r.visible = false; setCamera(xm, BASE_EYE, LANE[WD.me], Math.PI / 2, -.04); setCaption('Sigan hacia el altar.'); } });
+    }
+    function wedBells() { try { initSFX(); [0, 1.1, 2.2, 3.3, 4.6].forEach((d, i) => setTimeout(() => labWing.tone([[523, 784], [440, 659], [392, 587], [523, 784], [349, 523]][i], 'sine', 1.6, .05), d * 1000)); } catch (e) {} }
+    function wedAltar() {
+      WD.ph = 'altar'; document.body.classList.add('ptl-on'); setCaption(''); const ax = WV.x - 5.0, C = (x, y, z) => new THREE.Vector3(x, y, z), rose = C(WV.x - 7.7, 5.05, WV.z);
+      wNpc('xib', ax, .35, WV.z + .5, Math.PI, { hug: .45 }); wNpc('chip', ax, .35, WV.z - .5, 0, { hug: .45, pitch: -1.6 });
+      cinePlay([
+        { t: 0, x: WV.x + 1.5, z: WV.z, y: 1.6, at: C(ax, 1.1, WV.z) },
+        { t: 6, x: WV.x - 2.6, z: WV.z + .1, y: 1.25, at: C(ax, 1.15, WV.z) },
+        { t: 11, x: WV.x - 2.2, z: WV.z, y: 1.9, at: rose },
+        { t: 16, x: WV.x - .5, z: WV.z, y: 2.6, at: rose },
+        { t: 17, x: WV.x + 42, z: WEDGE - 8, y: 16, at: C(WV.x - 10, 6, WV.z) },
+        { t: 27, x: WV.x + 80, z: WEDGE - 3, y: 30, at: C(WV.x - 40, 14, WV.z) }
+      ], { silent: true, events: [
+        { t: .3, fn: () => setCaption('Al pie del altar, frente a frente, se toman de las manos.') },
+        { t: 6.5, fn: () => { if (gradePass) gradePass.uniforms.uFlash.value = .35; setCaption('La luz del atardecer atraviesa el rosetón: doce divisiones y dos círculos, como la esfera de un reloj.'); } },
+        { t: 11.5, fn: () => { wedBells(); setCaption('Las campanas suenan sobre el acantilado y el mar…'); } },
+        { t: 17.5, fn: () => setCaption('…y ahí, en otra vida, al pie del castillo y al borde del acantilado, se casaron.') },
+        { t: 23, fn: () => setCaption('El sueño se desvanece. Pero ambos despiertan con la certeza de que ya se habían elegido antes.') }
+      ], done: () => wedEnd() });
+    }
+    function wedEnd() {
+      WD.on = false; WD.ph = '';
+      dreamFade(() => {
+        WD.g.visible = false; Object.values(WD.npc).forEach((n) => { n.r.visible = false; }); (S.moonRefl || []).forEach((g) => { g.visible = true; });
+        DAY.hourOv = null; DAY.last = -1e9; WX.hold = false; THEME.force = true; AV.canas = 0; AV.noLamp = false; document.body.classList.remove('ptl-on');
+        zoneBounds = { ...(S.forestBounds || S.wedBounds) }; S.lake = false; S.outTitle = -1; setCamera(ALTAR.x + 3.2, BASE_EYE, ALTAR.z + .4, Math.PI / 2, 0);
+        PTL.s.wed = true; ptlSave(); MAPQ.zone = null;
+        memoryShowCustom('El sueño de la boda · La capilla del acantilado', ['Atardecía sobre el mar cuando caminaron juntos hacia el altar: él a la izquierda de ella; ella, a su derecha.', 'A mitad del pasillo, ella levantó la mirada y descubrió en sus branquias las canas de esta vida, las que Xibalbá nunca tuvo.', 'Al pie del castillo y al borde del acantilado, se casaron. Por eso el Instituto Quimera guarda la misma capilla.'], 7, () => showToast('Despiertan en la capilla del Sótano 01, frente al altar. El Viejo Ahuehuete los espera.', 5200));
+      });
+    }
 
     /* ---------- v45 · FINAL: «Sosteniendo el viento», la canción de Tere para su papá ----------
        Después de que el Viejo Ahuehuete florece por última vez y se despide, todas las luciérnagas del bosque

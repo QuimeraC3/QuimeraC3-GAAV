@@ -509,3 +509,12 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - Chippewa 'Ol también tiene lámpara en el reloj. La lámpara de frente de Xibalbá solo aparece con la bata del Instituto.
 - Estaturas: Xibalbá es más alto (1.30) y Chippewa 'Ol un poco más pequeña (1.00). Se aplica al jugador, al multijugador, a la pareja del título y al sueño.
 - Corregido: la intensidad de la lámpara no se actualizaba (v52).
+
+## v54 · El sueño de la boda
+- Con los seis cuarzos y el sueño de la aldea completados, el Viejo Ahuehuete ofrece el segundo sueño: la capilla al pie del castillo, al borde del acantilado, al atardecer sobre el mar.
+- Llegada: cinemática del mar, el castillo en la colina y la capilla con las puertas abiertas.
+- Pasillo: el jugador camina hacia el altar (W o stick izquierdo) a paso solemne. Xibalbá va a la izquierda de Chippewa 'Ol y ella a su derecha, en los dos perfiles.
+- La mirada: a mitad del pasillo, ella levanta la vista y descubre las canas en las branquias laterales de él. Son las puntas plateadas de las branquias; no hay cabello. Xibalbá solo las tiene en este sueño.
+- Altar: frente a frente, tomados de las manos; luz en el rosetón, campanas y vista del acantilado. Al terminar despiertan frente al altar de la capilla del Sótano 01, con el recuerdo pintado «La capilla del acantilado».
+- Voz: se suman las líneas AHUEHUETE_17 y AHUEHUETE_18, y la 16 cambia de texto (ver Guion_Voz_Ahuehuete.md).
+- Prueba rápida (supervisión, ?debug): __PTL.wed().
