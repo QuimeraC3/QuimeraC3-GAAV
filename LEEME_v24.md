@@ -502,3 +502,10 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Capa negra con orilla dorada, que se mueve al caminar y al volar.
   - Guantes y botas negras, y la **espada estilo samurái** en la cadera izquierda.
 - **El cambio es automático:** cuando Xibalbá baja al Sótano 01 queda de negro, y al volver al Instituto se pone la bata. También los ven así el otro jugador (multijugador), los bailarines del tango, el sueño compartido y la caverna.
+
+## v53 · Lámpara del reloj y estaturas
+- La lámpara ya no va en la frente durante Patlānāxōlōmeh: los dos llevan la luz en el reloj de la muñeca izquierda.
+- Al encenderla (tecla L, R1 o botón «Lámpara»), el personaje eleva el brazo y el reloj ilumina el camino hacia donde mira. El holograma (H) es un comando aparte, y tiene prioridad si se usan los dos.
+- Chippewa 'Ol también tiene lámpara en el reloj. La lámpara de frente de Xibalbá solo aparece con la bata del Instituto.
+- Estaturas: Xibalbá es más alto (1.30) y Chippewa 'Ol un poco más pequeña (1.00). Se aplica al jugador, al multijugador, a la pareja del título y al sueño.
+- Corregido: la intensidad de la lámpara no se actualizaba (v52).
