@@ -558,7 +558,14 @@
     @keyframes ptlIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     #ptl-mem { position: fixed; inset: 0; z-index: 75; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at center, rgba(30,18,6,.82), rgba(4,2,0,.96)); opacity: 0; transition: opacity .9s; cursor: pointer; }
     #ptl-mem.show { opacity: 1; }
-    #ptl-mem[hidden], #ptl-clock[hidden], #ptl-title[hidden], #ptl-dlg[hidden] { display: none !important; }   /* v51.1: ocultos de verdad (no tapan el ratón) */
+    #ptl-mem[hidden], #ptl-clock[hidden], #ptl-title[hidden], #ptl-dlg[hidden], #fly-hud[hidden] { display: none !important; }
+    /* v55 · indicador de vuelo */
+    #fly-hud { position: fixed; z-index: 18; left: 16px; bottom: 150px; width: 214px; padding: 10px 12px 9px; border: 1px solid rgba(127,216,255,.45); border-radius: 12px; background: linear-gradient(180deg, rgba(6,14,28,.78), rgba(4,8,18,.66)); color: #dff6ff; font: 600 .72rem/1.35 var(--sans, Manrope, Arial); pointer-events: none; box-shadow: 0 0 18px rgba(80,180,255,.18); }
+    #fly-hud .fh-t { font: 700 .62rem/1 var(--sans, Manrope, Arial); letter-spacing: .16em; color: #8fe2ff; text-transform: uppercase; margin-bottom: 7px; }
+    #fly-hud .fh-r { display: flex; align-items: center; gap: 8px; margin: 3px 0; } #fly-hud .fh-r b { width: 62px; font-weight: 600; color: #a9cfe0; } #fly-hud .fh-r span { width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+    #fly-hud .fh-bar { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; } #fly-hud .fh-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4fb8ff, #bff2ff); border-radius: 3px; }
+    #fly-hud .fh-k { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(127,216,255,.2); color: #bcd8e6; font-weight: 500; font-size: .66rem; } #fly-hud .fh-k kbd { font: 700 .62rem var(--sans, Manrope, Arial); padding: 0 4px; border: 1px solid rgba(191,242,255,.5); border-radius: 4px; margin-right: 2px; color: #fff; }
+    #fly-hud .fh-d { margin-top: 5px; color: #ffe2a0; font-weight: 700; } body.ptl-on #fly-hud, body.fin-ui #fly-hud, body.cine-on #fly-hud { display: none; }   /* v51.1: ocultos de verdad (no tapan el ratón) */
     #ptl-mem canvas { width: min(720px, 90vw); aspect-ratio: 16 / 9; border-radius: 10px; border: 2px solid rgba(220,180,110,.6); box-shadow: 0 0 60px rgba(255,200,120,.18); filter: sepia(.15) saturate(1.1); }
     #ptl-mem .m-h { font: 700 clamp(18px, 2.4vw, 28px) Cinzel, Georgia, serif; letter-spacing: .12em; color: #ffdf9e; text-shadow: 0 0 16px rgba(255,190,90,.5); }
     #ptl-mem .m-t { width: min(720px, 90vw); text-align: center; font: italic 400 clamp(16px, 1.9vw, 21px)/1.6 Georgia, serif; color: #f6ead2; min-height: 3.4em; }
@@ -1405,7 +1412,7 @@ async function start(THREE, A) {
         const tip = new THREE.Mesh(new THREE.SphereGeometry(.016, 12, 8), skin); tip.geometry = tint(tip.geometry, base); tip.position.set(0, .094, 0); fg.add(tip); }
       return { sh, el, hand };
     }
-    const R = arm(1), Lh = arm(-1);
+    const R = arm(1), Lh = arm(-1), _ikV = new THREE.Vector3(), _ikD = new THREE.Vector3(0, -1, 0);
     /* v42 · reloj del Instituto en la muñeca IZQUIERDA (el avatar mira a +z: su izquierda es +x, el brazo R) */
     const watch = new THREE.Group(); watch.position.set(0, .03, 0); R.hand.add(watch);
     const goldW = new THREE.MeshStandardMaterial({ color: 0xd9b25a, roughness: .25, metalness: .9, emissive: 0x2a1c06 });
@@ -1441,6 +1448,7 @@ async function start(THREE, A) {
         body.position.y = Math.abs(Math.sin(ph)) * .022 * w; body.rotation.z = Math.sin(ph) * .04 * w; body.rotation.x = .05 * w;
         head.rotation.y += ((st.turn || 0) - head.rotation.y) * Math.min(1, dt * 4); head.rotation.x += ((st.pitch || 0) * .35 - head.rotation.x) * Math.min(1, dt * 4); head.rotation.z = .05 * Math.sin(t * .9) + Math.sin(ph) * .03 * w;
         head.position.y = .98 + .006 * br + Math.abs(Math.sin(ph)) * .01 * w;
+        R.sh.scale.set(1, 1, 1); Lh.sh.scale.set(1, 1, 1); R.hand.scale.set(1, 1, 1); Lh.hand.scale.set(1, 1, 1);
         R.sh.rotation.set(Math.sin(ph) * .55 * w, 0, .32); R.hand.rotation.set(0, 0, 0); Lh.sh.rotation.set(-Math.sin(ph) * .55 * w, 0, -.32); Lh.hand.rotation.set(0, 0, 0);
         R.el.rotation.set(-.12 - .25 * w * Math.max(0, Math.sin(ph)), 0, 0); Lh.el.rotation.set(-.12 - .25 * w * Math.max(0, -Math.sin(ph)), 0, 0);   // v43: codos que se doblan al caminar
         const wk = st.watch || 0; if (wk > .001) { R.sh.rotation.set(Math.sin(ph) * .55 * w * (1 - wk) - 1.5 * wk, -.25 * wk, .32 - .62 * wk); R.hand.rotation.set(0, -1.4 * wk, 0); R.el.rotation.x = -.12 - .5 * wk; }   // v42: extiende el brazo IZQUIERDO para ver su reloj
@@ -1462,6 +1470,10 @@ async function start(THREE, A) {
         const hg = st.hug || 0; if (hg > .001) { R.sh.rotation.set(-1.25 * hg, 0, .32 - .78 * hg); Lh.sh.rotation.set(-1.25 * hg, 0, -.32 + .78 * hg); R.el.rotation.set(-1.0 * hg, 0, 0); Lh.el.rotation.set(-1.0 * hg, 0, 0); head.rotation.x += (.45 * hg * (st.lookUp ? -1.6 : 1) - head.rotation.x) * Math.min(1, dt * 4); }
         const cs = st.cast || 0; if (cs > .001) { R.sh.rotation.set(-2.7 * cs, 0, .32 + .35 * cs); Lh.sh.rotation.set(-2.7 * cs, 0, -.32 - .35 * cs); R.el.rotation.set(-.2 * cs, 0, 0); Lh.el.rotation.set(-.2 * cs, 0, 0); }
         G.rotation.z = (st.faint || 0) * 1.35;
+        /* v55 · abrazo de tango: el torso se inclina hacia la pareja (apilado) y cada mano busca su sitio (IK con un poco de elasticidad) */
+        if (st.lean !== undefined) { body.rotation.x = st.lean; body.rotation.z = st.sway || 0; }
+        if (st.ik) { G.updateMatrixWorld(true); [[R, st.ik.R], [Lh, st.ik.L]].forEach(([A, T]) => { if (!T) return; const v = body.worldToLocal(_ikV.copy(T)).sub(A.sh.position), L = v.length() || .01;
+            A.sh.quaternion.setFromUnitVectors(_ikD, v.divideScalar(L)); A.el.rotation.set(0, 0, 0); const k = THREE.MathUtils.clamp(L / .4, .8, 1.75); A.sh.scale.set(1, k, 1); A.hand.scale.set(1, 1 / k, 1); A.hand.rotation.set(0, A === R ? .6 : -.6, 0); }); }
         if (!aura) { aura = makeGlowSprite(0x58c8ff, 2.4, 0); aura.position.y = .75; aura.material.depthWrite = false; G.add(aura); }   // v50: energía azul del vuelo
         { const au = st.aura || 0; aura.visible = au > .01; aura.material.opacity = au * (.5 + .18 * Math.sin(t * 7)); aura.scale.setScalar(2.2 + .35 * Math.sin(t * 3.3) + .8 * au); }
         const sk = st.swim || 0;   // v39: nado — cuerpo horizontal, patas recogidas y la cola ondulando
@@ -1867,11 +1879,12 @@ async function start(THREE, A) {
       AV.shift += (need - AV.shift) * Math.min(1, dt * 5); }
     const seat = typeof QB !== 'undefined' && QB.locked() && !CINE.on; AV.sit = (AV.sit || 0) + ((seat ? 1 : 0) - (AV.sit || 0)) * Math.min(1, dt * 4);
     const landY = Math.max(0, camera.position.y - BASE_EYE - .02);   // sobre la cubierta del bote durante las cinemáticas y la travesía
-    AV.root.position.set(camera.position.x - Math.sin(yaw) * AV.shift * AV.k, (AXV.surf + .2) * AXV.swimK + (landY * (1 - AV.sit) + .2 * AV.sit) * (1 - AXV.swimK), camera.position.z - Math.cos(yaw) * AV.shift * AV.k); AV.root.rotation.y = AV.face;
+    const flH = FLY.k * (1 - FLY.vert);   // v55: volando, el ajolote queda justo delante y debajo de la vista (como al caminar), no pequeño allá abajo
+    AV.root.position.set(camera.position.x - Math.sin(yaw) * AV.shift * AV.k, (AXV.surf + .2) * AXV.swimK + (landY * (1 - AV.sit) + .2 * AV.sit) * (1 - AXV.swimK) + flH * 1.05, camera.position.z - Math.cos(yaw) * AV.shift * AV.k); AV.root.rotation.y = AV.face;
     AXV.head.set(AV.root.position.x + Math.sin(AV.face) * (.35 + .75 * AXV.swimK), 0, AV.root.position.z + Math.cos(AV.face) * (.35 + .75 * AXV.swimK));
     avLamp(dt); avRipples(dt, sp); AV.root.scale.setScalar(.001 + AV.k * .999);
     lampStep(dt); if (AV.A.setCanas) AV.A.setCanas(AV.canas && avKey() !== 'chip' ? 1 : 0); if (AV.A.setOutfit) AV.A.setOutfit(currentZone === 'sotano' || (DEBUG && window.__FORCEOUT) ? 'black' : 'coat');   // v52: Xibalbá de negro desde que baja al Sótano 01
-    AV.A.update(simT, dt, null, { avatar: true, tap: 0, lamp: 0, lampArm: AV.lampK, air: PHY.ground || FLY.on ? 0 : Math.min(1, Math.abs(PHY.vy) / 3 + .3), climb: PHY.climb, watch: HOLO.k, fly: FLY.k > .05, aura: Math.max(FLY.k * .9, AV.powerFx || 0), hand: !!FLY.holding, swim: Math.max(AXV.swimK, FLY.k), sit: AV.sit, speed: (CINE.on ? AV.cineSp || 0 : sp / WALK), pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
+    AV.A.update(simT, dt, null, { avatar: true, tap: 0, lamp: 0, lampArm: AV.lampK, air: PHY.ground || FLY.on ? 0 : Math.min(1, Math.abs(PHY.vy) / 3 + .3), climb: PHY.climb, watch: HOLO.k, fly: FLY.k > .05, aura: Math.max(FLY.k * .9, AV.powerFx || 0), hand: !!FLY.holding, swim: Math.max(AXV.swimK, FLY.k * (1 - FLY.vert)), sit: AV.sit, speed: (CINE.on ? AV.cineSp || 0 : sp / WALK), pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
   }
   /* cámara del avatar: detrás de su cabeza (POV) o, mientras se mantiene R / L1, de frente (vista de reversa) */
   const _avQ = new THREE.Quaternion(), _avE = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -1886,7 +1899,7 @@ async function start(THREE, A) {
     const k = AV.k * AV.k * (3 - 2 * AV.k), r = AV.r * AV.r * (3 - 2 * AV.r), th = Math.PI * r, a = yaw + th, dx = Math.sin(a), dz = Math.cos(a);
     /* si un muro impide alejar la cámara, el ajolote se adelanta (AV.shift) para que siempre se vea completo */
     const fx = -Math.sin(yaw) * AV.shift * k, fz = -Math.cos(yaw) * AV.shift * k, cx = camera.position.x + fx, cz = camera.position.z + fz;
-    const Dw = AV.D * (1 + .12 * r + .45 * AXV.swimK), D = avCamFit(cx, cz, dx, dz, Dw) * k;
+    const flH = FLY.k * (1 - FLY.vert), Dw = AV.D * (1 + .12 * r + .45 * AXV.swimK - .3 * flH), D = avCamFit(cx, cz, dx, dz, Dw) * k;
     camera.position.set(cx + dx * D, camera.position.y + (AV.UP + .08 * r + .3 * AXV.swimK + .5 * (AV.sit || 0)) * k, cz + dz * D);
     if (r > .001) { _avE.set(pitch * (1 - r) - .1 * r, yaw + th, 0); camera.quaternion.setFromEuler(_avE); }
     camera.updateMatrixWorld();
@@ -4256,7 +4269,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   function clampPosition(p) {
     const b = zoneBounds; let maxX = b.maxX, minX = b.minX;
     if (currentZone === 'exterior') { const k = smooth(-40, -50, p.z); maxX = mixf(b.maxX, 7.2, k); minX = -maxX; }
-    if (currentZone === 'sotano' && p.z > -80.6 && !(FLY.on && PHY.foot > 24)) { minX = Math.max(minX, -19); maxX = Math.min(maxX, 19); }   // v40: dentro de la caverna
+    if (currentZone === 'sotano' && p.z > -80.6 && !(FLY.on && PHY.foot > 24) && !(typeof QB !== 'undefined' && QB.dreamOn && QB.dreamOn())) { if (Math.abs(p.x) > 19.6) p.z = -80.6; else { minX = Math.max(minX, -19); maxX = Math.min(maxX, 19); } }   // v40: dentro de la caverna · v55: fuera de la boca, la colina detiene el paso (antes «teletransportaba» al sendero de la caverna)
     p.x = THREE.MathUtils.clamp(p.x, minX, maxX); p.z = THREE.MathUtils.clamp(p.z, b.minZ, b.maxZ);
     for (const c of colliders) {
       if (c.h !== undefined && (PHY.foot >= c.h - .06 || (c.top && PHY.ground && c.h - PHY.foot <= .4))) continue;   // v42: ya está por encima (saltó o trepó): puede pasar o pararse encima
@@ -4283,7 +4296,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   }
   function phyJump() { if (typeof QB !== 'undefined' && ((QB.titlePress && QB.titlePress()) || (QB.dlgAdvance && QB.dlgAdvance()))) return; if (FLY.on) return; if (FLY.learned && (!PHY.ground || AXV.swimK > .5)) { flyStart(); return; } if (PHY.ground || PHY.climb > .5) { PHY.jumpQ = .15; } }
   function phyStep(dt, p, pushing, can) {
-    if (!can) { PHY.foot = 0; PHY.vy = 0; PHY.ground = true; PHY.climb = 0; PHY.jumpQ = 0; return; }
+    if (!can) { if (transitionBusy) PHY.foot = 0; PHY.vy = 0; PHY.ground = true; PHY.climb = 0; PHY.jumpQ = 0; return; }   // v55: un recuerdo o un diálogo ya no «borran» la altura de los pies (antes el ajolote quedaba flotando sobre el lago)
     const h = PHY.hit; PHY.hit = null;
     /* escalar: empujar contra algo trepable que es más alto que un salto */
     const climbing = pushing && h && h.climb && h.h !== undefined && PHY.foot < h.h - .05;
@@ -4301,7 +4314,7 @@ else setCamera(0, 1.72, 60, 0, 0);
 
   /* v50 · VUELO de los guardianes: sin gravedad mientras quede energía (histamina); Espacio sube, C baja, Shift acelera.
      De la mano (tecla M), juntos vuelan cada vez más rápido y más alto */
-  const FLY = { learned: false, on: false, k: 0, wantHand: false, hold: 0, ceil: 120, mult: 1, ground: () => 0, onLand: null, onTake: null };
+  const FLY = { learned: false, on: false, k: 0, wantHand: false, hold: 0, ceil: 120, mult: 1, ground: () => 0, onLand: null, onTake: null, desc: false, vert: 0, alt: 0 };
   function flyStart() { if (!FLY.learned || FLY.on || !(FLY.can && FLY.can())) return false; PHY.foot = camera.position.y - BASE_EYE; FLY.on = true; PHY.vy = 0; PHY.ground = false; if (FLY.onTake) FLY.onTake(); try { labWing.tone([523, 784, 1047], 'sine', .1, .03); } catch (e) {} return true; }
   const BASE_EYE = 1.72, WALK = 4.1, RUN = 7.4;
   function updateMovement(dt) {
@@ -4323,7 +4336,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (sup) { AXV.tick(dt, run && Math.hypot(vel.x, vel.z) > 1.5); if (wv && wv.deep) { AXV.hearts = Math.min(AXV.max, AXV.hearts + AXV.max / 5 * dt); if (Math.floor(AXV.hearts) === AXV.max && !AXV.fullT) { AXV.fullT = 1; axvSave(); } } else AXV.fullT = 0; }
     if (!sup) AXV.swimK = 0;
     if (FLY.on) { flyMove(dt, ix, iz, len, blocked, sup); return; }
-    FLY.k = Math.max(0, FLY.k - dt * 2);
+    FLY.k = Math.max(0, FLY.k - dt * 2); FLY.vert = Math.max(0, FLY.vert - dt * 2); flyHud(dt);
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
     const tvx = (fx * iz + rx * ix) * max, tvz = (fz * iz + rz * ix) * max, k = 1 - Math.exp(-dt * (len > 0 ? 8 : 9));
     vel.x += (tvx - vel.x) * k; vel.z += (tvz - vel.z) * k;
@@ -4344,10 +4357,22 @@ else setCamera(0, 1.72, 60, 0, 0);
     const fov = 62 + runK * 5 + (speed / RUN) * 1.5; if (Math.abs(camera.fov - fov) > .05) { camera.fov = fov; camera.updateProjectionMatrix(); }
   }
 
+  /* v55 · indicador de vuelo: altura, velocidad, energía y controles */
+  let _fh = null;
+  function flyHud(dt) {
+    if (!_fh) { const el = document.getElementById('fly-hud'); if (!el) return; _fh = { el, a: el.querySelector('.fh-a'), ab: el.querySelector('.fh-ab'), v: el.querySelector('.fh-v'), vb: el.querySelector('.fh-vb'), e: el.querySelector('.fh-e'), eb: el.querySelector('.fh-eb'), d: el.querySelector('.fh-d'), last: 0 }; }
+    const on = FLY.on && FLY.k > .3; if (_fh.el.hidden === on) _fh.el.hidden = !on; if (!on) return;
+    const now = performance.now(); if (now - _fh.last < 120) return; _fh.last = now;
+    const v = Math.hypot(vel.x, vel.z, PHY.vy), alt = Math.max(0, FLY.alt);
+    _fh.a.textContent = alt.toFixed(alt < 10 ? 1 : 0) + ' m'; _fh.ab.style.width = Math.min(100, alt / FLY.ceil * 100) + '%';
+    _fh.v.textContent = Math.round(v * 3.6) + ' km/h'; _fh.vb.style.width = Math.min(100, v / 40 * 100) + '%';
+    const en = typeof AXV !== 'undefined' && AXV.his !== undefined ? AXV.his : 1; _fh.e.textContent = Math.round(en * 100) + '%'; _fh.eb.style.width = Math.round(en * 100) + '%';
+    _fh.d.hidden = !FLY.desc;
+  }
   /* vuelo: se avanza hacia donde se mira (con inclinación), con subir y bajar */
   const _fv = new THREE.Vector3();
   function flyMove(dt, ix, iz, len, blocked, sup) {
-    FLY.k = Math.min(1, FLY.k + dt * 2); const p = camera.position;
+    FLY.k = Math.min(1, FLY.k + dt * 2); const p = camera.position; flyHud(dt);
     const up = !blocked && (keys.has(' ') || GP.up) ? 1 : 0, dn = !blocked && (keys.has('c') || keys.has('control') || GP.down) ? 1 : 0, fast = !blocked && (keys.has('shift') || GP.run);
     const tired = sup && AXV.his < .03;
     if (sup) AXV.tick(dt, fast && len > 0);
@@ -4356,10 +4381,15 @@ else setCamera(0, 1.72, 60, 0, 0);
     const sp = (fast ? 16 : 9) * FLY.mult, cp = Math.cos(pitch);
     const fx = -Math.sin(yaw) * cp, fy = Math.sin(pitch), fz = -Math.cos(yaw) * cp, rx = Math.cos(yaw), rz = -Math.sin(yaw);
     _fv.set((fx * iz + rx * ix) * sp, (fy * iz + (up - dn)) * sp * .8, (fz * iz + rz * ix) * sp); if (tired) _fv.y = Math.min(_fv.y, -2.2);
+    /* v55 · descenso vertical: cerca del suelo (más o menos a la altura de la capilla), al bajar el cuerpo pasa de horizontal a vertical y desciende en línea recta */
+    const g0 = FLY.ground(p.x, p.z); FLY.alt = PHY.foot - g0;
+    if (!FLY.desc && FLY.alt < 9 && FLY.alt > .4 && (dn || PHY.vy < -2.5) && !up) FLY.desc = true; else if (FLY.desc && (up || FLY.alt > 14)) FLY.desc = false;
+    FLY.vert += ((FLY.desc ? 1 : 0) - FLY.vert) * Math.min(1, dt * 2.2);
+    if (FLY.desc) { _fv.x = (fx * iz + rx * ix) * 2.2; _fv.z = (fz * iz + rz * ix) * 2.2; _fv.y = -(1.2 + Math.min(3.4, FLY.alt * .45)); }
     const k = 1 - Math.exp(-dt * 3.2); vel.x += (_fv.x - vel.x) * k; vel.z += (_fv.z - vel.z) * k; PHY.vy += (_fv.y - PHY.vy) * k;
     p.x += vel.x * dt; p.z += vel.z * dt; clampPosition(p); PHY.foot += PHY.vy * dt;
     const g = FLY.ground(p.x, p.z); if (PHY.foot > FLY.ceil) { PHY.foot = FLY.ceil; PHY.vy = Math.min(0, PHY.vy); }
-    if (PHY.foot <= g + .02 && PHY.vy <= .2) { PHY.foot = g; FLY.on = false; PHY.vy = 0; PHY.ground = true; vel.multiplyScalar(.3); if (FLY.onLand) FLY.onLand(p, g); }
+    if (PHY.foot <= g + .02 && PHY.vy <= .2) { PHY.foot = g; FLY.on = false; FLY.desc = false; PHY.vy = 0; PHY.ground = true; vel.multiplyScalar(.3); if (FLY.onLand) FLY.onLand(p, g); }
     const speed = Math.hypot(vel.x, vel.z); runK += ((fast ? 1 : 0) - runK) * Math.min(1, dt * 5); bobPhase += dt * 1.3;
     camera.position.y = BASE_EYE + PHY.foot + Math.sin(bobPhase) * .08;
     const kk = 1 - Math.exp(-dt * 16); yaw += (targetYaw - yaw) * kk; pitch += (targetPitch - pitch) * kk;
@@ -8197,9 +8227,13 @@ renderLyrics();
     }
     /* v43 · «Vals del Bosque» (tema de Patlānāxōlōmeh): suena en el bosque y el lago, se desvanece al volver a la caverna */
     const THEME = { a: null, v: 0 };
+    /* v55 · una sola canción a la vez: las piezas de escena (Tango Crepuscular y las que vengan para cada escenario) tienen prioridad;
+       el Vals del Bosque espera a que terminen para comenzar (o se retira suavemente si una empieza) */
+    const MUSIC = { prio: new Set(), busy() { for (const a of this.prio) if (a && !a.paused && !a.ended) return true; return false; } };
     function themeStep(dt, want) {
+      const busy = MUSIC.busy(); want = want && !busy;
       if (want && !THEME.a) { THEME.a = new Audio('audio/VALS_DEL_BOSQUE.mp3'); THEME.a.loop = true; THEME.a.volume = 0; }
-      if (!THEME.a) return; const tgt = want && ambientOn && !document.hidden && !(typeof isPlaying !== 'undefined' && isPlaying) ? (TT.duck ? .14 : .5) : 0; THEME.v += (tgt - THEME.v) * Math.min(1, dt * (tgt ? .5 : 1.5)); THEME.a.volume = Math.max(0, Math.min(1, THEME.v));
+      if (!THEME.a) return; const tgt = want && ambientOn && !document.hidden && !(typeof isPlaying !== 'undefined' && isPlaying) ? (TT.duck ? .14 : .5) : 0; THEME.v += (tgt - THEME.v) * Math.min(1, dt * (tgt ? .5 : busy ? 4 : 1.5)); THEME.a.volume = Math.max(0, Math.min(1, THEME.v));
       if (tgt > 0 && THEME.a.paused) THEME.a.play().catch(() => {}); if (tgt === 0 && THEME.v < .01 && !THEME.a.paused) THEME.a.pause();
     }
     function forestUpdate(t, dt) {
@@ -8413,7 +8447,7 @@ renderLyrics();
       el.querySelector('.ptl-start').onclick = () => titlePress(); setTimeout(() => { try { el.querySelector('.ptl-start').focus({ preventScroll: true }); } catch (e) {} }, 400);
       setCaption('');
       try { initSFX(); } catch (e) {}
-      TT.tango = new Audio(encodeURI('21._Tango_Crepuscular.mp3')); TT.tango.volume = ambientOn ? .85 : 0;
+      if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); MUSIC.prio.delete(TT.tango); } TT.tango = new Audio(encodeURI('21._Tango_Crepuscular.mp3')); TT.tango.volume = ambientOn ? .85 : 0; MUSIC.prio.add(TT.tango);
       TT.tango.onended = () => { if (!TT.started && TT.on) { TT.tango.currentTime = 0; TT.tango.play().catch(() => {}); } else { THEME.force = true; } };   // sin INICIAR: se repite; con INICIAR: da paso al vals
       TT.tango.play().catch(() => { TT.needTap = true; });
     }
@@ -8423,18 +8457,42 @@ renderLyrics();
       try { labWing.tone([523, 659, 784, 1047], 'square', .09, .05); } catch (e) {}
       introCine(); return true;
     }
+    /* v55 · TANGO SINCRONIZADO con «21. Tango Crepuscular» (≈145 pulsos por minuto → un paso cada 2 pulsos, 72.5 pasos por minuto).
+       Siempre frente a frente, mirándose a los ojos: la mano derecha de Xibalbá toma la izquierda extendida de Chippewa 'Ol;
+       la derecha de ella descansa en el hombro izquierdo de él y la izquierda de él en la cintura (lado derecho) de ella.
+       Frases de 8 pasos: caminata en círculo (él avanza, ella retrocede) · giro completo de la pareja · ochos con «sentada» al final */
+    const TANGO = { sub: 60 / 145.04, off: .22, d: .86 };
+    const _tv = { f: new THREE.Vector3(), l: new THREE.Vector3(), J: new THREE.Vector3(), SH: new THREE.Vector3(), WA: new THREE.Vector3() };
+    function tangoPose(tm) {   // tm: segundos de la canción → centro, rumbo, fase
+      const step = Math.max(0, (tm - TANGO.off) / (TANGO.sub * 2)), n = Math.floor(step), u = step - n, e = u * u * (3 - 2 * u), phrase = Math.floor(n / 8), inP = n % 8, kind = phrase % 2;
+      /* recorrido acumulado: en las caminatas el centro avanza por un círculo; en los giros la pareja gira sobre su eje */
+      const R0 = .85, stride = .24 / R0; let phi = 0, spin = 0;
+      const fullA = Math.ceil(phrase / 2), fullB = Math.floor(phrase / 2);
+      phi = fullA * 8 * stride; spin = fullB * Math.PI * 2;
+      if (kind === 0) phi += (inP + e) * stride; else spin += Math.min(1, (inP + e) / 6) * Math.PI * 2 * (inP < 6 ? 1 : 1);
+      const dip = kind === 1 && phrase % 4 === 3 && inP >= 6 ? Math.sin(Math.min(1, (inP - 6 + e) / 2) * Math.PI) : 0;
+      const ocho = kind === 1 && inP >= 6 ? Math.sin((inP + e) * Math.PI) : 0;
+      return { phi, th: phi + Math.PI / 2 + spin, walk: kind === 0 ? Math.sin(u * Math.PI) : .35 * Math.sin(u * Math.PI), bounce: Math.sin(u * Math.PI), dip, ocho };
+    }
     function titleUpdate(t, dt) {
-      if (!TT.on) return; TT.t += dt; const D = TT.D, beat = TT.t * 2.05, dip = Math.max(0, Math.sin(beat * Math.PI / 16)) ** 14;   // una «sentada» cada 16 tiempos
-      const C = new THREE.Vector3(D.x + Math.sin(TT.t * .31) * .7, 0, D.z + Math.sin(TT.t * .23) * .45), th = TT.t * .55 + .45 * Math.sin(TT.t * .8);
-      TT.pair.forEach((p) => { const off = p.role * .5, side = p.role * .2, c = Math.cos(th), s = Math.sin(th);
-        p.r.position.set(C.x + off * c + side * s, .02 * Math.abs(Math.sin(beat * Math.PI)), C.z - off * s + side * c);
-        p.r.rotation.y = th + (p.role > 0 ? -Math.PI / 2 : Math.PI / 2) + (p.role < 0 ? .35 * Math.sin(beat * Math.PI / 4) * (1 - dip) : 0);   // ochos de la seguidora
-        p.A.group.rotation.x = p.role < 0 ? -.5 * dip : .16 * dip; p.r.scale.setScalar(TT.fade);
-        p.A.update(simT, dt, null, { avatar: true, dance: p.role, speed: .55 + .45 * Math.abs(Math.sin(beat * Math.PI / 2)), swim: 0, sit: 0, watch: 0, pitch: p.role > 0 ? -.1 : .15 * dip, turn: p.role * .45 });
-      });
+      if (!TT.on) return; TT.t += dt; if (DEBUG && window.__TTT !== undefined) TT.t = window.__TTT; const D = TT.D;
+      const tm = TT.tango && !TT.tango.paused && TT.tango.currentTime > 0 ? TT.tango.currentTime : TT.t;   // sincronía con el audio
+      const P = tangoPose(tm), R0 = .85, C = new THREE.Vector3(D.x + Math.cos(P.phi) * R0, 0, D.z + Math.sin(P.phi) * R0), th = P.th, dip = P.dip;
+      const f = _tv.f.set(Math.sin(th), 0, Math.cos(th)), l = _tv.l.set(Math.cos(th), 0, -Math.sin(th)), d = TANGO.d;   // f: hacia donde mira él · l: su izquierda
+      const xib = TT.pair[0], chip = TT.pair[1];
+      xib.r.position.copy(C).addScaledVector(f, -d / 2); chip.r.position.copy(C).addScaledVector(f, d / 2);
+      xib.r.rotation.y = th; chip.r.rotation.y = th + Math.PI;
+      [xib, chip].forEach((p) => { p.r.position.y = .015 * P.bounce; p.r.scale.setScalar(TT.fade); p.A.group.rotation.x = 0; p.r.updateMatrixWorld(true); });
+      const hx = xib.r.position, hc = chip.r.position, S1 = avScale('xib') * TT.fade, S2 = avScale('chip') * TT.fade;
+      const J = _tv.J.copy(C).addScaledVector(l, -.5 * S2).addScaledVector(f, .05); J.y = .96 * S2 + .02 * Math.sin(tm * 1.3);   // manos unidas, del lado abierto
+      const SH = _tv.SH.copy(hx).addScaledVector(l, .27 * S1).addScaledVector(f, .1); SH.y = .98 * S1;                           // hombro izquierdo de él
+      const WA = _tv.WA.copy(hc).addScaledVector(l, .21 * S2).addScaledVector(f, -.02); WA.y = .56 * S2 - .06 * dip;               // cintura derecha de ella
+      xib.A.update(simT, dt, null, { avatar: true, dance: 1, speed: .25 + .75 * P.walk, swim: 0, sit: 0, watch: 0, pitch: .9 - .3 * dip, turn: 0, lean: .2 + .06 * dip, sway: .04 * P.ocho, ik: { R: J, L: WA } });
+      chip.A.update(simT, dt, null, { avatar: true, dance: -1, speed: .25 + .75 * P.walk, swim: 0, sit: 0, watch: 0, pitch: -.85 - .6 * dip, turn: 0, lean: .22 - .55 * dip, sway: -.1 * P.ocho, ik: { R: SH, L: J } });
       TT.glow.material.opacity = (.25 + .1 * Math.sin(t * 2)) * TT.fade;
       if (!TT.started) { const cx = D.x - TT.SX * .4 + Math.sin(TT.t * .12) * .8, cz = D.z + 4.6, cy = 1.25 + .12 * Math.sin(TT.t * .2), dx = C.x - cx, dz = C.z - cz; setCamera(cx, cy, cz, Math.atan2(-dx, -dz), Math.atan2(1.55 - cy, Math.hypot(dx, dz))); /* los bailarines quedan bajo el título */ }
     }
+    if (DEBUG) window.__TTPAIR = () => TT.pair.map((p) => ({ x: p.r.position.x, z: p.r.position.z, th: p.r.rotation.y }));
     function titleEnd() {
       if (!TT.on) return; TT.on = false; document.body.classList.remove('ptl-on', 'ptl-ui'); const el = $('ptl-title'); el.hidden = true; el.classList.remove('show', 'go');
       (TT.pair || []).forEach((p) => world.remove(p.r)); if (TT.glow) world.remove(TT.glow);
@@ -8509,7 +8567,7 @@ renderLyrics();
       FLY.onLand = (p, g) => { if (DR.on || WD.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
     }
     const hillH = (x, z) => -3 + 34 * Math.sqrt(Math.max(0, 1 - (x / 64) ** 2 - ((z + 20) / 50) ** 2)) + 1.5;   // sobre la caverna no se aterriza: se vuela por encima de la colina
-    function ptlRefresh() { PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && (!q.d.clock || PTL.s.clock); q.on = on; q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
+    function ptlRefresh() { PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && (!q.d.clock || PTL.s.clock); q.on = on; q.locked = !!q.d.fog && !PTL.s.fogGone;   /* v55: el cuarzo de la niebla no se toma hasta disiparla con F */ q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
     function buildAhuehuete() {
       const g = new THREE.Group(); g.position.copy(AHU); world.add(g); const bark = keep(new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: .95, flatShading: true })), leaf = keep(new THREE.MeshStandardMaterial({ color: 0x2c5a34, roughness: .9, flatShading: true, emissive: 0x0a1a0c })), moss = keep(new THREE.MeshStandardMaterial({ color: 0x8a9a7a, roughness: 1, flatShading: true }));
       const tg = new THREE.CylinderGeometry(1.6, 2.9, 9, 11, 6); const pa = tg.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), a = Math.atan2(pa.getZ(i), pa.getX(i)), w = 1 + .18 * Math.sin(a * 5 + y) + .1 * Math.sin(a * 11 - y * 2); pa.setX(i, pa.getX(i) * w); pa.setZ(i, pa.getZ(i) * w); } tg.computeVertexNormals();
@@ -8540,13 +8598,13 @@ renderLyrics();
     }
     function nextHint() { const i = PTL.q.findIndex((q, i) => !PTL.s.got[i] && (!q.d.sky || FLY.learned) && (!q.d.fog || PTL.s.power) && (!q.d.clock || true)); return i < 0 ? null : QDEF[i]; }
     function ahuTalk() {
-      const s = PTL.s, n = s.n;
+      const s = PTL.s, n = s.n; if (s.call) { s.call = false; ptlSave(); }
       if (!s.met) { dlg([['Ah… por fin despiertan. Llevo siglos escuchando el viento, esperando el aleteo de dos guardianes.', '01'], ['No me miren así: sé quiénes fueron. Ella se formaba para proteger el mundo antiguo; tú eras su guardián. Volaban tomados de la mano.', '02'], ['La Niebla del Olvido rompió el Corazón del Instituto en seis <b>Cuarzos de la Memoria</b>. Cada uno guarda un recuerdo de su vida anterior.', '03'], ['Uno duerme en la caverna, otro en lo hondo del bosque, otro en el lago bajo la cascada, otro espera a que despierte el reloj de la capilla, otro se esconde en la niebla del acantilado… y el último, donde solo llegan quienes vuelan.', '04'], ['Ya los dibujé en su <b>mapa de cuero</b>; el mapa se irá pirograbando a medida que caminen. Vayan, pequeños. Aquí estaré, con mis raíces en la tierra y mis ramas en el cielo.', '05']], () => { s.met = true; ptlSave(); ptlRefresh(); MAPQ.zone = null; showToast('Los seis Cuarzos de la Memoria aparecen en tu mapa de cuero.', 4200); }); return; }
       if (n >= 6 && !s.dream) { dlg([['Los seis cuarzos han vuelto. El Corazón late otra vez, ¿lo sienten?', '11'], ['Pero hay un sueño que todavía les duele: una aldea en un valle entre montañas nevadas, cabañas de madera alrededor de un lago… y sombras de energía oscura.', '12'], ['Cierren los ojos, pequeños. Vamos a soñarlo juntos.', '13']], () => dreamStart()); return; }
       if (n >= 6 && s.dream && !s.wed) { dlg([['Ahora saben por qué ella perdió el vuelo… y quién se lo devolvió.', '14'], ['¿Reconocen la capilla? En otra vida, al pie de un castillo al borde de un acantilado, ahí mismo se casaron.', '15'], ['Cierren los ojos otra vez. Esta vez el sueño huele a mar y a flores.', '17']], () => wedStart()); return; }
       if (n >= 6 && s.wed) { dlg([['Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta.', '18'], ['Todavía queda un último recuerdo, el más grande de todos. Cuando estén listos, aquí estaré. <i>(Continuará)</i>', '16']]); return; }
       const L = [`Llevan <b>${n} de 6</b> Cuarzos de la Memoria.`];
-      if (!s.clock) L.push(['El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora de los despiertos… la misma que guarda tu reloj de oro.', '06']);
+      if (!s.clock) L.push(['El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora soñada: no la de ahora, sino la del crepúsculo, cuando el sol se despide del mar.', '19']);
       if (s.power && !s.fogGone && !s.got[4]) L.push(isXib() ? ['En el borde del acantilado, la niebla esconde un cuarzo. Tu <b>Mandoble de Luz</b> (tecla F · L2) puede cortarla.', '07'] : ['En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu <b>Escudo de los Elementos</b> (tecla F · L2) no podrá robarte el aliento.', '08']);
       if (n >= 5 && !FLY.learned) L.push(['Ahora recuerdas cómo vuelan los guardianes: corre con todas tus fuerzas (Shift) hasta el borde del acantilado… y salta. La energía nace de las manos cuando el corazón no duda.', '09']);
       if (FLY.learned && !s.got[5]) L.push(['El último cuarzo flota frente al Instituto, sobre la colina. Vuela: Espacio para subir, C para bajar, Shift para ir más rápido. Y si vuelan juntos, tómense de la mano (M).', '10']);
@@ -8556,13 +8614,14 @@ renderLyrics();
     /* ---------- tomar un cuarzo → recuerdo ---------- */
     function takeQuartz(i) {
       const q = PTL.q[i]; if (!q || !q.on) return;
-      if (q.d.fog && PTL.fogs[0] && PTL.fogs[0].alive > .5 && !(PTL.bubble > 0)) { showToast('La Niebla del Olvido cubre el cuarzo… necesitas tu poder azul.', 3600); return; }
+      if (q.d.fog && !PTL.s.fogGone) { showToast(PTL.s.power ? 'La Niebla del Olvido protege el cuarzo. Disípala con tu poder azul: tecla F · L2.' : 'La Niebla del Olvido protege el cuarzo… aún no despierta tu poder azul.', 4200); return; }
       PTL.s.got[i] = 1; PTL.s.n = PTL.s.got.reduce((a, b) => a + b, 0); const k = PTL.s.n - 1; ptlSave(); ptlRefresh(); MAPQ.zone = null;
       try { labWing.tone([659, 784, 988, 1319], 'sine', .12, .05); } catch (e) {} if (gradePass) gradePass.uniforms.uFlash.value = .4;
       memoryShow(k, () => {
         if (k === 1 && !PTL.s.power) { PTL.s.power = true; ptlSave(); const P = POWER(); dlgToast(`Despierta en tus manos el <b>${P.name}</b>: ${P.txt}. Úsalo con la tecla <b>F</b> o <b>L2</b>.`); }
         if (k === 4) showToast('Ahora sabes cómo nace el vuelo: corre hasta el borde del acantilado y salta.', 5200);
         if (k === 5) showToast('¡Los seis Cuarzos de la Memoria! Vuelve con el Viejo Ahuehuete.', 5200);
+        PTL.s.call = true; ptlSave(); const callDlg = () => { if (PTL.busy || CINE.on) { setTimeout(callDlg, 700); return; } if (PTL.s.call) dlg([`Ya llevas <b>${PTL.s.n} de 6</b> Cuarzos de la Memoria. Ven a verme junto a la capilla —sigue la <b>columna de luz</b>— y te diré cuál es tu siguiente misión.`]); }; setTimeout(callDlg, k === 4 || k === 5 ? 5600 : 900);
       });
     }
     function dlgToast(html) { dlg([html]); }
@@ -8611,12 +8670,12 @@ renderLyrics();
         x.strokeStyle = '#1b1208'; x.lineWidth = 8; [r, r * .62, r * .3].forEach((rr) => { x.beginPath(); x.arc(C, C, rr, 0, 7); x.stroke(); });
         const a = -Math.PI / 2 + h / 12 * 6.283; x.strokeStyle = '#ffe9a8'; x.lineWidth = 7; x.shadowColor = '#ffd27a'; x.shadowBlur = 14; x.beginPath(); x.moveTo(C, C); x.lineTo(C + Math.cos(a) * r * .66, C + Math.sin(a) * r * .66); x.stroke(); x.shadowBlur = 0; };
       const close = () => { el.classList.remove('show'); setTimeout(() => { el.hidden = true; }, 400); PTL.busy = false; PTL.clockOn = false; window.removeEventListener('keydown', kd, true); };
-      const ok = () => { const hr = Math.floor(((DAY.local % 24) + 24) % 24) % 12; if (h === hr) { close(); PTL.s.clock = true; ptlSave(); ptlRefresh(); MAPQ.zone = null; try { [0, 450, 900].forEach((d) => setTimeout(() => labWing.tone([392, 523, 659], 'sine', .5, .05), d)); } catch (e) {} if (gradePass) gradePass.uniforms.uFlash.value = .5; showToast('¡El Reloj Soñado despierta! Las campanas suenan y un cuarzo aparece sobre el altar.', 5000); } else { el.querySelector('.c-msg').textContent = 'Las manecillas no despiertan… mira tu reloj de oro (H).'; try { labWing.tone([220, 196], 'triangle', .15, .04); } catch (e) {} } };
+      const ok = () => { const hr = 6; /* v55: la hora soñada es la del crepúsculo, las 6, cuando se casaron */ if (h === hr) { close(); PTL.s.clock = true; ptlSave(); ptlRefresh(); MAPQ.zone = null; try { [0, 450, 900].forEach((d) => setTimeout(() => labWing.tone([392, 523, 659], 'sine', .5, .05), d)); } catch (e) {} if (gradePass) gradePass.uniforms.uFlash.value = .5; showToast('¡El Reloj Soñado despierta! Las campanas suenan y un cuarzo aparece sobre el altar.', 5000); } else { el.querySelector('.c-msg').textContent = 'Las manecillas no despiertan… no es la hora de ahora, sino la hora soñada: el crepúsculo, cuando se casaron.'; try { labWing.tone([220, 196], 'triangle', .15, .04); } catch (e) {} } };
       const kd = (ev) => { if (!PTL.clockOn) return; if (ev.key === 'ArrowLeft' || ev.key === 'a') { h = (h + 11) % 12; draw(); } else if (ev.key === 'ArrowRight' || ev.key === 'd') { h = (h + 1) % 12; draw(); } else if (ev.key === 'Enter' || ev.key === ' ') ok(); else if (ev.key === 'Escape') close(); else return; ev.preventDefault(); ev.stopImmediatePropagation(); };
       window.addEventListener('keydown', kd, true);
       el.querySelector('.c-l').onclick = () => { h = (h + 11) % 12; draw(); }; el.querySelector('.c-r').onclick = () => { h = (h + 1) % 12; draw(); }; el.querySelector('.c-ok').onclick = ok; el.querySelector('.c-x').onclick = close;
       cv.onclick = (ev) => { const b = cv.getBoundingClientRect(), dx = ev.clientX - b.left - b.width / 2, dy = ev.clientY - b.top - b.height / 2; h = (Math.round((Math.atan2(dy, dx) + Math.PI / 2) / 6.283 * 12) % 12 + 12) % 12; draw(); };
-      el.querySelector('.c-msg').textContent = 'Gira la manecilla hasta la hora de los despiertos.'; draw();
+      el.querySelector('.c-msg').textContent = 'Gira la manecilla hasta la hora soñada: la hora del crepúsculo.'; draw();
     }
     /* ---------- poderes azules ---------- */
     function ptlPower() {
@@ -8625,14 +8684,16 @@ renderLyrics();
       if (performance.now() < PTL.cool) return; if (AXV.his < .22) { showToast('Te falta aliento para tu poder.', 2200); return; }
       AXV.his -= .22; PTL.cool = performance.now() + 1100; AV.powerFx = 1;
       try { labWing.tone(isXib() ? [880, 1320, 1760] : [440, 660, 880], 'sine', .14, .04); } catch (e) {}
-      if (isXib()) destello(); else { PTL.bubble = 5; showToast('Escudo de los Elementos: la niebla no te alcanza y flotas al caer.', 2600); }
+      if (isXib()) destello(); else { PTL.bubble = 5; const P = camera.position, f = PTL.fogs.find((f) => f.alive > .5 && Math.hypot(P.x - f.x, P.z - f.z) < f.r + 7);
+        if (f) { f.alive = 0; PTL.s.fogGone = true; ptlSave(); ptlRefresh(); showToast('¡El agua y el aire de tu Escudo de los Elementos disipan la Niebla del Olvido!', 3400); if (gradePass) gradePass.uniforms.uFlash.value = .35; }
+        else showToast('Escudo de los Elementos: la niebla no te alcanza y flotas al caer.', 2600); }
     }
     function destello() {
       const P = AV.root && AV.root.visible ? AV.root.position.clone().add(new THREE.Vector3(0, .9, 0)) : camera.position.clone(), dir = new THREE.Vector3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)), L = 16;
       if (!PTL.beam) { PTL.beam = new THREE.Mesh(new THREE.TorusGeometry(2.4, .07, 6, 48, Math.PI * .95).rotateX(Math.PI / 2).rotateY(Math.PI * .025), new THREE.MeshBasicMaterial({ color: 0xbff2ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false })); PTL.beam.frustumCulled = false; }   /* arco del mandoble de luz */
       if (PTL.beam.parent !== world) world.add(PTL.beam);
       PTL.beam.position.copy(P).addScaledVector(dir, .6); PTL.beam.rotation.set(0, yaw, 0); PTL.beam.scale.setScalar(1); PTL.beamT = .7;
-      PTL.fogs.forEach((f) => { if (f.alive < .5) return; const toF = new THREE.Vector3(f.x, 2, f.z).sub(P), t = THREE.MathUtils.clamp(toF.dot(dir), 0, L + f.r), d = toF.sub(dir.clone().multiplyScalar(t)).length(); if (d < f.r) { f.alive = 0; PTL.s.fogGone = true; ptlSave(); showToast('¡El Mandoble de Luz corta la Niebla del Olvido!', 3200); if (gradePass) gradePass.uniforms.uFlash.value = .35; } });
+      PTL.fogs.forEach((f) => { if (f.alive < .5) return; const toF = new THREE.Vector3(f.x, 2, f.z).sub(P), t = THREE.MathUtils.clamp(toF.dot(dir), 0, L + f.r), d = toF.sub(dir.clone().multiplyScalar(t)).length(); if (d < f.r) { f.alive = 0; PTL.s.fogGone = true; ptlSave(); ptlRefresh(); showToast('¡El Mandoble de Luz corta la Niebla del Olvido!', 3200); if (gradePass) gradePass.uniforms.uFlash.value = .35; } });
     }
     /* ---------- cada cuadro ---------- */
     function ptlUpdate(t, dt) {
@@ -8640,7 +8701,11 @@ renderLyrics();
       PTL.q.forEach((q, i) => { if (!q.on) return; q.m.rotation.y += dt * .9; q.g.position.y = q.d.y + .15 * Math.sin(t * 1.4 + i); q.gl.material.opacity = .45 + .2 * Math.sin(t * 2 + i); });
       if (PTL.eyes) PTL.eyes.forEach((e, k) => { const near = Math.hypot(P.x - AHU.x, P.z - AHU.z) < 14; e.material.opacity = (near ? .95 : .55) * (Math.sin(t * .7 + k) > -.97 ? 1 : .1); });
       if (PTL.crown) PTL.crown.rotation.y = Math.sin(t * .15) * .05;
+      /* v55 · columna de luz sobre el Ahuehuete cuando tiene una misión nueva que contar */
+      if (!PTL.beacon || PTL.beacon.parent !== world) { const b = new THREE.Group(); for (let k = 0; k < 7; k++) { const s = makeGlowSprite(0x9fe8ff, 7, .5); s.material.fog = false; s.scale.set(5, 16, 1); s.position.set(AHU.x, 10 + k * 13, AHU.z); b.add(s); } world.add(b); PTL.beacon = b; }
+      { const want = !!PTL.s.call && !DR.on && !WD.on; PTL.beaconK = (PTL.beaconK || 0) + ((want ? 1 : 0) - (PTL.beaconK || 0)) * Math.min(1, dt * 1.5); PTL.beacon.visible = PTL.beaconK > .01; PTL.beacon.children.forEach((s, k) => { s.material.opacity = PTL.beaconK * (.32 + .12 * Math.sin(t * 2 + k)) * (1 - k / 9); }); }
       PTL.fogs.forEach((f) => { f.k += ((f.alive ? 1 : 0) - f.k) * Math.min(1, dt * .8); f.g.visible = f.k > .01; f.sp.forEach((s) => { s.material.opacity = .42 * f.k; s.position.x += Math.sin(t * .3 + s.userData.ph) * dt * .3; s.position.y += Math.cos(t * .4 + s.userData.ph) * dt * .15; });
+        if (f.alive && !FLY.on) { const dx = P.x - f.x, dz = P.z - f.z, d = Math.hypot(dx, dz) || .01, R0 = f.r * .7; if (d < R0) { P.x = f.x + dx / d * R0; P.z = f.z + dz / d * R0; vel.x *= .2; vel.z *= .2; if (t - (PTL.repT || 0) > 5) { PTL.repT = t; showToast(PTL.s.power ? 'La niebla es tan densa que te empuja hacia atrás. Usa tu poder azul: tecla <b>F</b> · L2.' : 'La niebla es tan densa que te empuja hacia atrás… aún no despierta tu poder azul.', 3600); } } }
         if (f.alive && Math.hypot(P.x - f.x, P.z - f.z) < f.r && !(PTL.bubble > 0)) { AXV.his = Math.max(0, AXV.his - dt * .18); if (t - PTL.hintT > 6) { PTL.hintT = t; showToast('La Niebla del Olvido te roba el aliento…', 2400); } } });
       if (PTL.beamT > 0) { PTL.beamT -= dt; const u = 1 - PTL.beamT / .7; PTL.beam.material.opacity = Math.max(0, PTL.beamT) * 1.3; PTL.beam.rotation.y = yaw + 1.6 - u * 3.2; PTL.beam.scale.setScalar(1 + u * 2.5); } AV.powerFx = Math.max(0, (AV.powerFx || 0) - dt * 1.2);
       if (PTL.bubble > 0) { PTL.bubble -= dt; if (!PTL.bub) { PTL.bub = new THREE.Mesh(new THREE.SphereGeometry(1.25, 24, 16), new THREE.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); } if (PTL.bub.parent !== world) world.add(PTL.bub); const A = AV.root && AV.root.visible ? AV.root.position : P; PTL.bub.position.set(A.x, A.y + .75, A.z); PTL.bub.material.opacity = .16 + .06 * Math.sin(t * 5); PTL.bub.visible = true; if (!PHY.ground && !FLY.on && PHY.vy < -1.2) PHY.vy = -1.2; }
@@ -8666,7 +8731,7 @@ renderLyrics();
       for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dz * dz > 5) continue; const x2 = cx + dx, z2 = cz + dz; if (x2 < 0 || z2 < 0 || x2 > 79 || z2 > 119) continue; const k = x2 + z2 * 80; if (!PTL.ex[k]) { PTL.ex[k] = 1; ch = true; } }
       if (ch) { MAPQ.dirty = true; clearTimeout(PTL.exT); PTL.exT = setTimeout(() => { let b = ''; for (let i = 0; i < PTL.ex.length; i++) b += String.fromCharCode(PTL.ex[i]); s.ex = btoa(b); ptlSave(); }, 1500); }
     }
-    if (DEBUG) window.__PTL = { wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
+    if (DEBUG) window.__PTL = { wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
     function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: PTL.q[i] && PTL.q[i].on })), ex: PTL.ex, ahu: AHU } : null; }
 
     /* =====================================================================================
@@ -8684,14 +8749,14 @@ renderLyrics();
     function dreamBuild() {
       if (DR.built && DR.world === world) return; DR.built = true; DR.world = world;
       const g = new THREE.Group(); g.position.copy(DV); world.add(g); DR.g = g; g.visible = false;
-      const snowM = keep(new THREE.MeshStandardMaterial({ color: 0xe8eef8, roughness: .8, flatShading: true, emissive: 0x1a2030 })), rockM2 = keep(new THREE.MeshStandardMaterial({ color: 0x2a2e3a, roughness: .95, flatShading: true }));
+      const snowM = keep(new THREE.MeshStandardMaterial({ color: 0xe8eef8, roughness: .8, flatShading: true, emissive: 0x1a2030, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })), rockM2 = keep(new THREE.MeshStandardMaterial({ color: 0x2a2e3a, roughness: .95, flatShading: true }));
       const groundM = keep(new THREE.MeshStandardMaterial({ color: 0x1e2a24, roughness: 1 })), woodM = keep(new THREE.MeshStandardMaterial({ color: 0x4a301c, roughness: .9, flatShading: true })), roofM = keep(new THREE.MeshStandardMaterial({ color: 0x2c1c12, roughness: .9, flatShading: true })), burntM = keep(new THREE.MeshStandardMaterial({ color: 0x140c08, roughness: 1, emissive: 0x3a1200, emissiveIntensity: .6 }));
       const fl = new THREE.Mesh(new THREE.CircleGeometry(340, 48), groundM); fl.rotation.x = -Math.PI / 2; fl.position.y = -.02; g.add(fl);
       const snowP = keep(new THREE.MeshStandardMaterial({ color: 0x7c8698, roughness: 1 })); for (let i = 0; i < 70; i++) { const a = Math.random() * 6.28, r = 110 + Math.random() * 200, s = new THREE.Mesh(new THREE.CircleGeometry(2 + Math.random() * 5, 7), snowP); s.rotation.x = -Math.PI / 2; s.position.set(Math.cos(a) * r, .01, Math.sin(a) * r); g.add(s); }   // manchas de nieve
       /* montañas nevadas alrededor del valle */
       for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283 + Math.random() * .15, r = 240 + Math.random() * 70, h = 90 + Math.random() * 110, w = 45 + Math.random() * 40;
         const m = new THREE.Mesh(new THREE.ConeGeometry(w, h, 7), rockM2); m.position.set(Math.cos(a) * r, h / 2 - 6, Math.sin(a) * r); m.rotation.y = Math.random() * 3; g.add(m);
-        const c = new THREE.Mesh(new THREE.ConeGeometry(w * .42, h * .42, 7), snowM); c.position.set(Math.cos(a) * r, h - 6 - h * .21 + .5, Math.sin(a) * r); c.rotation.y = m.rotation.y; g.add(c); }
+        const c = new THREE.Mesh(new THREE.ConeGeometry(w * .47, h * .46, 7), snowM); c.position.set(Math.cos(a) * r, h - 6 + 1.5 - h * .23, Math.sin(a) * r);   /* v55: la nieve un poco por fuera de la roca: sin parpadeo */ c.rotation.y = m.rotation.y; g.add(c); }
       /* el lago y el río que lo alimenta */
       const wM = keep(new THREE.MeshStandardMaterial({ color: 0x0a1a2c, roughness: .12, metalness: .6, emissive: 0x050c18 }));
       const lk = new THREE.Mesh(new THREE.CircleGeometry(42, 40), wM); lk.rotation.x = -Math.PI / 2; lk.position.set(DLAKE.x - DV.x, .03, DLAKE.z - DV.z); g.add(lk);
@@ -8846,7 +8911,7 @@ renderLyrics();
       for (let i = 0; i < 46; i++) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(3 + Math.random() * 7, 0), rock); r.position.set(WV.x - 250 + Math.random() * 500, -70 + Math.random() * 6, WEDGE + 4 + Math.random() * 14); g.add(r); }
       const sm = new THREE.Mesh(new THREE.PlaneGeometry(3000, 1600), sea); sm.rotation.x = -Math.PI / 2; sm.position.set(WV.x, -72, WEDGE + 790); g.add(sm); WD.sea = sm;
       /* el sol poniéndose sobre el mar */
-      const sun = makeGlowSprite(0xffb060, 260, .95); sun.material.fog = false; sun.position.set(WV.x + 260, 70, WV.z + 1400); g.add(sun); const sun2 = makeGlowSprite(0xffe0a0, 90, 1); sun2.material.fog = false; sun2.position.copy(sun.position); g.add(sun2);
+      const sun = makeGlowSprite(0xffb060, 260, .95); sun.material.fog = false; sun.position.set(WV.x + 260, 120, WV.z + 1400); g.add(sun); const sun2 = makeGlowSprite(0xffe0a0, 90, 1); sun2.material.fog = false; sun2.position.copy(sun.position); g.add(sun2); WD.sun = [sun, sun2];
       const glit = makeGlowSprite(0xffa050, 160, .35); glit.material.fog = false; glit.scale.set(90, 420, 1); glit.position.set(WV.x + 200, -60, WV.z + 900); g.add(glit);
       /* el castillo sobre la colina (al Norte, detrás del altar): el que el Instituto Quimera recuerda */
       const hg = new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2); const hill = new THREE.Mesh(hg, grass); hill.scale.set(70, 26, 60); hill.position.set(WV.x - 92, -2, WV.z - 6); g.add(hill);
@@ -8863,17 +8928,43 @@ renderLyrics();
       for (let k = 0; k < 6; k++) [-1, 1].forEach((s) => { const l = makeGlowSprite(0xffcf8a, 1.4, .85); l.position.set(WV.x + 10 + k * 3.2, 1.3, WV.z + s * 2.2); g.add(l); const p = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, 1.2, 6), M.woodDark || M.stoneDark); p.position.set(l.position.x, .6, l.position.z); g.add(p); });
       const PN = 260, pp = new Float32Array(PN * 3); for (let i = 0; i < PN; i++) { pp[i * 3] = WV.x - 7 + Math.random() * 22; pp[i * 3 + 1] = Math.random() * 6; pp[i * 3 + 2] = WV.z + (Math.random() - .5) * 7; }
       const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); WD.pet = new THREE.Points(pg, keep(new THREE.PointsMaterial({ color: 0xfff0f4, size: .09, transparent: true, opacity: .9, depthWrite: false }))); WD.pet.frustumCulled = false; g.add(WD.pet);
-      g.visible = false;
+      wedSages(); g.visible = false;
       /* los dos, en el recuerdo: ella de blanco; él de negro y con las canas de esta vida en las branquias */
       WD.npc = {}; [['xib', AV_PROFILES.xib.opt], ['chip', AV_PROFILES.chip.opt]].forEach(([k, o]) => { const A = makeGizmogwai(THREE, { ...o, outfit: 'black' }); A.group.scale.setScalar(avScale(k)); if (A.setCanas && k === 'xib') A.setCanas(1); const r = new THREE.Group(); r.add(A.group); r.visible = false; r.traverse((x) => { x.frustumCulled = false; }); world.add(r); WD.npc[k] = { A, r, st: { avatar: true, speed: 0 } }; });
       WD.hH = {}; const hv = new THREE.Vector3(); Object.entries(WD.npc).forEach(([k, n]) => { n.A.update(0, .016, null, n.st); n.r.updateMatrixWorld(true); WD.hH[k] = n.A.head ? n.A.head.getWorldPosition(hv).y - n.r.position.y : 1.4 * avScale(k); });
+    }
+    /* v55 · los SABIOS, testigos de la boda: el maestro de espada y de vuelo que lo crió en la cueva, y cuatro de los seis sabios
+       que formaron a la Maestra de los Elementos (Tierra, Agua, Aire y Fuego). El de la energía… era él, sin saberlo */
+    function makeSage(robeC, elemC, crown, staff, sword) {
+      const g = new THREE.Group(), robeM = keep(new THREE.MeshStandardMaterial({ color: robeC, roughness: .85 })), trimM = keep(new THREE.MeshStandardMaterial({ color: 0xd8b36a, roughness: .4, metalness: .6 })), skinM = keep(new THREE.MeshStandardMaterial({ color: 0xead8d6, roughness: .55 })), gillM = keep(new THREE.MeshStandardMaterial({ color: 0xc8b8c0, roughness: .6, emissive: 0x201820 }));
+      const prof = [[.0, 0], [.46, 0], [.44, .1], [.36, .5], [.27, .85], [.22, .98], [.12, 1.06], [0, 1.08]].map(([r, y]) => new THREE.Vector2(r, y)); const robe = new THREE.Mesh(new THREE.LatheGeometry(prof, 28), robeM); g.add(robe);
+      const hem = new THREE.Mesh(new THREE.TorusGeometry(.455, .022, 6, 32), trimM); hem.rotation.x = Math.PI / 2; hem.position.y = .04; g.add(hem);
+      const hood = new THREE.Mesh(new THREE.SphereGeometry(.38, 24, 14, 0, Math.PI * 2, 0, Math.PI * .62), robeM); hood.scale.set(1.25, .95, 1); hood.rotation.x = -.5; hood.position.set(0, 1.18, -.08); g.add(hood);
+      const hg = new THREE.SphereGeometry(.3, 32, 20); hg.scale(1.32, .74, 1.02); const head = new THREE.Mesh(hg, skinM); head.position.set(0, 1.22, .06); g.add(head);
+      [-1, 1].forEach((s) => { const e = new THREE.Mesh(new THREE.SphereGeometry(.028, 10, 8), keep(new THREE.MeshBasicMaterial({ color: 0x111111 }))); e.position.set(s * .17, 1.26, .33); g.add(e);
+        for (let k = 0; k < 3; k++) { const gl = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .26, 4, 8), gillM); gl.position.set(s * (.38 + .05 * k), 1.3 + .07 * (1 - k), -.02); gl.rotation.z = s * (-.9 + k * .45); g.add(gl); } });
+      if (crown) { const c = new THREE.Mesh(new THREE.TorusGeometry(.3, .016, 6, 32), trimM); c.rotation.x = Math.PI / 2 - .25; c.position.set(0, 1.42, .02); g.add(c); }
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 12), keep(new THREE.MeshBasicMaterial({ color: elemC, toneMapped: false }))); orb.position.set(.3, .95, .32); g.add(orb); const og = makeGlowSprite(elemC, 1.1, .7); og.position.copy(orb.position); g.add(og);
+      if (staff) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.025, .03, 1.7, 8), M.woodDark || robeM); st.position.set(-.38, .85, .2); g.add(st); }
+      if (sword) { const bl = new THREE.Mesh(new THREE.BoxGeometry(.03, .9, .012), keep(new THREE.MeshStandardMaterial({ color: 0xdfe6ee, metalness: .9, roughness: .2 }))); bl.position.set(-.36, .75, .22); bl.rotation.z = .15; g.add(bl); const hl = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .22, 8), trimM); hl.position.set(-.29, 1.25, .22); hl.rotation.z = .15; g.add(hl); }
+      g.userData = { orb, og, ph: Math.random() * 6 }; g.scale.setScalar(1.1); return g;
+    }
+    const SAGES = [
+      { n: 'el maestro de espada y de vuelo', c: 0x23264a, e: 0x7fd8ff, crown: 0, staff: 0, sword: 1, x: -3.45, z: 2.1 },
+      { n: 'la sabia de la Tierra', c: 0x4a5a2a, e: 0x9fd36a, crown: 1, staff: 0, sword: 0, x: -3.45, z: -1.75 },
+      { n: 'el sabio del Agua', c: 0x1f4a6a, e: 0x5ab8ff, crown: 0, staff: 1, sword: 0, x: -3.45, z: -2.65 },
+      { n: 'la sabia del Aire', c: 0x8a96a8, e: 0xf0f8ff, crown: 1, staff: 0, sword: 0, x: -3.45, z: -3.55 },
+      { n: 'el sabio del Fuego', c: 0x6a2418, e: 0xff7a2a, crown: 0, staff: 1, sword: 0, x: -5.7, z: -3.3, y: .35 }
+    ];
+    function wedSages() {
+      if (WD.sages) return; WD.sages = SAGES.map((s) => { const g = makeSage(s.c, s.e, s.crown, s.staff, s.sword); g.position.set(WV.x + s.x, s.y || 0, WV.z + s.z); g.rotation.y = Math.atan2((WV.x - 5.0) - g.position.x, WV.z - g.position.z); WD.g.add(g); return g; });
     }
     const wNpc = (k, x, y, z, face, st) => { const n = WD.npc[k]; n.r.visible = true; n.r.position.set(x, y, z); n.r.rotation.y = face; n.st = Object.assign({ avatar: true, speed: 0, lamp: 0 }, st || {}); };
     const LANE = { xib: WV.z + .56, chip: WV.z - .56 }, WFACE = -Math.PI / 2;   // caminando hacia el altar (−x): ella a la derecha de él (−z)
     function wedStart() {
       wedBuild(); WD.me = avKey(); WD.on = true; WD.ph = 'llegada'; PTL.busy = false; S.wedBounds = { ...zoneBounds };
       dreamFade(() => {
-        WD.g.visible = true; (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 17.55; DAY.last = -1e9; WX.hold = true; THEME.mute = false; THEME.force = true; AV.canas = 1; AV.noLamp = true;
+        WD.g.visible = true; (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 17.45; DAY.last = -1e9; WX.hold = true; THEME.mute = false; THEME.force = true; AV.canas = 1; AV.noLamp = true;
         zoneBounds = { minX: WV.x - 200, maxX: WV.x + 160, minZ: WV.z - 160, maxZ: WEDGE - 1.2 }; zoneTitle.textContent = 'Sueño compartido · La capilla del acantilado'; S.outTitle = 9;
         document.body.classList.add('ptl-on'); const C = (x, y, z) => new THREE.Vector3(x, y, z), X0 = WV.x + 13;
         wNpc('xib', X0, 0, LANE.xib, WFACE); wNpc('chip', X0, 0, LANE.chip, WFACE);
@@ -8901,6 +8992,10 @@ renderLyrics();
       if (WD.ch && WD.ch.doors) WD.ch.doors.forEach((d) => { d.a += (1.75 - d.a) * Math.min(1, dt * 1.6); d.piv.rotation.y = d.s * d.a; });
       if (WD.pet) { const a = WD.pet.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * (.25 + (i % 5) * .04); a[i + 2] += Math.sin(t * .8 + i) * dt * .12; if (a[i + 1] < 0) a[i + 1] = 6; } WD.pet.geometry.attributes.position.needsUpdate = true; }
       if (WD.sea) WD.sea.position.y = -72 + Math.sin(t * .4) * .3;
+      if (WD.sun && DAY.sun) WD.sun.forEach((s, i) => { s.position.copy(camera.position).addScaledVector(DAY.sun, 1300); s.material.opacity = THREE.MathUtils.clamp((DAY.sun.y + .03) * 12, 0, 1) * (i ? 1 : .95); });   /* el sol de la boda es el mismo del cielo */
+      if (WD.sages) WD.sages.forEach((s) => { const u = s.userData; u.orb.position.y = .95 + .05 * Math.sin(t * 1.7 + u.ph); u.og.position.y = u.orb.position.y; u.og.material.opacity = .55 + .2 * Math.sin(t * 2.3 + u.ph); });
+      if (WD.ph === 'mirada2') { const au = WD.au, tm = au && !au.paused && au.currentTime > 0 ? au.currentTime : (performance.now() - WD.g0) / 1000; if (au && !au.paused && au.currentTime > 0 && CINE.on && Math.abs(CINE.t - tm) > .3 && CINE.t < 238) CINE.t = tm;   // la cámara sigue al tango
+        const k = Math.min(1, (CINE.on ? CINE.t : tm) / 238); DAY.hourOv = 17.45 + .55 * k; }
       if (WD.ph === 'pasillo' || WD.ph === 'pasillo2') {
         const me = WD.me; P.z = LANE[me]; if (FLY.on) FLY.on = false; if (P.x > WV.x + 15) P.x = WV.x + 15;
         const sp = Math.hypot(vel.x, vel.z), cap = 1.7; if (sp > cap) { vel.x *= cap / sp; vel.z *= cap / sp; }   // paso solemne
@@ -8929,22 +9024,69 @@ renderLyrics();
     }
     function wedBells() { try { initSFX(); [0, 1.1, 2.2, 3.3, 4.6].forEach((d, i) => setTimeout(() => labWing.tone([[523, 784], [440, 659], [392, 587], [523, 784], [349, 523]][i], 'sine', 1.6, .05), d * 1000)); } catch (e) {} }
     function wedAltar() {
-      WD.ph = 'altar'; document.body.classList.add('ptl-on'); setCaption(''); const ax = WV.x - 5.0, C = (x, y, z) => new THREE.Vector3(x, y, z), rose = C(WV.x - 7.7, 5.05, WV.z);
-      wNpc('xib', ax, .35, WV.z + .5, Math.PI, { hug: .45 }); wNpc('chip', ax, .35, WV.z - .5, 0, { hug: .45, pitch: -1.6 });
+      WD.ph = 'altar'; document.body.classList.add('ptl-on'); setCaption(''); const ax = WV.x - 5.0, C = (x, y, z) => new THREE.Vector3(x, y, z), z0 = WV.z;
+      wedHold(1.0, 0); const vow = (s) => '<small style="opacity:.75">Dicen los dos, a la par:</small><br>«' + s + '»';
       cinePlay([
-        { t: 0, x: WV.x + 1.5, z: WV.z, y: 1.6, at: C(ax, 1.1, WV.z) },
-        { t: 6, x: WV.x - 2.6, z: WV.z + .1, y: 1.25, at: C(ax, 1.15, WV.z) },
-        { t: 11, x: WV.x - 2.2, z: WV.z, y: 1.9, at: rose },
-        { t: 16, x: WV.x - .5, z: WV.z, y: 2.6, at: rose },
-        { t: 17, x: WV.x + 42, z: WEDGE - 8, y: 16, at: C(WV.x - 10, 6, WV.z) },
-        { t: 27, x: WV.x + 80, z: WEDGE - 3, y: 30, at: C(WV.x - 40, 14, WV.z) }
+        { t: 0, x: WV.x + 1.5, z: z0, y: 1.6, at: C(ax, 1.1, z0) },
+        { t: 5, x: WV.x - 1.6, z: z0 + .4, y: 1.5, at: C(WV.x - 3.6, 1.2, z0 - 2.4) },
+        { t: 10, x: WV.x - 1.8, z: z0 - .5, y: 1.5, at: C(WV.x - 3.6, 1.2, z0 + 1.6) },
+        { t: 13, x: WV.x - 2.6, z: z0 + .15, y: 1.5, at: C(ax, 1.45, z0) },
+        { t: 34, x: WV.x - 3.2, z: z0 - .1, y: 1.5, at: C(ax, 1.45, z0) },
+        { t: 36, x: ax + 2.0, z: z0 + 1.35, y: 2.0, at: C(ax, 1.33, z0 - .5) },
+        { t: 47, x: ax + 1.85, z: z0 + 1.25, y: 1.95, at: C(ax, 1.33, z0 - .5) }
       ], { silent: true, events: [
         { t: .3, fn: () => setCaption('Al pie del altar, frente a frente, se toman de las manos.') },
-        { t: 6.5, fn: () => { if (gradePass) gradePass.uniforms.uFlash.value = .35; setCaption('La luz del atardecer atraviesa el rosetón: doce divisiones y dos círculos, como la esfera de un reloj.'); } },
-        { t: 11.5, fn: () => { wedBells(); setCaption('Las campanas suenan sobre el acantilado y el mar…'); } },
-        { t: 17.5, fn: () => setCaption('…y ahí, en otra vida, al pie del castillo y al borde del acantilado, se casaron.') },
-        { t: 23, fn: () => setCaption('El sueño se desvanece. Pero ambos despiertan con la certeza de que ya se habían elegido antes.') }
-      ], done: () => wedEnd() });
+        { t: 5.2, fn: () => setCaption('Los testigos son los <b>sabios</b>: cuatro de los seis que formaron a la Maestra de los Elementos —la Tierra, el Agua, el Aire y el Fuego—…') },
+        { t: 10.2, fn: () => setCaption('…y el sabio que lo rescató del mar y lo crió en la cueva: su maestro de espada y de vuelo.') },
+        { t: 13.5, fn: () => setCaption(vow('Te prometo con mi corazón eterno ser eterna/o para ti, y te prometo que tu corazón será siempre eterno para mí.')) },
+        { t: 20.5, fn: () => setCaption(vow('Te prometo que el tiempo, el espacio y todos los universos <b>no</b> serán un obstáculo para que, terminada esta vida, nos volvamos a encontrar, una y otra vez,')) },
+        { t: 27.5, fn: () => setCaption(vow('siempre esperando con ansia mutuamente el momento de nuestro encuentro… siempre en el crepúsculo:')) },
+        { t: 31.5, fn: () => setCaption(vow('Donde tú vueles, yo volaré; y si algún día ya no recuerdo cómo volar, sé que me enseñarás a recordarlo.')) },
+        { t: 38.5, fn: () => { if (gradePass) gradePass.uniforms.uFlash.value = .3; setCaption('Al mirarlo, ella comprende algo que ninguno de los dos sabía: el sabio que le enseñó a manejar la <b>energía</b>… siempre fue él.'); } }
+      ], done: () => wedGaze() });
+    }
+    /* el sello del crepúsculo: se miran a los ojos durante todo «Tango Crepuscular» (3:58), hasta que el sol se oculta en el mar */
+    function wedHold(d, kiss) {
+      const ax = WV.x - 5.0, z0 = WV.z, hx = new THREE.Vector3(ax, 0, z0 + d / 2), hc = new THREE.Vector3(ax, 0, z0 - d / 2);
+      const Jr = new THREE.Vector3(ax + .26, 1.1, z0), Jl = new THREE.Vector3(ax - .26, 1.1, z0);   // las cuatro manos unidas entre los dos
+      wNpc('xib', ax, .35, hx.z, Math.PI, { pitch: .7 + .5 * kiss, lean: .1 + .15 * kiss, ik: { R: Jr, L: Jl } });
+      wNpc('chip', ax, .35, hc.z, 0, { pitch: -.95 - .4 * kiss, lean: .12 + .12 * kiss, ik: { R: Jl, L: Jr } });
+    }
+    function wedGaze() {
+      WD.ph = 'mirada2'; const ax = WV.x - 5.0, C = (x, y, z) => new THREE.Vector3(x, y, z), z0 = WV.z, mid = C(ax, 1.45, z0), DUR = 238;
+      try { if (WD.au) { WD.au.pause(); MUSIC.prio.delete(WD.au); } WD.au = new Audio(encodeURI('21._Tango_Crepuscular.mp3')); WD.au.volume = ambientOn ? .85 : 0; MUSIC.prio.add(WD.au); WD.au.play().catch(() => {}); } catch (e) {}
+      WD.g0 = performance.now(); WD.sunK = 0;
+      const sun = C(WV.x + 260, 20, WV.z + 1400);
+      cinePlay([
+        { t: 0, x: ax + 2.4, z: z0, y: 1.35, at: mid },                                   // los dos de perfil
+        { t: 28, x: ax + 1.5, z: z0 + .1, y: 1.3, at: mid },
+        { t: 28.05, x: ax + 2.0, z: z0 + 1.35, y: 2.0, at: C(ax, 1.33, z0 - .5) },       // sobre el hombro de él: el rostro de ella
+        { t: 58, x: ax + 1.85, z: z0 + 1.25, y: 1.95, at: C(ax, 1.33, z0 - .5) },
+        { t: 58.05, x: ax + .65, z: z0 - 1.7, y: 1.4, at: C(ax, 1.62, z0 + .5) },           // sobre el hombro de ella: el rostro de él
+        { t: 88, x: ax + .55, z: z0 - 1.55, y: 1.42, at: C(ax, 1.62, z0 + .5) },
+        { t: 88.05, x: ax - 1.6, z: z0 - .3, y: 2.1, at: C(WV.x - 3.4, 1.0, z0 - 1.5) },   // los sabios los contemplan
+        { t: 118, x: ax - 1.6, z: z0 + .8, y: 2.0, at: C(WV.x - 3.4, 1.0, z0 + .8) },
+        { t: 118.05, x: WV.x + 6, z: z0, y: 1.6, at: mid },                                // desde el pasillo, la luz del rosetón
+        { t: 148, x: WV.x + 2.5, z: z0, y: 1.8, at: C(WV.x - 7.7, 4.2, z0) },
+        { t: 148.05, x: WV.x + 22, z: WEDGE - 3, y: 12, at: C(sun.x, 10, sun.z) },         // afuera: el sol baja hacia el mar
+        { t: 182, x: WV.x + 26, z: WEDGE - 4, y: 13, at: C(sun.x, -40, sun.z) },
+        { t: 182.05, x: ax + 1.9, z: z0 + .5, y: 1.3, at: mid },                           // de vuelta con ellos
+        { t: 228, x: ax + 1.5, z: z0 + .1, y: 1.5, at: mid },
+        { t: 238, x: ax + 1.3, z: z0 + .05, y: 1.5, at: mid },
+        { t: 247, x: ax + 1.25, z: z0, y: 1.5, at: mid },
+        { t: 247.05, x: WV.x + 40, z: WEDGE - 6, y: 14, at: C(WV.x - 6, 5, WV.z) },
+        { t: 262, x: WV.x + 85, z: WEDGE - 2, y: 32, at: C(WV.x - 40, 12, WV.z) }
+      ], { silent: true, events: [
+        { t: 1, fn: () => setCaption('Como en las bodas que recordaban del mundo antiguo, los esposos se miran a los ojos, en silencio, hasta que el sol se oculta.') },
+        { t: 11, fn: () => setCaption('No es el anillo ni la palabra: es el <b>crepúsculo</b> el que sella sus votos.') },
+        { t: 20, fn: () => setCaption('') },
+        { t: 150, fn: () => setCaption('Afuera, el sol desciende sobre el mar…') },
+        { t: 160, fn: () => setCaption('') },
+        { t: 230, fn: () => setCaption('…y toca el horizonte.') },
+        { t: 238, fn: () => { wedHold(.78, 1); if (gradePass) gradePass.uniforms.uFlash.value = .5; wedBells(); setCaption('Con el último rayo de sol, el <b>beso de comunión</b> sella su matrimonio.'); } },
+        { t: 248, fn: () => setCaption('Ahí, al pie del castillo y al borde del acantilado, en otra vida… se casaron.') },
+        { t: 255, fn: () => setCaption('El sueño se desvanece. Pero ambos despiertan con la certeza de que ya se habían elegido antes.') }
+      ], done: () => { if (WD.au) { WD.au.pause(); MUSIC.prio.delete(WD.au); } wedEnd(); } });
     }
     function wedEnd() {
       WD.on = false; WD.ph = '';
@@ -9144,7 +9286,7 @@ renderLyrics();
     }
     function locked() { return currentZone === 'sotano' && (S.lock || !!PTL.busy); }
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
-    return { build, board, locked, onLeave, power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+    return { build, board, locked, onLeave, dreamOn: () => DR.on || WD.on, power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };
@@ -12490,6 +12632,7 @@ renderLyrics();
 <div id="fin-lyric" aria-live="polite"></div>
 <div id="ptl-dlg" hidden><div class="d-n">El Viejo Ahuehuete</div><div class="d-t"></div><div class="d-k">Enter · clic · ✕/A para continuar</div></div>
 <div id="ptl-mem" hidden><div class="m-h"></div><canvas width="960" height="540"></canvas><div class="m-t"></div><div class="m-k">Enter · clic · ✕/A</div></div>
+<div id="fly-hud" hidden><div class="fh-t">Vuelo de los guardianes</div><div class="fh-r"><b>Altura</b><div class="fh-bar"><i class="fh-ab"></i></div><span class="fh-a">0 m</span></div><div class="fh-r"><b>Velocidad</b><div class="fh-bar"><i class="fh-vb"></i></div><span class="fh-v">0 km/h</span></div><div class="fh-r"><b>Energía</b><div class="fh-bar"><i class="fh-eb"></i></div><span class="fh-e"></span></div><div class="fh-k"><kbd>W</kbd>avanzar · <kbd>Espacio</kbd>subir · <kbd>C</kbd>bajar<br><kbd>Shift</kbd>rápido · <kbd>M</kbd>de la mano · <kbd>F</kbd>poder</div><div class="fh-d" hidden>Descenso vertical…</div></div>
 <div id="ptl-clock" hidden><h3>El Reloj Soñado</h3><canvas width="420" height="420"></canvas><div class="c-msg"></div><div class="c-row"><button class="c-l" type="button">◀</button><button class="c-ok" type="button">Despertar el reloj</button><button class="c-r" type="button">▶</button><button class="c-x" type="button">Cerrar</button></div></div>
 <div id="ptl-title" aria-live="polite" hidden>
   <div class="ptl-top">

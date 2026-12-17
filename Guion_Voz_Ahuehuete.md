@@ -33,4 +33,5 @@ Suno está hecho para música, así que para voz hablada los resultados varían:
 | `AHUEHUETE_15.mp3` | Después del sueño | ¿Reconocen la capilla? En otra vida, al pie de un castillo al borde de un acantilado, ahí mismo se casaron. |
 | `AHUEHUETE_16.mp3` | Después de la boda (v54: texto nuevo) | Todavía queda un último recuerdo, el más grande de todos. Cuando estén listos, aquí estaré. (Continuará) |
 | `AHUEHUETE_17.mp3` | Antes del sueño de la boda | Cierren los ojos otra vez. Esta vez el sueño huele a mar y a flores. |
+| `AHUEHUETE_19.mp3` | Pista del reloj (v55: sustituye a la 06) | El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora soñada: no la de ahora, sino la del crepúsculo, cuando el sol se despide del mar. |
 | `AHUEHUETE_18.mp3` | Después de la boda | Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta. |

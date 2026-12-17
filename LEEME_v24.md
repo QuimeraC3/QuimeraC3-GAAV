@@ -518,3 +518,27 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - Altar: frente a frente, tomados de las manos; luz en el rosetón, campanas y vista del acantilado. Al terminar despiertan frente al altar de la capilla del Sótano 01, con el recuerdo pintado «La capilla del acantilado».
 - Voz: se suman las líneas AHUEHUETE_17 y AHUEHUETE_18, y la 16 cambia de texto (ver Guion_Voz_Ahuehuete.md).
 - Prueba rápida (supervisión, ?debug): __PTL.wed().
+
+## v55 · Correcciones y la boda completa
+- **Música:** nunca suenan dos canciones a la vez. Si «Tango Crepuscular» está sonando, el Vals del Bosque espera a que termine (o se retira suavemente si el tango vuelve a empezar). La regla vale para cualquier canción de escena que se agregue después.
+- **Bosque norte:** se corrigió el «loop» que había junto a la colina. Al caminar hacia la boca de la caverna por fuera, el juego te mandaba de golpe al sendero interior; ahora la colina simplemente detiene el paso.
+- **Pantalla de título:** el tango va sincronizado con la canción (≈145 pulsos por minuto; un paso cada dos pulsos). Bailan siempre frente a frente y mirándose a los ojos. Ella mira hacia arriba y él hacia abajo.
+  - La derecha de Xibalbá toma la izquierda extendida de Chippewa 'Ol.
+  - La derecha de ella descansa en el hombro izquierdo de él; la izquierda de él, en la cintura de ella.
+  - La coreografía alterna frases de 8 pasos: caminata en círculo, giro completo, ochos y una «sentada».
+- **La boda:**
+  - **Llegada:** atardecer.
+  - **Testigos:** los sabios. Su maestro de espada y de vuelo, y cuatro de los seis sabios de ella (Tierra, Agua, Aire y Fuego).
+  - **Votos:** dichos a la par.
+  - **La revelación:** el sabio de la energía siempre fue él.
+  - **El sello del crepúsculo:** los esposos se miran a los ojos durante los 3:58 de «Tango Crepuscular», mientras el sol baja hasta el mar.
+  - **Cierre:** con el último rayo, el beso de comunión y las campanas.
+- **Cuarzo de la niebla:** no se puede tomar hasta disipar la niebla con el poder azul (F · L2). La niebla densa empuja hacia atrás. El Escudo de los Elementos de Chippewa 'Ol también la disipa si se usa cerca.
+- **Tras cada cuarzo:** el Ahuehuete te llama y una columna de luz se eleva sobre él hasta que vas a hablarle; ahí te da la siguiente misión.
+- **Corregido:** al terminar un recuerdo, el ajolote ya no queda flotando. La altura de los pies se borraba durante los recuerdos.
+- **Reloj Soñado:** la hora correcta es siempre las 6 (el crepúsculo, la hora de la boda), no la hora actual. Hay una nueva línea de voz, la 19 (ver Guion_Voz_Ahuehuete.md).
+- **Vuelo:**
+  - Nuevo indicador con altura, velocidad, energía y controles.
+  - Al bajar cerca del suelo (más o menos a la altura de la capilla), el cuerpo pasa de horizontal a vertical y desciende en línea recta.
+  - El ajolote se ve justo delante y debajo de la vista, como al caminar.
+- **Sueño de la aldea:** las cimas nevadas ya no parpadean.
