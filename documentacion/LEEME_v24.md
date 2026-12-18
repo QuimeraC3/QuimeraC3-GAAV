@@ -582,3 +582,14 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - 03. Patlānāxōlōmeh - Ajolotes En Vuelo: los créditos.
 - **Repositorio organizado en subcarpetas:** ver LEEME_ESTRUCTURA.md. El index ya usa las rutas nuevas.
 - **Respaldo:** los audios que ya no se usan quedan fuera del repositorio, en la carpeta QuimeraC3-GAAV_respaldo_obsoletos: EL_ULTIMO_VUELO.mp3, VALS_DEL_BOSQUE.mp3 y Patlanaxolomeh_El_Vuelo_Del_Ajolote.mp3.
+
+## v59 · El final, completo y repetible
+- **Gran Cristal del Primer Piso:** ya funciona. Faltaba registrarlo como objeto interactivo.
+  - Cuando el final está listo, brilla en dorado. Al acercarse se abre el Recuerdo mayor; también se puede tocar.
+  - Se llega por **cualquiera de los dos elevadores**: en la botonera, el botón **1**. El Ahuehuete ya lo dice así.
+- **«Volver a repetir»:** al terminar «Sosteniendo el viento», y cada vez que el Ahuehuete recuerda el Gran Cristal, aparece el botón «↻ Volver a repetir «Sosteniendo el viento»».
+- **REINICIAR en la pantalla de título:** pide confirmación: «En caso de reiniciar, se perderá todo su progreso, ¿quiere continuar? Sí / No». Solo reinicia Patlānāxōlōmeh; el progreso del Instituto Quimera 3D no se toca.
+- **Al terminar el juego** (al cerrar los créditos), Patlānāxōlōmeh se reinicia solo, sin preguntar.
+- **Sótano 01, elevadores:**
+  - Ahora están **frente a frente**, como en la planta baja y el primer piso: el 01 al Este y el 02 al Oeste, con placas «ELEVADOR 01» y «ELEVADOR 02».
+  - Al llegar, primero se mira el elevador de enfrente y luego la mirada gira hacia la caverna.

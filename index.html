@@ -548,6 +548,12 @@
     #ptl-title .ptl-l2::after { content: '⟵'; top: -.12em; }
     #ptl-title .ptl-sub { margin: .35em 0 0; font: italic 600 clamp(18px, 2.6vw, 34px) Cinzel, Georgia, serif; letter-spacing: .18em; color: #bff4ff; text-shadow: 0 0 12px rgba(100,220,255,.8); }
     #ptl-title .ptl-start { pointer-events: auto; position: relative; padding: 14px 34px; border: 2px solid #ffd77a; border-radius: 4px; background: rgba(10,8,20,.55); color: #ffe9a8; font: 700 clamp(16px, 2vw, 24px) "Share Tech Mono", ui-monospace, Consolas, monospace; letter-spacing: .32em; cursor: pointer; text-shadow: 0 0 10px #ffb347; box-shadow: 0 0 22px rgba(255,190,90,.35), inset 0 0 14px rgba(255,190,90,.2); animation: ptlBlink 1.1s steps(2, start) infinite; }
+    #ptl-title .ptl-reset { pointer-events: auto; display: block; margin: 12px auto 0; padding: 7px 18px; border: 1px solid rgba(255,215,122,.55); border-radius: 4px; background: rgba(10,8,20,.45); color: #e9d8a8; font: 700 clamp(11px, 1.2vw, 14px) "Share Tech Mono", ui-monospace, Consolas, monospace; letter-spacing: .14em; cursor: pointer; }
+    #ptl-title .ptl-reset:hover, #ptl-title .ptl-reset:focus-visible { background: rgba(60,30,10,.7); outline: none; }
+    #ptl-title .ptl-confirm { pointer-events: auto; margin: 14px auto 0; max-width: 460px; padding: 14px 18px; border: 1px solid #ffd77a; border-radius: 6px; background: rgba(12,8,20,.88); color: #ffe9c0; font: 600 15px/1.4 Manrope, Arial; }
+    #ptl-title .ptl-confirm[hidden], #fin-again[hidden] { display: none !important; } #ptl-title .ptl-confirm button { margin: 10px 8px 0; padding: 7px 22px; border-radius: 4px; border: 1px solid #ffd77a; background: rgba(60,30,10,.7); color: #ffe9a8; font: 700 14px Manrope, Arial; cursor: pointer; }
+    #fin-again { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 70; display: flex; gap: 10px; padding: 10px 14px; border: 1px solid rgba(255,215,122,.6); border-radius: 10px; background: rgba(8,8,22,.86); }
+    #fin-again button { padding: 9px 16px; border-radius: 6px; border: 1px solid rgba(255,215,122,.7); background: rgba(50,30,10,.75); color: #ffe9a8; font: 700 13px Manrope, Arial; cursor: pointer; } #fin-again .fa-no { background: transparent; color: #cbbf9a; }
     #ptl-title .ptl-start:hover, #ptl-title .ptl-start:focus-visible { background: rgba(60,30,10,.7); outline: none; animation: none; }
     #ptl-title .ptl-foot { position: relative; margin: 12px 0 0; font: 500 12px/1.4 Inter, Arial, sans-serif; letter-spacing: .14em; color: rgba(255,240,210,.7); text-transform: uppercase; }
     @keyframes ptlBlink { to { visibility: hidden; } }
@@ -6031,9 +6037,14 @@ renderLyrics();
     const qm = M.crystal.clone(); keep(qm); const q = new THREE.Mesh(new THREE.OctahedronGeometry(.13, 0), qm); q.scale.set(1, 1.6, 1); q.position.set(x, .9, z + 1.55); world.add(q);
     const glowQ = makeGlowSprite(0x8ff0ff, 1.2, .7); glowQ.position.copy(q.position); world.add(glowQ);
     const big = makeGlowSprite(0x9ff4ff, 9, 0); big.position.set(x, 3.1, z); world.add(big);
-    if (typeof QB !== 'undefined' && QB.finalReady && QB.finalReady()) {   /* v56 · el Gran Cristal guarda el recuerdo mayor de Patlānāxōlōmeh */
-      const gs = makeGlowSprite(0xffd890, 7, .55); gs.position.set(x, 2.6, z); world.add(gs); const gh = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 4.2, 16), new THREE.MeshBasicMaterial({ visible: false })); gh.position.set(x, 2.1, z - .4); world.add(gh);
-      gh.userData = { action: 'ptlFinal', data: {}, label: 'Tocar juntos el Gran Cristal' }; setTimeout(() => showToast('El Gran Cristal brilla en dorado: guarda el recuerdo mayor.', 4800), 1800); }
+    /* v59 · el Gran Cristal guarda el recuerdo mayor de Patlānāxōlōmeh: se enciende en dorado cuando el final está listo y,
+       al acercarse (o al tocarlo), abre el recuerdo. Antes faltaba registrarlo como objeto interactivo: por eso «no pasaba nada» */
+    { const gs = makeGlowSprite(0xffd890, 7, 0); gs.position.set(x, 2.6, z); world.add(gs); const gh = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 4.2, 16), new THREE.MeshBasicMaterial({ visible: false })); gh.position.set(x, 2.1, z); world.add(gh);
+      gh.userData = { action: 'ptlFinal', data: {}, label: 'Tocar el Gran Cristal · recuerdo mayor' }; const F = { ready: false, chk: 0, near: false, told: false };
+      updaters.push((tt, dt) => { F.chk -= dt; if (F.chk <= 0) { F.chk = 1.5; const r = typeof QB !== 'undefined' && QB.finalReady && QB.finalReady(); if (r !== F.ready) { F.ready = r; const i = interactables.indexOf(gh); if (r && i < 0) interactables.push(gh); else if (!r && i >= 0) interactables.splice(i, 1); } }
+        gs.material.opacity = F.ready ? .45 + .15 * Math.sin(tt * 2.2) : 0; if (!F.ready || currentZone !== 'floor1') return;
+        if (!F.told) { F.told = true; showToast('El Gran Cristal brilla en dorado: acércate, guarda el recuerdo mayor.', 5200); }
+        const d = Math.hypot(camera.position.x - x, camera.position.z - z); if (d > 5.5) F.near = false; else if (d < 3.6 && !F.near && !CINE.on && !transitionBusy && !(QB.busy && QB.busy())) { F.near = true; QB.finalMemory(); } }); }
     const em = addEmitter(new THREE.Vector3(x, 3.2, z + .6), 0x9ff4ff, 0, 22, .3);
     const hit = new THREE.Mesh(new THREE.SphereGeometry(.4, 12, 8), new THREE.MeshBasicMaterial({ visible: false })); hit.position.copy(q.position); world.add(hit);
     hit.userData = { action: 'questTake', data: { k: 5 }, label: 'Tomar el cristal de la runa Algiz' };
@@ -8445,12 +8456,18 @@ renderLyrics();
     function buildLanding() {
       const wallM = keep(M.caveRock), b = new Batch();
       /* v43 · DOS elevadores, como en el Instituto: 01 a la derecha y 02 a la izquierda del manantial del río (mirando río abajo) */
-      [-1, 1].forEach((s) => { b.box(9, 7, 1, M.stoneLight, s * 8, 3.5, 14.6, { tile: 2 }); b.box(9.4, .3, 1.2, M.gold, s * 8, 7.1, 14.6); }); b.build(world);
-      QE.elevReset(); const E = QE.addElevator(8, 14.05, Math.PI, { to: 'up', side: 1 }, 'Tomar el elevador 01 · sube a la planta baja', 'S1');
-      QE.addElevator(-8, 14.05, Math.PI, { to: 'up', side: -1 }, 'Tomar el elevador 02 · sube a la planta baja', 'S1');
-      [-1, 1].forEach((s) => { const lp = makeGlowSprite(0xffd9a0, 4, .4); lp.position.set(s * 8, 6.4, 13.6); world.add(lp); });
+      /* v59 · los dos elevadores quedan FRENTE A FRENTE (01 al Este, x+; 02 al Oeste, x−), igual que en la planta baja y el primer piso:
+         al salir de uno se mira el otro, al otro lado del manantial del río */
+      [-1, 1].forEach((s) => { b.box(9, 7, 1, M.stoneLight, s * 8, 3.5, 14.6, { tile: 2 }); b.box(9.4, .3, 1.2, M.gold, s * 8, 7.1, 14.6);
+        b.box(1, 7, 6.4, M.stoneLight, s * 10.75, 3.5, 11.3, { tile: 2 }); b.box(1.2, .3, 6.8, M.gold, s * 10.75, 7.1, 11.3); }); b.build(world);
+      QE.elevReset(); const E = QE.addElevator(10.2, 11.3, -Math.PI / 2, { to: 'up', side: 1 }, 'Tomar el elevador 01 · sube a la planta baja', 'S1');
+      QE.addElevator(-10.2, 11.3, Math.PI / 2, { to: 'up', side: -1 }, 'Tomar el elevador 02 · sube a la planta baja', 'S1');
+      [-1, 1].forEach((s) => { const c = makeCanvas(512, 128), x = c.getContext('2d'); x.fillStyle = '#1a120a'; x.fillRect(0, 0, 512, 128); x.strokeStyle = '#d9b46a'; x.lineWidth = 6; x.strokeRect(5, 5, 502, 118);
+        x.fillStyle = '#f3d995'; x.font = '700 58px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s > 0 ? 'ELEVADOR 01' : 'ELEVADOR 02', 256, 68);
+        const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.9, .48), new THREE.MeshBasicMaterial({ map: canvasTex(c, true, false), toneMapped: false })); pl.position.set(s * 10.2 - s * .56, 5.75, 11.3); pl.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; world.add(pl);
+        const lp = makeGlowSprite(0xffd9a0, 4, .4); lp.position.set(s * 9.4, 6.4, 11.3); world.add(lp); });
       updaters.push((t, dt) => QE.elevUpdate(t, dt));
-      [-1, 1].forEach((s) => addEmitter(new THREE.Vector3(s * 8, 5.4, 12.6), 0xffe2b8, 18, 12, 0));
+      [-1, 1].forEach((s) => addEmitter(new THREE.Vector3(s * 8.2, 5.4, 11.3), 0xffe2b8, 18, 12, 0));
       return E;
     }
 
@@ -8465,7 +8482,7 @@ renderLyrics();
       colliders.push(...Array.from({ length: 120 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (RIVER_W / 2 + .1), z: RIVER_Z0 - 1 - Math.floor(i / 2) * 2.2, r: .9, soft: true })));   // v39: los ajolotes sí pueden entrar al agua
       waterVols.push({ x0: -RIVER_W / 2 + .15, x1: RIVER_W / 2 - .15, z0: RIVER_Z1 + 2, z1: RIVER_Z0 - .3, y: -.3, depth: 1.05, deep: false, name: 'río' });
       buildQuarryWall(); buildFood(waterVols[waterVols.length - 1]); lakeInit(); ptlInit();
-      S.side = QE.side() < 0 ? -1 : 1; setCamera(S.side * 8, 1.72, 11.3, 0, 0);
+      S.side = QE.side() < 0 ? -1 : 1; setCamera(S.side * 8.6, 1.72, 11.3, S.side * Math.PI / 2, 0);   // v59: al salir, se mira el elevador de enfrente
       zoneTitle.textContent = 'Sótano 01 · El corazón del Instituto';
       $('back-button').style.visibility = 'hidden'; $('home-button').style.visibility = 'visible';
       updaters.push((t, dt) => {
@@ -8499,7 +8516,7 @@ renderLyrics();
        Xibalbá y Chippewa 'Ol bailan tango bajo «21. Tango Crepuscular» (en bucle hasta que se elige INICIAR).
        Al iniciar, la pieza termina y comienza el Vals del Bosque; una cinemática sumerge al jugador en el mundo y sigue el abordaje del bote */
     const TT = { on: false, started: false };
-    window.addEventListener('keydown', (ev) => { if (TT.on && !TT.started && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ev.stopImmediatePropagation(); titlePress(); return; } if (typeof PTL !== 'undefined' && PTL.dlgNext && (ev.key === 'Enter' || ev.key === ' ' || ev.key.toLowerCase() === 'e') && !ev.repeat) { ev.preventDefault(); ev.stopImmediatePropagation(); PTL.dlgNext(); } }, true);
+    window.addEventListener('keydown', (ev) => { if (TT.on && !TT.started && (ev.key === 'Enter' || ev.key === ' ') && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('.ptl-confirm, .ptl-reset'))) { ev.preventDefault(); ev.stopImmediatePropagation(); titlePress(); return; } if (typeof PTL !== 'undefined' && PTL.dlgNext && (ev.key === 'Enter' || ev.key === ' ' || ev.key.toLowerCase() === 'e') && !ev.repeat) { ev.preventDefault(); ev.stopImmediatePropagation(); PTL.dlgNext(); } }, true);
     function titleStart() {
       const SX = S.side || 1; Object.assign(TT, { on: true, started: false, t: 0, D: new THREE.Vector3(SX * 5.2, 0, 4.6), SX, fade: 1 }); S.lock = true;
       document.body.classList.add('ptl-on', 'ptl-ui');
@@ -8508,7 +8525,9 @@ renderLyrics();
       TT.glow = makeGlowSprite(0xffc88a, 5, .35); TT.glow.position.set(TT.D.x, .1, TT.D.z); world.add(TT.glow);
       const el = $('ptl-title'), logo = $('ptl-logo'); el.hidden = false; el.classList.remove('go', 'has-logo'); requestAnimationFrame(() => el.classList.add('show'));
       logo.onload = () => el.classList.add('has-logo'); logo.onerror = () => el.classList.remove('has-logo'); logo.src = 'img/patlanaxolomeh/Patlanaxolomeh_Titulo.webp';
-      el.querySelector('.ptl-start').onclick = () => titlePress(); setTimeout(() => { try { el.querySelector('.ptl-start').focus({ preventScroll: true }); } catch (e) {} }, 400);
+      el.querySelector('.ptl-start').onclick = () => titlePress();
+      { const cf = el.querySelector('.ptl-confirm'); cf.hidden = true; el.querySelector('.ptl-reset').onclick = () => { cf.hidden = false; try { cf.querySelector('.pc-no').focus({ preventScroll: true }); } catch (e) {} };
+        cf.querySelector('.pc-no').onclick = () => { cf.hidden = true; }; cf.querySelector('.pc-yes').onclick = () => { cf.hidden = true; ptlReset(); showToast('Patlānāxōlōmeh se reinició: comienza desde el principio. (Tu progreso en el Instituto Quimera se conserva.)', 5200); try { labWing.tone([784, 523], 'triangle', .1, .04); } catch (e) {} }; } setTimeout(() => { try { el.querySelector('.ptl-start').focus({ preventScroll: true }); } catch (e) {} }, 400);
       setCaption('');
       try { initSFX(); } catch (e) {}
       if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); MUSIC.prio.delete(TT.tango); } TT.tango = new Audio(encodeURI('audio/albumes/quimera-electrotango/21._Tango_Crepuscular.mp3')); TT.tango.volume = ambientOn ? .85 : 0; MUSIC.prio.add(TT.tango);
@@ -8568,7 +8587,7 @@ renderLyrics();
         { t: 3.2, x: D.x + SX * 2.6, z: D.z + 2.2, y: 2.4, at: new THREE.Vector3(D.x, .7, D.z) },
         { t: 6.4, x: D.x + SX * 1.2, z: D.z - 2.6, y: 4.6, at: new THREE.Vector3(D.x, .4, D.z) },
         { t: 9.6, x: SX * 2, z: -14, y: 6.5, at: new THREE.Vector3(0, 2, -60) },
-        { t: 12.8, x: SX * 8, z: 11.3, y: 1.72, yaw: 0, pitch: 0 }
+        { t: 12.8, x: SX * 8.6, z: 11.3, y: 1.72, yaw: SX * Math.PI / 2, pitch: 0 }
       ], { silent: true, events: [
         { t: .3, fn: (sk) => { if (!sk) setCaption('Hace mucho tiempo, en un mundo que no es este, dos guardianes aprendieron a <strong>volar tomados de la mano</strong>…'); } },
         { t: 4.4, fn: (sk) => { TT.dissolve = true; const t0 = performance.now(); const f = () => { if (!TT.on) return; TT.fade = Math.max(0, 1 - (performance.now() - t0) / 1600); if (TT.fade > 0) requestAnimationFrame(f); }; if (sk) TT.fade = 0; else { f(); try { wispWhisper(); } catch (e) {} if (gradePass) gradePass.uniforms.uFlash.value = .35; } } },
@@ -8668,7 +8687,7 @@ renderLyrics();
       if (n >= 6 && s.dream && !s.wed) { dlg([['Ahora saben por qué ella perdió el vuelo… y quién se lo devolvió.', '14'], ['¿Reconocen la capilla? En otra vida, al pie de un castillo al borde de un acantilado, ahí mismo se casaron.', '15'], ['Cierren los ojos otra vez. Esta vez el sueño huele a mar y a flores.', '17']], () => wedStart()); return; }
       if (n >= 6 && s.wed && !s.fin) { dlg([['Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta.', '18'], ['Todavía queda un último recuerdo, el más grande de todos. No lo guardo yo: lo guarda el Gran Cristal del Instituto.', '20'],
         ['Mi tarea termina aquí. Los ahuehuetes vivimos mil años para cuidar los recuerdos de quienes se aman… y los suyos ya despertaron.', '21'], ['Esta noche, las luciérnagas del bosque subirán al cielo para despedirme. Quédense conmigo y mírenlas.', '22']], () => { S.done = true; finaleStart(); }); return; }
-      if (n >= 6 && s.fin) { dlg([['La estrella dorada cayó sobre el Instituto. El <b>Gran Cristal del Primer Piso</b> los espera: tomen el elevador 01.', '23']]); return; }
+      if (n >= 6 && s.fin) { dlg([['La estrella dorada cayó sobre el Instituto. El <b>Gran Cristal del Primer Piso</b> los espera: suban por cualquiera de los dos elevadores y pulsen el <b>1</b>.', '23']], () => finAgain()); return; }
       const L = [`Llevan <b>${n} de 6</b> Cuarzos de la Memoria.`];
       if (!s.clock) L.push(['El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora soñada: no la de ahora, sino la del crepúsculo, cuando el sol se despide del mar.', '19']);
       if (s.power && !s.fogGone && !s.got[4]) L.push(isXib() ? ['En el borde del acantilado, la niebla esconde un cuarzo. Tu <b>Mandoble de Luz</b> (tecla F · L2) puede cortarla.', '07'] : ['En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu <b>Escudo de los Elementos</b> (tecla F · L2) no podrá robarte el aliento.', '08']);
@@ -9245,6 +9264,9 @@ renderLyrics();
         'En esta vida volvieron a encontrarse. Y el Instituto Quimera guarda, piedra por piedra, la capilla donde se casaron.'
       ], 8, () => creditsShow());
     }
+    /* v59 · reiniciar SOLO Patlānāxōlōmeh (el progreso del Instituto Quimera 3D es independiente) */
+    function ptlReset() { try { Object.keys(localStorage).filter((k) => k.startsWith('institutoQuimera.patla.')).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+      ptlLoad(); PTL.ex = null; PTL.lastKey = null; try { MAPQ.dirty = true; } catch (e) {} try { ptlRefresh(); } catch (e) {} AV.canas = 0; }
     function creditsShow() {
       const el = $('ptl-credits'); if (!el) return; el.hidden = false; document.body.classList.add('ptl-on'); PTL.busy = true;
       /* v57 · la canción de cierre: «Patlānāxōlōmeh · El vuelo del ajolote» (4:24); los créditos duran exactamente la canción */
@@ -9255,10 +9277,14 @@ renderLyrics();
         const H = innerHeight, stop = endL.offsetTop - H * .42, p = Math.min(1, tm / (T - 14));   // el último verso queda en pantalla los últimos segundos
         roll.style.transform = `translate(-50%, ${-p * (stop + H)}px)`; if (tm >= T + 1.5 && !(a && !a.ended && !a.paused)) { close(); return; } PTL.credRaf = requestAnimationFrame(step); };
       roll.style.top = '100%'; roll.style.transform = 'translate(-50%, 0)'; PTL.credRaf = requestAnimationFrame(step);
-      const close = () => { if (el.hidden) return; cancelAnimationFrame(PTL.credRaf); el.hidden = true; document.body.classList.remove('ptl-on'); PTL.busy = false; try { PTL.credA.pause(); MUSIC.prio.delete(PTL.credA); } catch (e) {} PTL.s.credits = true; ptlSave(); el.onclick = null; clearTimeout(PTL.credT); showToast('Patlānāxōlōmeh · Fin. Donde tú vueles, yo volaré.', 6000); };
+      const close = () => { if (el.hidden) return; cancelAnimationFrame(PTL.credRaf); el.hidden = true; document.body.classList.remove('ptl-on'); PTL.busy = false; try { PTL.credA.pause(); MUSIC.prio.delete(PTL.credA); } catch (e) {} el.onclick = null; clearTimeout(PTL.credT); ptlReset(); showToast('Patlānāxōlōmeh · Fin. Donde tú vueles, yo volaré. (El juego queda listo para volver a comenzar.)', 7000); };
       el.onclick = null; el.querySelector('.cr-hint').onclick = (ev) => { ev.stopPropagation(); close(); }; PTL.credT = setTimeout(close, 280000); PTL.credClose = close;
     }
+    /* v59 · «Volver a repetir» Sosteniendo el viento */
+    function finAgain() { const el = $('fin-again'); if (!el) return; el.hidden = false; clearTimeout(PTL.faT); PTL.faT = setTimeout(() => { el.hidden = true; }, 30000);
+      el.querySelector('.fa-rep').onclick = () => { el.hidden = true; finaleStart(); }; el.querySelector('.fa-no').onclick = () => { el.hidden = true; }; }
     function finaleStart() {
+      { const fa = $('fin-again'); if (fa) fa.hidden = true; }
       if (S.fin || !S.flies) return; const sup = typeof QS !== 'undefined' && QS.on(); if (!sup) return;
       titleEnd(); S.lock = false; if (S.ride) S.ride = null;
       const T0 = 318.8, F = (S.fin = { t: 0, T: T0, B: finaleBuild(), aur0: skyUniforms.uAurora.value });
@@ -9310,7 +9336,7 @@ renderLyrics();
       [F.B.pts, F.B.ln, F.B.gold, F.B.core].forEach((o) => world.remove(o)); F.B.pts.geometry.dispose(); F.B.mat.dispose();
       if (S.flies) { S.flies.flies.visible = true; S.flies.fp.set(S.flies.home); S.flies.flies.geometry.attributes.position.needsUpdate = true; }
       DAY.night = false; DAY.last = -1e9; WX.hold = false; skyUniforms.uAurora.value = F.aur0; document.body.classList.remove('ptl-on', 'fin-ui'); setCaption(''); clearTimeout(F.lyrT); const fl = $('fin-lyric'); fl.classList.remove('show'); fl.innerHTML = '';
-      if (PTL.s.wed) { PTL.s.fin = true; ptlSave(); setTimeout(() => dlg([['Las luciérnagas ya son estrellas, y una de ellas, dorada, cayó sobre el Instituto Quimera.', '24'], ['El recuerdo mayor duerme en el <b>Gran Cristal del Primer Piso</b>. Tomen el elevador 01 y tóquenlo juntos.', '25']]), 900); }
+      if (PTL.s.wed) { PTL.s.fin = true; ptlSave(); setTimeout(() => dlg([['Las luciérnagas ya son estrellas, y una de ellas, dorada, cayó sobre el Instituto Quimera.', '24'], ['El recuerdo mayor duerme en el <b>Gran Cristal del Primer Piso</b>. Suban por cualquiera de los dos elevadores, pulsen el <b>1</b> y acérquense a él.', '25']], () => finAgain()), 900); }
       else showToast(skipped ? 'Final interrumpido.' : 'Las luciérnagas ya son estrellas.', 5200);
     }
 
@@ -9327,8 +9353,9 @@ renderLyrics();
       const B = S.boat, BOAT = () => new THREE.Vector3(0, 1.2, B.z), dz = B.z, deck = 2.0 - .28, SX = S.side || 1;
       if (!noNarr) labWing.narrPlay(NARR_FILE, 'Bienvenida al corazón del Instituto Quimera');
       cinePlay([
-        { t: 0, x: SX * 8, z: 11.3, yaw: 0, pitch: 0 },
-        { t: 2.2, x: SX * 8, z: 9.6, yaw: 0, pitch: .05 },
+        { t: 0, x: SX * 8.6, z: 11.3, yaw: SX * Math.PI / 2, pitch: 0 },          // v59: frente al otro elevador…
+        { t: 1.6, x: SX * 7.6, z: 11.0, yaw: SX * Math.PI / 2, pitch: .02 },
+        { t: 3.0, x: SX * 7.2, z: 10.2, yaw: SX * .5, pitch: .05 },                // …y luego gira la mirada hacia la caverna
         { t: 4.0, yaw: .95, pitch: .22 },
         { t: 6.2, yaw: -.95, pitch: .3 },
         { t: 7.6, yaw: -.4, pitch: .45 },
@@ -9343,7 +9370,7 @@ renderLyrics();
         { t: 27.0, at: new THREE.Vector3(0, 1.6, dz - 14) }
       ], {
         events: [
-          { t: .2, fn: (sk) => { if (!sk) setCaption('<strong>Sótano 01.</strong> Das un par de pasos fuera del elevador y miras alrededor: cuarzos de mil colores, estalactitas, flores de loto y un río que brota al pie del muro de la cantera.'); } },
+          { t: .2, fn: (sk) => { if (!sk) setCaption('<strong>Sótano 01.</strong> Sales del elevador y, frente a ti, al otro lado del manantial, está el otro elevador. Giras la mirada: cuarzos de mil colores, estalactitas, flores de loto y un río que brota al pie del muro de la cantera.'); } },
           { t: 8.2, fn: (sk) => { if (!sk) setCaption('Allí, a unos diez pasos, espera un <strong>bote vikingo</strong> con runas talladas en su borda.'); } },
           { t: 16.8, fn: (sk) => { if (!sk) setCaption('Subes a la barca ancestral y <strong>levas el ancla</strong>…'); animate01('anchorUp', 1, 2.4, sk); if (!sk) chainSfx(); } },
           { t: 20.8, fn: (sk) => { if (!sk) setCaption('…y retiras la <strong>amarra</strong> que ata el bote al inicio de la caverna.'); animate01('ropeOn', 0, 1.6, sk); } },
@@ -9388,7 +9415,7 @@ renderLyrics();
     }
     function locked() { return currentZone === 'sotano' && (S.lock || !!PTL.busy); }
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
-    return { build, board, locked, onLeave, dreamOn: () => DR.on || WD.on, finalReady: () => finalReady(), finalMemory: () => finalMemory(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+    return { build, board, locked, onLeave, dreamOn: () => DR.on || WD.on, finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };
@@ -12732,6 +12759,7 @@ renderLyrics();
 
 </script>
 <div id="fin-lyric" aria-live="polite"></div>
+<div id="fin-again" hidden><button class="fa-rep" type="button">↻ Volver a repetir «Sosteniendo el viento»</button><button class="fa-no" type="button">Continuar</button></div>
 <div id="ptl-credits" hidden><div class="cr-roll"><h1>Patlānāxōlōmeh</h1><p class="cr-sub">Ajolotes en Vuelo</p><p class="cr-sub">Un juego solo para Tere y César</p>
 <h2>Los sueños y la historia</h2><p>Dr. C. César Cerezo Camacho</p><p>María Teresa Rivera Sánchez</p>
 <h2>Reparto</h2><p>Xibalbá, el guardián</p><p>Chippewa 'Ol, la Maestra de los Elementos</p><p>El Viejo Ahuehuete</p><p>Los sabios de la Tierra, el Agua, el Aire y el Fuego</p><p>El maestro de espada y de vuelo</p>
@@ -12751,6 +12779,8 @@ renderLyrics();
   </div>
   <div style="text-align:center;position:relative">
     <button class="ptl-start" type="button">▶ INICIAR</button>
+    <button class="ptl-reset" type="button">↺ REINICIAR</button>
+    <div class="ptl-confirm" hidden><p>En caso de reiniciar, se perderá todo su progreso, ¿quiere continuar?</p><button class="pc-yes" type="button">Sí</button><button class="pc-no" type="button">No</button></div>
     <p class="ptl-foot">Presiona Enter o ✕/A · Instituto Quimera</p>
   </div>
 </div>
