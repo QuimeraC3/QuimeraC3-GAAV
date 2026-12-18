@@ -8269,22 +8269,22 @@ renderLyrics();
       return canvasTex(c, true, false);
     }
     /* v41 · FUEGOS FATUOS: aparece uno sobre el camino; al acercarte se desvanece con un susurro y aparece otro más adelante.
-       Tras diez, una cinemática enciende todo el camino hacia la capilla, del más cercano al más lejano. */
-    const WISP_KEY = 'institutoQuimera.fuegosFatuos.v1', WISP_SEQ = Array.from({ length: 10 }, (_, k) => k * 3);
+       Tras tres (v60; antes diez), una cinemática enciende todo el camino hacia la capilla, del más cercano al más lejano. */
+    const WISP_KEY = 'institutoQuimera.fuegosFatuos.v1', WISP_SEQ = [0, 4, 8], WN = WISP_SEQ.length;   // v60: se despiertan TRES y ellos despiertan a todos los demás
     function wispWhisper() { try { initSFX(); if (!audioCtx || !noiseBuf) return; const ctx = audioCtx, now = ctx.currentTime, n = ctx.createBufferSource(); n.buffer = noiseBuf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 6; bp.frequency.setValueAtTime(5200, now); bp.frequency.exponentialRampToValueAtTime(1700, now + .9); const g = ctx.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.05, now + .18); g.gain.exponentialRampToValueAtTime(.0001, now + 1.0); n.connect(bp).connect(g).connect(sfxBus || ctx.destination); n.start(now, Math.random() * 2); n.stop(now + 1.05); labWing.tone([1568, 2093], 'sine', .5, .008); } catch (e) {} }
     function wispInit() {
       if (S.wispSt) return; let done = false; try { done = localStorage.getItem(WISP_KEY) === '1'; } catch (e) {}
-      S.wispSt = { step: done ? 10 : 0, done, cine: false };
+      S.wispSt = { step: done ? WN : 0, done, cine: false };
       S.wisps.forEach((w, i) => { w.tgt = done ? 1 : (i === WISP_SEQ[0] ? 1 : 0); w.lit = w.tgt; });
       if (DEBUG) window.__WISP = { st: () => ({ ...S.wispSt, lit: S.wisps.map((w) => +w.lit.toFixed(2)) }), cur: () => { const w = S.wisps[WISP_SEQ[S.wispSt.step]]; return w ? w.g.position.toArray() : null; } };
     }
     function wispUpdate(t, dt) {
       wispInit(); const W = S.wispSt, P = (AV.root && AV.root.visible) ? AXV.head : camera.position;
-      if (!W.done && !W.cine && W.step < 10) {
+      if (!W.done && !W.cine && W.step < WN) {
         const cur = S.wisps[WISP_SEQ[W.step]];
         if (cur && cur.lit > .6 && Math.hypot(P.x - cur.g.position.x, P.z - cur.g.position.z) < 2.6) {
           cur.tgt = 0; wispWhisper(); W.step++;
-          if (W.step < 10) { const nx = S.wisps[WISP_SEQ[W.step]]; setTimeout(() => { if (nx) nx.tgt = 1; }, 700); }
+          if (W.step < WN) { const nx = S.wisps[WISP_SEQ[W.step]]; setTimeout(() => { if (nx) nx.tgt = 1; }, 700); }
           else setTimeout(wispCine, 900);
         }
       }
@@ -8292,11 +8292,11 @@ renderLyrics();
         w.g.visible = w.lit > .01; w.g.position.y = w.y0 + Math.sin(t * 1.4 + w.ph) * .18 + (1 - w.lit) * .5; w.core.material.opacity = .95 * f; w.halo.material.opacity = .5 * f; w.halo.scale.setScalar(1.9 * (.85 + .3 * f)); });
     }
     function wispCine() {
-      const W = S.wispSt; W.cine = true; const p = camera.position, st = S.wisps[WISP_SEQ[9]].g.position, ch = CHAPEL;
+      const W = S.wispSt; W.cine = true; const p = camera.position, st = S.wisps[WISP_SEQ[WN - 1]].g.position, ch = CHAPEL;
       const dx = ch.x - p.x, dz = ch.z - p.z, Y = Math.atan2(-dx, -dz);
       const N = S.wisps.length, order = S.wisps.map((w, i) => [i, Math.hypot(w.g.position.x - p.x, w.g.position.z - p.z)]).sort((a, b) => a[1] - b[1]);
       const events = order.map(([i], k) => ({ t: 1.2 + k * .16, fn: () => { S.wisps[i].tgt = 1; if (k % 3 === 0) try { labWing.tone([523 * Math.pow(2, (k % 12) / 12)], 'sine', .35, .02); } catch (e) {} } }));
-      setCaption('<strong>Bosque de las Luciérnagas.</strong> Los fuegos fatuos te han reconocido: ahora iluminan el camino hacia la capilla, al pie del Instituto Quimera.');
+      setCaption('<strong>Bosque de las Luciérnagas.</strong> Tres fuegos fatuos te han reconocido y han despertado a todos los demás: ahora iluminan el camino hacia la capilla, al pie del Instituto Quimera.');
       cinePlay([{ t: 0, x: p.x, z: p.z, yaw: yaw, pitch: pitch }, { t: 1.2, x: p.x, z: p.z, y: BASE_EYE + 1.6, yaw: Y, pitch: -.12 }, { t: 1.2 + N * .16 + 1.2, x: p.x, z: p.z, y: BASE_EYE + 2.2, yaw: Y, pitch: -.08 }, { t: 1.2 + N * .16 + 2.6, x: p.x, z: p.z, y: BASE_EYE, yaw: Y, pitch: 0 }],
         { events, done: () => { S.wisps.forEach((w) => { w.tgt = 1; }); W.done = true; W.cine = false; try { localStorage.setItem(WISP_KEY, '1'); } catch (e) {} } });
     }
@@ -9266,10 +9266,11 @@ renderLyrics();
     }
     /* v59 · reiniciar SOLO Patlānāxōlōmeh (el progreso del Instituto Quimera 3D es independiente) */
     function ptlReset() { try { Object.keys(localStorage).filter((k) => k.startsWith('institutoQuimera.patla.')).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+      try { localStorage.removeItem(WISP_KEY); } catch (e) {} S.wispSt = null;   // v60: los fuegos fatuos también vuelven a dormir
       ptlLoad(); PTL.ex = null; PTL.lastKey = null; try { MAPQ.dirty = true; } catch (e) {} try { ptlRefresh(); } catch (e) {} AV.canas = 0; }
     function creditsShow() {
       const el = $('ptl-credits'); if (!el) return; el.hidden = false; document.body.classList.add('ptl-on'); PTL.busy = true;
-      /* v57 · la canción de cierre: «Patlānāxōlōmeh · El vuelo del ajolote» (4:24); los créditos duran exactamente la canción */
+      /* v57 · la canción de cierre: «Patlānāxōlōmeh - Ajolotes En Vuelo» (4:24); los créditos duran exactamente la canción */
       const DUR = 264.4, t0 = performance.now(); let a = null;
       try { if (PTL.credA) PTL.credA.pause(); a = new Audio(encodeURI("audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/03._Patlānāxōlōmeh_-_Ajolotes_En_Vuelo.mp3")); a.volume = ambientOn ? .9 : 0; PTL.credA = a; MUSIC.prio.add(a); a.play().catch(() => {}); a.onended = () => close(); } catch (e) {}
       const roll = el.querySelector('.cr-roll'), endL = roll.querySelector('.cr-end');
@@ -12763,7 +12764,7 @@ renderLyrics();
 <div id="ptl-credits" hidden><div class="cr-roll"><h1>Patlānāxōlōmeh</h1><p class="cr-sub">Ajolotes en Vuelo</p><p class="cr-sub">Un juego solo para Tere y César</p>
 <h2>Los sueños y la historia</h2><p>Dr. C. César Cerezo Camacho</p><p>María Teresa Rivera Sánchez</p>
 <h2>Reparto</h2><p>Xibalbá, el guardián</p><p>Chippewa 'Ol, la Maestra de los Elementos</p><p>El Viejo Ahuehuete</p><p>Los sabios de la Tierra, el Agua, el Aire y el Fuego</p><p>El maestro de espada y de vuelo</p>
-<h2>Música</h2><p>«Sosteniendo el viento»</p><p class="cr-sub">María Teresa Rivera Sánchez</p><p>«Tango Crepuscular»</p><p>«Vals del Bosque»</p><p>«Patlānāxōlōmeh · El vuelo del ajolote»</p><p class="cr-sub">canción de cierre</p>
+<h2>Música</h2><p>«Sosteniendo el viento»</p><p class="cr-sub">María Teresa Rivera Sánchez</p><p>«Tango Crepuscular»</p><p>«Vals del Bosque»</p><p>«Patlānāxōlōmeh - Ajolotes En Vuelo»</p><p class="cr-sub">Dr. C. César Cerezo Camacho</p>
 <h2>Mundo, programación y arte</h2><p>Instituto Quimera</p><p class="cr-sub">con la ayuda de Claude</p>
 <h2>Dedicatoria</h2><p class="cr-sub">A la memoria de mi padre: un hombre complejo, un gran amigo.<br>Entre tus luces y sombras encontré una gran lección de vida.</p><p class="cr-sub">Un homenaje para Tere y para mi suegro.</p>
 <p class="cr-end">Donde tú vueles, yo volaré.</p><p class="cr-sub">Fin</p></div><div class="cr-hint" style="cursor:pointer;pointer-events:auto">CERRAR ✕</div></div>

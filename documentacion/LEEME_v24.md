@@ -593,3 +593,9 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - **Sótano 01, elevadores:**
   - Ahora están **frente a frente**, como en la planta baja y el primer piso: el 01 al Este y el 02 al Oeste, con placas «ELEVADOR 01» y «ELEVADOR 02».
   - Al llegar, primero se mira el elevador de enfrente y luego la mirada gira hacia la caverna.
+
+## v60 · Fuegos fatuos y créditos
+- Corregido: al terminar el juego y volver a empezar, los fuegos fatuos ya estaban todos encendidos. Ahora el reinicio, automático o con el botón REINICIAR, también los vuelve a dormir.
+- Ahora solo hay que despertar **3** fuegos fatuos en el camino. Con el tercero, la cinemática enciende todos los demás hasta la capilla.
+- Créditos: la canción de cierre se llama «Patlānāxōlōmeh - Ajolotes En Vuelo». «Tango Crepuscular», «Vals del Bosque» y «Patlānāxōlōmeh - Ajolotes En Vuelo» aparecen con su autor, el Dr. C. César Cerezo Camacho.
+- El plan de ampliación (siete actos, cuatro regiones nuevas, combate y calendario hasta el 24 de diciembre) está en la pestaña «Plan de ampliación» del documento de diseño.
