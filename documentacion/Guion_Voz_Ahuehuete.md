@@ -1,3 +1,5 @@
+> **v58 · Dónde guardar las grabaciones:** `audio/voces/ahuehuete/` (por ejemplo `audio/voces/ahuehuete/AHUEHUETE_01.mp3`).
+
 # Guion de voz del Viejo Ahuehuete
 
 Cada línea se guarda como `audio/AHUEHUETE_NN.mp3`. Si el archivo existe, suena al aparecer su texto en el diálogo; si no existe, el diálogo sigue solo con texto. No hace falta grabarlas todas a la vez.

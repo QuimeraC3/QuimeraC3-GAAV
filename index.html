@@ -103,7 +103,7 @@
     #scene-caption strong { color: var(--gold-light); font-weight: 700; -webkit-text-stroke: .45px #000; }
     #mini-player { position: fixed; z-index: 9; top: 18px; left: 18px; width: min(470px, calc(100vw - 40px)); min-height: 106px; display: flex; align-items: center; gap: 13px; padding: 10px 13px 10px 10px; border: 1px solid rgba(199,154,85,.62); background: rgba(4,9,17,.92); backdrop-filter: blur(18px); box-shadow: 0 14px 48px rgba(0,0,0,.42), 0 0 26px rgba(114,201,216,.08); transition: opacity .25s, transform .25s; }
     #mini-player.hidden { opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; }
-    .mini-cover { width: 86px; height: 86px; flex: 0 0 86px; border: 1px solid rgba(114,201,216,.62); background-image: url("Quimera_Electrotango_1600x900.webp"); background-color: #101b2a; background-position: center; background-size: cover; box-shadow: 0 0 20px rgba(114,201,216,.16); }
+    .mini-cover { width: 86px; height: 86px; flex: 0 0 86px; border: 1px solid rgba(114,201,216,.62); background-image: url("img/galeria/08-banda-sonora/Quimera_Electrotango_1600x900.webp"); background-color: #101b2a; background-position: center; background-size: cover; box-shadow: 0 0 20px rgba(114,201,216,.16); }
     .mini-meta { min-width: 0; flex: 1; }
     /* v31 · minirreproductor: álbum arriba en un renglón; canción más abajo y más grande; espectro junto al borde inferior */
     #mini-player { padding-top: 28px; padding-bottom: 6px; align-items: flex-end; }
@@ -126,7 +126,7 @@
 .mode-control.active { border-color: var(--cyan); color: var(--cyan); background: rgba(114,201,216,.1); }
 .lyric-control.active { border-color: var(--gold-light); color: #fff; background: rgba(199,154,85,.18); }
 .lyrics-panel { position: relative; isolation: isolate; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-8px); transition: max-height .48s cubic-bezier(.22,.75,.2,1), opacity .35s ease, transform .48s ease; border-top: 1px solid rgba(199,154,85,.28); }
-.lyrics-panel::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("Quimera_Electrotango_1600x900.webp") center/cover no-repeat; opacity: .30; }
+.lyrics-panel::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("img/galeria/08-banda-sonora/Quimera_Electrotango_1600x900.webp") center/cover no-repeat; opacity: .30; }
 .lyrics-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(2,6,13,.72); }
 .lyrics-panel.open { max-height: 174px; opacity: 1; transform: translateY(0); }
 .mini-lyrics-panel { position: absolute; top: calc(100% + 1px); left: -1px; right: -1px; z-index: -1; border: 1px solid rgba(199,154,85,.48); border-top: 0; background: #07101c; box-shadow: 0 16px 35px rgba(0,0,0,.42); }
@@ -216,6 +216,19 @@
     .audio-shell { position: relative; display: flex; flex-direction: column; width: min(1240px, 100%); height: min(820px, 92vh); max-height: 92vh; overflow: hidden; border: 1px solid rgba(199,154,85,.58); background: linear-gradient(135deg, rgba(15,25,41,.99), rgba(4,8,15,.995) 65%); box-shadow: var(--shadow), 0 0 70px rgba(114,201,216,.1); }
     .audio-header { flex: 0 0 auto; display: flex; align-items: center; gap: 18px; padding: 20px 25px; border-bottom: 1px solid rgba(199,154,85,.22); background: rgba(5,10,18,.94); }
     .audio-close { width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid rgba(199,154,85,.6); background: transparent; color: var(--gold-light); cursor: pointer; font-size: 1.25rem; }
+    /* v58 · selector de álbumes de la rockola */
+    .album-picker { display: none; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 34px); padding: clamp(10px, 3vh, 26px) 8px 18px; }
+    .audio-shell.picking .album-picker { display: flex; } .audio-shell.picking .audio-layout { display: none; } .audio-shell.picking .audio-albums-btn { visibility: hidden; }
+    .ap-arrow { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(232,198,120,.7); background: rgba(10,16,28,.75); color: var(--gold-light); font: 600 1.5rem/1 var(--serif); cursor: pointer; transition: transform .2s, background .2s; }
+    .ap-arrow:hover, .ap-arrow:focus-visible { transform: scale(1.08); background: rgba(40,52,80,.9); }
+    .ap-card { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(560px, 70vw); }
+    .ap-cover { padding: 0; border: 1px solid rgba(114,201,216,.6); border-radius: 10px; overflow: hidden; background: #050910; cursor: pointer; width: 100%; aspect-ratio: 16 / 9; box-shadow: 0 0 34px rgba(80,180,255,.22); transition: transform .25s; }
+    .ap-cover:hover { transform: scale(1.015); } .ap-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ap-title { color: var(--gold-light); font: 600 clamp(1.05rem, 2.4vw, 1.5rem)/1.25 var(--serif); letter-spacing: .05em; text-align: center; }
+    .ap-meta { color: var(--cyan); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; }
+    .ap-dots { display: flex; gap: 7px; } .ap-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.25); } .ap-dots i.on { background: var(--gold-light); }
+    .ap-open { margin-top: 4px; padding: 9px 22px; border-radius: 22px; border: 1px solid rgba(232,198,120,.8); background: linear-gradient(180deg, rgba(60,46,20,.85), rgba(30,22,10,.85)); color: var(--gold-light); font: 600 .78rem/1 var(--sans, Manrope, Arial); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+    .audio-albums-btn { margin-left: auto; align-self: center; padding: 7px 14px; border-radius: 16px; border: 1px solid rgba(114,201,216,.6); background: rgba(10,16,28,.7); color: var(--cyan); font: 600 .7rem/1 var(--sans, Manrope, Arial); letter-spacing: .12em; cursor: pointer; }
     .audio-kicker { color: var(--cyan); font-size: .62rem; letter-spacing: .25em; text-transform: uppercase; }
     .audio-heading { margin: 5px 0 0; color: var(--gold-light); font: 600 clamp(1.15rem, 2.7vw, 1.72rem)/1.3 var(--serif); letter-spacing: .08em; }
     .audio-layout { display: grid; grid-template-columns: minmax(310px, .92fr) minmax(370px, 1.08fr); flex: 1 1 auto; min-height: 0; overflow: hidden; }
@@ -1036,16 +1049,28 @@
     </div>
   </section>
 
-  <section id="audio-overlay" class="overlay" aria-modal="true" role="dialog" aria-label="Banda Sonora: Quimera - Electrotango">
+  <section id="audio-overlay" class="overlay" aria-modal="true" role="dialog" aria-label="Rockola: Banda Sonora">
   <div class="audio-shell">
     <header class="audio-header">
       <button class="audio-close" id="audio-close" aria-label="Cerrar reproductor">×</button>
-      <div><div class="audio-kicker">Archivo sonoro · 26 composiciones</div><h2 class="audio-heading">Banda Sonora Quimera - Electrotango</h2></div>
+      <div><div class="audio-kicker" id="audio-kicker">Rockola · elige un álbum</div><h2 class="audio-heading" id="audio-heading">Banda Sonora</h2></div>
+      <button class="audio-albums-btn" id="audio-albums" type="button" aria-label="Volver a los álbumes">← Álbumes</button>
     </header>
+    <div class="album-picker" id="album-picker" aria-label="Selector de álbum">
+      <button class="ap-arrow" id="ap-prev" type="button" aria-label="Álbum anterior">←</button>
+      <div class="ap-card">
+        <button class="ap-cover" id="ap-cover-btn" type="button" aria-label="Abrir este álbum"><img id="ap-cover" alt="Carátula del álbum"></button>
+        <div class="ap-title" id="ap-title"></div>
+        <div class="ap-meta" id="ap-meta"></div>
+        <div class="ap-dots" id="ap-dots"></div>
+        <button class="ap-open" id="ap-open" type="button">Abrir álbum ▶</button>
+      </div>
+      <button class="ap-arrow" id="ap-next" type="button" aria-label="Álbum siguiente">→</button>
+    </div>
     <div class="audio-layout">
       <div class="now-playing">
         <div class="record-art">
-          <img id="record-cover" src="Quimera_Electrotango_1600x900.webp" alt="Carátula del álbum Quimera Electrotango" onerror="this.style.display='none'">
+          <img id="record-cover" src="img/galeria/08-banda-sonora/Quimera_Electrotango_1600x900.webp" alt="Carátula del álbum Quimera Electrotango" onerror="this.style.display='none'">
           <canvas id="album-spectrum" width="640" height="160" aria-label="Analizador de espectro del álbum"></canvas>
         </div>
         <h3 id="current-track">Selecciona una composición</h3>
@@ -1079,7 +1104,7 @@
   <div id="loader" role="status" aria-live="polite">
     <i class="loader-white" aria-hidden="true"></i>
     <div class="loader-card">
-      <div class="loader-crest" id="loader-crest" aria-hidden="true"><i class="lc-ring lc-ghost"></i><img class="lc-emb" src="Emblema_QuimeraC3.webp" alt="" onerror="this.style.display='none'"><i class="lc-ring lc-live"></i><i class="lc-burst"></i></div>
+      <div class="loader-crest" id="loader-crest" aria-hidden="true"><i class="lc-ring lc-ghost"></i><img class="lc-emb" src="img/identidad/Emblema_QuimeraC3.webp" alt="" onerror="this.style.display='none'"><i class="lc-ring lc-live"></i><i class="lc-burst"></i></div>
       <h1 class="loader-title">Instituto Quimera</h1>
       <p class="loader-sub">Instituto Quimera</p>
       <div class="loader-bar"><i id="loader-fill"></i></div>
@@ -1147,7 +1172,10 @@ async function start(THREE, A) {
   const params = new URLSearchParams(location.search);
   const DEBUG = params.has('debug');
 
-      const collections = [
+      /* v58 · mapa de recursos: cada imagen y modelo vive en su subcarpeta (img/…, modelos/…) */
+const ASSET = {"01-borrador_T-P.webp":"img/galeria/07-mitologia/01-borrador_T-P.webp","02-Teoria-Preg.webp":"img/galeria/07-mitologia/02-Teoria-Preg.webp","03-HECE.webp":"img/galeria/07-mitologia/03-HECE.webp","04-MHDC.webp":"img/galeria/07-mitologia/04-MHDC.webp","Belerofonte_Negro.webp":"img/galeria/01-ecosistema/Belerofonte_Negro.webp","Belerofonte_Pegaso.glb":"modelos/Belerofonte_Pegaso.glb","Belerofonte.webp":"img/galeria/01-ecosistema/Belerofonte.webp","BMI.webp":"img/galeria/02-que-es-quimera/BMI.webp","BMI01.webp":"img/galeria/02-que-es-quimera/BMI01.webp","D_glitch_A.webp":"img/galeria/06-desarrollo/D_glitch_A.webp","D_glitch_E.webp":"img/galeria/06-desarrollo/D_glitch_E.webp","D_glitch_I.webp":"img/galeria/06-desarrollo/D_glitch_I.webp","D_glitch_M.webp":"img/galeria/06-desarrollo/D_glitch_M.webp","D_glitch_Q.webp":"img/galeria/06-desarrollo/D_glitch_Q.webp","D_glitch_R.webp":"img/galeria/06-desarrollo/D_glitch_R.webp","D_glitch_U.webp":"img/galeria/06-desarrollo/D_glitch_U.webp","drgizmogwai.png":"img/identidad/drgizmogwai.png","drgizmogwai.webp":"img/identidad/drgizmogwai.webp","ECQ.webp":"img/galeria/03-mision/ECQ.webp","EDP.webp":"img/galeria/02-que-es-quimera/EDP.webp","EDP01.webp":"img/galeria/02-que-es-quimera/EDP01.webp","Emblema_QuimeraC3.webp":"img/identidad/Emblema_QuimeraC3.webp","IATAC.webp":"img/galeria/02-que-es-quimera/IATAC.webp","IATAC01.webp":"img/galeria/02-que-es-quimera/IATAC01.webp","IM.webp":"img/galeria/02-que-es-quimera/IM.webp","IM01.webp":"img/galeria/02-que-es-quimera/IM01.webp","M_glitch_A.webp":"img/galeria/03-mision/M_glitch_A.webp","M_glitch_E.webp":"img/galeria/03-mision/M_glitch_E.webp","M_glitch_I.webp":"img/galeria/03-mision/M_glitch_I.webp","M_glitch_M.webp":"img/galeria/03-mision/M_glitch_M.webp","M_glitch_Q.webp":"img/galeria/03-mision/M_glitch_Q.webp","M_glitch_R.webp":"img/galeria/03-mision/M_glitch_R.webp","M_glitch_U.webp":"img/galeria/03-mision/M_glitch_U.webp","MA.webp":"img/galeria/02-que-es-quimera/MA.webp","MA01.webp":"img/galeria/02-que-es-quimera/MA01.webp","MBE.webp":"img/galeria/02-que-es-quimera/MBE.webp","MBE01.webp":"img/galeria/02-que-es-quimera/MBE01.webp","MCS.webp":"img/galeria/02-que-es-quimera/MCS.webp","MCS01.webp":"img/galeria/02-que-es-quimera/MCS01.webp","MDQ_glitch_01.webp":"img/galeria/07-mitologia/MDQ_glitch_01.webp","MDQ_glitch_02.webp":"img/galeria/07-mitologia/MDQ_glitch_02.webp","MDQ_glitch_03.webp":"img/galeria/07-mitologia/MDQ_glitch_03.webp","MDQ_glitch_04.webp":"img/galeria/07-mitologia/MDQ_glitch_04.webp","MDQ_glitch_05.webp":"img/galeria/07-mitologia/MDQ_glitch_05.webp","MDQ_glitch_06.webp":"img/galeria/07-mitologia/MDQ_glitch_06.webp","MDQ_glitch_07.webp":"img/galeria/07-mitologia/MDQ_glitch_07.webp","MDQ_glitch_08.webp":"img/galeria/07-mitologia/MDQ_glitch_08.webp","MDQ_glitch_09.webp":"img/galeria/07-mitologia/MDQ_glitch_09.webp","MDQ_glitch_10.webp":"img/galeria/07-mitologia/MDQ_glitch_10.webp","MDQ_glitch_11.webp":"img/galeria/07-mitologia/MDQ_glitch_11.webp","MDQ_glitch_12.webp":"img/galeria/07-mitologia/MDQ_glitch_12.webp","MDQ_glitch_13.webp":"img/galeria/07-mitologia/MDQ_glitch_13.webp","MDQ_glitch_14.webp":"img/galeria/07-mitologia/MDQ_glitch_14.webp","MGB.webp":"img/galeria/02-que-es-quimera/MGB.webp","MGB01.webp":"img/galeria/02-que-es-quimera/MGB01.webp","Mod_00.webp":"img/galeria/07-mitologia/Mod_00.webp","Mod_01.webp":"img/galeria/07-mitologia/Mod_01.webp","Mod_02.webp":"img/galeria/07-mitologia/Mod_02.webp","Mod_03.webp":"img/galeria/07-mitologia/Mod_03.webp","Mod_04.webp":"img/galeria/07-mitologia/Mod_04.webp","Mod_05.webp":"img/galeria/07-mitologia/Mod_05.webp","Mod_06.webp":"img/galeria/07-mitologia/Mod_06.webp","Mod_07.webp":"img/galeria/07-mitologia/Mod_07.webp","Mod_08.webp":"img/galeria/07-mitologia/Mod_08.webp","Mod_09.webp":"img/galeria/07-mitologia/Mod_09.webp","Mod_10.webp":"img/galeria/07-mitologia/Mod_10.webp","Mod_11.webp":"img/galeria/07-mitologia/Mod_11.webp","Mod_12.webp":"img/galeria/07-mitologia/Mod_12.webp","Mod_13.webp":"img/galeria/07-mitologia/Mod_13.webp","Mod_14.webp":"img/galeria/07-mitologia/Mod_14.webp","MWCC.webp":"img/galeria/02-que-es-quimera/MWCC.webp","MWCC01.webp":"img/galeria/02-que-es-quimera/MWCC01.webp","P_glitch_01.webp":"img/galeria/05-principios/P_glitch_01.webp","P_glitch_02.webp":"img/galeria/05-principios/P_glitch_02.webp","P_glitch_03.webp":"img/galeria/05-principios/P_glitch_03.webp","P_glitch_04.webp":"img/galeria/05-principios/P_glitch_04.webp","P_glitch_05.webp":"img/galeria/05-principios/P_glitch_05.webp","P_glitch_06.webp":"img/galeria/05-principios/P_glitch_06.webp","P_glitch_07.webp":"img/galeria/05-principios/P_glitch_07.webp","P_glitch_08.webp":"img/galeria/05-principios/P_glitch_08.webp","P_glitch_09.webp":"img/galeria/05-principios/P_glitch_09.webp","P_glitch_10.webp":"img/galeria/05-principios/P_glitch_10.webp","P_glitch_11.webp":"img/galeria/05-principios/P_glitch_11.webp","Patlānāxōlōmeh - Ajolotes En Vuelo 1600x900.webp":"img/galeria/08-banda-sonora/Patlānāxōlōmeh - Ajolotes En Vuelo 1600x900.webp","Patlānāxōlōmeh - Ajolotes En Vuelo.webp":"img/galeria/08-banda-sonora/Patlānāxōlōmeh - Ajolotes En Vuelo.webp","Patlanaxolomeh_Titulo.png":"img/patlanaxolomeh/Patlanaxolomeh_Titulo.png","Patlanaxolomeh_Titulo.webp":"img/patlanaxolomeh/Patlanaxolomeh_Titulo.webp","Pegaso_Negro.webp":"img/galeria/01-ecosistema/Pegaso_Negro.webp","Pegaso.webp":"img/galeria/01-ecosistema/Pegaso.webp","QE_glitch_A.webp":"img/galeria/02-que-es-quimera/QE_glitch_A.webp","QE_glitch_E.webp":"img/galeria/02-que-es-quimera/QE_glitch_E.webp","QE_glitch_I.webp":"img/galeria/02-que-es-quimera/QE_glitch_I.webp","QE_glitch_M.webp":"img/galeria/02-que-es-quimera/QE_glitch_M.webp","QE_glitch_Q.webp":"img/galeria/02-que-es-quimera/QE_glitch_Q.webp","QE_glitch_R.webp":"img/galeria/02-que-es-quimera/QE_glitch_R.webp","QE_glitch_U.webp":"img/galeria/02-que-es-quimera/QE_glitch_U.webp","QM01_Investigacion.webp":"img/galeria/03-mision/QM01_Investigacion.webp","QM02_Formacion.webp":"img/galeria/03-mision/QM02_Formacion.webp","QM03_Desarrollo.webp":"img/galeria/03-mision/QM03_Desarrollo.webp","QM04_Aplicacion.webp":"img/galeria/03-mision/QM04_Aplicacion.webp","QM05_Transferencia.webp":"img/galeria/03-mision/QM05_Transferencia.webp","Quimera_D_Mod.webp":"img/galeria/06-desarrollo/Quimera_D_Mod.webp","Quimera_Desarrollo.webp":"img/galeria/06-desarrollo/Quimera_Desarrollo.webp","Quimera_Ecosistema01.webp":"img/galeria/01-ecosistema/Quimera_Ecosistema01.webp","Quimera_Electrotango_1600x900.webp":"img/galeria/08-banda-sonora/Quimera_Electrotango_1600x900.webp","Quimera_Electrotango.webp":"img/galeria/08-banda-sonora/Quimera_Electrotango.webp","Quimera_icon.png":"img/identidad/Quimera_icon.png","Quimera_icon.webp":"img/identidad/Quimera_icon.webp","Quimera_M_Mod.webp":"img/galeria/03-mision/Quimera_M_Mod.webp","Quimera_MDQ.webp":"img/galeria/07-mitologia/Quimera_MDQ.webp","Quimera_Mision.webp":"img/galeria/03-mision/Quimera_Mision.webp","Quimera_Negro.webp":"img/galeria/01-ecosistema/Quimera_Negro.webp","Quimera_P_Mod.webp":"img/galeria/05-principios/Quimera_P_Mod.webp","Quimera_Principios.webp":"img/galeria/05-principios/Quimera_Principios.webp","Quimera_QE_Mod.webp":"img/galeria/02-que-es-quimera/Quimera_QE_Mod.webp","Quimera_QE.webp":"img/galeria/02-que-es-quimera/Quimera_QE.webp","Quimera_V_Mod.webp":"img/galeria/04-vision/Quimera_V_Mod.webp","Quimera_Vision.webp":"img/galeria/04-vision/Quimera_Vision.webp","Quimera.glb":"modelos/Quimera.glb","Quimera.webp":"img/galeria/01-ecosistema/Quimera.webp","Quimeratrix.webp":"img/galeria/01-ecosistema/Quimeratrix.webp","TMC.webp":"img/galeria/02-que-es-quimera/TMC.webp","TMC01.webp":"img/galeria/02-que-es-quimera/TMC01.webp","V_glitch_01.webp":"img/galeria/04-vision/V_glitch_01.webp","V_glitch_02.webp":"img/galeria/04-vision/V_glitch_02.webp","V_glitch_03.webp":"img/galeria/04-vision/V_glitch_03.webp","V_glitch_04.webp":"img/galeria/04-vision/V_glitch_04.webp","V_glitch_05.webp":"img/galeria/04-vision/V_glitch_05.webp","V_glitch_06.webp":"img/galeria/04-vision/V_glitch_06.webp","V_glitch_07.webp":"img/galeria/04-vision/V_glitch_07.webp","V_glitch_08.webp":"img/galeria/04-vision/V_glitch_08.webp","V_glitch_09.webp":"img/galeria/04-vision/V_glitch_09.webp","V_glitch_10.webp":"img/galeria/04-vision/V_glitch_10.webp","V_glitch_11.webp":"img/galeria/04-vision/V_glitch_11.webp"};
+const A$ = (n) => ASSET[n] || n;
+const collections = [
   { id: 'ecosystem', title: 'Ecosistema Quimera', short: 'ECOSISTEMA', description: 'Una exposición del ecosistema para el conocimiento, la formación y la práctica interdisciplinaria.', images: ['Quimera_Negro.webp','Quimera.webp','Belerofonte_Negro.webp','Belerofonte.webp','Pegaso_Negro.webp','Pegaso.webp','Quimera_Ecosistema01.webp','Quimeratrix.webp'] },
   { id: 'what', title: '¿Qué es Quimera?', short: '¿QUÉ ES QUIMERA?', description: 'La estructura que conecta conocimiento, metodología y aplicación para generar soluciones.', images: [
       'Quimera_QE.webp',
@@ -1208,37 +1236,46 @@ async function start(THREE, A) {
   { id: 'principles', title: 'Principios', short: 'PRINCIPIOS', description: 'El origen simbólico y conceptual que da vida e identidad a nuestro ecosistema.', images: ['Quimera_Principios.webp','Quimera_P_Mod.webp','P_glitch_01.webp','P_glitch_02.webp','P_glitch_03.webp','P_glitch_04.webp','P_glitch_05.webp','P_glitch_06.webp','P_glitch_07.webp','P_glitch_08.webp','P_glitch_09.webp','P_glitch_10.webp','P_glitch_11.webp'] },
   { id: 'development', title: 'Desarrollo', short: 'DESARROLLO', description: 'Las áreas donde convergen nuestras capacidades para investigar, formar, comunicar e innovar.', images: ['Quimera_Desarrollo.webp','Quimera_D_Mod.webp','D_glitch_Q.webp','D_glitch_U.webp','D_glitch_I.webp','D_glitch_M.webp','D_glitch_E.webp','D_glitch_R.webp','D_glitch_A.webp'] },
   { id: 'mythology', title: 'Mitología detrás de Quimera', short: 'MITOLOGÍA DETRÁS DE QUIMERA', description: 'La dimensión mitológica, simbólica y conceptual que dio nombre al Instituto Quimera. Esta colección reúne sus 35 obras.', images: ['Quimera_MDQ.webp','Quimeratrix.webp','Mod_01.webp','Mod_02.webp','Mod_03.webp','Mod_04.webp','Mod_05.webp','Mod_06.webp','Mod_07.webp','Mod_08.webp','Mod_09.webp','Mod_10.webp','Mod_11.webp','Mod_12.webp','Mod_13.webp','Mod_14.webp','01-borrador_T-P.webp','02-Teoria-Preg.webp','03-HECE.webp','04-MHDC.webp','ECQ.webp','MDQ_glitch_01.webp','MDQ_glitch_02.webp','MDQ_glitch_03.webp','MDQ_glitch_04.webp','MDQ_glitch_05.webp','MDQ_glitch_06.webp','MDQ_glitch_07.webp','MDQ_glitch_08.webp','MDQ_glitch_09.webp','MDQ_glitch_10.webp','MDQ_glitch_11.webp','MDQ_glitch_12.webp','MDQ_glitch_13.webp','MDQ_glitch_14.webp'] },
-  { id: 'electrotango', title: 'Quimera · Electrotango', short: 'QUIMERA · ELECTROTANGO', description: 'Una fusión musical y visual que expande el universo simbólico de Quimera.', images: ['Quimera_Electrotango.webp','Quimera_Electrotango_1600x900.webp'] }
+  { id: 'electrotango', title: 'Banda Sonora', short: 'BANDA SONORA', description: 'Las carátulas de los álbumes del Instituto Quimera: «Quimera - Electrotango» y «Patlānāxōlōmeh - Ajolotes en Vuelo».', images: ['Quimera_Electrotango.webp','Quimera_Electrotango_1600x900.webp',"Patlānāxōlōmeh - Ajolotes En Vuelo.webp","Patlānāxōlōmeh - Ajolotes En Vuelo 1600x900.webp"] }
 ];
 
-    const soundTracks = [
-  { title: '01. Tango Futuro (Lado A)', file: '01._Tango_Futuro_(Lado_A).mp3' },
-  { title: '02. Tango Futuro (Lado B)', file: '02._Tango_Futuro_(Lado_B).mp3' },
-  { title: '03. Nivea Tierra 2090ngo (Lado A)', file: '03._Nivea_Tierra_2090ngo_(Lado_A).mp3' },
-  { title: '04. Nivea Tierra 2090ngo (Lado B)', file: '04._Nivea_Tierra_2090ngo_(Lado_B).mp3' },
-  { title: '05. Tangénesis (Lado A)', file: '05._Tangénesis_(Lado_A).mp3' },
-  { title: '06. Tangénesis (Lado B)', file: '06._Tangénesis_(Lado_B).mp3' },
-  { title: '07. Un Último Tango (Lado A)', file: '07._Un_Último_Tango_(Lado_A).mp3' },
-  { title: '08. Un Último Tango (Lado B)', file: '08._Un_Último_Tango_(Lado_B).mp3' },
-  { title: '09. Quimera Milonga (Lado A)', file: '09._Quimera_Milonga_(Lado_A).mp3' },
-  { title: '10. Quimera Milonga (Lado B)', file: '10._Quimera_Milonga_(Lado_B).mp3' },
-  { title: '11. Tangépico (Lado A)', file: '11._Tangépico_(Lado_A).mp3' },
-  { title: '12. Tangépico (Lado B)', file: '12._Tangépico_(Lado_B).mp3' },
-  { title: '13. La Mirada De La Noche (Lado A)', file: '13._La_Mirada_De_La_Noche_(Lado_A).mp3' },
-  { title: '14. La Mirada De La Noche (Lado B)', file: '14._La_Mirada_De_La_Noche_(Lado_B).mp3' },
-  { title: '15. Jueves De Lluvia', file: '15._Jueves_De_Lluvia.mp3' },
-  { title: '16. Libertad Real', file: '16._Libertad_Real.mp3' },
-  { title: '17. Utopía Del Despertar', file: '17._Utopía_Del_Despertar.mp3' },
-  { title: '18. La Idea En El País De Las Pesadillas', file: '18._La_Idea_En_El_País_De_Las_Pesadillas.mp3' },
-  { title: '19. La Idea A Través Del Espejo (¡Recuerda, Recuerda!)', file: '19._La_Idea_A_Través_Del_Espejo_(¡Recuerda,_Recuerda!).mp3' },
-  { title: '20. Tango De Obscuridad', file: '20._Tango_De_Obscuridad.mp3' },
-  { title: '21. Tango Crepuscular', file: '21._Tango_Crepuscular.mp3' },
-  { title: '22. Tango de Luz 2.0', file: '22._Tango_de_Luz_2.0.mp3' },
-  { title: '23. Tango De Luz', file: '23._Tango_De_Luz.mp3' },
-  { title: '24. Futuro De Arrabal (Lado A)', file: '24._Futuro_De_Arrabal_(Lado_A).mp3' },
-  { title: '25. Futuro De Arrabal (Lado B)', file: '25._Futuro_De_Arrabal_(Lado_B).mp3' },
-  { title: '26. Tango Eterno', file: '26._Tango_Eterno.mp3' }
+    /* v58 · ROCKOLA DE ÁLBUMES: primero se elige el álbum (← carátula →) y luego sus canciones. Para sumar un álbum, agrega un objeto aquí. */
+    const ALBUMS = [
+  { id: 'electrotango', title: 'Quimera - Electrotango', cover: "img/galeria/08-banda-sonora/Quimera_Electrotango_1600x900.webp", quest: 'g:trk:', tracks: [
+    { title: "01. Tango Futuro (Lado A)", file: "audio/albumes/quimera-electrotango/01._Tango_Futuro_(Lado_A).mp3" },
+    { title: "02. Tango Futuro (Lado B)", file: "audio/albumes/quimera-electrotango/02._Tango_Futuro_(Lado_B).mp3" },
+    { title: "03. Nivea Tierra 2090ngo (Lado A)", file: "audio/albumes/quimera-electrotango/03._Nivea_Tierra_2090ngo_(Lado_A).mp3" },
+    { title: "04. Nivea Tierra 2090ngo (Lado B)", file: "audio/albumes/quimera-electrotango/04._Nivea_Tierra_2090ngo_(Lado_B).mp3" },
+    { title: "05. Tangénesis (Lado A)", file: "audio/albumes/quimera-electrotango/05._Tangénesis_(Lado_A).mp3" },
+    { title: "06. Tangénesis (Lado B)", file: "audio/albumes/quimera-electrotango/06._Tangénesis_(Lado_B).mp3" },
+    { title: "07. Un Último Tango (Lado A)", file: "audio/albumes/quimera-electrotango/07._Un_Último_Tango_(Lado_A).mp3" },
+    { title: "08. Un Último Tango (Lado B)", file: "audio/albumes/quimera-electrotango/08._Un_Último_Tango_(Lado_B).mp3" },
+    { title: "09. Quimera Milonga (Lado A)", file: "audio/albumes/quimera-electrotango/09._Quimera_Milonga_(Lado_A).mp3" },
+    { title: "10. Quimera Milonga (Lado B)", file: "audio/albumes/quimera-electrotango/10._Quimera_Milonga_(Lado_B).mp3" },
+    { title: "11. Tangépico (Lado A)", file: "audio/albumes/quimera-electrotango/11._Tangépico_(Lado_A).mp3" },
+    { title: "12. Tangépico (Lado B)", file: "audio/albumes/quimera-electrotango/12._Tangépico_(Lado_B).mp3" },
+    { title: "13. La Mirada De La Noche (Lado A)", file: "audio/albumes/quimera-electrotango/13._La_Mirada_De_La_Noche_(Lado_A).mp3" },
+    { title: "14. La Mirada De La Noche (Lado B)", file: "audio/albumes/quimera-electrotango/14._La_Mirada_De_La_Noche_(Lado_B).mp3" },
+    { title: "15. Jueves De Lluvia", file: "audio/albumes/quimera-electrotango/15._Jueves_De_Lluvia.mp3" },
+    { title: "16. Libertad Real", file: "audio/albumes/quimera-electrotango/16._Libertad_Real.mp3" },
+    { title: "17. Utopía Del Despertar", file: "audio/albumes/quimera-electrotango/17._Utopía_Del_Despertar.mp3" },
+    { title: "18. La Idea En El País De Las Pesadillas", file: "audio/albumes/quimera-electrotango/18._La_Idea_En_El_País_De_Las_Pesadillas.mp3" },
+    { title: "19. La Idea A Través Del Espejo (¡Recuerda, Recuerda!)", file: "audio/albumes/quimera-electrotango/19._La_Idea_A_Través_Del_Espejo_(¡Recuerda,_Recuerda!).mp3" },
+    { title: "20. Tango De Obscuridad", file: "audio/albumes/quimera-electrotango/20._Tango_De_Obscuridad.mp3" },
+    { title: "21. Tango Crepuscular", file: "audio/albumes/quimera-electrotango/21._Tango_Crepuscular.mp3" },
+    { title: "22. Tango de Luz 2.0", file: "audio/albumes/quimera-electrotango/22._Tango_de_Luz_2.0.mp3" },
+    { title: "23. Tango De Luz", file: "audio/albumes/quimera-electrotango/23._Tango_De_Luz.mp3" },
+    { title: "24. Futuro De Arrabal (Lado A)", file: "audio/albumes/quimera-electrotango/24._Futuro_De_Arrabal_(Lado_A).mp3" },
+    { title: "25. Futuro De Arrabal (Lado B)", file: "audio/albumes/quimera-electrotango/25._Futuro_De_Arrabal_(Lado_B).mp3" },
+    { title: "26. Tango Eterno", file: "audio/albumes/quimera-electrotango/26._Tango_Eterno.mp3" }
+  ] },
+  { id: 'patlanaxolomeh', title: 'Patlānāxōlōmeh - Ajolotes en Vuelo', cover: "img/galeria/08-banda-sonora/Patlānāxōlōmeh - Ajolotes En Vuelo 1600x900.webp", quest: 'g:trk:pa:', tracks: [
+    { title: "01. El Último Vuelo De Chippewa 'Ol Y Xibalbá", file: "audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/01._El_Último_Vuelo_De_Chippewa_'Ol_Y_Xibalbá.mp3" },
+    { title: "02. Vals Del Bosque", file: "audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/02._Vals_Del_Bosque.mp3" },
+    { title: "03. Patlānāxōlōmeh - Ajolotes En Vuelo", file: "audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/03._Patlānāxōlōmeh_-_Ajolotes_En_Vuelo.mp3" }
+  ] }
 ];
+    let playAlbum = 0, viewAlbum = 0, soundTracks = ALBUMS[0].tracks;
 
   /* ------------------------------------------------------------------
      Referencias y estado
@@ -1632,7 +1669,7 @@ async function start(THREE, A) {
       for (let i = 0; i < 4; i++) { const t0 = now + i * .5, n = ctx.createBufferSource(); n.buffer = noiseBuf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = i % 2 ? 1500 : 1100; bp.Q.value = 4; const g = ctx.createGain();
         g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.12, t0 + .12); g.gain.exponentialRampToValueAtTime(.0001, t0 + .45); n.connect(bp).connect(g).connect(sfxBus || ctx.destination); n.start(t0); n.stop(t0 + .5);
         const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(i % 2 ? 980 : 760, t0); o.frequency.linearRampToValueAtTime(i % 2 ? 1180 : 860, t0 + .4); og.gain.setValueAtTime(.0001, t0); og.gain.exponentialRampToValueAtTime(.025, t0 + .15); og.gain.exponentialRampToValueAtTime(.0001, t0 + .42); o.connect(og).connect(sfxBus || ctx.destination); o.start(t0); o.stop(t0 + .45); } } catch (e) {} };
-    try { const a = AXV.wheeze || (AXV.wheeze = new Audio('audio/' + encodeURIComponent('ASMA_AJOLOTE.mp3'))); a.currentTime = 0; a.volume = .9; a.onerror = () => { AXV.noFile = true; }; if (AXV.noFile) fallback(); else a.play().catch(fallback); } catch (e) { fallback(); }
+    try { const a = AXV.wheeze || (AXV.wheeze = new Audio('audio/efectos/' + encodeURIComponent('ASMA_AJOLOTE.mp3'))); a.currentTime = 0; a.volume = .9; a.onerror = () => { AXV.noFile = true; }; if (AXV.noFile) fallback(); else a.play().catch(fallback); } catch (e) { fallback(); }
     showToast('¡Uf! Se acabó la histamina: tu ajolote necesita respirar un momento…', 2200);
   }
   function axvGulp() { try { initSFX(); if (!audioCtx) return; const ctx = audioCtx, now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(420, now); o.frequency.exponentialRampToValueAtTime(140, now + .16); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.16, now + .02); g.gain.exponentialRampToValueAtTime(.0001, now + .2); o.connect(g).connect(sfxBus || ctx.destination); o.start(now); o.stop(now + .22); setTimeout(() => labWing.tone([880, 1175], 'sine', .25, .025), 160); } catch (e) {} }
@@ -1644,7 +1681,7 @@ async function start(THREE, A) {
     if (CMP.el) return CMP.el; const el = document.createElement('div'); el.id = 'qx-compass'; el.setAttribute('aria-hidden', 'true');
     const L = [['N', 0, 'n'], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SO', 225], ['O', 270], ['NO', 315]], R = 40;
     const card = L.map(([t, a, c]) => { const r = a * Math.PI / 180, sz = t.length > 1 ? 8 : 12; return `<b class="${c || ''}" style="font-size:${c ? 14 : sz}px;transform:rotate(${a}deg) translate(-${t.length * sz * .32}px,-${R + 4}px)">${t}</b>`; }).join('') + Array.from({ length: 32 }, (_, k) => `<i style="transform:rotate(${k * 11.25}deg) translate(0,-${R + 10}px);height:${k % 4 ? 4 : 7}px"></i>`).join('');
-    el.innerHTML = `<div class="cp-bezel"></div><div class="cp-face"><img class="cp-emb" src="Emblema_QuimeraC3.webp" alt="" onerror="this.style.display='none'"><div class="cp-card">${card}</div>
+    el.innerHTML = `<div class="cp-bezel"></div><div class="cp-face"><img class="cp-emb" src="img/identidad/Emblema_QuimeraC3.webp" alt="" onerror="this.style.display='none'"><div class="cp-card">${card}</div>
       <svg class="cp-needle" viewBox="0 0 14 84"><polygon points="7,0 13,42 7,48 1,42" fill="#c0262c"/><polygon points="7,84 13,42 7,36 1,42" fill="#1f3c66"/><circle cx="7" cy="42" r="3.2" fill="#e8c46a" stroke="#5a3d10" stroke-width="1"/></svg></div><div class="cp-glass"></div>`;
     document.body.appendChild(el); CMP.el = el; CMP.card = el.querySelector('.cp-card'); CMP.nd = el.querySelector('.cp-needle'); return el;
   }
@@ -4055,7 +4092,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     wash.position.set(0, height * .2, .118); wash.renderOrder = 3; g.add(wash);
     let imageMesh;
     const mat = new THREE.MeshStandardMaterial({ color: 0x9d9d9d, emissive: 0xffffff, emissiveIntensity: 0, roughness: .55, metalness: 0 });
-    const texture = textureLoader.load(encodeURI(filename), (tex) => { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); mat.map = tex; mat.emissiveMap = tex; mat.needsUpdate = true; fadeIns.push({ mat, v: 0 }); },
+    const texture = textureLoader.load(encodeURI(A$(filename)), (tex) => { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); mat.map = tex; mat.emissiveMap = tex; mat.needsUpdate = true; fadeIns.push({ mat, v: 0 }); },
       undefined, () => { const fb = makePlaqueTexture('Archivo no disponible', cleanArtworkName(filename, collection), '#72c9d8'); mat.map = fb; mat.emissiveMap = fb; mat.color.set(0xffffff); mat.needsUpdate = true; fadeIns.push({ mat, v: 0 }); });
     texture.colorSpace = THREE.SRGBColorSpace;
     imageMesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat); imageMesh.position.z = .105; imageMesh.userData = { action: 'artwork', data: { collection, index }, label: 'Ampliar obra', title: cleanArtworkName(filename) };
@@ -4134,7 +4171,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   /* ---------- Ala de Audio: la rockola arcana ---------- */
   /* v33 · letrero «QUIMERA · ELECTROTANGO» grabado en curva sobre la base oscura, entre su borde y el ecualizador */
   function addElectrotangoSign(jb) {
-    const txt = 'QUIMERA \u00b7 ELECTROTANGO', c = makeCanvas(2048, 192), x = c.getContext('2d');
+    const txt = 'BANDA SONORA \u00b7 QUIMERA', c = makeCanvas(2048, 192), x = c.getContext('2d');
     const bg = x.createLinearGradient(0, 0, 0, 192); bg.addColorStop(0, 'rgba(10,22,34,.92)'); bg.addColorStop(1, 'rgba(4,10,16,.96)'); x.fillStyle = bg; x.fillRect(0, 0, 2048, 192); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 112px Cinzel, Georgia, serif';
     if (x.letterSpacing !== undefined) x.letterSpacing = '12px';
     x.shadowColor = 'rgba(88,214,238,.95)'; x.shadowBlur = 26; x.fillStyle = '#bff4ff'; x.fillText(txt, 1024, 100); x.shadowBlur = 0; x.fillStyle = '#f2fdff'; x.fillText(txt, 1024, 100);
@@ -4183,7 +4220,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     currentZone = 'audio'; $('touch-controls').classList.add('active');
     newWorld('interior', 0x08141f, .0068);
     const JZ = -3.4;   // v33: la rockola se recorre media loseta (1 m) hacia el muro del emblema
-    buildHall({ W: 17, L: 20, wallH: 7.6, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: (10 + JZ + 3.9) / 2, shaftEvery: 1 , winTop: true, endTitle: 'Ala de Audio', endSub: 'Banda sonora · Quimera Electrotango' });   // v33: emblema y círculo de runas centrados entre la entrada y el borde de la base
+    buildHall({ W: 17, L: 20, wallH: 7.6, rise: 3.6, bays: 3, pal: 1, chandStep: 1, floorEmblemZ: (10 + JZ + 3.9) / 2, shaftEvery: 1 , winTop: true, endTitle: 'Ala de Audio', endSub: 'Banda sonora · Rockola de álbumes' });   // v33: emblema y círculo de runas centrados entre la entrada y el borde de la base
     returnPortal = addReturnPortal(17, 20, 'Regresar al vestíbulo');
     const sb = new Batch(); sb.cyl(3.7, 3.9, .14, 64, M.stoneLight, 0, .07, JZ, { tile: 2 }); sb.cyl(3.2, 3.4, .22, 64, M.stoneDark, 0, .25, JZ, { tile: 2 }); sb.build(world);
     const sr = new THREE.Mesh(new THREE.TorusGeometry(3.18, .04, 10, 100), new THREE.MeshBasicMaterial({ color: new THREE.Color(.15, .8, 1.05) })); sr.rotation.x = Math.PI / 2; sr.position.set(0, .37, JZ); world.add(sr);
@@ -4193,9 +4230,10 @@ else setCamera(0, 1.72, 60, 0, 0);
     const pb = new Batch(); pb.cyl(1.18, 1.45, .48, 48, M.bronze, 0, .24, 0); pb.cyl(1.0, 1.18, .2, 48, M.gold, 0, .58, 0); pb.cyl(.94, .94, .12, 64, M.goldBright, 0, 3.45, 0); pb.build(jb);
     const core = new THREE.Mesh(new THREE.CylinderGeometry(.72, .72, 2.8, 48, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x3d8da0, metalness: 0, roughness: .55, specularIntensity: .2, transparent: true, opacity: .2, emissive: 0x1196b3, emissiveIntensity: .42, side: THREE.DoubleSide, depthWrite: false })); core.position.y = 2.05; jb.add(core);
     const energy = makeBeam(.45, .45, 2.7, 0x58d6ee, .32); energy.position.y = 2.05; jb.add(energy);
-    const coverTexture = textureLoader.load('Quimera_Electrotango_1600x900.webp'); coverTexture.colorSpace = THREE.SRGBColorSpace;
+    const coverTexture = textureLoader.load(encodeURI(ALBUMS[playAlbum].cover)); coverTexture.colorSpace = THREE.SRGBColorSpace;
     const holo = new THREE.Group(); holo.position.set(0, 1.18, 1.3);
     const cover = new THREE.Mesh(new THREE.PlaneGeometry(1.4, .79), new THREE.MeshBasicMaterial({ map: coverTexture, color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide })); holo.add(cover);
+    window.__jbCover = (url) => { textureLoader.load(encodeURI(url), (t) => { t.colorSpace = THREE.SRGBColorSpace; if (cover.material.map && cover.material.map !== t) cover.material.map.dispose(); cover.material.map = t; cover.material.needsUpdate = true; }); };   // v58: la carátula del álbum que suena
     const hf = new Batch(); hf.box(1.52, .05, .04, M.gold, 0, .42, 0); hf.box(1.52, .05, .04, M.gold, 0, -.42, 0); hf.box(.05, .88, .04, M.gold, -.76, 0, 0); hf.box(.05, .88, .04, M.gold, .76, 0, 0); hf.build(holo);
     jb.add(holo); updaters.push((t) => { holo.position.y = 1.18 + Math.sin(t * 1.2) * .05; });
     addElectrotangoSign(jb); const rings = addContactRings(jb);   // v33: letrero curvo al frente de la base y anillos concéntricos tipo «Contact»
@@ -4219,7 +4257,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     zoneBounds = { minX: -7.4, maxX: 7.4, minZ: -8.7, maxZ: 8.4 };
     setCamera(0, 1.72, 7.1, 0, 0);
     zoneTitle.textContent = 'Ala de Audio';
-    setCaption('Avanza con <strong>W/A/S/D</strong> o las flechas para acercarte a la rockola y ver la carátula. Pulsa <strong>Enter</strong> o haz clic para abrir las 26 pistas.');
+    setCaption('Avanza con <strong>W/A/S/D</strong> o las flechas para acercarte a la rockola y ver la carátula. Pulsa <strong>Enter</strong> o haz clic para elegir un álbum y escuchar sus pistas.');
     $('back-button').style.visibility = 'visible';
   }
 
@@ -4735,7 +4773,7 @@ else setCamera(0, 1.72, 60, 0, 0);
       image.onerror = null; image.classList.add('missing');
       image.alt = `No se encontró el archivo ${filename}. Verifica que esté junto al index.html.`; image.setAttribute('src', 'data:,');
     };
-    image.src = encodeURI(filename);
+    image.src = encodeURI(A$(filename));
     $('viewer-title').textContent = cleanArtworkName(filename, activeCollection);
     $('viewer-count').textContent = `${String(activeArtworkIndex + 1).padStart(2, '0')} / ${String(activeCollection.images.length).padStart(2, '0')}`;
   }
@@ -4747,18 +4785,18 @@ else setCamera(0, 1.72, 60, 0, 0);
 
   /* ---------- Reproductor de la rockola ---------- */
   function renderPlaylist(filter = '') {
-    const list = $('playlist'), query = filter.trim().toLocaleLowerCase('es'); list.innerHTML = ''; let visible = 0;
-    soundTracks.forEach((track, index) => {
+    const list = $('playlist'), query = filter.trim().toLocaleLowerCase('es'); list.innerHTML = ''; let visible = 0; const viewTracks = ALBUMS[viewAlbum].tracks, same = viewAlbum === playAlbum;
+    viewTracks.forEach((track, index) => {
       if (query && !track.title.toLocaleLowerCase('es').includes(query)) return;
       visible++;
-      const button = document.createElement('button'); button.type = 'button'; button.className = `track-item${index === currentTrackIndex ? ' active' : ''}`;
+      const button = document.createElement('button'); button.type = 'button'; button.className = `track-item${same && index === currentTrackIndex ? ' active' : ''}`;
       button.setAttribute('aria-label', `Reproducir ${track.title}`);
       const number = document.createElement('span'); number.className = 'track-number'; number.textContent = String(index + 1).padStart(2, '0');
       const name = document.createElement('span'); name.className = 'track-name'; name.textContent = track.title;
-      const status = document.createElement('span'); status.className = 'track-status'; status.textContent = index === currentTrackIndex && isPlaying ? '♪' : '›';
-      button.append(number, name, status); button.addEventListener('click', () => selectTrack(index, true)); list.appendChild(button);
+      const status = document.createElement('span'); status.className = 'track-status'; status.textContent = same && index === currentTrackIndex && isPlaying ? '♪' : '›';
+      button.append(number, name, status); button.addEventListener('click', () => { setPlayAlbum(viewAlbum); selectTrack(index, true); }); list.appendChild(button);
     });
-    $('library-count').textContent = `${visible} / ${soundTracks.length} PISTAS`;
+    $('library-count').textContent = `${visible} / ${viewTracks.length} PISTAS`;
     if (!visible) { const empty = document.createElement('p'); empty.className = 'audio-note'; empty.textContent = 'No se encontraron pistas con ese término.'; list.appendChild(empty); }
   }
   function formatTime(seconds) {
@@ -4777,10 +4815,10 @@ if (miniTitle) miniTitle.textContent = track ? track.title : 'Selecciona una com
     renderPlaylist($('track-search').value); applyAmbientZone();
   }
   async function selectTrack(index, autoplay) {
-  currentTrackIndex = (index + soundTracks.length) % soundTracks.length; questSee('g:trk:' + currentTrackIndex);
+  currentTrackIndex = (index + soundTracks.length) % soundTracks.length; questSee(ALBUMS[playAlbum].quest + currentTrackIndex);
   const track = soundTracks[currentTrackIndex];
   audio.pause();
-  audio.src = track.file;
+  audio.src = encodeURI(track.file);
   audio.load();
   isPlaying = false;
   updateAudioUI();
@@ -4803,7 +4841,17 @@ if (miniTitle) miniTitle.textContent = track ? track.title : 'Selecciona una com
   }
   function nextTrack() { selectTrack((currentTrackIndex + 1) % soundTracks.length, true); }
   function previousTrack() { selectTrack((currentTrackIndex - 1 + soundTracks.length) % soundTracks.length, true); }
-  function openAudioPlayer() { miniPlayer.classList.remove('hidden'); audioOverlay.classList.add('open'); renderPlaylist($('track-search').value); updateAudioUI(); setTarget(null); }
+  /* v58 · álbumes: se mira uno (viewAlbum) y suena otro (playAlbum) hasta que eliges una de sus pistas */
+  function setPlayAlbum(i) { if (i === playAlbum) return; playAlbum = i; soundTracks = ALBUMS[i].tracks; currentTrackIndex = 0; albumDecor(); }
+  function albumDecor() { const A = ALBUMS[playAlbum]; const ml = document.querySelector('#mini-player .mini-label'); if (ml) ml.textContent = A.title; const mc = $('mini-cover'); if (mc) mc.style.backgroundImage = `url("${encodeURI(A.cover)}")`; if (window.__jbCover) window.__jbCover(A.cover); }
+  function albumView(i) { viewAlbum = (i + ALBUMS.length) % ALBUMS.length; const A = ALBUMS[viewAlbum];
+    $('ap-cover').src = encodeURI(A.cover); $('ap-title').textContent = A.title; $('ap-meta').textContent = `Álbum ${viewAlbum + 1} de ${ALBUMS.length} · ${A.tracks.length} ${A.tracks.length === 1 ? 'composición' : 'composiciones'}`;
+    $('ap-dots').innerHTML = ALBUMS.map((_, k) => `<i class="${k === viewAlbum ? 'on' : ''}"></i>`).join(''); }
+  function albumPicker(on) { const sh = audioOverlay.querySelector('.audio-shell'); sh.classList.toggle('picking', on); const A = ALBUMS[viewAlbum];
+    $('audio-kicker').textContent = on ? 'Rockola · elige un álbum' : `Archivo sonoro · ${A.tracks.length} composiciones`; $('audio-heading').textContent = on ? 'Banda Sonora' : `Banda Sonora · ${A.title}`;
+    if (on) albumView(viewAlbum); else { $('record-cover').src = encodeURI(A.cover); $('record-cover').style.display = ''; $('track-search').value = ''; renderPlaylist(''); } }
+  function albumOpen() { albumPicker(false); }
+  function openAudioPlayer() { miniPlayer.classList.remove('hidden'); audioOverlay.classList.add('open'); viewAlbum = playAlbum; albumPicker(true); updateAudioUI(); setTarget(null); }
   function closeAudioPlayer() { audioOverlay.classList.remove('open'); }
 
   audio.addEventListener('play', () => {
@@ -4834,6 +4882,7 @@ audio.addEventListener('timeupdate', () => {
 });
 audio.addEventListener('loadedmetadata', () => { $('duration').textContent = formatTime(audio.duration); });
 audio.addEventListener('error', () => { if (audio.src) showToast(`No se encontró el archivo: ${soundTracks[currentTrackIndex].file}`); });
+  albumDecor();
 
   /* ---------- Botones de la interfaz ---------- */
   $('enter-gallery').addEventListener('click', enterGallery);
@@ -4843,6 +4892,10 @@ audio.addEventListener('error', () => { if (audio.src) showToast(`No se encontr�
   $('viewer-prev').addEventListener('click', () => changeArtwork(-1));
   $('viewer-next').addEventListener('click', () => changeArtwork(1));
   $('audio-close').addEventListener('click', closeAudioPlayer);
+  $('ap-prev').addEventListener('click', () => albumView(viewAlbum - 1)); $('ap-next').addEventListener('click', () => albumView(viewAlbum + 1));
+  $('ap-open').addEventListener('click', albumOpen); $('ap-cover-btn').addEventListener('click', albumOpen); $('audio-albums').addEventListener('click', () => albumPicker(true));
+  document.addEventListener('keydown', (ev) => { if (!audioOverlay.classList.contains('open') || !audioOverlay.querySelector('.audio-shell').classList.contains('picking')) return;
+    if (ev.key === 'ArrowLeft') { albumView(viewAlbum - 1); ev.preventDefault(); ev.stopPropagation(); } else if (ev.key === 'ArrowRight') { albumView(viewAlbum + 1); ev.preventDefault(); ev.stopPropagation(); } else if (ev.key === 'Enter') { albumOpen(); ev.preventDefault(); ev.stopPropagation(); } }, true);
   $('audio-prev').addEventListener('click', previousTrack);
   $('audio-next').addEventListener('click', nextTrack);
   $('audio-play').addEventListener('click', togglePlayback);
@@ -4918,7 +4971,7 @@ renderLyrics();
      · Arquitectura preparada para IA conversacional: onEvent()/say() concentran percepción y diálogo.
      ================================================================== */
   const quimeraEncounter = (() => {
-    const BEAST_URL = 'Quimera.glb', HERO_URL = 'Belerofonte_Pegaso.glb';
+    const BEAST_URL = 'modelos/Quimera.glb', HERO_URL = 'modelos/Belerofonte_Pegaso.glb';
     const LAIR = { x: 2.35, z: 13 }, LANE = 2.45, RUNES = [{ z: 37.4, x: -4.5 }, { z: 6.4, x: 4.5 }, { z: -24.6, x: -4.5 }];
     const BELL_POS = new THREE.Vector3(0, 12.2, -55.9);
     const S = { beast: null, hero: null, loading: false, failed: false, state: 'HIDDEN', since: 0, t: 0, journey: 'arrival',
@@ -5153,7 +5206,7 @@ renderLyrics();
         const v = sy.getVoices().find((x) => /^es(-|_)(MX|US|419)/i.test(x.lang)) || sy.getVoices().find((x) => /^es/i.test(x.lang)); if (v) u.voice = v; sy.speak(u); } catch (e) {} };
       try { if (labWing && labWing.narrStop) labWing.narrStop(); } catch (e) {}
       try {
-        if (!QVOICE.el) { QVOICE.el = new Audio('audio/QUIMERA_ENIGMA.mp3'); QVOICE.el.preload = 'auto'; QVOICE.el.addEventListener('error', () => { QVOICE.el.dataset.bad = '1'; tts(); }); }
+        if (!QVOICE.el) { QVOICE.el = new Audio('audio/narraciones/QUIMERA_ENIGMA.mp3'); QVOICE.el.preload = 'auto'; QVOICE.el.addEventListener('error', () => { QVOICE.el.dataset.bad = '1'; tts(); }); }
         const a = QVOICE.el; if (a.dataset.bad) { tts(); return; }
         a.pause(); a.currentTime = 0; a.volume = 1; const pr = a.play(); if (pr && pr.catch) pr.catch(() => tts());
         clearInterval(QVOICE.watch); QVOICE.watch = setInterval(() => { if (currentZone !== 'exterior' || a.paused) { a.pause(); clearInterval(QVOICE.watch); } }, 500);   // se calla al salir del sendero
@@ -5813,7 +5866,7 @@ renderLyrics();
     REQ[1].push('a:dna', 'a:opac');
     LAB_DEPTS.forEach((D, d) => { REQ[2].push('l:holo:' + d); D.items.forEach((it, i) => REQ[2].push(`l:it:${d}:${i}`)); }); REQ[2].push('l:dir');
     FORM_DATA.forEach((F, a) => F.mods.forEach((M_, m) => M_[1].forEach((L_, l) => REQ[3].push(`f:l:${a}:${m}:${l}`))));
-    soundTracks.forEach((t, i) => REQ[4].push('g:trk:' + i)); collections.forEach((c, ci) => c.images.forEach((im, i) => REQ[4].push(`g:art:${ci}:${i}`)));
+    ALBUMS[0].tracks.forEach((t, i) => REQ[4].push('g:trk:' + i)); collections.forEach((c, ci) => c.images.forEach((im, i) => REQ[4].push(`g:art:${ci}:${i}`)));
     return REQ;
   }
   const qProg = (k, pre) => { const r = questReq()[k].filter((x) => !pre || x.startsWith(pre)); return [r.filter((x) => QUEST.seen.has(x)).length, r.length]; };
@@ -6336,7 +6389,7 @@ renderLyrics();
         const A = makeGizmogwai(THREE); sc.add(A.group); for (let i = 0; i < 40; i++) A.update(i * .05, .05, cam.position, null); r.render(sc, cam);
         const url = r.domElement.toDataURL('image/webp', .9); r.dispose(); r.forceContextLoss && r.forceContextLoss(); return url; } catch (e) { return ''; }
     }
-    function src() { return new Promise((res) => { if (S.img) { res(S.img); return; } const im = new Image(); im.onload = () => { S.img = 'drgizmogwai.webp'; res(S.img); }; im.onerror = () => { S.img = portrait(); res(S.img); }; im.src = encodeURI('drgizmogwai.webp'); }); }
+    function src() { return new Promise((res) => { if (S.img) { res(S.img); return; } const im = new Image(); im.onload = () => { S.img = 'img/identidad/drgizmogwai.webp'; res(S.img); }; im.onerror = () => { S.img = portrait(); res(S.img); }; im.src = encodeURI('img/identidad/drgizmogwai.webp'); }); }
     function popSound(big) { try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); const ac = S.ac, t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
       o.type = 'sine'; o.frequency.setValueAtTime(big ? 380 : 620, t); o.frequency.exponentialRampToValueAtTime(big ? 1100 : 1800, t + .06); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.09, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
       o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .13); } catch (e) {} }
@@ -7319,7 +7372,7 @@ renderLyrics();
           rows.push([A.name, `docs/${moduleDoc(a, m)}`, `Módulo ${m + 1} · ${M_[0]}`, `Lectura del módulo: ${M_[1].map((L_) => L_[0]).join('; ')}.`]);
           M_[1].forEach((L_, l) => {
             rows.push([A.name, `video/${lessonFile(a, m, l, 'mp4')}`, `M${m + 1} · L${l + 1} · ${L_[0]}`, `Video de la lección: ${L_[1]}.`]);
-            rows.push([A.name, `audio/${lessonFile(a, m, l, 'mp3')}`, `M${m + 1} · L${l + 1} · ${L_[0]}`, `Versión en audio de la lección: ${L_[1]}.`]);
+            rows.push([A.name, `audio/narraciones/${lessonFile(a, m, l, 'mp3')}`, `M${m + 1} · L${l + 1} · ${L_[0]}`, `Versión en audio de la lección: ${L_[1]}.`]);
           });
         });
       });
@@ -8243,7 +8296,7 @@ renderLyrics();
     const MUSIC = { prio: new Set(), busy() { for (const a of this.prio) if (a && !a.paused && !a.ended) return true; return false; } };
     function themeStep(dt, want) {
       const busy = MUSIC.busy(); want = want && !busy;
-      if (want && !THEME.a) { THEME.a = new Audio('audio/VALS_DEL_BOSQUE.mp3'); THEME.a.loop = true; THEME.a.volume = 0; }
+      if (want && !THEME.a) { THEME.a = new Audio(encodeURI("audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/02._Vals_Del_Bosque.mp3")); THEME.a.loop = true; THEME.a.volume = 0; }
       if (!THEME.a) return; const tgt = want && ambientOn && !document.hidden && !(typeof isPlaying !== 'undefined' && isPlaying) ? (TT.duck ? .14 : .5) : 0; THEME.v += (tgt - THEME.v) * Math.min(1, dt * (tgt ? .5 : busy ? 4 : 1.5)); THEME.a.volume = Math.max(0, Math.min(1, THEME.v));
       if (tgt > 0 && THEME.a.paused) THEME.a.play().catch(() => {}); if (tgt === 0 && THEME.v < .01 && !THEME.a.paused) THEME.a.pause();
     }
@@ -8454,11 +8507,11 @@ renderLyrics();
       if (S.ttLight !== world) { S.ttLight = world; addEmitter(new THREE.Vector3(TT.D.x, 3.0, TT.D.z + 1.6), 0xffd6a0, 34, 10, 0); }   // luz cálida del «escenario» (sin luces nuevas: no recompila sombreadores)
       TT.glow = makeGlowSprite(0xffc88a, 5, .35); TT.glow.position.set(TT.D.x, .1, TT.D.z); world.add(TT.glow);
       const el = $('ptl-title'), logo = $('ptl-logo'); el.hidden = false; el.classList.remove('go', 'has-logo'); requestAnimationFrame(() => el.classList.add('show'));
-      logo.onload = () => el.classList.add('has-logo'); logo.onerror = () => el.classList.remove('has-logo'); logo.src = 'Patlanaxolomeh_Titulo.webp';
+      logo.onload = () => el.classList.add('has-logo'); logo.onerror = () => el.classList.remove('has-logo'); logo.src = 'img/patlanaxolomeh/Patlanaxolomeh_Titulo.webp';
       el.querySelector('.ptl-start').onclick = () => titlePress(); setTimeout(() => { try { el.querySelector('.ptl-start').focus({ preventScroll: true }); } catch (e) {} }, 400);
       setCaption('');
       try { initSFX(); } catch (e) {}
-      if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); MUSIC.prio.delete(TT.tango); } TT.tango = new Audio(encodeURI('21._Tango_Crepuscular.mp3')); TT.tango.volume = ambientOn ? .85 : 0; MUSIC.prio.add(TT.tango);
+      if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); MUSIC.prio.delete(TT.tango); } TT.tango = new Audio(encodeURI('audio/albumes/quimera-electrotango/21._Tango_Crepuscular.mp3')); TT.tango.volume = ambientOn ? .85 : 0; MUSIC.prio.add(TT.tango);
       TT.tango.onended = () => { if (!TT.started && TT.on) { TT.tango.currentTime = 0; TT.tango.play().catch(() => {}); } else { THEME.force = true; } };   // sin INICIAR: se repite; con INICIAR: da paso al vals
       TT.tango.play().catch(() => { TT.needTap = true; });
     }
@@ -8603,7 +8656,7 @@ renderLyrics();
       try { labWing.tone([196, 247], 'sine', .18, .04); } catch (e) {}
       /* v51 · voz del Ahuehuete: si existe audio/AHUEHUETE_NN.mp3 para la línea, suena (si no, solo texto) */
       const show = () => { const L = lines[k], txt = Array.isArray(L) ? L[0] : L, id = Array.isArray(L) ? L[1] : null; tx.innerHTML = txt; tx.classList.remove('in'); void tx.offsetWidth; tx.classList.add('in');
-        try { if (PTL.voice) PTL.voice.pause(); PTL.voice = null; if (id) { const v = new Audio('audio/AHUEHUETE_' + id + '.mp3'); v.volume = 1; v.onerror = () => {}; v.play().catch(() => {}); PTL.voice = v; } } catch (e) {} };
+        try { if (PTL.voice) PTL.voice.pause(); PTL.voice = null; if (id) { const v = new Audio('audio/voces/ahuehuete/AHUEHUETE_' + id + '.mp3'); v.volume = 1; v.onerror = () => {}; v.play().catch(() => {}); PTL.voice = v; } } catch (e) {} };
       const next = () => { k++; if (k < lines.length) { show(); return; } try { if (PTL.voice) PTL.voice.pause(); } catch (e) {} el.classList.remove('show'); setTimeout(() => { el.hidden = true; }, 400); PTL.busy = false; PTL.dlgOn = false; el.onclick = null; PTL.dlgNext = null; if (done) done(); };
       el.onclick = next; PTL.dlgNext = next; show();
     }
@@ -9078,7 +9131,7 @@ renderLyrics();
     }
     function wedGaze() {
       WD.ph = 'mirada2'; const ax = WV.x - 5.0, C = (x, y, z) => new THREE.Vector3(x, y, z), z0 = WV.z, mid = C(ax, 1.45, z0), DUR = 238;
-      try { if (WD.au) { WD.au.pause(); MUSIC.prio.delete(WD.au); } WD.au = new Audio(encodeURI('21._Tango_Crepuscular.mp3')); WD.au.volume = ambientOn ? .85 : 0; MUSIC.prio.add(WD.au); WD.au.play().catch(() => {}); } catch (e) {}
+      try { if (WD.au) { WD.au.pause(); MUSIC.prio.delete(WD.au); } WD.au = new Audio(encodeURI('audio/albumes/quimera-electrotango/21._Tango_Crepuscular.mp3')); WD.au.volume = ambientOn ? .85 : 0; MUSIC.prio.add(WD.au); WD.au.play().catch(() => {}); } catch (e) {}
       WD.g0 = performance.now(); WD.sunK = 0;
       const sun = C(WV.x + 260, 20, WV.z + 1400);
       cinePlay([
@@ -9128,7 +9181,7 @@ renderLyrics();
        suben en espiral y se vuelven estrellas que iluminan el firmamento, durante toda la canción.
        Luego dibujan en el cielo el ciclo sin fin (las dos flechas del título) y aparece una estrella dorada.
        Se puede ver ya con ?final=1 al bajar al Sótano 01 (supervisión). */
-    const FIN_SONG = 'audio/' + encodeURIComponent('SOSTENIENDO_EL_VIENTO.mp3'), FIN_C = new THREE.Vector3(-110, 0, -140);
+    const FIN_SONG = 'audio/patlanaxolomeh/' + encodeURIComponent('SOSTENIENDO_EL_VIENTO.mp3'), FIN_C = new THREE.Vector3(-110, 0, -140);
     function finaleBuild() {
       const F = S.flies, N = F.NF, from = new Float32Array(N * 3), to = new Float32Array(N * 3), del = new Float32Array(N), seed = new Float32Array(N), con = new Float32Array(N);
       for (let i = 0; i < N * 3; i++) from[i] = F.fp[i];
@@ -9196,7 +9249,7 @@ renderLyrics();
       const el = $('ptl-credits'); if (!el) return; el.hidden = false; document.body.classList.add('ptl-on'); PTL.busy = true;
       /* v57 · la canción de cierre: «Patlānāxōlōmeh · El vuelo del ajolote» (4:24); los créditos duran exactamente la canción */
       const DUR = 264.4, t0 = performance.now(); let a = null;
-      try { if (PTL.credA) PTL.credA.pause(); a = new Audio(encodeURI('audio/Patlanaxolomeh_El_Vuelo_Del_Ajolote.mp3')); a.volume = ambientOn ? .9 : 0; PTL.credA = a; MUSIC.prio.add(a); a.play().catch(() => {}); a.onended = () => close(); } catch (e) {}
+      try { if (PTL.credA) PTL.credA.pause(); a = new Audio(encodeURI("audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/03._Patlānāxōlōmeh_-_Ajolotes_En_Vuelo.mp3")); a.volume = ambientOn ? .9 : 0; PTL.credA = a; MUSIC.prio.add(a); a.play().catch(() => {}); a.onended = () => close(); } catch (e) {}
       const roll = el.querySelector('.cr-roll'), endL = roll.querySelector('.cr-end');
       const step = () => { if (el.hidden) return; const T = a && isFinite(a.duration) && a.duration > 30 ? a.duration : DUR, tm = a && !a.paused && a.currentTime > 0 ? a.currentTime : (performance.now() - t0) / 1000;
         const H = innerHeight, stop = endL.offsetTop - H * .42, p = Math.min(1, tm / (T - 14));   // el último verso queda en pantalla los últimos segundos
@@ -9264,7 +9317,7 @@ renderLyrics();
     /* el mensaje grabado para Tere suena después de la bienvenida (solo en su perfil; ?mensaje=1 para escucharlo en otro) */
     function teresMessage() {
       const forced = /[?&]mensaje=1/.test(location.search); if (!(forced || avKey() === 'chip')) return;
-      const a = new Audio('audio/' + encodeURIComponent('MENSAJE_PARA_TERE.mp3')); a.volume = 1; TT.msg = a; TT.duck = true;
+      const a = new Audio('audio/patlanaxolomeh/' + encodeURIComponent('MENSAJE_PARA_TERE.mp3')); a.volume = 1; TT.msg = a; TT.duck = true;
       a.onended = a.onerror = () => { TT.duck = false; }; a.play().catch(() => { TT.duck = false; });
     }
 
@@ -10779,10 +10832,10 @@ renderLyrics();
         a.addEventListener('playing', () => NARR.file && narrShow('playing', NARR.label, 'Narración · ' + NARR.file));
         a.addEventListener('pause', () => { if (NARR.file && !a.ended && a.currentTime > 0) narrShow('paused', NARR.label, 'En pausa · ' + NARR.file); });
         a.addEventListener('ended', () => { const f = NARR.file; NARR.file = ''; if (NARR.ui) NARR.ui.classList.remove('on'); document.dispatchEvent(new CustomEvent('narr-end', { detail: f })); });
-        a.addEventListener('error', () => { if (!NARR.file) return; const f = NARR.file; NARR.file = ''; narrShow('missing', 'Audio aún no disponible', 'audio/' + f); document.dispatchEvent(new CustomEvent('narr-end', { detail: f })); });
+        a.addEventListener('error', () => { if (!NARR.file) return; const f = NARR.file; NARR.file = ''; narrShow('missing', 'Audio aún no disponible', 'audio/narraciones/' + f); document.dispatchEvent(new CustomEvent('narr-end', { detail: f })); });
       }
       const a = NARR.el; try { a.pause(); } catch (e) {}
-      NARR.file = file; NARR.label = label || file; a.src = 'audio/' + encodeURIComponent(file); a.currentTime = 0;
+      NARR.file = file; NARR.label = label || file; a.src = 'audio/narraciones/' + encodeURIComponent(file); a.currentTime = 0;
       narrShow('loading', NARR.label, 'Narración · ' + file);
       const pr = a.play(); if (pr && pr.catch) pr.catch((err) => { if (err && err.name === 'NotAllowedError') narrShow('paused', NARR.label, 'Pulsa ▶ para escuchar'); });
     }
@@ -12621,7 +12674,7 @@ renderLyrics();
     setLoader(.08, 'Cargando tipografías y el emblema…');
     textureLoader = new THREE.TextureLoader();
     const fontsReady = (async () => { try { await Promise.race([Promise.all([document.fonts.load('600 40px Cinzel'), document.fonts.load('500 24px Manrope')]), sleep(2200)]); } catch (e) {} })();
-    const emblemReady = new Promise((resolve) => { const to = setTimeout(() => resolve(null), 4500); textureLoader.load('Emblema_QuimeraC3.webp', (t) => { clearTimeout(to); resolve(t); }, undefined, () => { clearTimeout(to); resolve(null); }); });
+    const emblemReady = new Promise((resolve) => { const to = setTimeout(() => resolve(null), 4500); textureLoader.load('img/identidad/Emblema_QuimeraC3.webp', (t) => { clearTimeout(to); resolve(t); }, undefined, () => { clearTimeout(to); resolve(null); }); });
     await fontsReady; emblemBaseTexture = await emblemReady;
     if (emblemBaseTexture) { emblemBaseTexture.colorSpace = THREE.SRGBColorSpace; emblemBaseTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); emblemBaseTexture.userData.keep = true; }
 

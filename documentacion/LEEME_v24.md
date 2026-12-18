@@ -570,3 +570,15 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Filtro de graves por debajo de 25 Hz.
   - Formato: 48 kHz, estéreo, 192 kbps.
   - Se conservan la dinámica y la duración: 4:24.
+
+## v58 · Rockola de álbumes, «Banda Sonora» y orden del repositorio
+- **Rockola:** primero se elige el álbum con ← [carátula] → (también con las flechas del teclado y Enter). Después aparecen sus canciones, igual que antes. El botón «← Álbumes» regresa al selector.
+  - El minirreproductor y la carátula 3D de la rockola muestran el álbum que está sonando.
+  - Álbumes: «Quimera - Electrotango» y «Patlānāxōlōmeh - Ajolotes en Vuelo».
+- **Galería:** la octava exposición se llama ahora **Banda Sonora** e incluye las dos carátulas de cada álbum.
+- **Nombres de la banda sonora de Patlānāxōlōmeh:**
+  - 01. El Último Vuelo De Chippewa 'Ol Y Xibalbá
+  - 02. Vals Del Bosque: el tema del bosque en el juego.
+  - 03. Patlānāxōlōmeh - Ajolotes En Vuelo: los créditos.
+- **Repositorio organizado en subcarpetas:** ver LEEME_ESTRUCTURA.md. El index ya usa las rutas nuevas.
+- **Respaldo:** los audios que ya no se usan quedan fuera del repositorio, en la carpeta QuimeraC3-GAAV_respaldo_obsoletos: EL_ULTIMO_VUELO.mp3, VALS_DEL_BOSQUE.mp3 y Patlanaxolomeh_El_Vuelo_Del_Ajolote.mp3.

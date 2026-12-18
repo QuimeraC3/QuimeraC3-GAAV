@@ -1,4 +1,15 @@
-Coloca aquí los mp3 con el nombre EXACTO indicado en:
-- Guion_mp3_Instituto_Quimera.md/.csv (portal, investigación, biblioteca y área académica)
-- Area_Formativa_Archivos.md/.csv (lecciones del Área Formativa, FOR_*.mp3)
-Si falta un archivo, la galería muestra el aviso y sigue funcionando.
+AUDIO · Instituto Quimera (organización v58)
+
+audio/albumes/quimera-electrotango/              Álbum «Quimera - Electrotango» (26 pistas y letras .lrc)
+audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/  Álbum «Patlānāxōlōmeh - Ajolotes en Vuelo» (01, 02 y 03)
+audio/patlanaxolomeh/                            Piezas del juego: SOSTENIENDO_EL_VIENTO.mp3/.lrc y MENSAJE_PARA_TERE.mp3
+audio/voces/ahuehuete/                           Voz del Viejo Ahuehuete: AHUEHUETE_01.mp3 … AHUEHUETE_25.mp3
+audio/narraciones/                               Narraciones del Instituto: portal, investigación, biblioteca, área académica,
+                                                 lecciones del Área Formativa (FOR_*.mp3) y QUIMERA_ENIGMA.mp3.
+                                                 Nombres EXACTOS en documentacion/Guion_mp3_Instituto_Quimera.md y
+                                                 documentacion/Area_Formativa_Archivos.md
+audio/efectos/                                   Efectos de sonido (por ejemplo ASMA_AJOLOTE.mp3)
+
+Para agregar un álbum nuevo a la rockola: crea audio/albumes/<nombre-del-album>/, pon ahí sus mp3
+(y .lrc con el mismo nombre si tienen letra) y añade el álbum a la lista ALBUMS del index.html.
+Si falta un archivo, el Instituto muestra un aviso y sigue funcionando.
