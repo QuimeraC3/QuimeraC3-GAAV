@@ -542,3 +542,31 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Al bajar cerca del suelo (más o menos a la altura de la capilla), el cuerpo pasa de horizontal a vertical y desciende en línea recta.
   - El ajolote se ve justo delante y debajo de la vista, como al caminar.
 - **Sueño de la aldea:** las cimas nevadas ya no parpadean.
+
+## v56 · Brazos sin cruzarse, vuelo de pie y el acto final
+- **Brazos:** el modelo nombra «R» a su brazo izquierdo, y por eso los brazos se cruzaban. Ya se corrigió.
+  - **Tango del título:** la derecha de Xibalbá sostiene en alto la izquierda de Chippewa 'Ol, con los dos brazos estirados. La derecha de ella va en el hombro izquierdo de él, y la izquierda de él en la cintura de ella.
+  - **Boda, caminata:** ella va abrazada al antebrazo derecho de él y mira las canas de su sien derecha.
+  - **Boda, altar:** las manos se toman a la altura del pecho de ella, con los brazos paralelos.
+- **Vuelo inmóvil:** si te quedas quieto en el aire, el ajolote se pone de pie, con los brazos colgando y la energía azul brotando de sus manos. De la mano de su pareja, esa energía brilla más.
+- **Sueño de la aldea, dos errores:**
+  - Al aterrizar junto a ella, Xibalbá se hundía: ella estaba sentada dentro del agua del lago del sueño. El lago ahora es más pequeño.
+  - Con Shift, el juego lo mandaba al salto de la cascada y lo dejaba atrapado. Ese salto ya no puede ocurrir dentro de los sueños.
+- **Acto final:**
+  1. Tras la boda, el Ahuehuete se despide.
+  2. Suena «Sosteniendo el viento» y las luciérnagas se vuelven estrellas.
+  3. Una estrella dorada cae sobre el Instituto.
+  4. En el Primer Piso (elevador 01), el Gran Cristal brilla en dorado. Al tocarlo juntos se abre el **Recuerdo mayor** y luego los créditos, con el Vals del Bosque.
+- **Voz:** hay líneas nuevas del Ahuehuete, de la 20 a la 25 (ver Guion_Voz_Ahuehuete.md).
+
+## v57 · La canción de cierre
+- Los créditos suenan con «Patlānāxōlōmeh · El vuelo del ajolote» y duran exactamente lo que dura la canción (4:24). El desplazamiento sigue el tiempo de la canción y termina con «Donde tú vueles, yo volaré.» al centro de la pantalla durante los últimos segundos.
+- Archivo nuevo: `audio/Patlanaxolomeh_El_Vuelo_Del_Ajolote.mp3`. Súbelo al repositorio junto con el index.html.
+- La canción aparece en los créditos, en la sección de Música.
+- Los créditos solo se cierran con el botón «CERRAR ✕». Antes se cerraban con un clic en cualquier parte, y un clic accidental podía cortar la canción.
+- v57.1: la canción quedó estandarizada como las demás pistas del juego.
+  - Volumen integrado: -14.75 LUFS (el Vals del Bosque está en -14.6 y «Sosteniendo el viento» en -14.7).
+  - Pico real: -2.8 dBTP, sin saturación.
+  - Filtro de graves por debajo de 25 Hz.
+  - Formato: 48 kHz, estéreo, 192 kbps.
+  - Se conservan la dinámica y la duración: 4:24.

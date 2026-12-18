@@ -35,3 +35,14 @@ Suno está hecho para música, así que para voz hablada los resultados varían:
 | `AHUEHUETE_17.mp3` | Antes del sueño de la boda | Cierren los ojos otra vez. Esta vez el sueño huele a mar y a flores. |
 | `AHUEHUETE_19.mp3` | Pista del reloj (v55: sustituye a la 06) | El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora soñada: no la de ahora, sino la del crepúsculo, cuando el sol se despide del mar. |
 | `AHUEHUETE_18.mp3` | Después de la boda | Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta. |
+
+
+## v56 · El acto final (nuevas líneas)
+| Archivo | Momento | Texto |
+|---|---|---|
+| `AHUEHUETE_20.mp3` | Después de la boda | Todavía queda un último recuerdo, el más grande de todos. No lo guardo yo: lo guarda el Gran Cristal del Instituto. |
+| `AHUEHUETE_21.mp3` | Despedida | Mi tarea termina aquí. Los ahuehuetes vivimos mil años para cuidar los recuerdos de quienes se aman… y los suyos ya despertaron. |
+| `AHUEHUETE_22.mp3` | Despedida | Esta noche, las luciérnagas del bosque subirán al cielo para despedirme. Quédense conmigo y mírenlas. |
+| `AHUEHUETE_23.mp3` | Si vuelven a hablarle | La estrella dorada cayó sobre el Instituto. El Gran Cristal del Primer Piso los espera: tomen el elevador 01. |
+| `AHUEHUETE_24.mp3` | Al terminar «Sosteniendo el viento» | Las luciérnagas ya son estrellas, y una de ellas, dorada, cayó sobre el Instituto Quimera. |
+| `AHUEHUETE_25.mp3` | Al terminar «Sosteniendo el viento» | El recuerdo mayor duerme en el Gran Cristal del Primer Piso. Tomen el elevador 01 y tóquenlo juntos. |
