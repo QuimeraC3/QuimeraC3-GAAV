@@ -61,3 +61,9 @@ Suno está hecho para música, así que para voz hablada los resultados varían:
 | `AHUEHUETE_28.mp3` | Tras la playa, con 3 cuarzos o más | Ya saben de dónde nace la energía. Ahora deben recordar cómo aprendió a sacarla al mundo: por las palmas, por las plantas de los pies… y por el filo de una espada. |
 | `AHUEHUETE_29.mp3` | Antes del Acto III | Pero antes del cielo hubo una colina, y una niña vista a lo lejos. Cierren los ojos. |
 | `AHUEHUETE_30.mp3` | Tras el Acto III, antes del patio del cielo | Los años pasaron. Hay un patio de piedra encima de las nubes, y un muchacho que ya no es niño. |
+
+## v66 · Antes del Acto V (los santuarios de los elementos)
+| Archivo | Momento | Texto |
+|---|---|---|
+| `AHUEHUETE_31.mp3` | Tras el patio del cielo, con 4 cuarzos o más | Mientras el muchacho aprendía a volar, en un valle de montaña una niña aprendía a escuchar a la tierra, al agua, al viento y al fuego. |
+| `AHUEHUETE_32.mp3` | Antes del Acto V | Cierren los ojos. Esta vez el recuerdo es de ella… aunque alguien la mira desde lejos. |

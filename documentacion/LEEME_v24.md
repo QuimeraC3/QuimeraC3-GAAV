@@ -677,3 +677,23 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Si el Ahuehuete ofrece un recuerdo (la playa o el patio del cielo), el siguiente cuarzo aparece al terminarlo.
   - El orden sigue la historia: caverna → bosque norte → lago → capilla (con el reloj despierto) → niebla del acantilado → colina, volando.
 - **Salir del juego:** en Patlānāxōlōmeh, ← (Retroceso), Esc o ○/B ya no sacan del juego. Aparece «¿Quiere salir del juego?» con Sí / No; el foco empieza en «No», y ○/B o Esc lo cierran. El botón «Vestíbulo» de la barra superior sigue sirviendo para salir directamente.
+
+
+## v66 · Acto V · Los santuarios de los elementos (19 dic 2026)
+- **Dónde:** un valle entre montañas nevadas, con un lago y cuatro santuarios. Se juega con Chippewa 'Ol niña, también si entra Xibalbá.
+  - Tlalli, la Tierra, al Norte
+  - Atl, el Agua, al Este
+  - Ehēcatl, el Viento, al Sur
+  - Tletl, el Fuego, al Oeste
+- **Pruebas:** al llegar a cada santuario, su maestro le enseña el elemento. La prueba se hace con la onda (F · L2):
+  - Tierra: apartar tres rocas del sendero.
+  - Agua: llenar tres fuentes secas.
+  - Viento: elevar tres linternas de papel.
+  - Fuego: encender tres braseros.
+- **Cambiar de elemento:** Q · R1. En este recuerdo, R1 cambia de elemento en lugar de encender la lámpara. Si se usa el elemento equivocado, ella misma lo dice.
+- **La energía:** con los cuatro elementos aprendidos llega Chikawilistli: «mantén F · L2». A la mitad, una mariposa la distrae y la energía se pierde («¡¿Otra vez una mariposa?!»). Al segundo intento, la energía responde.
+- **Xibalbá a lo lejos:** Xibalbá, muchacho, la mira desde una colina. Si ella se acerca, desaparece entre los árboles y reaparece en otra colina.
+- **Cómo se llega:** el Ahuehuete lo ofrece después del patio del cielo, con 4 cuarzos o más. El siguiente cuarzo se libera al terminarlo. Queda guardado como `elem`.
+- **Boda:** los sabios de la boda ahora llevan sus nombres y su género correctos: la maestra Tlalli, la maestra Atl, el maestro Ehēcatl y la maestra Tletl.
+- **Arreglo:** la tecla F sostenida ahora se registra como sostenida en los recuerdos; antes solo contaba al presionarla.
+- **Voces nuevas:** AHUEHUETE_31 y 32.
