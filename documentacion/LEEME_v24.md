@@ -599,3 +599,18 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - Ahora solo hay que despertar **3** fuegos fatuos en el camino. Con el tercero, la cinemática enciende todos los demás hasta la capilla.
 - Créditos: la canción de cierre se llama «Patlānāxōlōmeh - Ajolotes En Vuelo». «Tango Crepuscular», «Vals del Bosque» y «Patlānāxōlōmeh - Ajolotes En Vuelo» aparecen con su autor, el Dr. C. César Cerezo Camacho.
 - El plan de ampliación (siete actos, cuatro regiones nuevas, combate y calendario hasta el 24 de diciembre) está en la pestaña «Plan de ampliación» del documento de diseño.
+
+## v61 · El Recuerdo mayor verdadero y el Acto II: la playa de los cuarzos
+- **Recuerdo mayor:** «Zócalo de Puebla, 23 de mayo de 2013». Un jueves de llovizna a las seis de la tarde; las cuatro horas de plática; el doctorado; la boda del 9 de abril de 2016. La pintura muestra la catedral de dos torres, los faroles y la llovizna.
+- **Acto II · La playa de los cuarzos:** es un recuerdo jugable de la primera infancia de Xibalbá.
+  - **Cuándo:** el Ahuehuete lo ofrece en cuanto despierta el poder azul (con 2 cuarzos o más).
+  - **Cómo se vive:** con los ojos de Xibalbá niño, también si juega Chippewa 'Ol.
+  - **El maestro:** lo guía el guardián Chikawilistli.
+  - **Controles:** **G** (mantener = reunir la energía del pecho en los puños, soltar = golpe) y **Shift + G** (golpe doble).
+  - **Lecciones:**
+    1. Iluminar 3 bloques de cuarzo.
+    2. Hacer estallar 3 con carga completa.
+    3. Hacer nacer 3 cuarzos de la arena salina.
+    4. Recordar al hermano y, con los dos puños, levantar el primer búnker de cuarzos.
+  - **Al terminar:** se pinta el recuerdo «Acto II · La playa de los cuarzos».
+- **Voz:** líneas nuevas del Ahuehuete 26 y 27.

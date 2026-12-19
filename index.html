@@ -1825,9 +1825,9 @@ const collections = [
     chip: { who: "Chippewa 'Ol", full: "Chippewa 'Ol · ajolote silvestre", lo: 'lo', opt: { variant: 'wild', name: "Chippewa 'Ol", pockets: [['TERE', '', '#7a2a5a'], null] }, file: 'SUPERVISION_02_CHIPPEWA.mp3',
       text: "¡Bienvenida al Modo de Supervisión, Tere! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso." } };
   const avKey = () => { try { return (typeof QS !== 'undefined' && QS.email && QS.email() === 'kemamialma@hotmail.com') ? 'chip' : 'xib'; } catch (e) { return 'xib'; } };
-  const avP = () => AV_PROFILES[AV.key || avKey()];
+  const avP = () => AV_PROFILES[AV.key || AV.forceKey || avKey()];
   try { const v = localStorage.getItem('institutoQuimera.avatarPOV.v1'); if (v === '0') AV.pov = false; } catch (e) {}
-  function avEnsure() { const key = avKey(); if (AV.A && AV.key === key) return; if (AV.root) { scene.remove(AV.root); } AV.key = key; AV.A = makeGizmogwai(THREE, avP().opt); AV.A.group.scale.setScalar(avScale(key)); AV.D = 1.75 * avScale(key) / 1.12; AV.root = new THREE.Group(); AV.root.add(AV.A.group); AV.root.visible = false; AV.root.traverse((o) => { o.frustumCulled = false; }); scene.add(AV.root); }
+  function avEnsure() { const key = AV.forceKey || avKey(), kid = !!AV.child; if (AV.A && AV.key === key && AV.kid === kid) return; AV.kid = kid; if (AV.root) { scene.remove(AV.root); } AV.key = key; AV.A = makeGizmogwai(THREE, avP().opt); AV.A.group.scale.setScalar(avScale(key) * (kid ? .72 : 1)); AV.D = 1.75 * avScale(key) * (kid ? .8 : 1) / 1.12; AV.root = new THREE.Group(); AV.root.add(AV.A.group); AV.root.visible = false; AV.root.traverse((o) => { o.frustumCulled = false; }); scene.add(AV.root); }
   /* v39 · la lámpara de auscultación ilumina hacia donde mira el ajolote (solo en el Sótano y el mundo mágico de Tere) */
   const LAMP_ZONES = ['sotano'];
   function avLamp(dt) {
@@ -1933,7 +1933,7 @@ const collections = [
     AXV.head.set(AV.root.position.x + Math.sin(AV.face) * (.35 + .75 * AXV.swimK), 0, AV.root.position.z + Math.cos(AV.face) * (.35 + .75 * AXV.swimK));
     avLamp(dt); avRipples(dt, sp); AV.root.scale.setScalar(.001 + AV.k * .999);
     lampStep(dt); if (AV.A.setCanas) AV.A.setCanas(AV.canas && avKey() !== 'chip' ? 1 : 0); if (AV.A.setOutfit) AV.A.setOutfit(currentZone === 'sotano' || (DEBUG && window.__FORCEOUT) ? 'black' : 'coat');   // v52: Xibalbá de negro desde que baja al Sótano 01
-    AV.A.update(simT, dt, null, { avatar: true, tap: 0, lamp: 0, lampArm: AV.lampK, air: PHY.ground || FLY.on ? 0 : Math.min(1, Math.abs(PHY.vy) / 3 + .3), climb: PHY.climb, watch: HOLO.k, fly: FLY.k > .05, aura: Math.max(FLY.k * .9, AV.powerFx || 0), hand: !!FLY.holding, handGlow: FLY.k * (FLY.holding ? 1.6 : .8), ik: AV.ik ? AV.ik() : undefined, swim: Math.max(AXV.swimK, FLY.k * (1 - Math.max(FLY.vert, FLY.hover))), sit: AV.sit, speed: (CINE.on ? AV.cineSp || 0 : sp / WALK), pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
+    AV.A.update(simT, dt, null, { avatar: true, tap: 0, lamp: 0, lampArm: AV.lampK, air: PHY.ground || FLY.on ? 0 : Math.min(1, Math.abs(PHY.vy) / 3 + .3), climb: PHY.climb, watch: HOLO.k, fly: FLY.k > .05, aura: Math.max(FLY.k * .9, AV.powerFx || 0), hand: !!FLY.holding, ...(() => { const pp = typeof QB !== 'undefined' && QB.playaPose ? QB.playaPose() : null; return pp ? { handGlow: pp.glow, ik: pp.ik } : { handGlow: FLY.k * (FLY.holding ? 1.6 : .8), ik: AV.ik ? AV.ik() : undefined }; })(), swim: Math.max(AXV.swimK, FLY.k * (1 - Math.max(FLY.vert, FLY.hover))), sit: AV.sit, speed: (CINE.on ? AV.cineSp || 0 : sp / WALK), pitch: pitch, turn: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(yaw + Math.PI - AV.face), Math.cos(yaw + Math.PI - AV.face)))) });
   }
   /* cámara del avatar: detrás de su cabeza (POV) o, mientras se mantiene R / L1, de frente (vista de reversa) */
   const _avQ = new THREE.Quaternion(), _avE = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -8314,7 +8314,7 @@ renderLyrics();
     function forestUpdate(t, dt) {
       themeStep(dt, !S.fin && !THEME.mute && (camera.position.z < MOUTH_Z - 1 || !!S.lake || !!THEME.force));
       if (TT.tango) TT.tango.volume = ambientOn && !document.hidden ? (TT.duck ? .22 : .85) : 0;
-      { const outT = DR.on || WD.on ? S.outTitle : S.lake ? 2 : camera.position.z < MOUTH_Z - 1 ? 1 : 0; if (outT !== S.outTitle) { S.outTitle = outT; zoneTitle.textContent = ['Sótano 01 · El corazón del Instituto', 'Bosque de las Luciérnagas', 'Lago de las Dos Lunas'][outT]; } }   // v41
+      { const outT = DR.on || WD.on || PL.on ? S.outTitle : S.lake ? 2 : camera.position.z < MOUTH_Z - 1 ? 1 : 0; if (outT !== S.outTitle) { S.outTitle = outT; zoneTitle.textContent = ['Sótano 01 · El corazón del Instituto', 'Bosque de las Luciérnagas', 'Lago de las Dos Lunas'][outT]; } }   // v41
       if (S.sky) S.sky.position.copy(camera.position);
       if (S.fallTex) S.fallTex.offset.y += dt * 1.6;
       if (S.wisps) wispUpdate(t, dt); chapelUpdate(dt); lakeUpdate(t, dt);
@@ -8491,7 +8491,7 @@ renderLyrics();
         document.body.classList.toggle('qb-cine', !!CINE.on);
         clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
         if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
-        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
       });
       setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
       setTimeout(() => { if (currentZone !== 'sotano') return; const sup = typeof QS !== 'undefined' && QS.on(); if (sup && /[?&]final=1/.test(location.search)) { S.done = true; finaleStart(); return; } if ((o.from === 'elevcab' || o.title) && sup) titleStart(); else arrivalCine(); }, 350);
@@ -8645,9 +8645,9 @@ renderLyrics();
       ptlRefresh();
       /* vuelo: suelo bajo el ajolote (lago más allá del acantilado), límites y aterrizajes */
       FLY.can = () => currentZone === 'sotano' && (camera.position.z < MOUTH_Z - 1 || !!S.lake);
-      FLY.ground = (x, z) => DR.on || WD.on ? phySupport(x, z) : z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
+      FLY.ground = (x, z) => DR.on || WD.on || PL.on ? phySupport(x, z) : z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
       FLY.onTake = () => { S.lake = false; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: 19 }; AXV.swimK = 0; };
-      FLY.onLand = (p, g) => { if (DR.on || WD.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
+      FLY.onLand = (p, g) => { if (DR.on || WD.on || PL.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
     }
     const hillH = (x, z) => -3 + 34 * Math.sqrt(Math.max(0, 1 - (x / 64) ** 2 - ((z + 20) / 50) ** 2)) + 1.5;   // sobre la caverna no se aterriza: se vuela por encima de la colina
     function ptlRefresh() { PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && (!q.d.clock || PTL.s.clock); q.on = on; q.locked = !!q.d.fog && !PTL.s.fogGone;   /* v55: el cuarzo de la niebla no se toma hasta disiparla con F */ q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
@@ -8688,6 +8688,7 @@ renderLyrics();
       if (n >= 6 && s.wed && !s.fin) { dlg([['Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta.', '18'], ['Todavía queda un último recuerdo, el más grande de todos. No lo guardo yo: lo guarda el Gran Cristal del Instituto.', '20'],
         ['Mi tarea termina aquí. Los ahuehuetes vivimos mil años para cuidar los recuerdos de quienes se aman… y los suyos ya despertaron.', '21'], ['Esta noche, las luciérnagas del bosque subirán al cielo para despedirme. Quédense conmigo y mírenlas.', '22']], () => { S.done = true; finaleStart(); }); return; }
       if (n >= 6 && s.fin) { dlg([['La estrella dorada cayó sobre el Instituto. El <b>Gran Cristal del Primer Piso</b> los espera: suban por cualquiera de los dos elevadores y pulsen el <b>1</b>.', '23']], () => finAgain()); return; }
+      if (s.power && !s.playa && n >= 2 && n < 6) { dlg([['Antes de seguir, deben recordar de dónde viene la energía de Xibalbá. No nace en las manos…', '26'], ['Cierren los ojos. Hay una playa de arena salina, un mar en calma y un niño que acaba de perderlo todo.', '27']], () => playaStart()); return; }
       const L = [`Llevan <b>${n} de 6</b> Cuarzos de la Memoria.`];
       if (!s.clock) L.push(['El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora soñada: no la de ahora, sino la del crepúsculo, cuando el sol se despide del mar.', '19']);
       if (s.power && !s.fogGone && !s.got[4]) L.push(isXib() ? ['En el borde del acantilado, la niebla esconde un cuarzo. Tu <b>Mandoble de Luz</b> (tecla F · L2) puede cortarla.', '07'] : ['En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu <b>Escudo de los Elementos</b> (tecla F · L2) no podrá robarte el aliento.', '08']);
@@ -8720,20 +8721,29 @@ renderLyrics();
     }
     function paintMemory(cv, k) {
       const x = cv.getContext('2d'), W = cv.width, H = cv.height, R = (a) => Math.random() * a;
-      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a'], ['#06040c', '#1a1030'], ['#3a2458', '#f2a35e'], ['#03051a', '#2a2060']];
+      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a'], ['#06040c', '#1a1030'], ['#3a2458', '#f2a35e'], ['#03051a', '#2a2060'], ['#7fb6d8', '#f4e2bc']];
       const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, skies[k][0]); g.addColorStop(1, skies[k][1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      if (k !== 2 && k !== 7) for (let i = 0; i < (k === 8 ? 320 : 160); i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
+      if (k !== 2 && k !== 7 && k !== 9) for (let i = 0; i < (k === 8 ? 320 : 160); i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
       const moon = (mx, my, r, c) => { x.fillStyle = c; x.shadowColor = c; x.shadowBlur = 30; x.beginPath(); x.arc(mx, my, r, 0, 7); x.fill(); x.shadowBlur = 0; };
-      if (k === 7) moon(W * .8, H * .6, 44, '#ffcf7a'); else if (k === 8) {} else if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
+      if (k === 7) moon(W * .8, H * .6, 44, '#ffcf7a'); else if (k === 8) {} else if (k === 9) moon(W * .2, H * .18, 34, '#fff6d8'); else if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
       const ink = '#0d0a14', fig = (px, py, s, girl, robe) => { x.fillStyle = ink; x.beginPath(); x.arc(px, py - 22 * s, 6 * s, 0, 7); x.fill(); x.beginPath(); x.moveTo(px - (robe ? 9 : 6) * s, py); x.lineTo(px + (robe ? 9 : 6) * s, py); x.lineTo(px + 3 * s, py - 16 * s); x.lineTo(px - 3 * s, py - 16 * s); x.closePath(); x.fill(); if (girl) { x.beginPath(); x.moveTo(px - 5 * s, py - 24 * s); x.quadraticCurveTo(px - 11 * s, py - 14 * s, px - 7 * s, py - 8 * s); x.lineTo(px - 4 * s, py - 18 * s); x.fill(); } };
       const glow = (px, py, r) => { const gg = x.createRadialGradient(px, py, 0, px, py, r); gg.addColorStop(0, 'rgba(140,220,255,.95)'); gg.addColorStop(1, 'rgba(80,160,255,0)'); x.fillStyle = gg; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
       const ground = (yy, c) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 12; i++) x.lineTo(i / 12 * W, yy + Math.sin(i * 1.7) * 10); x.lineTo(W, H); x.fill(); };
       const tower = (tx, ty, w, h) => { x.fillStyle = ink; x.fillRect(tx - w / 2, ty - h, w, h); x.beginPath(); x.moveTo(tx - w / 2 - 6, ty - h); x.lineTo(tx, ty - h - w * 1.1); x.lineTo(tx + w / 2 + 6, ty - h); x.fill(); x.fillStyle = '#ffd890'; x.fillRect(tx - 4, ty - h * .7, 8, 12); };
-      if (k === 8) { const st = (px, py, r) => { x.fillStyle = '#e8f0ff'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); }; const A = [[.18, .62], [.3, .44], [.42, .32], [.5, .22]], B = [[.82, .62], [.7, .44], [.58, .32], [.5, .22]];
-        x.strokeStyle = 'rgba(190,225,255,.55)'; x.lineWidth = 1.5; [A, B].forEach((L) => { x.beginPath(); L.forEach(([a, b], i) => i ? x.lineTo(a * W, b * H) : x.moveTo(a * W, b * H)); x.stroke(); L.forEach(([a, b]) => st(a * W, b * H, 3)); });
-        const gg = x.createRadialGradient(W * .5, H * .2, 0, W * .5, H * .2, 60); gg.addColorStop(0, 'rgba(255,226,140,1)'); gg.addColorStop(1, 'rgba(255,200,90,0)'); x.fillStyle = gg; x.beginPath(); x.arc(W * .5, H * .2, 60, 0, 7); x.fill();
-        ground(H * .86, '#0b0a14'); tower(W * .5, H * .86, 34, 60); tower(W * .42, H * .86, 22, 40); tower(W * .58, H * .86, 22, 40);
-        fig(W * .46, H * .62, 1.15, 0, 1); fig(W * .53, H * .64, 1.0, 1, 1); glow(W * .495, H * .6, 26); }
+      if (k === 9) { x.fillStyle = 'rgba(40,100,140,.85)'; x.fillRect(0, H * .55, W, H * .12); x.fillStyle = '#e8d8b8'; x.fillRect(0, H * .67, W, H * .33); x.fillStyle = 'rgba(255,255,255,.6)'; x.fillRect(0, H * .665, W, 3);
+        x.fillStyle = '#5a4c42'; x.beginPath(); x.moveTo(W * .7, H * .67); x.lineTo(W * .78, H * .2); x.lineTo(W, H * .1); x.lineTo(W, H * .67); x.fill();
+        for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI, cx = W * .4 + Math.cos(a) * 90, cy = H * .86 - Math.sin(a) * 12; x.fillStyle = 'rgba(190,235,255,.9)'; x.beginPath(); x.moveTo(cx - 6, cy); x.lineTo(cx + Math.cos(a) * 26, cy - 46 - (i % 3) * 10); x.lineTo(cx + 6, cy); x.fill(); }
+        fig(W * .4, H * .86, .8, 0, 0); glow(W * .4, H * .8, 40); fig(W * .62, H * .84, 1.25, 0, 1); }
+      if (k === 8) {   /* v61 · el zócalo de Puebla al crepúsculo, con llovizna: la catedral de dos torres, los faroles y ellos dos */
+        const sky = x.createLinearGradient(0, 0, 0, H * .7); sky.addColorStop(0, '#2a2a52'); sky.addColorStop(.6, '#8a5a70'); sky.addColorStop(1, '#e8a070'); x.fillStyle = sky; x.fillRect(0, 0, W, H * .7);
+        const cx = W * .5, base = H * .7, tw = (tx, th) => { x.fillRect(tx - 22, base - th, 44, th); x.fillRect(tx - 17, base - th - 34, 34, 34); x.beginPath(); x.arc(tx, base - th - 34, 17, Math.PI, 0); x.fill(); x.fillRect(tx - 2, base - th - 70, 4, 22); x.fillRect(tx - 8, base - th - 62, 16, 3); };
+        x.fillStyle = '#1a1424'; tw(cx - 118, 150); tw(cx + 118, 150); x.fillRect(cx - 96, base - 120, 192, 120); x.beginPath(); x.arc(cx, base - 120, 46, Math.PI, 0); x.fill(); x.fillRect(cx - 4, base - 210, 8, 46);
+        x.fillStyle = 'rgba(255,200,120,.55)'; [[-118, 110], [118, 110], [-60, 70], [60, 70], [0, 60]].forEach(([dx, dy]) => { x.fillRect(cx + dx - 5, base - dy - 14, 10, 18); });
+        x.fillStyle = '#0e0b14'; x.fillRect(0, base, W, H - base); for (let i = 0; i < 6; i++) { const lx = W * (.08 + i * .17); x.fillRect(lx - 2, base - 66, 4, 66 + 10); const lg = x.createRadialGradient(lx, base - 70, 0, lx, base - 70, 34); lg.addColorStop(0, 'rgba(255,214,140,.95)'); lg.addColorStop(1, 'rgba(255,190,110,0)'); x.fillStyle = lg; x.beginPath(); x.arc(lx, base - 70, 34, 0, 7); x.fill(); x.fillStyle = '#0e0b14'; }
+        for (let i = 0; i < 6; i++) { const rg = x.createLinearGradient(0, base, 0, H); rg.addColorStop(0, 'rgba(255,214,150,.22)'); rg.addColorStop(1, 'rgba(255,214,150,0)'); x.fillStyle = rg; x.fillRect(W * (.08 + i * .17) - 6, base + 4, 12, (H - base) * .8); }
+        { const pg = x.createRadialGradient(W * .5, H * .86, 0, W * .5, H * .86, 150); pg.addColorStop(0, 'rgba(255,205,150,.5)'); pg.addColorStop(1, 'rgba(255,205,150,0)'); x.fillStyle = pg; x.fillRect(W * .5 - 150, H * .7, 300, H * .3); }
+        x.strokeStyle = 'rgba(210,225,255,.35)'; x.lineWidth = 1; for (let i = 0; i < 260; i++) { const rx = R(W), ry = R(H); x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx - 3, ry + 12); x.stroke(); }
+        fig(W * .47, H * .93, 1.5, 0, 0); fig(W * .535, H * .935, 1.2, 1, 1); }
       if (k === 7) { x.fillStyle = 'rgba(40,40,90,.85)'; x.fillRect(0, H * .66, W, H * .34); x.fillStyle = 'rgba(255,190,110,.5)'; for (let i = 0; i < 14; i++) x.fillRect(W * .72 + R(W * .16), H * .68 + i * 7, 20 + R(40), 2);
         x.fillStyle = ink; x.beginPath(); x.moveTo(0, H * .64); x.quadraticCurveTo(W * .2, H * .36, W * .42, H * .58); x.lineTo(W * .56, H * .62); x.lineTo(W * .6, H); x.lineTo(0, H); x.fill(); tower(W * .12, H * .48, 26, 70); tower(W * .22, H * .44, 30, 96); tower(W * .32, H * .5, 22, 60);
         x.fillRect(W * .4, H * .52, 50, 34); x.beginPath(); x.moveTo(W * .4 - 4, H * .52); x.lineTo(W * .4 + 25, H * .45); x.lineTo(W * .4 + 54, H * .52); x.fill(); x.fillRect(W * .4 + 22, H * .4, 6, 14); x.fillStyle = '#ffd890'; x.beginPath(); x.arc(W * .4 + 25, H * .56, 6, 0, 7); x.fill();
@@ -8821,7 +8831,7 @@ renderLyrics();
       for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dz * dz > 5) continue; const x2 = cx + dx, z2 = cz + dz; if (x2 < 0 || z2 < 0 || x2 > 79 || z2 > 119) continue; const k = x2 + z2 * 80; if (!PTL.ex[k]) { PTL.ex[k] = 1; ch = true; } }
       if (ch) { MAPQ.dirty = true; clearTimeout(PTL.exT); PTL.exT = setTimeout(() => { let b = ''; for (let i = 0; i < PTL.ex.length; i++) b += String.fromCharCode(PTL.ex[i]); s.ex = btoa(b); ptlSave(); }, 1500); }
     }
-    if (DEBUG) window.__PTL = { wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
+    if (DEBUG) window.__PTL = { playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
     function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: PTL.q[i] && PTL.q[i].on })), ex: PTL.ex, ahu: AHU } : null; }
 
     /* =====================================================================================
@@ -9184,6 +9194,115 @@ renderLyrics();
         { t: 255, fn: () => setCaption('El sueño se desvanece. Pero ambos despiertan con la certeza de que ya se habían elegido antes.') }
       ], done: () => { if (WD.au) { WD.au.pause(); MUSIC.prio.delete(WD.au); } wedEnd(); } });
     }
+
+    /* ---------- v61 · ACTO II · LA PLAYA DE LOS CUARZOS (recuerdo jugable de la primera infancia de Xibalbá) ----------
+       El guardián Chikawilistli le enseña a llevar la energía del pecho a las manos golpeando bloques de cuarzo:
+       primero se iluminan, luego estallan y al final nacen del suelo salino-arenoso. Con la rabia de no haber salvado
+       a su hermano, golpea la arena con los dos puños y nace su primer búnker de cuarzos.
+       Se vive con los ojos de Xibalbá niño (también si juega Chippewa 'Ol). Controles: G (mantener = cargar, soltar = golpe) · Shift + G = golpe doble */
+    const PLV = new THREE.Vector3(-1600, 0, -2000), PSEA = PLV.z + 26;
+    const PL = { on: false, built: false, ph: '', ch: 0, hold: false, pT: 0, kind: 0, cnt: 0, blocks: [], frags: [], grow: [] };
+    const qzM = () => keep(new THREE.MeshStandardMaterial({ color: 0xdff4ff, roughness: .12, metalness: .05, transparent: true, opacity: .86, emissive: 0x7fd8ff, emissiveIntensity: .08, flatShading: true }));
+    function quartzSpike(h, r, m) { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.05, h * .78, 6), m); b.position.y = h * .39; const tp = new THREE.Mesh(new THREE.ConeGeometry(r, h * .22, 6), m); tp.position.y = h * .78 + h * .11; g.add(b, tp); return g; }
+    function playaBuild() {
+      if (PL.built && PL.world === world) return; PL.built = true; PL.world = world; const g = new THREE.Group(); world.add(g); PL.g = g;
+      const sandM = keep(new THREE.MeshStandardMaterial({ color: 0xe9dcc0, roughness: 1 })), wetM = keep(new THREE.MeshStandardMaterial({ color: 0xb8a888, roughness: .5, metalness: .1 })), seaM = keep(new THREE.MeshStandardMaterial({ color: 0x2a6a8c, roughness: .15, metalness: .5, transparent: true, opacity: .92 })), rockM = keep(new THREE.MeshStandardMaterial({ color: 0x6a5c50, roughness: .95, flatShading: true }));
+      const sd = new THREE.Mesh(new THREE.PlaneGeometry(260, 90, 40, 12), sandM); sd.rotation.x = -Math.PI / 2; sd.position.set(PLV.x, 0, PLV.z - 10); g.add(sd);
+      { const p = sd.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * .08) * .15 + Math.cos(p.getY(i) * .2) * .08); sd.geometry.computeVertexNormals(); }
+      const wt = new THREE.Mesh(new THREE.PlaneGeometry(260, 8), wetM); wt.rotation.x = -Math.PI / 2; wt.position.set(PLV.x, .03, PSEA - 3); g.add(wt);
+      const sea = new THREE.Mesh(new THREE.PlaneGeometry(2400, 1400), seaM); sea.rotation.x = -Math.PI / 2; sea.position.set(PLV.x, -.15, PSEA + 700); g.add(sea); PL.sea = sea;
+      const foam = new THREE.Mesh(new THREE.PlaneGeometry(260, 1.2), keep(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 }))); foam.rotation.x = -Math.PI / 2; foam.position.set(PLV.x, .02, PSEA); g.add(foam); PL.foam = foam;
+      /* el acantilado al Este de la playa (−z) y la cueva de Chikawilistli */
+      const cf = new THREE.PlaneGeometry(260, 60, 40, 10); { const p = cf.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, (Math.random() - .5) * 4 + Math.sin(p.getX(i) * .1) * 3); cf.computeVertexNormals(); }
+      const cl = new THREE.Mesh(cf, rockM); cl.position.set(PLV.x, 28, PLV.z - 30); g.add(cl);
+      const cave = new THREE.Mesh(new THREE.CircleGeometry(4.2, 24, 0, Math.PI), keep(new THREE.MeshBasicMaterial({ color: 0x07050a }))); cave.position.set(PLV.x - 14, 0, PLV.z - 29.6); g.add(cave);
+      const fire = makeGlowSprite(0xffa050, 5, .7); fire.position.set(PLV.x - 14, 1, PLV.z - 28.5); g.add(fire); PL.fire = fire;
+      for (let i = 0; i < 30; i++) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(.5 + Math.random() * 1.6, 0), rockM); r.position.set(PLV.x - 120 + Math.random() * 240, .2, PLV.z - 27 + Math.random() * 6); g.add(r); }
+      /* los bloques de cuarzo: tres estaciones a lo largo de la playa */
+      PL.blocks = []; [[-6, -4], [0, -6], [6, -4], [-3, 4], [3, 4], [0, 9]].forEach(([dx, dz], i) => { const m = qzM(), b = new THREE.Group(); const base = new THREE.Mesh(new THREE.CylinderGeometry(.75, .9, .5, 7), rockM); base.position.y = .25; b.add(base);
+        [[0, 0, 1.6, .32], [.32, .18, 1.1, .22], [-.3, .12, 1.2, .24], [.05, -.3, .9, .2]].forEach(([ox, oz, h, r]) => { const s = quartzSpike(h, r, m); s.position.set(ox, .45, oz); s.rotation.z = ox * .5; s.rotation.x = oz * .5; b.add(s); });
+        const gl = makeGlowSprite(0x9fe8ff, 3.2, 0); gl.position.y = 1.2; b.add(gl); b.position.set(PLV.x + dx, 0, PLV.z + dz); g.add(b); PL.blocks.push({ g: b, m, gl, lit: 0, glow: 0, broken: false, i }); });
+      /* Chikawilistli: el guardián que lo crió (maestro de energía, de vuelo y de espada) */
+      const sg = makeSage(0x23264a, 0x7fd8ff, 0, 0, 1); sg.position.set(PLV.x - 9, 0, PLV.z - 9); sg.rotation.y = Math.atan2(PLV.x - sg.position.x, PLV.z - sg.position.z); g.add(sg); PL.sage = sg;
+      g.visible = false;
+    }
+    function playaSay(s) { setCaption('<b style="color:#8fe2ff">Chikawilistli:</b> ' + s); }
+    function playaStart() {
+      playaBuild(); PL.on = true; PL.ph = 'brillo'; PL.cnt = 0; PL.ch = 0; PL.hold = false; PTL.busy = false; S.playaBounds = { ...zoneBounds };
+      dreamFade(() => {
+        PL.g.visible = true; PL.blocks.forEach((b) => { b.g.visible = true; b.broken = false; b.lit = 0; b.glow = 0; b.g.scale.setScalar(1); });
+        (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 9.5; DAY.last = -1e9; WX.hold = true; THEME.mute = false; AV.noLamp = true;
+        AV.forceKey = 'xib'; AV.child = true; zoneBounds = { minX: PLV.x - 60, maxX: PLV.x + 60, minZ: PLV.z - 26, maxZ: PSEA - 1 };
+        zoneTitle.textContent = 'Recuerdo de Xibalbá · La playa de los cuarzos'; S.outTitle = 9; setCamera(PLV.x - 4, BASE_EYE, PLV.z - 12, Math.PI * .85, -.05);
+        playaSay('La energía no nace en las manos, pequeño: nace aquí, en el pecho. Llévala hasta tus puños. <b>Mantén G</b> para reunirla y <b>suéltala</b> para golpear el cuarzo. Ilumina tres bloques.');
+      });
+    }
+    function playaEnd() {
+      PL.on = false; PL.ph = ''; setCaption('');
+      dreamFade(() => {
+        PL.g.visible = false; PL.grow.forEach((c) => PL.g.remove(c.o)); PL.grow = []; PL.frags.forEach((f) => PL.g.remove(f.o)); PL.frags = [];
+        (S.moonRefl || []).forEach((g) => { g.visible = true; }); DAY.hourOv = null; DAY.last = -1e9; WX.hold = false; AV.noLamp = false; AV.forceKey = null; AV.child = false;
+        zoneBounds = { ...(S.forestBounds || S.playaBounds) }; S.outTitle = -1; setCamera(AHU.x + 6, BASE_EYE, AHU.z + 7, Math.atan2(6, 7), 0);
+        PTL.s.playa = true; PTL.s.punch = true; ptlSave();
+        memoryShowCustom('Acto II · La playa de los cuarzos', ['Chikawilistli le enseñó que la energía nace en el pecho y viaja hasta las manos. Con cada golpe, débil al principio, los cuarzos se iluminaban.', 'Con el tiempo, la fuerza del golpe los hacía estallar; y con la maestría, al golpear el suelo salino y arenoso, nacían cuarzos nuevos.', 'Un día, recordando a su hermano, golpeó la arena con los dos puños, con toda la rabia de no haberlo podido salvar. Y a su alrededor nació su primer búnker de cuarzos.'], 9,
+          () => showToast(isXib() ? 'Ya sabes de dónde viene tu energía. Tus puños volverán a pelear en los próximos recuerdos.' : 'Ahora sabes de dónde viene la energía de tu guardián.', 6400));
+      });
+    }
+    function playaRelease(double) {
+      if (!PL.on || PL.pT > 0) return; const k = PL.ch; PL.ch = 0; PL.hold = false; PL.pT = .42; PL.kind = double ? 2 : 1; PL.str = k;
+      const P = AV.root.position, f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+      try { initSFX(); labWing.tone(double ? [196, 294, 392] : [330 + 300 * k], 'triangle', .14, .05 + .05 * k); } catch (e) {}
+      if (double) {
+        if (PL.ph !== 'bunker') { playaSay(k < .85 ? 'Reúne más energía antes del golpe doble: los dos puños deben estar llenos.' : 'Todavía no, pequeño. Primero aprende con un solo puño.'); return; }
+        if (k < .85) { playaSay('Más… deja que la rabia se vuelva energía. Mantén G hasta que tus manos ardan de azul.'); return; }
+        playaBunker(P); return;
+      }
+      const E = camera.position, hit = PL.blocks.filter((b) => !b.broken && b.g.visible && Math.hypot(b.g.position.x - E.x, b.g.position.z - E.z) < 3 && ((b.g.position.x - E.x) * f.x + (b.g.position.z - E.z) * f.z) > -.3).sort((a, b) => Math.hypot(a.g.position.x - E.x, a.g.position.z - E.z) - Math.hypot(b.g.position.x - E.x, b.g.position.z - E.z))[0];
+      if (!hit && (PL.ph === 'brillo' || PL.ph === 'estallido')) { playaSay('Acércate a un bloque de cuarzo y míralo de frente antes de golpear.'); return; }
+      if (PL.ph === 'brillo') { if (!hit) return; if (k < .25) { playaSay('Casi nada… reúne un poco más de energía antes de golpear.'); return; }
+        hit.glow = Math.max(hit.glow, .5 + k * .6); if (!hit.lit) { hit.lit = 1; PL.cnt++; } if (PL.cnt >= 3) { PL.ph = 'estallido'; PL.cnt = 0; setTimeout(() => playaSay('Bien. Ahora, que el golpe sea más fuerte que el cuarzo. <b>Carga hasta el final</b> (mantén G hasta que las manos brillen del todo) y haz estallar tres bloques.'), 900); } else playaSay(`El cuarzo responde a tu energía… ${PL.cnt} de 3.`); return; }
+      if (PL.ph === 'estallido') { if (!hit) return; if (k < .85) { hit.glow = 1; playaSay('Se ilumina, pero no cede. Carga hasta el final.'); return; } playaShatter(hit); PL.cnt++;
+        if (PL.cnt >= 3) { PL.ph = 'nacer'; PL.cnt = 0; setTimeout(() => playaSay('Ahora lo más difícil: crear. Mira hacia la arena, donde no haya cuarzo, <b>carga hasta el final</b> y golpea el suelo. Haz nacer tres cuarzos.'), 1100); } else playaSay(`¡Estalló! ${PL.cnt} de 3.`); return; }
+      if (PL.ph === 'nacer') { if (hit) { playaSay('Ese ya existe. Golpea la arena desnuda.'); return; } if (k < .85) { playaSay('La arena no despierta con poca energía. Carga hasta el final.'); return; }
+        playaGrow(P.x + f.x * 1.3, P.z + f.z * 1.3, 1.6, 0); PL.cnt++;
+        if (PL.cnt >= 3) { PL.ph = 'recuerdo'; PL.cnt = 0; setTimeout(playaBrother, 1400); } else playaSay(`De la sal y la arena nace el cuarzo… ${PL.cnt} de 3.`); }
+    }
+    function playaShatter(b) { b.broken = true; const c = b.g.position; try { labWing.tone([880, 1320, 660], 'square', .06, .04); } catch (e) {} if (gradePass) gradePass.uniforms.uFlash.value = .25;
+      for (let i = 0; i < 16; i++) { const o = quartzSpike(.3 + Math.random() * .4, .06 + Math.random() * .06, b.m); o.position.set(c.x, .9, c.z); PL.g.add(o); const a = Math.random() * 6.28; PL.frags.push({ o, v: new THREE.Vector3(Math.cos(a) * (2 + Math.random() * 3), 3 + Math.random() * 4, Math.sin(a) * (2 + Math.random() * 3)), s: new THREE.Vector3(Math.random() * 6, Math.random() * 6, Math.random() * 6), t: 2.2 }); }
+      b.g.visible = false; }
+    function playaGrow(x, z, h, tilt, ang) { const o = quartzSpike(h, h * .18, qzM()); o.position.set(x, 0, z); if (tilt) { o.rotation.order = 'YXZ'; o.rotation.y = ang; o.rotation.x = tilt; } o.scale.setScalar(.01); PL.g.add(o); PL.grow.push({ o, t: 0, s: 1 });
+      const gl = makeGlowSprite(0x9fe8ff, 2.4, .8); gl.position.set(x, .6, z); PL.g.add(gl); PL.grow.push({ o: gl, t: 0, s: 1, fade: true }); try { labWing.tone([523, 784], 'sine', .3, .04); } catch (e) {} }
+    function playaBrother() {
+      document.body.classList.add('ptl-on'); const P = camera.position, C = (x, y, z) => new THREE.Vector3(x, y, z);
+      cinePlay([{ t: 0, x: P.x, z: P.z, y: BASE_EYE, yaw: yaw, pitch: pitch }, { t: 3, x: PLV.x + 2, z: PSEA - 4, y: 1.4, at: C(PLV.x + 30, 8, PSEA + 200) }, { t: 10, x: PLV.x, z: PSEA - 6, y: 2.4, at: C(PLV.x - 40, 26, PLV.z - 30) }, { t: 13, x: P.x, z: P.z, y: BASE_EYE, yaw: yaw, pitch: -.1 }], { silent: true, events: [
+        { t: .3, fn: () => playaSay('Lo has hecho bien… ¿Por qué lloras, pequeño?') },
+        { t: 3.5, fn: () => setCaption('Mira el mar, y luego el acantilado. Por más poderoso que se vuelva, su hermano no va a volver.') },
+        { t: 9, fn: () => setCaption('La pena se vuelve rabia, y la rabia, energía.') }
+      ], done: () => { document.body.classList.remove('ptl-on'); PL.ph = 'bunker'; setCaption('Golpea la arena con <b>los dos puños</b>: mantén <b>Shift + G</b> hasta que tus manos ardan de azul y suelta.'); } });
+    }
+    function playaBunker(P) {
+      PL.ph = 'fin'; if (gradePass) gradePass.uniforms.uFlash.value = .6; try { labWing.tone([131, 196, 262, 392], 'sawtooth', .5, .05); } catch (e) {}
+      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = 1.7 + (i % 2) * .5; playaGrow(P.x + Math.cos(a) * r, P.z + Math.sin(a) * r, 1.9 + (i % 3) * .7, .42, Math.atan2(Math.cos(a), Math.sin(a))); }
+      setTimeout(() => playaSay('… Un búnker de cuarzos, con las puntas hacia afuera. Nadie te enseñó eso, pequeño. Algún día protegerá a alguien más que a ti.'), 1500);
+      setTimeout(playaEnd, 8200);
+    }
+    function playaUpdate(t, dt) {
+      if (!PL.on) return; const keysG = keys.has('g');
+      if (keysG && PL.pT <= 0 && PL.ph !== 'recuerdo' && PL.ph !== 'fin' && !CINE.on) { PL.hold = true; PL.ch = Math.min(1, PL.ch + dt * .8); }
+      else if (PL.hold && !keysG) playaRelease(keys.has('shift'));
+      PL.pT = Math.max(0, PL.pT - dt);
+      if (PL.sea) PL.sea.position.y = -.15 + Math.sin(t * .7) * .05; if (PL.foam) { PL.foam.position.z = PSEA + Math.sin(t * .6) * .9; PL.foam.material.opacity = .35 + .25 * Math.sin(t * .6 + 1); }
+      if (PL.fire) PL.fire.material.opacity = .55 + .2 * Math.sin(t * 9) * Math.sin(t * 3.3);
+      PL.blocks.forEach((b) => { b.glow = Math.max(b.lit ? .35 : 0, b.glow - dt * .6); b.m.emissiveIntensity = .08 + b.glow * 1.6; b.gl.material.opacity = b.glow * .7; });
+      PL.frags = PL.frags.filter((f) => { f.t -= dt; f.v.y -= 9.8 * dt; f.o.position.addScaledVector(f.v, dt); if (f.o.position.y < .05) { f.o.position.y = .05; f.v.multiplyScalar(.4); } f.o.rotation.x += f.s.x * dt; f.o.rotation.y += f.s.y * dt; if (f.t <= 0) { PL.g.remove(f.o); return false; } return true; });
+      PL.grow.forEach((c) => { c.t += dt; if (c.fade) c.o.material.opacity = Math.max(0, .8 - c.t * .5); else c.o.scale.setScalar(Math.min(1, c.t / .5) * c.s); });
+      if (PL.sage) PL.sage.userData.og.material.opacity = .55 + .2 * Math.sin(t * 2.3);
+    }
+    function playaPose() { if (!PL.on) return null; const P = AV.root.position, f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), l = new THREE.Vector3(-f.z, 0, f.x), S = .72 * avScale('xib'), u = PL.pT > 0 ? 1 - PL.pT / .42 : 0;
+      if (PL.pT > 0) { const ext = Math.sin(Math.min(1, u * 2.2) * Math.PI / 2), low = PL.ph === 'nacer' || PL.kind === 2; const tgt = (side) => P.clone().addScaledVector(f, (.15 + .55 * ext) * S / .72 * .72).addScaledVector(l, side * .18 * S).setY(P.y + (low ? .9 - .75 * ext : .95) * S);
+        return PL.kind === 2 ? { ik: { R: tgt(-1), L: tgt(1) }, glow: 1.6 * (1 - u) } : { ik: { R: tgt(-1) }, glow: 1.2 * (1 - u) }; }
+      if (PL.hold) { const tgt = (side) => P.clone().addScaledVector(f, .08 * S).addScaledVector(l, side * .32 * S).setY(P.y + .62 * S); return { ik: keys.has('shift') ? { R: tgt(-1), L: tgt(1) } : { R: tgt(-1) }, glow: .3 + 1.3 * PL.ch }; }
+      return null; }
     function wedEnd() {
       WD.on = false; WD.ph = ''; AV.ik = null;
       dreamFade(() => {
@@ -9258,10 +9377,11 @@ renderLyrics();
     function finalReady() { try { const raw = localStorage.getItem(PTLK()); const s = raw ? JSON.parse(raw) : {}; return !!s.fin; } catch (e) { return false; } }
     function finalMemory() {
       if (!PTL.s) ptlLoad(); if (PTL.busy) return;
-      memoryShowCustom('Recuerdo mayor · Siempre en el crepúsculo', [
-        'Todas sus vidas caben en una sola promesa: <i>donde tú vueles, yo volaré.</i>',
-        'Por eso, cuando el tiempo los separa, se buscan; y cuando se encuentran, se reconocen sin saber por qué.',
-        'En esta vida volvieron a encontrarse. Y el Instituto Quimera guarda, piedra por piedra, la capilla donde se casaron.'
+      memoryShowCustom('Recuerdo mayor · Zócalo de Puebla, 23 de mayo de 2013', [
+        'Un jueves de llovizna, a las seis de la tarde —la hora del crepúsculo—, en el zócalo de la ciudad de Puebla, él la vio.',
+        'Al verla, todos los recuerdos de las vidas anteriores regresaron de golpe. Algo dentro de él sabía que era ella. Platicaron cuatro horas.',
+        'Tres semanas después dejó el doctorado que le había tomado treinta años alcanzar, para dedicarle cada día de su existencia.',
+        'Se casaron el 9 de abril de 2016, en el jardín de la casa de su papá. Ella es su familia. Ella es su recuerdo mayor.'
       ], 8, () => creditsShow());
     }
     /* v59 · reiniciar SOLO Patlānāxōlōmeh (el progreso del Instituto Quimera 3D es independiente) */
@@ -9416,7 +9536,7 @@ renderLyrics();
     }
     function locked() { return currentZone === 'sotano' && (S.lock || !!PTL.busy); }
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
-    return { build, board, locked, onLeave, dreamOn: () => DR.on || WD.on, finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+    return { build, board, locked, onLeave, playaPose: () => playaPose(), dreamOn: () => DR.on || WD.on || PL.on, finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };

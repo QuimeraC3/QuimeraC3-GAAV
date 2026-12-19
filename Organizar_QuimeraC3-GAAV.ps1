@@ -386,5 +386,5 @@ $logFile = Join-Path (Split-Path -Parent $Repo) 'QuimeraC3-GAAV_organizacion_log
 Write-Host ''; Write-Host "Movidos: $moved   Ya en su lugar: $skipped   No encontrados: $absent" -ForegroundColor Green
 if ($missing.Count) { Write-Host "ATENCIÓN: faltan $($missing.Count) archivos que el index usa (ver el registro)." -ForegroundColor Yellow } else { Write-Host 'Comprobación: el index encuentra todos sus archivos.' -ForegroundColor Green }
 Write-Host "Registro: $logFile"
-Write-Host 'Ahora abre GitHub Desktop: verás los archivos «renombrados» (movidos). Escribe un resumen como «v60 · Organización, fuegos fatuos y créditos», Commit y Push.' -ForegroundColor Cyan
+Write-Host 'Ahora abre GitHub Desktop: verás los archivos «renombrados» (movidos). Escribe un resumen como «v61 · Recuerdo mayor y la playa de los cuarzos», Commit y Push.' -ForegroundColor Cyan
 Read-Host 'Enter para cerrar'

@@ -48,3 +48,9 @@ Suno está hecho para música, así que para voz hablada los resultados varían:
 | `AHUEHUETE_23.mp3` | Si vuelven a hablarle | La estrella dorada cayó sobre el Instituto. El Gran Cristal del Primer Piso los espera: tomen el elevador 01. |
 | `AHUEHUETE_24.mp3` | Al terminar «Sosteniendo el viento» | Las luciérnagas ya son estrellas, y una de ellas, dorada, cayó sobre el Instituto Quimera. |
 | `AHUEHUETE_25.mp3` | Al terminar «Sosteniendo el viento» | El recuerdo mayor duerme en el Gran Cristal del Primer Piso. Tomen el elevador 01 y tóquenlo juntos. |
+
+## v61 · Antes del recuerdo de la playa
+| Archivo | Momento | Texto |
+|---|---|---|
+| `AHUEHUETE_26.mp3` | Tras despertar el poder azul (2 cuarzos o más) | Antes de seguir, deben recordar de dónde viene la energía de Xibalbá. No nace en las manos… |
+| `AHUEHUETE_27.mp3` | Antes de la playa | Cierren los ojos. Hay una playa de arena salina, un mar en calma y un niño que acaba de perderlo todo. |
