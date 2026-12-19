@@ -287,6 +287,13 @@
     #axv-hud .axv-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #2e7fd8, #5fd0ff 70%, #c9f4ff); box-shadow: 0 0 12px rgba(95,208,255,.8); transition: background .3s; }
     #axv-hud .axv-his.red .axv-bar { border-color: rgba(255,120,110,.7); } #axv-hud .axv-his.red .axv-bar i { background: linear-gradient(90deg, #a51f2a, #ff5a4f); box-shadow: 0 0 12px rgba(255,90,80,.8); }
     #axv-hud .axv-his.red .axv-lbl { color: #ff9a8a; }
+    /* v68 · barra de carga del puño (simple y doble), encima de la histamina: verde → rojo de izquierda a derecha */
+    #axv-hud .axv-chg { position: absolute; left: 16px; bottom: 48px; width: min(240px, 34vw); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+    #axv-hud .axv-chg.on { opacity: 1; transform: translateY(0); }
+    #axv-hud .axv-chg .axv-lbl { color: #b8f0a8; } #axv-hud .axv-chg.dbl .axv-lbl { color: #ffd08a; }
+    #axv-hud .axv-chg .axv-bar { position: relative; background: linear-gradient(90deg, #22c25a 0%, #9be03a 35%, #ffd23a 62%, #ff7a2a 82%, #ff2a2a 100%); border-color: rgba(200,240,190,.6); }
+    #axv-hud .axv-chg .axv-bar i { position: absolute; right: 0; top: 0; bottom: 0; width: 100%; background: rgba(6,14,24,.88); box-shadow: none; transition: none; }
+    #axv-hud .axv-chg.full .axv-bar { box-shadow: 0 0 14px rgba(255,80,60,.9); }
     #axv-hud .axv-hearts { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 2px; font-size: clamp(11px, 1.35vw, 17px); line-height: 1; }
     #axv-hud .axv-hearts b { color: rgba(255,182,213,.18); text-shadow: 0 0 1px rgba(0,0,0,.8); transition: color .3s, text-shadow .3s; }
     #axv-hud .axv-hearts b.on { color: #ff8ec2; text-shadow: 0 0 8px rgba(255,120,190,.7), 0 1px 1px rgba(0,0,0,.6); }
@@ -539,6 +546,21 @@
     /* v43 · pantalla de inicio de Patlānāxōlōmeh (estilo arcade ochentero) */
     #ptl-title { position: fixed; inset: 0; z-index: 72; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5vh 4vw 6vh; pointer-events: none; color: #fff3d6; opacity: 0; transition: opacity 1.2s, transform 1.6s, filter 1.6s; }
     #ptl-title.show { opacity: 1; }
+    #ptl-diary { position: fixed; inset: 0; z-index: 2147481000; display: none; align-items: center; justify-content: center; background: rgba(4,3,10,.72); backdrop-filter: blur(4px); }
+    #ptl-diary.open { display: flex; }
+    #ptl-diary .dy-c { width: min(1180px, 94vw); max-height: 92vh; display: flex; flex-direction: column; border: 1px solid #d9b46a; border-radius: 12px; background: linear-gradient(180deg, #1c1408, #0e0a06); box-shadow: 0 20px 70px rgba(0,0,0,.7), inset 0 0 60px rgba(120,80,20,.25); color: #f3dfb4; overflow: hidden; }
+    #ptl-diary .dy-h { display: flex; align-items: baseline; gap: 14px; padding: 14px 20px 8px; border-bottom: 1px solid rgba(217,180,106,.35); }
+    #ptl-diary h2 { margin: 0; font: 700 clamp(20px, 2.4vw, 30px) Cinzel, Georgia, serif; color: #ffd98a; letter-spacing: .04em; } #ptl-diary .dy-n { font: 600 13px Inter, Arial, sans-serif; color: #c9b68a; }
+    #ptl-diary .dy-x { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(217,180,106,.6); background: transparent; color: #ffd98a; font-size: 20px; cursor: pointer; }
+    #ptl-diary .dy-b { display: grid; grid-template-columns: minmax(200px, 30%) 1fr; gap: 16px; padding: 14px 18px; min-height: 0; flex: 1; overflow: hidden; }
+    #ptl-diary .dy-l { list-style: none; margin: 0; padding: 0 4px 0 0; overflow: auto; counter-reset: dy; }
+    #ptl-diary .dy-l li { counter-increment: dy; } #ptl-diary .dy-l button { width: 100%; text-align: left; margin: 0 0 6px; padding: 8px 10px 8px 34px; position: relative; border-radius: 6px; border: 1px solid rgba(217,180,106,.3); background: rgba(40,28,12,.6); color: #f3dfb4; font: 600 13px/1.3 Inter, Arial, sans-serif; cursor: pointer; }
+    #ptl-diary .dy-l button::before { content: counter(dy); position: absolute; left: 10px; top: 8px; font: 700 12px Cinzel, Georgia, serif; color: #d9b46a; }
+    #ptl-diary .dy-l button.dy-lock { color: rgba(243,223,180,.4); font-style: italic; } #ptl-diary .dy-l button.sel, #ptl-diary .dy-l button.gp-focus, #ptl-diary .dy-l button:focus-visible { background: rgba(120,80,20,.75); border-color: #ffd98a; outline: 2px solid #9ff0ff; outline-offset: 1px; }
+    #ptl-diary .dy-v { overflow: auto; } #ptl-diary .dy-v canvas { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(217,180,106,.5); display: block; }
+    #ptl-diary .dy-v h3 { margin: 12px 0 6px; font: 700 clamp(17px, 1.8vw, 22px) Cinzel, Georgia, serif; color: #ffd98a; } #ptl-diary .dy-t p { margin: 0 0 9px; font: italic 400 clamp(14px, 1.35vw, 17px)/1.55 Georgia, serif; color: #f3e6c8; }
+    #ptl-diary .dy-v.lock canvas { opacity: .6; } #ptl-diary .dy-k { margin: 0; padding: 8px 18px 12px; font: 600 11px Inter, Arial, sans-serif; letter-spacing: .08em; color: #b8a47a; text-transform: uppercase; border-top: 1px solid rgba(217,180,106,.25); }
+    @media (max-width: 720px) { #ptl-diary .dy-b { grid-template-columns: 1fr; } #ptl-diary .dy-l { max-height: 28vh; } }
     #ptl-exit { position: fixed; inset: 0; z-index: 2147482000; display: none; align-items: center; justify-content: center; background: rgba(2,4,10,.55); backdrop-filter: blur(3px); }
     #ptl-exit.open { display: flex; }
     #ptl-exit .px-c { min-width: min(420px, 88vw); padding: 26px 28px 22px; border: 1px solid #ffd77a; border-radius: 10px; background: linear-gradient(180deg, rgba(22,16,34,.96), rgba(10,8,18,.96)); box-shadow: 0 18px 60px rgba(0,0,0,.6), 0 0 24px rgba(255,215,122,.18); text-align: center; color: #ffe9a8; }
@@ -1847,7 +1869,7 @@ const collections = [
   }
   function axvHud() {
     if (AXV.el) return AXV.el; const el = document.createElement('div'); el.id = 'axv-hud';
-    el.innerHTML = `<div class="axv-map" aria-label="Mapa de cuero"><canvas width="504" height="336"></canvas></div><div class="axv-his" title="Histamina: se consume al correr o nadar rápido"><span class="axv-lbl">Histamina</span><div class="axv-bar"><i></i></div></div><div class="axv-hearts" aria-label="Vitalidad">${Array.from({ length: 23 }, () => '<b>&#10084;</b>').join('')}</div>`;
+    el.innerHTML = `<div class="axv-map" aria-label="Mapa de cuero"><canvas width="504" height="336"></canvas></div><div class="axv-chg"><span class="axv-lbl">Carga del puño</span><div class="axv-bar"><i></i></div></div><div class="axv-his" title="Histamina: se consume al correr o nadar rápido"><span class="axv-lbl">Histamina</span><div class="axv-bar"><i></i></div></div><div class="axv-hearts" aria-label="Vitalidad">${Array.from({ length: 23 }, () => '<b>&#10084;</b>').join('')}</div>`;
     document.body.appendChild(el); AXV.el = el; AXV.bar = el.querySelector('.axv-bar i'); AXV.hs = [...el.querySelectorAll('.axv-hearts b')]; return el;
   }
   function axvHeartPop(i) { const h = AXV.hs && AXV.hs[i]; if (!h) return; h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); }
@@ -1858,6 +1880,7 @@ const collections = [
     const show = axvOn() && appReady && !document.body.classList.contains('lab-intro') && !overlayOpen(); const el = axvHud(); el.classList.toggle('show', show); if (!show) return;
     const w = Math.round(AXV.his * 1000) / 10, cls = AXV.st === 'ok' ? '' : 'red'; if (w !== axvLast.w) { AXV.bar.style.width = w + '%'; axvLast.w = w; } if (cls !== axvLast.cls) { el.querySelector('.axv-his').className = 'axv-his ' + cls; axvLast.cls = cls; }
     const n = Math.floor(AXV.hearts); if (n !== axvLast.n) { AXV.hs.forEach((h, i) => h.classList.toggle('on', i < n)); axvLast.n = n; }
+    { const c = typeof QB !== 'undefined' && QB.charge ? QB.charge() : null, box = AXV.chg || (AXV.chg = el.querySelector('.axv-chg')); if (box) { box.classList.toggle('on', !!c); if (c) { const v = Math.max(0, Math.min(1, c.v)); box.querySelector('i').style.width = (100 - v * 100).toFixed(1) + '%'; box.classList.toggle('dbl', !!c.dbl); box.classList.toggle('full', v > .97); const t = c.label || (c.dbl ? 'Carga del puño doble' : 'Carga del puño'); if (box.dataset.t !== t) { box.dataset.t = t; box.querySelector('.axv-lbl').textContent = t; } } } }
   }
 
   const AV = { A: null, root: null, pov: true, k: 0, r: 0, shift: 0, face: 0, cine: null, saved: new THREE.Vector3(), pushed: false, D: 1.75, UP: -.02 }; if (DEBUG) window.__AV = AV;
@@ -4588,6 +4611,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (AV.cine) { if (['Escape', 'Enter', ' '].includes(event.key)) { event.preventDefault(); avSkip(); } return; }   // v34
     if (event.key.toLowerCase() === 'v' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { avToggle(); }
     if (event.key.toLowerCase() === 'h' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { holoToggle(); }   // v40: reloj holográfico
+    if (typeof QB !== 'undefined' && QB.diaryKey && QB.diaryKey(event)) return;
+    if (key0j(event)) return;
     if (EXQ.el && EXQ.el.classList.contains('open')) { event.preventDefault(); const b = [...EXQ.el.querySelectorAll('button')], f = b.indexOf(document.activeElement);
       if (event.key === 'Escape' || event.key === 'Backspace') exitAskClose(); else if (event.key === 'Enter' || event.key === ' ') (f >= 0 ? b[f] : b[1]).click(); else if (/^Arrow(Left|Right|Up|Down)$/.test(event.key)) { const n = b[(Math.max(0, f) + 1) % 2]; try { gpSetFocus(n); } catch (e) { n.focus(); } } return; }
     if (labWing.onKey(event)) return;
@@ -4603,8 +4628,10 @@ else setCamera(0, 1.72, 60, 0, 0);
     const key = event.key.toLowerCase();
     if (event.key === ' ' && FLY.on) { event.preventDefault(); keys.add(' '); return; }
     if (event.key === ' ' && !targetObj) { event.preventDefault(); if (!event.repeat) phyJump(); return; }   // v42: barra espaciadora = brincar (si no hay nada que abrir enfrente)
+    if (key === 'q' && !event.repeat && typeof QB !== 'undefined' && QB.elemOn && QB.elemOn()) { QB.elemQ(); return; }
+    if ((key === 't' || key === 'e') && !event.repeat && typeof QB !== 'undefined' && QB.btOn && QB.btOn()) { if (key === 't') { QB.btMax(); return; } if (QB.btHug()) return; }   /* v67: T = poder máximo · E = abrazar (última batalla) */   /* v66: Q cambia de elemento en el Acto V */
     if (key === 'l' && !event.repeat && !event.ctrlKey && !event.metaKey) { lampToggle(); return; }       // v42: lámpara de la frente
-    if (key === 'f' && !event.repeat && !event.ctrlKey && !event.metaKey) { if (typeof QB !== 'undefined' && QB.power) QB.power(); return; }   // v49: poder azul
+    if (key === 'f' && !event.ctrlKey && !event.metaKey) { keys.add('f'); if (!event.repeat && typeof QB !== 'undefined' && QB.power) QB.power(); return; }   // v49: poder azul
     if (key === 'm' && !event.repeat && !event.ctrlKey && !event.metaKey && FLY.on) { FLY.wantHand = !FLY.wantHand; showToast(FLY.wantHand ? 'Extiendes la mano… acércate a tu compañero en el aire.' : 'Sueltas la mano.', 2600); return; }   // v50
     if ((key === 'c' || key === 'control' || event.key === ' ') && FLY.on) { event.preventDefault(); keys.add(event.key === ' ' ? ' ' : key); return; }
     if (event.key === 'Enter' || event.key === ' ' || key === 'e') { event.preventDefault(); if (!event.repeat) interactNearest(); return; }
@@ -4620,7 +4647,7 @@ else setCamera(0, 1.72, 60, 0, 0);
      ================================================================== */
   const GP = { mx: 0, mz: 0, run: false, rev: false, idx: -1, prev: [], name: '', ps: false, focus: null, invited: false, rep: {} };
   function gpLabels() { return GP.ps ? { a: '✕', b: '○', x: '□', y: '△', rt: 'R2', lb: 'L1', rb: 'R1', st: 'OPTIONS' } : { a: 'A', b: 'B', x: 'X', y: 'Y', rt: 'RT', lb: 'LB', rb: 'RB', st: 'MENU' }; }
-  function gpHelp() { const L = gpLabels(); return `Stick izquierdo: moverte · Stick derecho: mirar · ${L.a}: interactuar, elegir o brincar · ${L.b}: regresar o cerrar · ${L.rt} o L3: correr · Cruceta: moverte entre botones de los menús · ${L.lb}/${L.rb}: página anterior/siguiente en los menús · ${L.lb} sostenido (supervisión): ver a tu ajolote de frente · R3: su vista o la primera persona · ${L.rb} (supervisión): lámpara del reloj · △/Y: reloj holográfico${GP.ps ? ' · Touchpad: desliza para mover el cursor y púlsalo para hacer clic' : ''}`; }
+  function gpHelp() { const L = gpLabels(); return `Stick izquierdo: moverte · Stick derecho: mirar · ${L.a}: interactuar, elegir o brincar · ${L.b}: regresar o cerrar · ${L.rt} o L3: correr · Cruceta: moverte entre botones de los menús · ${L.lb}/${L.rb}: página anterior/siguiente en los menús · ${L.lb} sostenido (supervisión): ver a tu ajolote de frente · R3: su vista o la primera persona · ${L.rb} (supervisión): lámpara del reloj · △/Y: reloj holográfico${GP.ps ? ' · Touchpad: desliza para mover el cursor y púlsalo para hacer clic' : ''} · En Patlānāxōlōmeh: SHARE = diario de recuerdos (sostenido: esta ayuda) · L2 + R2 = golpe doble · touchpad = poder máximo`; }
   function gpKey(key, type = 'keydown') { const t = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body; t.dispatchEvent(new KeyboardEvent(type, { key, code: key, bubbles: true, cancelable: true })); }
   function gpUIRoot() {
     const list = [...document.querySelectorAll('.open[aria-modal="true"], .open[role="dialog"], #qs-modal.open, .overlay.open, .cine-ui.open, .open.qs-modal')].filter((el) => el.offsetParent !== null || getComputedStyle(el).position === 'fixed');
@@ -4644,11 +4671,11 @@ else setCamera(0, 1.72, 60, 0, 0);
   function gpLoop(now) {
     requestAnimationFrame(gpLoop); const dt = Math.min(.05, (now - gpLast) / 1000); gpLast = now;
     const pads = navigator.getGamepads ? navigator.getGamepads() : []; let g = GP.idx >= 0 ? pads[GP.idx] : null;
-    if (!g) { g = [...pads].find((p) => p && p.connected) || null; if (!g) { GP.mx = GP.mz = 0; GP.run = false; return; } GP.idx = g.index; }
+    if (!g) { g = [...pads].find((p) => p && p.connected) || null; if (!g) { GP.mx = GP.mz = 0; GP.run = false; return; } GP.idx = g.index; GP.name = g.id; GP.ps = /054c|sony|playstation|dualsense|dualshock|wireless controller/i.test(g.id); setTimeout(tpOffer, 600); }   /* v67: también si el mando ya estaba conectado (sin evento gamepadconnected) */
     const B = g.buttons.map((b) => b.pressed || b.value > .5), P = GP.prev, down = (i) => B[i] && !P[i];
     const ui = gpUIRoot(), lookOnly = !appReady;
     const ax = dz(g.axes[0] || 0), ay = dz(g.axes[1] || 0), rx = dz(g.axes[2] || 0), ry = dz(g.axes[3] || 0);
-    { const tr = !ui && typeof QB !== 'undefined' && QB.trainOn && QB.trainOn(); if (tr) { const r2 = !!(B[7] || (g.buttons[7] && g.buttons[7].value > .4)); if (r2) keys.add('g'); else if (GP.gHeld) keys.delete('g'); GP.gHeld = r2; if (B[4]) keys.add('shift'); else if (GP.sHeld) keys.delete('shift'); GP.sHeld = !!B[4]; } else if (GP.gHeld || GP.sHeld) { keys.delete('g'); if (GP.sHeld) keys.delete('shift'); GP.gHeld = GP.sHeld = false; } }   /* v64: R2 carga (G) y L1 suma el segundo puño (Shift) en los recuerdos de entrenamiento */
+    { const tr = !ui && typeof QB !== 'undefined' && QB.trainOn && QB.trainOn(); if (tr) { const r2 = !!(B[7] || (g.buttons[7] && g.buttons[7].value > .4)); if (r2) keys.add('g'); else if (GP.gHeld) keys.delete('g'); GP.gHeld = r2; if (B[6]) keys.add('shift'); else if (GP.sHeld) keys.delete('shift'); GP.sHeld = !!B[6]; } else if (GP.gHeld || GP.sHeld) { keys.delete('g'); if (GP.sHeld) keys.delete('shift'); GP.gHeld = GP.sHeld = false; } }   /* v68: R2 carga (G) y L2 suma el segundo puño (Shift): L2 + R2 = golpe doble */
     GP.mx = ui || lookOnly ? 0 : ax; GP.mz = ui || lookOnly ? 0 : -ay; GP.run = !!(B[7] || B[10] || (g.buttons[7] && g.buttons[7].value > .4));
     if (!ui && appReady && (rx || ry)) { targetYaw -= rx * Math.abs(rx) * dt * 2.9; targetPitch = THREE.MathUtils.clamp(targetPitch - ry * Math.abs(ry) * dt * 2.0, -Math.PI / 3.2, Math.PI / 3.2); }
     /* cruceta (12↑ 13↓ 14← 15→) con repetición al mantener */
@@ -4669,16 +4696,16 @@ else setCamera(0, 1.72, 60, 0, 0);
     }
     if (down(1) || down(9)) { gpKey('Escape'); gpRumble(g, .15, .3, 50); }   // ○ / B · OPTIONS / MENU
     GP.l2 = !ui && !!B[6]; GP.up = !ui && FLY.on && !!B[0]; GP.down = !ui && FLY.on && !!B[6];        // v50: en vuelo ✕/A sube y L2 baja
-    if (down(6) && !ui && !FLY.on) gpKey('f');                                // L2: poder azul (v49)
-    if (down(2) && !ui) gpKey(FLY.on ? 'm' : 'e');                           // □ / X: interactuar (alternativo); en vuelo, tomarse de la mano
+    if (down(6) && !ui && !FLY.on && !(B[7] && typeof QB !== 'undefined' && QB.trainOn && QB.trainOn())) gpKey('f');                                // L2: poder azul (v49)
+    if (down(2) && !ui) { if (typeof QB !== 'undefined' && QB.btOn && QB.btOn() && QB.btHug()) {} else gpKey(FLY.on ? 'm' : 'e'); }                           // □ / X: interactuar (alternativo); en vuelo, tomarse de la mano
     if (ui) { if (down(4)) gpKey('PageUp'); if (down(5)) gpKey('PageDown'); }
     GP.rev = !ui && !!B[4];   // L1 sostenido: ver a tu ajolote de frente
     if (!ui && imageOverlay.classList.contains('open')) {}
     if (down(11)) gpKey('v');                                                // R3: vista de Xibalbá / primera persona
-    if (down(5) && !ui) lampToggle();                                         // R1/RB: lámpara de la frente (v42)
+    if (down(5) && !ui) { if (typeof QB !== 'undefined' && QB.elemOn && QB.elemOn()) QB.elemQ(); else lampToggle(); }                                         // R1/RB: lámpara de la frente (v42)
     if (down(3) && !ui) gpKey('h');                                          // △/Y: reloj holográfico del ajolote
-    if (down(8)) showToast(gpHelp(), 7000);                     // SHARE/VIEW o △/Y: ayuda de controles
-    if (down(17) && !TP.dev) tpClick();                                      // v63: pulsar el touchpad = clic (sin WebHID, en el cursor o al centro)
+    if (down(8)) GP.shT = now; if (B[8] && GP.shT && now - GP.shT > 700) { GP.shT = 0; showToast(gpHelp(), 9000); } if (!B[8] && P[8] && GP.shT) { GP.shT = 0; if (typeof QB !== 'undefined' && QB.diary && currentZone === 'sotano') QB.diary(); else showToast(gpHelp(), 7000); }   /* v68: SHARE breve = diario de recuerdos · sostenido = ayuda de controles */                     // SHARE/VIEW o △/Y: ayuda de controles
+    if (down(17)) { if (typeof QB !== 'undefined' && QB.btOn && QB.btOn()) QB.btMax(); else if (!TP.dev) tpClick(); }   /* v67: en la última batalla, pulsar el touchpad = PODER MÁXIMO */                                      // v63: pulsar el touchpad = clic (sin WebHID, en el cursor o al centro)
     GP.prev = B;
   }
   window.addEventListener('gamepadconnected', (e) => {
@@ -4694,7 +4721,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   const TP = { dev: null, x: innerWidth / 2, y: innerHeight / 2, last: null, down: false, shownT: 0, clickT: 0, el: null, btn: null, moved: false };
   function tpEnsureUI() {
     if (TP.el) return; const c = document.createElement('div'); c.id = 'tp-cursor'; c.hidden = true; document.body.appendChild(c); TP.el = c;
-    const b = document.createElement('button'); b.id = 'tp-enable'; b.type = 'button'; b.hidden = true; b.textContent = '🎮 Activar touchpad del mando'; b.onclick = tpRequest; document.body.appendChild(b); TP.btn = b;
+    const b = document.createElement('button'); b.id = 'tp-enable'; b.type = 'button'; b.hidden = true; b.textContent = '🎮 Activar touchpad del mando'; b.title = 'Una sola vez: Chrome pide elegir el mando para leer la superficie del touchpad'; b.onclick = tpRequest; document.body.appendChild(b); TP.btn = b;
   }
   function tpShow() { tpEnsureUI(); TP.el.hidden = false; TP.el.style.transform = `translate(${TP.x - 11}px, ${TP.y - 11}px)`; TP.shownT = performance.now(); }
   function tpMove(dx, dy) {
@@ -4725,11 +4752,14 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (bt && !TP.down) tpClick(); TP.down = !!bt;
   }
   async function tpOpen(dev) { try { if (!dev.opened) await dev.open(); dev.oninputreport = tpReport; TP.dev = dev; try { if (dev.productId !== 0x0ce6) await dev.receiveFeatureReport(0x02); } catch (e) {} if (TP.btn) TP.btn.hidden = true; showToast('Touchpad activado: desliza el dedo para mover el cursor y púlsalo para hacer clic.', 5200); return true; } catch (e) { console.warn('touchpad', e); return false; } }
-  async function tpRequest() { if (!('hid' in navigator)) { showToast('Este navegador no permite leer el touchpad. Usa Chrome o Edge en la computadora.', 5200); return; }
+  async function tpRequest() { TP.asked = true; if (!('hid' in navigator)) { showToast('Este navegador no permite leer el touchpad. Usa Chrome o Edge en la computadora.', 5200); return; }
     try { const ds = await navigator.hid.requestDevice({ filters: [{ vendorId: 0x054c }] }); if (ds && ds[0]) await tpOpen(ds[0]); } catch (e) { console.warn(e); } }
-  function tpOffer() { tpEnsureUI(); if (TP.dev || !('hid' in navigator) || !GP.ps) return; TP.btn.hidden = false; setTimeout(() => { if (TP.btn && !TP.dev) TP.btn.hidden = true; }, 20000); }
+  function tpOffer() { tpEnsureUI(); if (TP.dev || !('hid' in navigator) || !GP.ps) return; TP.btn.hidden = false; if (!TP.told) { TP.told = true; showToast('🎮 Para mover el cursor con el touchpad, haz clic una sola vez en «Activar touchpad del mando» (arriba a la derecha) y elige «Wireless Controller». Chrome lo recordará siempre. Pulsar el touchpad ya funciona sin permiso.', 9000); } }
   if ('hid' in navigator) { navigator.hid.getDevices().then((ds) => { const d = ds.find((x) => x.vendorId === 0x054c); if (d) tpOpen(d); }).catch(() => {}); navigator.hid.addEventListener('connect', (e) => { if (e.device.vendorId === 0x054c) tpOpen(e.device); }); }
   window.addEventListener('gamepadconnected', () => setTimeout(tpOffer, 600));
+  /* v67: el primer clic o tecla con un mando de PlayStation conectado abre, una sola vez, la ventana de Chrome para elegir el mando (Chrome exige un gesto del usuario) */
+  const tpAuto = (ev) => { if (TP.dev || TP.asked || !GP.ps || !('hid' in navigator)) return; if (ev.target && ev.target.closest && ev.target.closest('input, textarea, #tp-enable')) return; TP.asked = true; tpRequest(); };
+  window.addEventListener('pointerdown', tpAuto, true); window.addEventListener('keydown', (ev) => { if (ev.key !== 'Escape') tpAuto(ev); }, true);
   if (DEBUG) window.__TP = { feed: (bytes, id, pid) => tpReport({ data: new DataView(new Uint8Array(bytes).buffer), reportId: id, device: { productId: pid } }), st: () => ({ x: TP.x, y: TP.y }) };
   setInterval(() => { if (TP.el && !TP.el.hidden && performance.now() - TP.shownT > 4500) TP.el.hidden = true; }, 1000);
   function gpInvite() { if (GP.invited) return; GP.invited = true; const has = navigator.getGamepads && [...navigator.getGamepads()].some((p) => p && p.connected); if (has || !('getGamepads' in navigator)) return;
@@ -4872,6 +4902,7 @@ else setCamera(0, 1.72, 60, 0, 0);
   else if (zone === 'collection') buildCollectionRoom(activeCollection);
 }
 
+  function key0j(ev) { if (ev.key.toLowerCase() !== 'j' || ev.repeat || ev.ctrlKey || ev.metaKey || (ev.target && ev.target.matches && ev.target.matches('input, textarea'))) return false; if (typeof QB !== 'undefined' && QB.diary) { ev.preventDefault(); QB.diary(); return true; } return false; }
   /* v65 · en Patlānāxōlōmeh, ← / Esc / ○ ya no sacan del juego de golpe: primero preguntan */
   const EXQ = { el: null };
   function exitAsk() {
@@ -8449,7 +8480,7 @@ renderLyrics();
     function forestUpdate(t, dt) {
       themeStep(dt, !S.fin && !THEME.mute && (camera.position.z < MOUTH_Z - 1 || !!S.lake || !!THEME.force));
       if (TT.tango) TT.tango.volume = ambientOn && !document.hidden ? (TT.duck ? .22 : .85) : 0;
-      { const outT = DR.on || WD.on || PL.on || SK.on ? S.outTitle : S.lake ? 2 : camera.position.z < MOUTH_Z - 1 ? 1 : 0; if (outT !== S.outTitle) { S.outTitle = outT; zoneTitle.textContent = ['Sótano 01 · El corazón del Instituto', 'Bosque de las Luciérnagas', 'Lago de las Dos Lunas'][outT]; } }   // v41
+      { const outT = DR.on || WD.on || PL.on || SK.on || SV.on || BT.on ? S.outTitle : S.lake ? 2 : camera.position.z < MOUTH_Z - 1 ? 1 : 0; if (outT !== S.outTitle) { S.outTitle = outT; zoneTitle.textContent = ['Sótano 01 · El corazón del Instituto', 'Bosque de las Luciérnagas', 'Lago de las Dos Lunas'][outT]; } }   // v41
       if (S.sky) S.sky.position.copy(camera.position);
       if (S.fallTex) S.fallTex.offset.y += dt * 1.6;
       if (S.wisps) wispUpdate(t, dt); chapelUpdate(dt); lakeUpdate(t, dt);
@@ -8629,7 +8660,7 @@ renderLyrics();
         document.body.classList.toggle('qb-cine', !!CINE.on);
         clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
         if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
-        lotusBob(t); boatUpdate(t, dt); swordStep(dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+        lotusBob(t); boatUpdate(t, dt); swordStep(dt); elemUpdate(t, dt); btUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
       });
       setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
       setTimeout(() => { if (currentZone !== 'sotano') return; const sup = typeof QS !== 'undefined' && QS.on(); if (sup && /[?&]final=1/.test(location.search)) { S.done = true; finaleStart(); return; } if ((o.from === 'elevcab' || o.title) && sup) titleStart(); else arrivalCine(); }, 350);
@@ -8783,13 +8814,13 @@ renderLyrics();
       ptlRefresh();
       /* vuelo: suelo bajo el ajolote (lago más allá del acantilado), límites y aterrizajes */
       FLY.can = () => currentZone === 'sotano' && (camera.position.z < MOUTH_Z - 1 || !!S.lake);
-      FLY.ground = (x, z) => DR.on || WD.on || PL.on || SK.on ? phySupport(x, z) : z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
-      FLY.onTake = () => { S.lake = false; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: 19 }; AXV.swimK = 0; };
+      FLY.ground = (x, z) => DR.on || WD.on || PL.on || SK.on || SV.on || BT.on ? phySupport(x, z) : z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
+      FLY.onTake = () => { if (DR.on || WD.on || PL.on || SK.on || SV.on || BT.on) return; /* v68: en los recuerdos no se cambian los límites del bosque (el muchacho «saltaba» lejos del patio) */ S.lake = false; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: 19 }; AXV.swimK = 0; };
       FLY.onLand = (p, g) => { if (SK.on) { skyLanded(); return; } if (DR.on || WD.on || PL.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
     }
     const hillH = (x, z) => -3 + 34 * Math.sqrt(Math.max(0, 1 - (x / 64) ** 2 - ((z + 20) / 50) ** 2)) + 1.5;   // sobre la caverna no se aterriza: se vuela por encima de la colina
     /* v65 · los cuarzos aparecen UNO POR UNO: el siguiente se libera solo después de platicar con el Ahuehuete (y de vivir el recuerdo que él ofrezca) */
-    function ptlActPending() { const s = PTL.s, n = s.n; return n < 6 && ((s.power && !s.playa && n >= 2) || (s.playa && !s.sky && n >= 3)); }
+    function ptlActPending() { const s = PTL.s, n = s.n; return n < 6 && ((s.power && !s.playa && n >= 2) || (s.playa && !s.sky && n >= 3) || (s.sky && !s.elem && n >= 4) || (s.elem && !s.batalla && n >= 5)); }
     function ptlRelease() { const s = PTL.s; if (!s.met || s.call || ptlActPending()) return -1; return s.got.findIndex((g) => !g); }
     function ptlRefresh() { const rel = ptlRelease(); PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && i === rel && (!q.d.clock || PTL.s.clock); q.on = on; q.locked = !!q.d.fog && !PTL.s.fogGone;   /* v55: el cuarzo de la niebla no se toma hasta disiparla con F */ q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
     function buildAhuehuete() {
@@ -8899,6 +8930,8 @@ renderLyrics();
       if (s.power && !s.playa && n >= 2 && n < 6) { dlg([['Antes de seguir, deben recordar de dónde viene la energía de Xibalbá. No nace en las manos…', '26'], ['Cierren los ojos. Hay una playa de arena salina, un mar en calma y un niño que acaba de perderlo todo.', '27']], () => playaStart()); return; }
       if (s.playa && !s.sky && n >= 3 && n < 6) { dlg([['Ya saben de dónde nace la energía. Ahora deben recordar cómo aprendió a sacarla al mundo: por las palmas, por las plantas de los pies… y por el filo de una espada.', '28'], ['Pero antes del cielo hubo una colina, y una niña vista a lo lejos. Cierren los ojos.', '29']], () => memoryShowCustom('Acto III · La niña a la distancia', ['Un atardecer, Chikawilistli llevó al niño a lo alto de una colina. Abajo, lejos, entre los santuarios de los elementos, una niña jugaba con el agua y con el viento.', '«Esa niña será la Maestra de los Elementos», le dijo. «Tu misión será ser su guardián… y ayudarla a convertirse en su propia guardiana.» El niño la miró y la reconoció de otras vidas. Ahí mismo se enamoró.', 'Desde entonces entrenó más allá de sus límites. Su corazón se detuvo varias veces, y cada vez su guardián lo trajo de vuelta. Le estaba prohibido acercarse a ella antes de tiempo, así que la cuidó siempre a la distancia.'], 11,
         () => setTimeout(() => dlg([['Los años pasaron. Hay un patio de piedra encima de las nubes, y un muchacho que ya no es niño.', '30']], () => skyStart()), 600))); return; }
+      if (s.elem && !s.batalla && n >= 5 && n < 6) { dlg([['Ya saben volar, pelear y llamar a los elementos. Ahora deben recordar el día en que tuvieron que hacerlo todo juntos.', '33'], ['Es el recuerdo más difícil que guardo. Las sombras bajaron del cielo… y ustedes pelearon espalda con espalda. Cierren los ojos.', '34']], () => btStart()); return; }
+      if (s.sky && !s.elem && n >= 4 && n < 6) { dlg([['Mientras el muchacho aprendía a volar, en un valle de montaña una niña aprendía a escuchar a la tierra, al agua, al viento y al fuego.', '31'], ['Cierren los ojos. Esta vez el recuerdo es de ella… aunque alguien la mira desde lejos.', '32']], () => elemStart()); return; }
       const L = [`Llevan <b>${n} de 6</b> Cuarzos de la Memoria.`];
       if (!s.clock) L.push(['El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora soñada: no la de ahora, sino la del crepúsculo, cuando el sol se despide del mar.', '19']);
       if (s.power && !s.fogGone && !s.got[4]) L.push(isXib() ? ['En el borde del acantilado, la niebla esconde un cuarzo. Tu <b>Mandoble de Luz</b> (tecla F · L2) puede cortarla.', '07'] : ['En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu <b>Escudo de los Elementos</b> (tecla F · L2) no podrá robarte el aliento.', '08']);
@@ -8917,6 +8950,7 @@ renderLyrics();
         if (k === 1 && !PTL.s.power) { PTL.s.power = true; ptlSave(); const P = POWER(); dlgToast(`Despierta en tus manos el <b>${P.name}</b>: ${P.txt}. Úsalo con la tecla <b>F</b> o <b>L2</b>.`); }
         if (k === 4) showToast('Ahora sabes cómo nace el vuelo: corre hasta el borde del acantilado y salta.', 5200);
         if (k === 5) showToast('¡Los seis Cuarzos de la Memoria! Vuelve con el Viejo Ahuehuete.', 5200);
+        if (k === 0) setTimeout(() => showToast('📖 Este recuerdo quedó en tu <b>Diario de recuerdos</b>: tecla <b>J</b> · botón <b>Share</b> del mando.', 6000), 2600);
         PTL.s.call = true; ptlSave(); const callDlg = () => { if (PTL.busy || CINE.on) { setTimeout(callDlg, 700); return; } if (PTL.s.call) dlg([`Ya llevas <b>${PTL.s.n} de 6</b> Cuarzos de la Memoria. Ven a verme junto a la capilla —sigue la <b>columna de luz</b>— y te diré cuál es tu siguiente misión.`]); }; setTimeout(callDlg, k === 4 || k === 5 ? 5600 : 900);
       });
     }
@@ -8931,11 +8965,11 @@ renderLyrics();
     }
     function paintMemory(cv, k) {
       const x = cv.getContext('2d'), W = cv.width, H = cv.height, R = (a) => Math.random() * a;
-      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a'], ['#06040c', '#1a1030'], ['#3a2458', '#f2a35e'], ['#03051a', '#2a2060'], ['#7fb6d8', '#f4e2bc'], ['#5a9ad8', '#f8e4c0'], ['#3a2a5a', '#f0a868']];
+      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a'], ['#06040c', '#1a1030'], ['#3a2458', '#f2a35e'], ['#03051a', '#2a2060'], ['#7fb6d8', '#f4e2bc'], ['#5a9ad8', '#f8e4c0'], ['#3a2a5a', '#f0a868'], ['#4a6aa8', '#f4c890'], ['#120a1c', '#3a2040']];
       const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, skies[k][0]); g.addColorStop(1, skies[k][1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      if (k !== 2 && k !== 7 && k !== 9 && k !== 10 && k !== 11) for (let i = 0; i < (k === 8 ? 320 : 160); i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
+      if (k !== 2 && k !== 7 && k !== 9 && k !== 10 && k !== 11 && k !== 12 && k !== 13) for (let i = 0; i < (k === 8 ? 320 : 160); i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
       const moon = (mx, my, r, c) => { x.fillStyle = c; x.shadowColor = c; x.shadowBlur = 30; x.beginPath(); x.arc(mx, my, r, 0, 7); x.fill(); x.shadowBlur = 0; };
-      if (k === 7) moon(W * .8, H * .6, 44, '#ffcf7a'); else if (k === 8) {} else if (k === 9) moon(W * .2, H * .18, 34, '#fff6d8'); else if (k === 10) moon(W * .82, H * .16, 30, '#fffbe6'); else if (k === 11) moon(W * .16, H * .52, 40, '#ffc878'); else if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
+      if (k === 7) moon(W * .8, H * .6, 44, '#ffcf7a'); else if (k === 8) {} else if (k === 9) moon(W * .2, H * .18, 34, '#fff6d8'); else if (k === 10) moon(W * .82, H * .16, 30, '#fffbe6'); else if (k === 11) moon(W * .16, H * .52, 40, '#ffc878'); else if (k === 12) moon(W * .5, H * .3, 36, '#ffe0a0'); else if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
       const ink = '#0d0a14', fig = (px, py, s, girl, robe) => { x.fillStyle = ink; x.beginPath(); x.arc(px, py - 22 * s, 6 * s, 0, 7); x.fill(); x.beginPath(); x.moveTo(px - (robe ? 9 : 6) * s, py); x.lineTo(px + (robe ? 9 : 6) * s, py); x.lineTo(px + 3 * s, py - 16 * s); x.lineTo(px - 3 * s, py - 16 * s); x.closePath(); x.fill(); if (girl) { x.beginPath(); x.moveTo(px - 5 * s, py - 24 * s); x.quadraticCurveTo(px - 11 * s, py - 14 * s, px - 7 * s, py - 8 * s); x.lineTo(px - 4 * s, py - 18 * s); x.fill(); } };
       const glow = (px, py, r) => { const gg = x.createRadialGradient(px, py, 0, px, py, r); gg.addColorStop(0, 'rgba(140,220,255,.95)'); gg.addColorStop(1, 'rgba(80,160,255,0)'); x.fillStyle = gg; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
       const ground = (yy, c) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 12; i++) x.lineTo(i / 12 * W, yy + Math.sin(i * 1.7) * 10); x.lineTo(W, H); x.fill(); };
@@ -8944,6 +8978,19 @@ renderLyrics();
         x.fillStyle = '#5a4c42'; x.beginPath(); x.moveTo(W * .7, H * .67); x.lineTo(W * .78, H * .2); x.lineTo(W, H * .1); x.lineTo(W, H * .67); x.fill();
         for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI, cx = W * .4 + Math.cos(a) * 90, cy = H * .86 - Math.sin(a) * 12; x.fillStyle = 'rgba(190,235,255,.9)'; x.beginPath(); x.moveTo(cx - 6, cy); x.lineTo(cx + Math.cos(a) * 26, cy - 46 - (i % 3) * 10); x.lineTo(cx + 6, cy); x.fill(); }
         fig(W * .4, H * .86, .8, 0, 0); glow(W * .4, H * .8, 40); fig(W * .62, H * .84, 1.25, 0, 1); }
+      if (k === 13) {   /* v67 · Acto VII: el búnker de cuarzos, la Flor de Loto suprema y las sombras que se vuelven luciérnagas */
+        x.fillStyle = '#1a1420'; x.fillRect(0, H * .66, W, H * .34); for (let i = 0; i < 260; i++) { x.strokeStyle = 'rgba(60,70,50,.8)'; x.beginPath(); const gx = R(W), gy = H * .66 + R(H * .34); x.moveTo(gx, gy); x.lineTo(gx + R(6) - 3, gy - 10 - R(14)); x.stroke(); }
+        for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, cx = W * .5 + Math.cos(a) * 110, cy = H * .8 + Math.sin(a) * 18; x.fillStyle = 'rgba(190,235,255,.9)'; x.beginPath(); x.moveTo(cx - 7, cy); x.lineTo(cx + Math.cos(a) * 22, cy - 50 - (i % 3) * 12); x.lineTo(cx + 7, cy); x.fill(); }
+        { const gg = x.createRadialGradient(W * .5, H * .4, 0, W * .5, H * .4, 200); gg.addColorStop(0, 'rgba(255,200,240,.95)'); gg.addColorStop(.5, 'rgba(255,170,230,.35)'); gg.addColorStop(1, 'rgba(255,160,220,0)'); x.fillStyle = gg; x.fillRect(0, 0, W, H); }
+        for (let p = 0; p < 12; p++) { const a = p / 12 * Math.PI * 2; x.fillStyle = 'rgba(255,190,230,.7)'; x.beginPath(); x.ellipse(W * .5 + Math.cos(a) * 46, H * .4 + Math.sin(a) * 18, 40, 14, a, 0, 7); x.fill(); }
+        glow(W * .5, H * .74, 60); fig(W * .47, H * .82, 1.1, 0, 0); fig(W * .53, H * .82, 1.0, 1, 0);
+        for (let i = 0; i < 120; i++) { const gx = R(W), gy = R(H * .7); x.fillStyle = `rgba(255,236,150,${.4 + R(.6)})`; x.beginPath(); x.arc(gx, gy, 1.5 + R(2), 0, 7); x.fill(); } }
+      if (k === 12) {   /* v66 · Acto V: el lago de montaña con los cuatro santuarios, la niña en el centro y él, lejos, en la colina */
+        x.fillStyle = '#5a6a8a'; for (let i = 0; i < 6; i++) { const px = W * (i / 5); x.beginPath(); x.moveTo(px - 140, H * .58); x.lineTo(px, H * (.22 + (i % 2) * .1)); x.lineTo(px + 140, H * .58); x.fill(); }
+        x.fillStyle = '#3e5a3a'; x.fillRect(0, H * .56, W, H * .44); x.fillStyle = 'rgba(110,170,220,.9)'; x.beginPath(); x.ellipse(W * .5, H * .74, 230, 46, 0, 0, 7); x.fill();
+        [[.2, .66, '#9fd36a'], [.38, .6, '#5ab8ff'], [.62, .6, '#f0f8ff'], [.8, .66, '#ff7a2a']].forEach(([u, v, c]) => { x.fillStyle = '#2a2a36'; x.fillRect(W * u - 16, H * v - 30, 32, 30); x.beginPath(); x.moveTo(W * u - 22, H * v - 30); x.lineTo(W * u, H * v - 50); x.lineTo(W * u + 22, H * v - 30); x.fill(); const gg = x.createRadialGradient(W * u, H * v - 60, 0, W * u, H * v - 60, 22); gg.addColorStop(0, c); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.beginPath(); x.arc(W * u, H * v - 60, 22, 0, 7); x.fill(); });
+        { const gg = x.createRadialGradient(W * .5, H * .74, 0, W * .5, H * .74, 34); gg.addColorStop(0, 'rgba(255,230,250,.95)'); gg.addColorStop(1, 'rgba(255,200,240,0)'); x.fillStyle = gg; x.beginPath(); x.arc(W * .5, H * .74, 34, 0, 7); x.fill(); } fig(W * .5, H * .76, .5, 1, 0);
+        x.fillStyle = '#1a2018'; x.beginPath(); x.moveTo(W * .82, H); x.quadraticCurveTo(W * .9, H * .8, W, H * .78); x.lineTo(W, H); x.fill(); fig(W * .93, H * .8, .55, 0, 0); }
       if (k === 11) {   /* v64 · Acto III: desde la colina, la niña a lo lejos entre los santuarios */
         x.fillStyle = '#4a3a5a'; x.beginPath(); x.moveTo(0, H * .62); for (let i = 0; i <= 10; i++) x.lineTo(i / 10 * W, H * .58 - Math.sin(i * 1.3) * 26); x.lineTo(W, H); x.lineTo(0, H); x.fill();
         x.fillStyle = 'rgba(120,180,220,.75)'; x.beginPath(); x.ellipse(W * .64, H * .7, 120, 18, 0, 0, 7); x.fill();
@@ -9004,6 +9051,9 @@ renderLyrics();
     /* ---------- poderes azules ---------- */
     function ptlPower() {
       if (SK.on) { skySwing(); return; }
+      if (SV.on) { elemWave(); return; }
+      if (PL.on) return;
+      if (BT.on) { btAttack(); return; }
       if (DR.on) { dreamPower(); return; }
       if (currentZone !== 'sotano' || !PTL.s || !PTL.s.power) { showToast('Aún no despierta tu poder azul.', 2400); return; }
       if (performance.now() < PTL.cool) return; if (AXV.his < .22) { showToast('Te falta aliento para tu poder.', 2200); return; }
@@ -9082,7 +9132,7 @@ renderLyrics();
       for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dz * dz > 5) continue; const x2 = cx + dx, z2 = cz + dz; if (x2 < 0 || z2 < 0 || x2 > 79 || z2 > 119) continue; const k = x2 + z2 * 80; if (!PTL.ex[k]) { PTL.ex[k] = 1; ch = true; } }
       if (ch) { MAPQ.dirty = true; clearTimeout(PTL.exT); PTL.exT = setTimeout(() => { let b = ''; for (let i = 0; i < PTL.ex.length; i++) b += String.fromCharCode(PTL.ex[i]); s.ex = btoa(b); ptlSave(); }, 1500); }
     }
-    if (DEBUG) window.__PTL = { sw: () => swordSwing(), swT: (t) => { swordMesh(); SWD.t = t; }, rel: () => ({ rel: ptlRelease(), on: PTL.q.map((q) => q.on), call: PTL.s.call }), sky: () => skyStart(), sk: () => ({ on: SK.on, ph: SK.ph, ring: SK.ring, hits: SK.hits, ch: +SK.ch.toFixed(2), sw: SK.sword && SK.sword.visible, s: { sky: PTL.s.sky, sword: PTL.s.sword } }), skRing: () => { const r = SK.rings[SK.ring]; if (r) skyRingDone(r); }, skLand: () => skyLanded(), skTo: (i) => { const d = SK.dum[i].g.position; setCamera(d.x, BASE_EYE, d.z + 2.6, 0, 0); }, skSwing: () => { SK.swT = 0; skySwing(); }, skCh: (v) => { SK.ch = v; SK.hold = true; }, playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
+    if (DEBUG) window.__PTL = { bt: () => btStart(), btS: () => ({ on: BT.on, ph: BT.ph, kills: BT.kills, alive: BT.sh.length, broken: BT.broken, hugged: BT.hugged, lotK: +(BT.lotK || 0).toFixed(2), oh: BT.oh, h: AXV.hearts, s: PTL.s.batalla }), btKillN: (n) => { BT.sh.filter((s) => s.kind !== 'coloso').slice(0, n).forEach((s) => btKill(s)); }, btAtk: () => { BT.cool = 0; btAttack(); }, btMax: () => btMax(), btHug: () => btHug(), btSet: (o) => Object.assign(BT, o), elem: () => elemStart(), sv: () => ({ on: SV.on, ph: SV.ph, cur: SV.cur, learned: SV.learned.slice(), done: SV.done.slice(), ch: +SV.ch.toFixed(2), distr: SV.distr, s: PTL.s.elem }), svTo: (i, o = 9) => { const p = SV.sh[i].p, f = new THREE.Vector3(-Math.sin(ELEM[i].a), 0, -Math.cos(ELEM[i].a)); setCamera(p.x + f.x * o, BASE_EYE, p.z + f.z * o, Math.atan2(f.x, f.z), 0); }, svWave: () => { SV.cool = 0; elemWave(); }, svCh: (v) => { SV.ch = v; }, sw: () => swordSwing(), swT: (t) => { swordMesh(); SWD.t = t; }, rel: () => ({ rel: ptlRelease(), on: PTL.q.map((q) => q.on), call: PTL.s.call }), sky: () => skyStart(), sk: () => ({ on: SK.on, ph: SK.ph, ring: SK.ring, hits: SK.hits, ch: +SK.ch.toFixed(2), sw: SK.sword && SK.sword.visible, s: { sky: PTL.s.sky, sword: PTL.s.sword } }), skRing: () => { const r = SK.rings[SK.ring]; if (r) skyRingDone(r); }, skLand: () => skyLanded(), skTo: (i) => { const d = SK.dum[i].g.position; setCamera(d.x, BASE_EYE, d.z + 2.6, 0, 0); }, skSwing: () => { SK.swT = 0; skySwing(); }, skCh: (v) => { SK.ch = v; SK.hold = true; }, playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
     function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: i === ptlRelease() })), ex: PTL.ex, ahu: AHU } : null; }
 
     /* =====================================================================================
@@ -9243,7 +9293,42 @@ renderLyrics();
         memoryShowCustom('El sueño compartido · La caverna', ['Ella despertó en la caverna, a la luz de los cuarzos.', 'Él había aprendido a volar solo, siendo niño, después de caer del acantilado; un sabio lo rescató del mar y lo crió en esta misma caverna.', 'Ahora, poco a poco y con toda la paciencia del mundo, le enseñó a ella a volar de nuevo.', 'Desde entonces la llamaron la Maestra de los Elementos, y a él, su guardián.'], 6, () => { setTimeout(() => { if (DR.npc && !DR.on) Object.values(DR.npc).forEach((n) => { n.r.visible = false; }); }, 20000); showToast('Vuelve con el Viejo Ahuehuete: tiene algo que contarles sobre la capilla.', 5200); });
       });
     }
-    function memoryShowCustom(title, paras, paint, done) { MEM.push({ t: title, p: paras }); const k = MEM.length - 1; memoryShow(k, () => { MEM.pop(); if (done) done(); }); paintMemory($('ptl-mem').querySelector('canvas'), paint); }
+    /* v68 · DIARIO DE RECUERDOS (J · Share): las pinturas y los textos ya vividos, en el orden de la vida (no en el de la recolección) */
+    const DKEY = () => 'institutoQuimera.patla.diario.' + avKey();
+    function diaryLoad() { try { return JSON.parse(localStorage.getItem(DKEY()) || '{}'); } catch (e) { return {}; } }
+    function diaryRecord(t, p, k) { try { const d = diaryLoad(); d[t] = { p, k }; localStorage.setItem(DKEY(), JSON.stringify(d)); } catch (e) {} }
+    const DIARY_ORDER = [{ m: 0 }, { m: 1 }, { m: 4 }, { t: 'Acto II ·' }, { t: 'Acto III ·' }, { m: 2 }, { t: 'Acto IV ·' }, { t: 'Acto V ·' }, { t: 'El sueño compartido' }, { m: 3 }, { m: 5 }, { t: 'Acto VII ·' }, { t: 'El sueño de la boda' }, { t: 'Recuerdo mayor' }];
+    const DG = { el: null, i: 0, list: [] };
+    function diaryEntries() { const d = diaryLoad(), n = PTL.s ? PTL.s.n : 0, keysD = Object.keys(d);
+      return DIARY_ORDER.map((o) => { if (o.m !== undefined) return n > o.m && MEM[o.m] ? { t: MEM[o.m].t, p: MEM[o.m].p, k: o.m, ok: true } : { ok: false };
+        const key = keysD.find((x) => x.startsWith(o.t)); return key ? { t: key, p: d[key].p, k: d[key].k, ok: true } : { ok: false }; }); }
+    function diaryOpen() {
+      if (currentZone !== 'sotano' || !PTL.s) { showToast('El diario de recuerdos se abre dentro de Patlānāxōlōmeh.', 2600); return; } if (PTL.memOn || CINE.on) return;
+      if (DG.el && DG.el.classList.contains('open')) { diaryClose(); return; }
+      if (!DG.el) { const d = document.createElement('div'); d.id = 'ptl-diary'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+        d.innerHTML = '<div class="dy-c"><div class="dy-h"><h2>Diario de recuerdos</h2><span class="dy-n"></span><button type="button" class="dy-x" aria-label="Cerrar">×</button></div><div class="dy-b"><ol class="dy-l"></ol><div class="dy-v"><canvas width="960" height="540"></canvas><h3></h3><div class="dy-t"></div></div></div><p class="dy-k">↑ ↓ · cruceta: elegir · ✕/A: abrir · L1 / R1: anterior / siguiente · ○/B · Esc · J · Share: cerrar</p></div>';
+        document.body.appendChild(d); DG.el = d; ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true })); d.querySelector('.dy-x').onclick = diaryClose; }
+      const L = DG.list = diaryEntries(), ol = DG.el.querySelector('.dy-l'), got = L.filter((x) => x.ok).length; DG.el.querySelector('.dy-n').textContent = `${got} de ${L.length} recuerdos`;
+      ol.innerHTML = L.map((x, i) => `<li><button type="button" data-i="${i}" class="${x.ok ? '' : 'dy-lock'}">${x.ok ? x.t : 'Recuerdo dormido…'}</button></li>`).join('');
+      ol.querySelectorAll('button').forEach((b) => { const i = +b.dataset.i; b.onclick = () => diaryShow(i); b.onfocus = () => diaryShow(i); });
+      keys.clear(); DG.el.classList.add('open'); document.body.classList.add('lab-ui-open'); try { initSFX(); labWing.tone([523, 659, 784], 'sine', .14, .03); } catch (e) {}
+      const first = L.findIndex((x) => x.ok); diaryShow(first < 0 ? 0 : (L[DG.i] && L[DG.i].ok ? DG.i : first), true);
+    }
+    function diaryShow(i, focus) {
+      if (!DG.el) return; const L = DG.list; i = Math.max(0, Math.min(L.length - 1, i)); DG.i = i; const x = L[i], v = DG.el.querySelector('.dy-v');
+      DG.el.querySelectorAll('.dy-l button').forEach((b) => b.classList.toggle('sel', +b.dataset.i === i));
+      if (x.ok) { paintMemory(v.querySelector('canvas'), x.k); v.querySelector('h3').textContent = x.t; v.querySelector('.dy-t').innerHTML = x.p.map((p) => `<p>${p}</p>`).join(''); v.classList.remove('lock'); }
+      else { const c = v.querySelector('canvas'), g = c.getContext('2d'); g.fillStyle = '#0a0812'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = 'rgba(255,230,180,.35)'; g.font = '600 34px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText('Este recuerdo todavía duerme', c.width / 2, c.height / 2);
+        v.querySelector('h3').textContent = 'Recuerdo dormido'; v.querySelector('.dy-t').innerHTML = '<p>Sigan la historia con el Viejo Ahuehuete: cada cuarzo y cada sueño despiertan una página de este diario.</p>'; v.classList.add('lock'); }
+      if (focus) { const b = DG.el.querySelector(`.dy-l button[data-i="${i}"]`); if (b) setTimeout(() => { try { window.__gpSetFocus ? window.__gpSetFocus(b) : b.focus(); } catch (e) {} b.scrollIntoView({ block: 'nearest' }); }, 40); }
+    }
+    function diaryClose() { if (!DG.el) return; DG.el.classList.remove('open'); if (!document.querySelector('.open[aria-modal="true"]:not(#ptl-diary), #qs-modal.open')) document.body.classList.remove('lab-ui-open'); }
+    function diaryKey(ev) { if (!DG.el || !DG.el.classList.contains('open')) return false; const k = ev.key;
+      if (k === 'Escape' || k === 'Backspace' || k.toLowerCase() === 'j') { ev.preventDefault(); diaryClose(); return true; }
+      if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown') { ev.preventDefault(); diaryShow(DG.i + 1, true); return true; }
+      if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { ev.preventDefault(); diaryShow(DG.i - 1, true); return true; }
+      if (k === 'Enter' || k === ' ') { ev.preventDefault(); return true; } return true; }
+    function memoryShowCustom(title, paras, paint, done) { diaryRecord(title, paras, paint); MEM.push({ t: title, p: paras }); const k = MEM.length - 1; memoryShow(k, () => { MEM.pop(); if (done) done(); }); paintMemory($('ptl-mem').querySelector('canvas'), paint); }
 
     /* ---------- v54 · EL SUEÑO DE LA BODA: la capilla al pie del castillo, al borde del acantilado ----------
        Atardecer sobre el mar. Él camina a la izquierda de ella; ella, a su derecha, rumbo al altar.
@@ -9302,10 +9387,10 @@ renderLyrics();
     }
     const SAGES = [
       { n: 'el maestro de espada y de vuelo', c: 0x23264a, e: 0x7fd8ff, crown: 0, staff: 0, sword: 1, x: -3.45, z: 2.1 },
-      { n: 'la sabia de la Tierra', c: 0x4a5a2a, e: 0x9fd36a, crown: 1, staff: 0, sword: 0, x: -3.45, z: -1.75 },
-      { n: 'el sabio del Agua', c: 0x1f4a6a, e: 0x5ab8ff, crown: 0, staff: 1, sword: 0, x: -3.45, z: -2.65 },
-      { n: 'la sabia del Aire', c: 0x8a96a8, e: 0xf0f8ff, crown: 1, staff: 0, sword: 0, x: -3.45, z: -3.55 },
-      { n: 'el sabio del Fuego', c: 0x6a2418, e: 0xff7a2a, crown: 0, staff: 1, sword: 0, x: -5.7, z: -3.3, y: .35 }
+      { n: 'la maestra Tlalli, de la Tierra', c: 0x4a5a2a, e: 0x9fd36a, crown: 1, staff: 0, sword: 0, x: -3.45, z: -1.75 },
+      { n: 'la maestra Atl, del Agua', c: 0x1f4a6a, e: 0x5ab8ff, crown: 1, staff: 0, sword: 0, x: -3.45, z: -2.65 },
+      { n: 'el maestro Ehēcatl, del Viento', c: 0x8a96a8, e: 0xf0f8ff, crown: 0, staff: 1, sword: 0, x: -3.45, z: -3.55 },
+      { n: 'la maestra Tletl, del Fuego', c: 0x6a2418, e: 0xff7a2a, crown: 1, staff: 0, sword: 0, x: -5.7, z: -3.3, y: .35 }
     ];
     function wedSages() {
       if (WD.sages) return; WD.sages = SAGES.map((s) => { const g = makeSage(s.c, s.e, s.crown, s.staff, s.sword); g.position.set(WV.x + s.x, s.y || 0, WV.z + s.z); g.rotation.y = Math.atan2((WV.x - 5.0) - g.position.x, WV.z - g.position.z); WD.g.add(g); return g; });
@@ -9485,7 +9570,7 @@ renderLyrics();
         (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 9.5; DAY.last = -1e9; WX.hold = true; THEME.mute = false; AV.noLamp = true;
         AV.forceKey = 'xib'; AV.child = true; zoneBounds = { minX: PLV.x - 60, maxX: PLV.x + 60, minZ: PLV.z - 26, maxZ: PSEA - 1 };
         zoneTitle.textContent = 'Recuerdo de Xibalbá · La playa de los cuarzos'; S.outTitle = 9; setCamera(PLV.x - 4, BASE_EYE, PLV.z - 12, Math.PI * .85, -.05);
-        playaSay('La energía no nace en las manos, pequeño: nace aquí, en el pecho. Llévala hasta tus puños. <b>Mantén G</b> para reunirla y <b>suéltala</b> para golpear el cuarzo. Ilumina tres bloques.');
+        playaSay('La energía no nace en las manos, pequeño: nace aquí, en el pecho. Llévala hasta tus puños. <b>Mantén G · R2</b> para reunirla y <b>suéltala</b> para golpear el cuarzo. Ilumina tres bloques.');
       });
     }
     function playaEnd() {
@@ -9529,7 +9614,7 @@ renderLyrics();
         { t: .3, fn: () => playaSay('Lo has hecho bien… ¿Por qué lloras, pequeño?') },
         { t: 3.5, fn: () => setCaption('Mira el mar, y luego el acantilado. Por más poderoso que se vuelva, su hermano no va a volver.') },
         { t: 9, fn: () => setCaption('La pena se vuelve rabia, y la rabia, energía.') }
-      ], done: () => { document.body.classList.remove('ptl-on'); PL.ph = 'bunker'; setCaption('Golpea la arena con <b>los dos puños</b>: mantén <b>Shift + G</b> hasta que tus manos ardan de azul y suelta.'); } });
+      ], done: () => { document.body.classList.remove('ptl-on'); PL.ph = 'bunker'; setCaption('Golpea la arena con <b>los dos puños</b>: mantén <b>Shift + G</b> (mando: <b>L2 + R2</b>) hasta que tus manos ardan de azul y suelta.'); } });
     }
     function playaBunker(P) {
       PL.ph = 'fin'; if (gradePass) gradePass.uniforms.uFlash.value = .6; try { labWing.tone([131, 196, 262, 392], 'sawtooth', .5, .05); } catch (e) {}
@@ -9563,7 +9648,7 @@ renderLyrics();
     function skyBuild() {
       if (SK.built && SK.world === world) return; SK.built = true; SK.world = world; const g = new THREE.Group(); world.add(g); SK.g = g;
       const M = (c, o = {}) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true, ...o }));
-      const stone = M(0x9a9080), stoneD = M(0x6e6658), rockM = M(0x5a5a66), snowM = M(0xf2f6ff, { roughness: .7 }), woodM = M(0x7a5634), strawM = M(0xd8b86a), clothM = M(0x2f4f9a, { side: THREE.DoubleSide });
+      const stone = M(0x9a9080), stoneD = M(0x6e6658), rockM = M(0x5a5a66), snowM = M(0xf2f6ff, { roughness: .7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), woodM = M(0x7a5634), strawM = M(0xd8b86a), clothM = M(0x2f4f9a, { side: THREE.DoubleSide });
       /* la cima: un pilar de roca y el patio circular de losas */
       const pil = new THREE.Mesh(new THREE.CylinderGeometry(SKR + 1, SKR + 14, 120, 18, 4), rockM); pil.position.set(SKV.x, -60.4, SKV.z); g.add(pil);
       { const p = pil.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), y = p.getY(i); if (y < 59) { const w = 1 + .12 * Math.sin(a * 7 + y * .1); p.setX(i, p.getX(i) * w); p.setZ(i, p.getZ(i) * w); } } pil.geometry.computeVertexNormals(); }
@@ -9576,15 +9661,15 @@ renderLyrics();
         const cap = new THREE.Mesh(new THREE.BoxGeometry(1.4, .4, 1.4), stoneD); cap.position.set(x, 6.7, z); g.add(cap); const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 3.2, 1, 6), clothM); fl.position.set(x, 4.6, z); fl.rotation.y = -a; g.add(fl); }
       /* montañas nevadas que asoman entre las nubes */
       for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2 + Math.random() * .2, d = 320 + Math.random() * 260, h = 90 + Math.random() * 150, r = 70 + Math.random() * 60, x = SKV.x + Math.cos(a) * d, z = SKV.z + Math.sin(a) * d;
-        const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), rockM); m.position.set(x, h / 2 - 60, z); g.add(m); const s = new THREE.Mesh(new THREE.ConeGeometry(r * .36, h * .36, 7), snowM); s.position.set(x, h - 60 - h * .18 + .5, z); g.add(s); }
+        const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), rockM); m.position.set(x, h / 2 - 60, z); g.add(m); const s = new THREE.Mesh(new THREE.ConeGeometry(r * .41, h * .37, 7), snowM); s.position.set(x, h - 60 - h * .185 + .6, z); g.add(s); }   /* v68: la nieve un poco más ancha que la roca: ya no se transparenta */
       /* el mar de nubes */
       const cm = keep(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .93 })); const cs = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000, 30, 30), cm); cs.rotation.x = -Math.PI / 2; cs.position.set(SKV.x, -16, SKV.z);
       { const p = cs.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * .02) * 3 + Math.cos(p.getY(i) * .025) * 3); cs.geometry.computeVertexNormals(); } g.add(cs); SK.clouds = cs;
       for (let k = 0; k < 60; k++) { const a = Math.random() * 6.28, d = 40 + Math.random() * 400, puff = new THREE.Mesh(new THREE.IcosahedronGeometry(6 + Math.random() * 14, 1), cm); puff.scale.y = .45; puff.position.set(SKV.x + Math.cos(a) * d, -14 + Math.random() * 4, SKV.z + Math.sin(a) * d); g.add(puff); }
       /* seis anillos de viento: una ruta alrededor de la cima, cada vez más alta */
       SK.rings = []; [[26, 7, .3], [38, 12, 1.25], [30, 18, 2.3], [46, 24, 3.2], [24, 30, 4.3], [0, 15, 0]].forEach(([d, y, a], i) => {
-        const o = new THREE.Group(); o.position.set(SKV.x + Math.cos(a) * d, y, SKV.z + Math.sin(a) * d); const tm = keep(new THREE.MeshBasicMaterial({ color: 0x9ff0ff, transparent: true, opacity: .25, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
-        const t = new THREE.Mesh(new THREE.TorusGeometry(3.4, .16, 8, 40), tm); o.add(t); const gl = makeGlowSprite(0x9ff0ff, 7, 0); o.add(gl); g.add(o); SK.rings.push({ o, t, tm, gl, done: false, i }); });
+        const o = new THREE.Group(); o.position.set(SKV.x + Math.cos(a) * d, y, SKV.z + Math.sin(a) * d); const tm = keep(new THREE.MeshStandardMaterial({ color: 0xffb21e, emissive: 0xc77a00, emissiveIntensity: .9, metalness: .6, roughness: .3, transparent: true, opacity: .5, depthWrite: true }));   /* v68: aros DORADOS, visibles contra las nubes */
+        const t = new THREE.Mesh(new THREE.TorusGeometry(3.4, .2, 10, 48), tm); o.add(t); const gl = makeGlowSprite(0xffc040, 7, 0); o.add(gl); g.add(o); SK.rings.push({ o, t, tm, gl, done: false, i }); });
       SK.rings.forEach((r, i) => { const nx = SK.rings[i + 1] ? SK.rings[i + 1].o.position : new THREE.Vector3(SKV.x, 0, SKV.z); r.o.lookAt(nx); });
       /* tres muñecos de práctica de madera y paja */
       SK.dum = []; [[-7, -6], [7, -6], [0, 8]].forEach(([dx, dz], i) => { const d = new THREE.Group(); d.position.set(SKV.x + dx, 0, SKV.z + dz);
@@ -9631,7 +9716,7 @@ renderLyrics();
     }
     function skyLanded() {
       if (!SK.on) return; const P = camera.position;
-      if (Math.hypot(P.x - SKV.x, P.z - SKV.z) > SKR - 1) { dreamFade(() => { setCamera(SKV.x + 2, BASE_EYE, SKV.z - 4, yaw, 0); PHY.foot = 0; skyBounds(SK.ph === 'vuelo'); }); skySay('Las nubes no sostienen a nadie, muchacho. Te traje de vuelta al patio.'); return; }
+      if (Math.hypot(P.x - SKV.x, P.z - SKV.z) > SKR - 1) { dreamFade(() => { setCamera(SKV.x + 2, BASE_EYE, SKV.z - 4, yaw, 0); PHY.foot = 0; PHY.vy = 0; vel.set(0, 0, 0); FLY.on = false; skyBounds(false); }); skySay('Las nubes no sostienen a nadie, muchacho. Te traje de vuelta al patio.'); return; }
       if (SK.ph === 'aterriza') { SK.ph = 'espada'; skyBounds(false); SK.sword.visible = true; SK.hits = 0;
         skySay('Ahora la espada. La energía que vuela por tus manos puede vivir también en el metal. Acércate a un muñeco de práctica y córtalo: <b>F · L2</b>. Tres muñecos.'); }
     }
@@ -9661,7 +9746,7 @@ renderLyrics();
       if (SK.clouds) SK.clouds.position.y = -16 + Math.sin(t * .2) * .6;
       if (SK.ph === 'vuelo' || SK.ph === 'aterriza') { if (FLY.on) skyBounds(true); else if (!FLY.on && SK.ph === 'vuelo' && Math.hypot(P.x - SKV.x, P.z - SKV.z) < SKR) skyBounds(false); }
       SK.rings.forEach((r, i) => { if (r.done) { r.tm.opacity = Math.max(0, r.tm.opacity - dt); r.gl.material.opacity = Math.max(0, r.gl.material.opacity - dt); if (r.tm.opacity <= 0) r.o.visible = false; return; }
-        const cur = i === SK.ring; r.tm.opacity = cur ? .7 + .25 * Math.sin(t * 4) : .14; r.gl.material.opacity = cur ? .35 + .15 * Math.sin(t * 4) : 0; r.t.rotation.z += dt * (cur ? 1.2 : .3);
+        const cur = i === SK.ring; r.tm.opacity = cur ? 1 : .45; r.tm.emissiveIntensity = cur ? 1.2 + .5 * Math.sin(t * 4) : .4; r.gl.material.opacity = cur ? .35 + .15 * Math.sin(t * 4) : 0; r.t.rotation.z += dt * (cur ? 1.2 : .3);
         if (cur && SK.ph === 'vuelo' && P.distanceTo(r.o.position) < 3.8) skyRingDone(r); });
       /* la espada en la mano derecha del muchacho (sigue al avatar o, en primera persona, a la cámara) */
       if (SK.sword.visible) { const f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), l = new THREE.Vector3(-f.z, 0, f.x), base = AV.root && AV.root.visible ? AV.root.position : P.clone().setY(P.y - BASE_EYE), sc = .88 * avScale('xib'), u = SK.swT > 0 ? 1 - SK.swT / .42 : 0;
@@ -9680,6 +9765,283 @@ renderLyrics();
       if (SK.sage) { SK.sage.userData.og.material.opacity = .55 + .2 * Math.sin(t * 2.3); const dx = P.x - SK.sage.position.x, dz = P.z - SK.sage.position.z; SK.sage.rotation.y += (Math.atan2(dx, dz) - SK.sage.rotation.y) * Math.min(1, dt * 2); }
     }
     function skyPose() { if (!SK.on || !SK.sword || !SK.sword.visible) return null; const p = new THREE.Vector3(); SK.sword.getWorldPosition(p); return { ik: { R: p }, glow: SK.ph === 'carga' || SK.ph === 'exceso' ? .4 + SK.ch : .3 }; }
+
+    /* ---------- v67 · ACTO VII · LA ÚLTIMA BATALLA, ESPALDA CON ESPALDA ----------
+       La Llanura de las Sombras: del cielo baja el éter negro. Chikawilistli cae de los primeros. Rodeados, a Xibalbá se le rompe la espada
+       por exceso de energía; con el golpe doble levanta el gran búnker de cuarzos, ella invoca la Flor de Loto suprema, él la abraza y le
+       da tres cuartas partes de su energía. La flor estalla y todas las sombras se vuelven luciérnagas. Nadie muere: los dos quedan con 5 corazones.
+       Controles: F · L2 atacar · G · R2 puño (Xibalbá) · T o TOUCHPAD = PODER MÁXIMO (golpe doble / Flor de Loto) · E · □ = abrazar */
+    const BTV = new THREE.Vector3(-4400, 0, -2600);
+    const BT = { on: false, built: false, ph: '', t: 0, kills: 0, sh: [], flies: [], spikes: [], cool: 0, hurtT: 0, oh: 12, broken: false };
+    function btBuild() {
+      if (BT.built && BT.world === world) return; BT.built = true; BT.world = world; const g = new THREE.Group(); world.add(g); BT.g = g;
+      const M = (c, o = {}) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .95, flatShading: true, ...o }));
+      const gr = new THREE.Mesh(new THREE.CircleGeometry(200, 48), M(0x2a3a22, { flatShading: false })); gr.rotation.x = -Math.PI / 2; gr.position.copy(BTV); g.add(gr);
+      { const N = 2600, geo = new THREE.ConeGeometry(.05, 1.1, 3); geo.translate(0, .55, 0); const im = new THREE.InstancedMesh(geo, M(0x4a5a34), N), o = new THREE.Object3D();
+        for (let k = 0; k < N; k++) { const a = Math.random() * 6.28, d = 3.5 + Math.sqrt(Math.random()) * 80; o.position.set(BTV.x + Math.cos(a) * d, 0, BTV.z + Math.sin(a) * d); o.rotation.set((Math.random() - .5) * .4, Math.random() * 6, (Math.random() - .5) * .4); o.scale.setScalar(.6 + Math.random() * .9); o.updateMatrix(); im.setMatrixAt(k, o.matrix); } g.add(im); }
+      for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, d = 160 + Math.random() * 40, h = 40 + Math.random() * 50, m = new THREE.Mesh(new THREE.ConeGeometry(50, h, 6), M(0x1c1822)); m.position.set(BTV.x + Math.cos(a) * d, h / 2 - 2, BTV.z + Math.sin(a) * d); g.add(m); }
+      /* el éter negro que baja del cielo */
+      const N = 900, pos = new Float32Array(N * 3); for (let k = 0; k < N; k++) { const a = Math.random() * 6.28, d = Math.random() * 70; pos[k * 3] = BTV.x + Math.cos(a) * d; pos[k * 3 + 1] = Math.random() * 60; pos[k * 3 + 2] = BTV.z + Math.sin(a) * d; }
+      const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const dc = makeCanvas(32, 32), dx = dc.getContext('2d'), dg = dx.createRadialGradient(16, 16, 0, 16, 16, 16); dg.addColorStop(0, 'rgba(255,255,255,1)'); dg.addColorStop(.6, 'rgba(255,255,255,.5)'); dg.addColorStop(1, 'rgba(255,255,255,0)'); dx.fillStyle = dg; dx.fillRect(0, 0, 32, 32);
+      BT.ether = new THREE.Points(eg, keep(new THREE.PointsMaterial({ color: 0x0a0612, size: .55, map: canvasTex(dc, true, false), transparent: true, opacity: .9, depthWrite: false }))); BT.ether.frustumCulled = false; g.add(BT.ether);
+      BT.cols = []; for (let k = 0; k < 7; k++) { const a = Math.random() * 6.28, d = 25 + Math.random() * 40, c = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 5, 90, 10, 1, true), keep(new THREE.MeshBasicMaterial({ color: 0x05030a, transparent: true, opacity: .45, depthWrite: false, side: THREE.DoubleSide }))); c.position.set(BTV.x + Math.cos(a) * d, 45, BTV.z + Math.sin(a) * d); g.add(c); BT.cols.push(c); }
+      /* materiales de las sombras */
+      BT.shM = keep(new THREE.MeshStandardMaterial({ color: 0x050308, roughness: 1, transparent: true, opacity: .9 })); BT.shG = new THREE.IcosahedronGeometry(.6, 1);
+      /* el compañero (el otro guardián) y Chikawilistli */
+      const other = avKey() === 'xib' ? 'chip' : 'xib'; BT.other = other; const O = makeGizmogwai(THREE, { ...AV_PROFILES[other].opt }); O.group.scale.setScalar(avScale(other)); const orr = new THREE.Group(); orr.add(O.group); orr.traverse((x) => { x.frustumCulled = false; }); g.add(orr); BT.mate = { A: O, r: orr, st: {} };
+      BT.ck = makeSage(0x23264a, 0x7fd8ff, 0, 0, 1); g.add(BT.ck);
+      /* la Flor de Loto suprema */
+      BT.lotus = new THREE.Group(); g.add(BT.lotus); BT.lotus.visible = false; const pet = new THREE.Shape(); pet.moveTo(0, 0); pet.quadraticCurveTo(1.1, 1.6, 0, 3.6); pet.quadraticCurveTo(-1.1, 1.6, 0, 0);
+      const pM = keep(new THREE.MeshBasicMaterial({ color: 0xffb8e0, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false }));
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 10; k++) { const p = new THREE.Mesh(new THREE.ShapeGeometry(pet), pM); const hold = new THREE.Group(); hold.rotation.y = k / 10 * 6.283 + r * .31; p.rotation.x = -(.4 + r * .45); p.scale.setScalar(1 + r * .45); hold.add(p); BT.lotus.add(hold); }
+      BT.lotusGlow = makeGlowSprite(0xffc0e8, 9, .6); BT.lotus.add(BT.lotusGlow);
+      BT.sphere = new THREE.Mesh(new THREE.SphereGeometry(1.8, 32, 20), keep(new THREE.MeshBasicMaterial({ color: 0x6fd8ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }))); g.add(BT.sphere);
+      BT.ring = new THREE.Mesh(new THREE.TorusGeometry(1, .1, 8, 64), keep(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }))); BT.ring.rotation.x = Math.PI / 2; g.add(BT.ring);
+      BT.ring2 = BT.ring.clone(); BT.ring2.material = BT.ring.material.clone(); keep(BT.ring2.material); g.add(BT.ring2);
+      g.visible = false;
+    }
+    const btMe = () => avKey(), btXib = () => btMe() === 'xib' ? camera.position.clone().setY(0) : BT.mate.r.position.clone(), btChip = () => btMe() === 'chip' ? camera.position.clone().setY(0) : BT.mate.r.position.clone();
+    function btSay(who, c, s) { setCaption(who ? `<b style="color:${c}">${who}:</b> ${s}` : s); }
+    function btSpawn(kind, a, d) {
+      const g = new THREE.Group(), sc = kind === 'coloso' ? 3.2 : kind === 'poseida' ? 1.15 : .75; for (let q = 0; q < (kind === 'rezagada' ? 2 : 3); q++) { const m = new THREE.Mesh(BT.shG, BT.shM); m.position.set((Math.random() - .5) * .5, .8 + q * .45, (Math.random() - .5) * .5); m.scale.setScalar(1 - q * .22); g.add(m); }
+      [-1, 1].forEach((s) => { const e = makeGlowSprite(kind === 'coloso' ? 0xff3a2a : 0xff5a4a, .28, .95); e.position.set(s * .18, 1.35, .45); g.add(e); });
+      g.scale.setScalar(sc); const A = a !== undefined ? a : Math.random() * Math.PI * 2, D = d !== undefined ? d : 22 + Math.random() * 10; g.position.set(BTV.x + Math.cos(A) * D, 0, BTV.z + Math.sin(A) * D); BT.g.add(g);
+      const s = { g, kind, hp: kind === 'coloso' ? 99 : kind === 'poseida' ? 2 : 1, sp: kind === 'coloso' ? .7 : kind === 'poseida' ? 1.6 : 2.1 + Math.random() * .6, alive: true, ph: Math.random() * 6, kb: new THREE.Vector3() }; BT.sh.push(s); return s;
+    }
+    function btKill(s, quiet) { if (!s.alive) return; s.alive = false; BT.g.remove(s.g); if (!quiet) BT.kills++; const c = s.g.position, n = s.kind === 'coloso' ? 30 : 6;
+      for (let k = 0; k < n; k++) { const f = makeGlowSprite(0xffe890, .5 + Math.random() * .4, .95); f.position.set(c.x + (Math.random() - .5) * 1.4 * s.g.scale.x, .6 + Math.random() * 1.6 * s.g.scale.x, c.z + (Math.random() - .5) * 1.4 * s.g.scale.x); BT.g.add(f); BT.flies.push({ o: f, v: new THREE.Vector3((Math.random() - .5) * .8, .6 + Math.random() * 1.2, (Math.random() - .5) * .8), t: 0, life: 5 + Math.random() * 4 }); } }
+    function btHit(s, dmg, from) { if (!s.alive) return; if (s.kind === 'coloso') { s.kb.copy(s.g.position).sub(from).setY(0).normalize().multiplyScalar(1.5); return; } s.hp -= dmg; s.kb.copy(s.g.position).sub(from).setY(0).normalize().multiplyScalar(6); if (s.hp <= 0) btKill(s); }
+    function btRing(R, P, c, max) { R.material.color.set(c); R.position.set(P.x, .4, P.z); R.userData.t = 0; R.userData.max = max; }
+    function btStart() {
+      btBuild(); Object.assign(BT, { on: true, ph: 'intro', t: 0, kills: 0, cool: 0, hurtT: 0, oh: 12, broken: false, ckFall: 0, maxAsk: 0, hugged: false, lotK: 0, mateCool: 0, ev: {} });
+      BT.sh.forEach((s) => { if (s.alive) BT.g.remove(s.g); }); BT.sh = []; BT.flies.forEach((f) => BT.g.remove(f.o)); BT.flies = []; BT.spikes.forEach((o) => BT.g.remove(o)); BT.spikes = []; PTL.busy = false; S.btBounds = { ...zoneBounds };
+      dreamFade(() => {
+        BT.g.visible = true; BT.lotus.visible = false; BT.sphere.material.opacity = 0; (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = true; DAY.hourOv = 19.7; DAY.last = -1e9; WX.hold = true; THEME.mute = true; AV.noLamp = true; AV.forceKey = null; AV.child = false;
+        zoneBounds = { minX: BTV.x - 55, maxX: BTV.x + 55, minZ: BTV.z - 55, maxZ: BTV.z + 55 }; zoneTitle.textContent = 'Recuerdo compartido · La Llanura de las Sombras'; S.outTitle = 9;
+        setCamera(BTV.x, BASE_EYE, BTV.z + 1, 0, .05); BT.mate.r.position.set(BTV.x, 0, BTV.z - .6); BT.mate.r.visible = true; BT.ck.visible = true; BT.ck.scale.setScalar(1.1); BT.ck.position.set(BTV.x + 5, 0, BTV.z - 3); BT.ck.rotation.y = 0;
+        btSay('', '', '<strong>La Llanura de las Sombras.</strong> Del cielo baja el éter negro, como humo muy denso. Ya posee a los de mente más débil… y viene por ustedes.');
+        setTimeout(() => { if (BT.on) btSay('Chikawilistli', '#8fe2ff', '¡Espalda con espalda, los dos! Que ninguna sombra los separe. <b>F · L2</b> para atacar' + (btMe() === 'xib' ? ' · <b>G · R2</b> para el puño.' : '.')); }, 3800);
+        try { initSFX(); labWing.tone([110, 98, 82], 'sawtooth', .9, .04); } catch (e) {}
+      });
+    }
+    function btAttack() {
+      if (!BT.on || ['intro', 'bunker', 'loto', 'estallido', 'fin'].includes(BT.ph)) return; const now = performance.now(); if (now < BT.cool) return; const P = camera.position.clone().setY(0), f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+      if (btMe() === 'xib') { BT.cool = now + 520; if (!BT.broken) { swordSwing(); setTimeout(() => BT.sh.forEach((s) => { if (!s.alive) return; const d = s.g.position.clone().sub(P), L = d.length(); if (L < 5 && d.normalize().dot(f) > .15) btHit(s, 1, P); }), 300); }
+        else { btRing(BT.ring, P.clone().addScaledVector(f, 1.2), 0x7fd8ff, 3); try { labWing.tone([196, 294], 'triangle', .1, .05); } catch (e) {} BT.sh.forEach((s) => { if (!s.alive) return; const d = s.g.position.clone().sub(P), L = d.length(); if (L < 3.8 && d.normalize().dot(f) > .1) btHit(s, 2, P); }); } }
+      else { BT.cool = now + 700; btRing(BT.ring, P, [0x9fd36a, 0x5ab8ff, 0xf0f8ff, 0xff7a2a][(BT.kills >> 1) % 4], 6.5); AV.powerFx = 1; try { labWing.tone([392, 523, 659], 'sine', .12, .05); } catch (e) {} BT.sh.forEach((s) => { if (s.alive && s.g.position.distanceTo(P) < 6.8) btHit(s, 1, P); }); }
+    }
+    function btPunch(k) { if (!BT.on || btMe() !== 'xib' || ['intro', 'bunker', 'loto', 'estallido', 'fin'].includes(BT.ph)) return; const P = camera.position.clone().setY(0), f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)); btRing(BT.ring, P.clone().addScaledVector(f, 1.4), 0x9fe8ff, 2 + 3 * k); if (gradePass) gradePass.uniforms.uFlash.value = .15 + .2 * k; try { labWing.tone([262 + 300 * k], 'triangle', .14, .06); } catch (e) {}
+      BT.sh.forEach((s) => { if (!s.alive) return; const d = s.g.position.clone().sub(P), L = d.length(); if (L < 3 + 2.5 * k && d.normalize().dot(f) > .2) btHit(s, k > .8 ? 3 : 2, P); }); }
+    function btMax() {
+      if (!BT.on) return; if (BT.ph === 'rodeados' && btMe() === 'xib') { btBunker(); return; } if (BT.ph === 'loto' && btMe() === 'chip' && !BT.lotK) { btLotusBegin(); return; }
+      if (BT.ph === 'loto' && btMe() === 'xib') { btHug(); return; } showToast(BT.ph === 'rodeados' || BT.ph === 'loto' ? 'Espera… tu compañero está reuniendo su energía.' : 'El poder máximo se reserva para cuando estén rodeados.', 2600);
+    }
+    function btBreakSword() {
+      BT.broken = true; const X = btXib(); if (gradePass) gradePass.uniforms.uFlash.value = .7; try { labWing.tone([1760, 1320, 880, 440], 'square', .1, .06); } catch (e) {}
+      for (let k = 0; k < 18; k++) { const o = new THREE.Mesh(new THREE.BoxGeometry(.05, .12 + Math.random() * .2, .02), keep(new THREE.MeshStandardMaterial({ color: 0xd8e4ee, metalness: .8, roughness: .3, emissive: 0x4fc8ff, emissiveIntensity: 1.5 }))); o.position.set(X.x, 1.2, X.z); BT.g.add(o); const a = Math.random() * 6.28; BT.flies.push({ o, v: new THREE.Vector3(Math.cos(a) * 4, 3 + Math.random() * 3, Math.sin(a) * 4), t: 0, life: 2.4, shard: true }); }
+      btSay('', '', 'Xibalbá le pasa a la espada toda la energía que le queda… y, como le enseñó su maestro, <b>el metal estalla</b>. Desde ahora pelea solo con los puños.');
+    }
+    function btBunker() {
+      if (BT.ph !== 'rodeados') return; BT.ph = 'bunker'; BT.t2 = 0; const C = btXib().add(btChip()).multiplyScalar(.5); BT.center = C; if (gradePass) gradePass.uniforms.uFlash.value = .8; try { labWing.tone([131, 196, 262, 392], 'sawtooth', .6, .06); } catch (e) {}
+      btRing(BT.ring2, C, 0x9fe8ff, 14); for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, r = 2.8 + (i % 2) * .5, h = 2.2 + (i % 3) * .8, o = quartzSpike(h, h * .17, qzM()); o.position.set(C.x + Math.cos(a) * r, 0, C.z + Math.sin(a) * r); o.rotation.order = 'YXZ'; o.rotation.y = Math.atan2(Math.cos(a), Math.sin(a)); o.rotation.x = .42; o.scale.setScalar(.01); BT.g.add(o); BT.spikes.push(o); }
+      BT.sh.forEach((s) => { if (!s.alive) return; const d = s.g.position.clone().sub(C).setY(0); if (d.length() < 5.5) s.kb.copy(d.normalize()).multiplyScalar(s.kind === 'coloso' ? 3 : 9); });
+      btSay('', '', 'Xibalbá golpea el suelo con los <b>dos puños</b>: todo se ilumina, las sombras salen volando y nace el <b>gran búnker de cuarzos</b>, con las puntas hacia afuera.');
+      setTimeout(() => { if (BT.on && BT.ph === 'bunker') { BT.ph = 'loto'; BT.t2 = 0; if (btMe() === 'chip') btSay("Chippewa 'Ol", '#ffc0e8', 'El búnker no aguantará para siempre… Es el momento: <b>T · touchpad</b> (o mantén <b>F · L2</b>) para invocar la <b>Flor de Loto suprema</b>.'); else setTimeout(btLotusBegin, 1800); } }, 5200);
+    }
+    function btLotusBegin() {
+      if (BT.ph !== 'loto' || BT.lotK) return; BT.lotK = .01; const C = btChip(); BT.lotus.visible = true; BT.lotus.position.set(C.x, 2.6, C.z); BT.lotus.scale.setScalar(.01); try { labWing.tone([392, 523, 659, 784, 1047], 'sine', .8, .05); } catch (e) {}
+      btSay('', '', "Chippewa 'Ol eleva los brazos. Sobre ella crece la <b>Flor de Loto suprema</b>… y sus corazones se apagan uno a uno, más rápido cuanto más grande es la flor." + (btMe() === 'xib' ? ' <b>¡Abrázala! E · □ · touchpad</b>' : ''));
+    }
+    function btHug() {
+      if (!BT.on || BT.ph !== 'loto' || BT.hugged || !BT.lotK) return false; if (btMe() === 'xib' && camera.position.distanceTo(BT.mate.r.position.clone().setY(camera.position.y)) > 4.5) { showToast('Acércate a ella para abrazarla.', 2000); return true; }
+      BT.hugged = true; BT.hugT = 0; const X = btXib(), Cc = btChip(), mid = X.clone().add(Cc).multiplyScalar(.5); BT.sphere.position.set(mid.x, 1, mid.z); if (gradePass) gradePass.uniforms.uFlash.value = .5; try { labWing.tone([523, 784, 1047], 'sine', .5, .05); } catch (e) {}
+      if (btMe() === 'xib') BT.mate.r.position.copy(X).addScaledVector(new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), .75); else BT.mate.r.position.copy(Cc).addScaledVector(new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), .75);
+      btSay('', '', 'Xibalbá la abraza y le pasa <b>tres cuartas partes de su energía</b>. Una esfera azul los envuelve a los dos.'); return true;
+    }
+    function btBurst() {
+      BT.ph = 'estallido'; BT.t2 = 0; if (gradePass) gradePass.uniforms.uFlash.value = 1; try { labWing.tone([523, 659, 784, 1047, 1319, 1568], 'sine', 1.2, .06); } catch (e) {}
+      btRing(BT.ring2, BT.lotus.position, 0xffc0e8, 80); BT.sh.forEach((s) => btKill(s, true)); AXV.hearts = 5; BT.oh = 5; try { axvSave(); } catch (e) {}
+      btSay('', '', 'La flor estalla en todas direcciones y a todas las alturas… y <b>todas las sombras se vuelven luciérnagas</b>. Nadie muere: los dos quedan con <b>cinco corazones</b>, abrazados en medio de la llanura.');
+      setTimeout(() => { if (BT.on) btSay('', '', 'En el sueño fue un sacrificio. Aquí, en este recuerdo, la energía que él le dio la trajo de vuelta… y se quedaron juntos.'); }, 7000); setTimeout(btEnd, 13000);
+    }
+    function btEnd() {
+      BT.on = false; BT.ph = ''; setCaption('');
+      dreamFade(() => {
+        BT.g.visible = false; (S.moonRefl || []).forEach((g) => { g.visible = true; }); DAY.hourOv = null; DAY.night = false; DAY.last = -1e9; WX.hold = false; THEME.mute = false; AV.noLamp = false;
+        zoneBounds = { ...(S.forestBounds || S.btBounds) }; S.outTitle = -1; setCamera(AHU.x + 6, BASE_EYE, AHU.z + 7, Math.atan2(6, 7), 0);
+        PTL.s.batalla = true; ptlSave(); ptlRefresh();
+        memoryShowCustom('Acto VII · La última batalla', ['En la Llanura de las Sombras, el éter negro bajó del cielo. Chikawilistli cayó entre los primeros, y los dos quedaron solos, espalda con espalda.', 'Rodeados, a él se le rompió la espada por exceso de energía. Con los dos puños golpeó la tierra y levantó el gran búnker de cuarzos; ella invocó la Flor de Loto suprema.', 'Él la abrazó y le dio tres cuartas partes de su energía. La flor estalló, las sombras se volvieron luciérnagas… y los dos siguieron con vida, con cinco corazones cada uno.'], 13,
+          () => showToast('Solo queda un Cuarzo de la Memoria: el que flota sobre la colina, frente al Instituto. Hay que volar.', 6400));
+      });
+    }
+    function btUpdate(t, dt) {
+      if (!BT.on) return; BT.t += dt; const P = camera.position.clone().setY(0), f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+      if (BT.ether) { const p = BT.ether.geometry.attributes.position; for (let k = 0; k < p.count; k++) { let y = p.getY(k) - dt * (3 + (k % 5)); if (y < 0) y = 60; p.setY(k, y); } p.needsUpdate = true; BT.ether.visible = BT.ph !== 'estallido'; }
+      BT.cols.forEach((c, i) => { c.material.opacity = BT.ph === 'estallido' ? Math.max(0, c.material.opacity - dt * .3) : .35 + .1 * Math.sin(t * .7 + i); c.rotation.y += dt * .2; });
+      /* el compañero: espalda con espalda */
+      const mt = BT.mate; if (mt && !(BT.ph === 'loto' && BT.hugged)) { const sideV = new THREE.Vector3(-f.z, 0, f.x), tgt = P.clone().addScaledVector(f, -.7).addScaledVector(sideV, 1.25); if (BT.ph === 'bunker' || BT.ph === 'loto') tgt.copy(BT.center || P).addScaledVector(f, -.5).addScaledVector(sideV, 1.1);   /* espalda con espalda, un poco de lado para no tapar la cámara */ mt.r.position.lerp(tgt, Math.min(1, dt * 3)); mt.r.rotation.y = Math.atan2(-f.x, -f.z) + Math.PI; }
+      const mv = mt.lastP ? mt.r.position.distanceTo(mt.lastP) / Math.max(dt, 1e-3) : 0; mt.lastP = mt.r.position.clone();
+      mt.A.update(simT, dt, null, { avatar: true, speed: Math.min(1.5, mv / 2), swim: 0, sit: 0, watch: 0, pitch: 0, turn: 0, cast: BT.other === 'chip' && BT.lotK ? 1 : 0, aura: BT.hugged ? 1 : (BT.mateFx || 0), handGlow: BT.hugged ? 1.6 : 0 }); BT.mateFx = Math.max(0, (BT.mateFx || 0) - dt * 2);
+      const back = mt.r.position.distanceTo(P) < 2.8;
+      /* el compañero también pelea */
+      BT.mateCool -= dt; if (BT.mateCool <= 0 && ['ola', 'rodeados'].includes(BT.ph)) { BT.mateCool = 1.5; const Mp = mt.r.position, near = BT.sh.filter((s) => s.alive && s.kind !== 'coloso' && s.g.position.distanceTo(Mp) < 7).sort((a, b) => a.g.position.distanceTo(Mp) - b.g.position.distanceTo(Mp))[0];
+        if (near) { btRing(BT.ring2, BT.other === 'chip' ? Mp : near.g.position, BT.other === 'chip' ? 0xffc0e8 : 0x9fe8ff, BT.other === 'chip' ? 6 : 2); BT.mateFx = 1; btHit(near, 1, Mp); if (BT.other === 'chip') BT.sh.forEach((s) => { if (s !== near && s.alive && s.g.position.distanceTo(Mp) < 5) btHit(s, 1, Mp); }); } }
+      /* anillos de energía */
+      [BT.ring, BT.ring2].forEach((R) => { if (R.userData.t === undefined || R.userData.t < 0) return; R.userData.t += dt; const k = R.userData.t / .8; R.scale.setScalar(1 + k * R.userData.max); R.material.opacity = .85 * (1 - k); if (k >= 1) R.userData.t = -1; });
+      /* Chikawilistli pelea… y cae de los primeros */
+      if (BT.ck && BT.ck.visible) { BT.ck.userData.og.material.opacity = .55 + .2 * Math.sin(t * 2.3); if (BT.ckFall) { BT.ckFall += dt; const k = Math.min(1, BT.ckFall / 3.5); BT.ck.scale.set(1.1, 1.1 * (1 - .6 * k), 1.1); BT.ck.userData.og.material.opacity = 1 - k; if (k >= 1) { BT.ck.visible = false; const L = makeGlowSprite(0x9fe8ff, 3, .9); L.position.copy(BT.ck.position).setY(1); BT.g.add(L); BT.flies.push({ o: L, v: new THREE.Vector3(0, 1.4, 0), t: 0, life: 6 }); } } }
+      /* fases */
+      if (BT.ph === 'intro' && BT.t > 6) { BT.ph = 'ola'; for (let k = 0; k < 9; k++) btSpawn('rezagada'); }
+      if (BT.ph === 'ola') { const alive = BT.sh.filter((s) => s.alive).length; if (alive < 9 && Math.random() < dt * 2.5) btSpawn(Math.random() < (BT.kills > 8 ? .35 : .1) ? 'poseida' : 'rezagada');
+        if (BT.kills >= 5 && !BT.ev.ck) { BT.ev.ck = 1; for (let k = 0; k < 6; k++) { const s = btSpawn('poseida', Math.random() * 6.28, 3); s.g.position.set(BT.ck.position.x + (Math.random() - .5) * 6, 0, BT.ck.position.z + (Math.random() - .5) * 6); s.ckT = 1; } setTimeout(() => { if (!BT.on) return; BT.ckFall = .01; btSay('', '', 'Una ola de sombras cubre a Chikawilistli. Su luz se apaga poco a poco… <b>cae entre los primeros</b>. Quedan solos, espalda con espalda.'); BT.sh.forEach((s) => { if (s.ckT) btKill(s, true); }); }, 3000); }
+        if (BT.kills >= 22) { BT.ph = 'espada'; BT.t2 = 0; btBreakSword(); } }
+      if (BT.ph === 'espada') { BT.t2 += dt; if (BT.t2 > 4.5) { BT.ph = 'rodeados'; BT.t2 = 0; for (let k = 0; k < 26; k++) btSpawn(k % 3 ? 'rezagada' : 'poseida', k / 26 * Math.PI * 2, 16 + Math.random() * 3); btSpawn('coloso', Math.atan2(f.z, f.x), 22);
+          btSay('', '', btMe() === 'xib' ? 'Están rodeados y no hay salida. Un <b>coloso</b> se acerca. ¡Es el momento del <b>PODER MÁXIMO</b>! Pulsa el <b>touchpad</b> del mando o la tecla <b>T</b> (o carga los dos puños: <b>L2 + R2</b> · <b>Shift + G</b>): golpe doble.' : 'Están rodeados y no hay salida. Un <b>coloso</b> se acerca… Xibalbá cierra los puños.'); } }
+      if (BT.ph === 'rodeados') { BT.t2 += dt; if (btMe() === 'chip' && BT.t2 > 5) btBunker(); else if (btMe() === 'xib' && BT.t2 > 25) { showToast('Xibalbá no lo piensa más: golpea el suelo con los dos puños.', 3000); btBunker(); } }
+      if (BT.ph === 'bunker' || BT.ph === 'loto') BT.spikes.forEach((o, i) => { const s = Math.min(1, o.scale.x + dt * 2.2); o.scale.setScalar(s); });
+      if (BT.ph === 'loto') { BT.t2 += dt; if (btMe() === 'chip' && !BT.lotK && (keys.has('f') || GP.l2) && BT.t2 > .6) btLotusBegin(); if (btMe() === 'chip' && !BT.lotK && BT.t2 > 18) btLotusBegin();
+        if (BT.lotK) { BT.lotK = Math.min(1, BT.lotK + dt * (BT.hugged ? .25 : .07)); BT.lotus.scale.setScalar(.01 + 2.6 * BT.lotK); BT.lotus.rotation.y += dt * .4; BT.lotusGlow.material.opacity = .4 + .5 * BT.lotK;
+          if (!BT.hugged) { BT.drainT = (BT.drainT || 0) + dt * (1 + BT.lotK * 2); if (BT.drainT > .9) { BT.drainT = 0; if (btMe() === 'chip') { AXV.hearts = Math.max(1, AXV.hearts - 1); } else BT.oh = Math.max(1, BT.oh - 1); }
+            const h = btMe() === 'chip' ? AXV.hearts : BT.oh; if (btMe() === 'xib') setCaption(`<b style="color:#ffc0e8">Corazones de Chippewa 'Ol:</b> ${'♥'.repeat(Math.max(0, Math.floor(h)))} · <b>¡Abrázala! E · □ · touchpad</b>`); if (h <= 2 && !BT.hugged) { if (btMe() === 'xib') showToast('Xibalbá no lo piensa: la abraza.', 2400); btHug(); } }
+          else { BT.hugT += dt; BT.sphere.material.opacity = Math.min(.45, BT.hugT * .3) * (.85 + .15 * Math.sin(t * 6)); const v = BT.sphere.scale.x; BT.sphere.scale.setScalar(1 + .05 * Math.sin(t * 3)); if (btMe() === 'chip') AXV.hearts = Math.min(5, AXV.hearts + dt * 2); else BT.oh = Math.min(5, BT.oh + dt * 2); if (BT.hugT > 4 && BT.lotK >= 1) btBurst(); } } }
+      if (BT.ph === 'estallido') { BT.t2 += dt; BT.sphere.material.opacity = Math.max(0, BT.sphere.material.opacity - dt * .1); BT.lotus.scale.setScalar(2.6 + BT.t2 * 1.4); BT.lotus.position.y = 2.6 + BT.t2 * 1.5; BT.lotusGlow.material.opacity = Math.max(0, .9 - BT.t2 * .45); BT.lotus.children.forEach((c) => { if (c.children[0] && c.children[0].material) c.children[0].material.opacity = Math.max(0, .8 - BT.t2 * .3); }); }
+      /* las sombras */
+      BT.sh.forEach((s) => { if (!s.alive) return; const G = s.g.position, X = btXib(), Cc = btChip(), tg = X.distanceTo(G) < Cc.distanceTo(G) ? X : Cc, d = tg.clone().sub(G).setY(0), L = d.length();
+        let min = .9 * (s.kind === 'coloso' ? 2.6 : 1); if ((BT.ph === 'bunker' || BT.ph === 'loto') && BT.center) { const dc = G.distanceTo(BT.center); if (dc < 4.6) { G.add(G.clone().sub(BT.center).setY(0).normalize().multiplyScalar(4.6 - dc)); } min = 99; if (L > 4.4) G.addScaledVector(d.normalize(), Math.min(L - 4.4, s.sp * .5 * dt)); }
+        else if (L > min) G.addScaledVector(d.normalize(), s.sp * dt);
+        if (s.kb.lengthSq() > .01) { G.addScaledVector(s.kb, dt); s.kb.multiplyScalar(Math.pow(.08, dt)); }
+        s.g.rotation.y = Math.atan2(tg.x - G.x, tg.z - G.z); s.g.children.forEach((m, q) => { if (m.isMesh) m.position.y = .8 + q * .45 + .08 * Math.sin(t * 3 + s.ph + q); });
+        /* daño al jugador: menos si está espalda con espalda */
+        if (tg === (btMe() === 'xib' ? X : Cc) && L < min + .5 && BT.ph !== 'estallido' && BT.ph !== 'bunker' && BT.ph !== 'loto') { BT.hurtT -= dt; if (BT.hurtT <= 0) { BT.hurtT = back ? 2.4 : 1.2; AXV.hearts = Math.max(3, AXV.hearts - 1); if (gradePass) gradePass.uniforms.uFlash.value = .12; try { labWing.tone([110, 90], 'sawtooth', .08, .04); } catch (e) {} } } });
+      BT.sh = BT.sh.filter((s) => s.alive);
+      BT.flies = BT.flies.filter((fl) => { fl.t += dt; fl.o.position.addScaledVector(fl.v, dt); if (fl.shard) { fl.v.y -= 9.8 * dt; if (fl.o.position.y < .05) { fl.o.position.y = .05; fl.v.multiplyScalar(.3); } } else { fl.v.x += Math.sin(t * 2 + fl.t) * dt * .4; fl.o.material.opacity = Math.min(.95, (fl.life - fl.t) / 2); }
+        if (fl.t > fl.life) { BT.g.remove(fl.o); return false; } return true; });
+      /* el puño de Xibalbá (G · R2): mantener para cargar, soltar para golpear */
+      if (btMe() === 'xib') { const gk = keys.has('g'); if (gk && !CINE.on) { BT.gch = Math.min(1, (BT.gch || 0) + dt * 1.2); BT.gHold = true; } else if (BT.gHold) { BT.gHold = false; const dbl = keys.has('shift'); if (dbl && BT.ph === 'rodeados' && (BT.gch || 0) >= .85) btBunker(); else btPunch((BT.gch || 0) * (dbl ? 1.3 : 1)); BT.gch = 0; } }   /* v68: Shift + G · L2 + R2 = golpe doble */
+      if (BT.ph === 'ola' && BT.kills > 0 && BT.kills % 7 === 0 && !BT.ev['k' + BT.kills]) { BT.ev['k' + BT.kills] = 1; showToast(back ? '¡Espalda con espalda! Las sombras les hacen menos daño.' : 'Acércate a tu compañero: espalda con espalda reciben menos daño.', 2600); }
+    }
+    function btPose() { if (!BT.on || btMe() !== 'xib' || !BT.gHold) return null; const P = AV.root.position, f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), l = new THREE.Vector3(-f.z, 0, f.x), S = avScale('xib'); return { ik: { R: P.clone().addScaledVector(f, .1 * S).addScaledVector(l, -.32 * S).setY(P.y + .62 * S) }, glow: .3 + 1.3 * (BT.gch || 0) }; }
+
+    /* ---------- v66 · ACTO V · LOS SANTUARIOS DE LOS ELEMENTOS (infancia de Chippewa 'Ol) ----------
+       Un valle de montaña con un lago y cuatro santuarios: Tlalli (Tierra, Norte), Atl (Agua, Este), Ehēcatl (Viento, Sur) y Tletl (Fuego, Oeste).
+       Cada maestro le enseña su elemento con una prueba (F · L2 lanza la onda; Q · R1 cambia de elemento). Después Chikawilistli intenta
+       enseñarle la energía, con poca paciencia y una alumna distraída. Xibalbá, muchacho, la mira siempre desde lejos. */
+    const SVV = new THREE.Vector3(-3400, 0, -2600), SVR = 34, SVL = 20;
+    const ELEM = [
+      { k: 'tierra', name: 'Tierra', who: 'la maestra Tlalli', c: 0x9fd36a, robe: 0x4a5a2a, a: Math.PI, crown: 1, staff: 0, task: 'aparta las tres rocas que cierran el sendero', verb: 'empuja',
+        hi: 'Bienvenida, pequeña. Soy Tlalli. La tierra no se manda: se le pide con los pies firmes. Pon las manos hacia el suelo y <b>empuja</b> (F · L2): aparta las <b>tres rocas</b> del sendero.', done: 'La tierra te escuchó. Nunca lo olvides: ella siempre te sostendrá.' },
+      { k: 'agua', name: 'Agua', who: 'la maestra Atl', c: 0x5ab8ff, robe: 0x1f4a6a, a: Math.PI / 2, crown: 1, staff: 0, task: 'llena las tres fuentes secas', verb: 'llena',
+        hi: 'Soy Atl. El agua no pelea: rodea, frena y vuelve. Llama al agua del lago (F · L2) y llena las <b>tres fuentes secas</b> de mi santuario.', done: 'Así, suave. El agua que frena también cura.' },
+      { k: 'viento', name: 'Viento', who: 'el maestro Ehēcatl', c: 0xf0f8ff, robe: 0x8a96a8, a: 0, crown: 0, staff: 1, task: 'eleva las tres linternas de papel', verb: 'eleva',
+        hi: 'Soy Ehēcatl, y el viento soy yo cuando respiro. Sopla con las manos (F · L2) y <b>eleva las tres linternas</b> de papel hasta el cielo.', done: '¡Mira cómo suben! El viento que eleva también sabe sostener a quien cae.' },
+      { k: 'fuego', name: 'Fuego', who: 'la maestra Tletl', c: 0xff7a2a, robe: 0x6a2418, a: -Math.PI / 2, crown: 1, staff: 0, task: 'enciende los tres braseros', verb: 'enciende',
+        hi: 'Soy Tletl. El fuego es el más honesto de los elementos: quema lo que está oscuro y calienta lo que está vivo. <b>Enciende los tres braseros</b> (F · L2).', done: 'Arde limpio, como tu corazón. Con este fuego, ninguna sombra te va a tocar.' }
+    ];
+    const SV = { on: false, built: false, ph: '', cur: -1, learned: [], done: [], tg: [], waves: [], cool: 0, ch: 0, distr: 0 };
+    const svPos = (a, r) => new THREE.Vector3(SVV.x + Math.sin(a) * r, 0, SVV.z + Math.cos(a) * r);
+    function elemBuild() {
+      if (SV.built && SV.world === world) return; SV.built = true; SV.world = world; const g = new THREE.Group(); world.add(g); SV.g = g;
+      const M = (c, o = {}) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true, ...o }));
+      const grass = M(0x4f7a3c, { flatShading: false }), rock = M(0x6a6a72), stone = M(0xb0a890), snow = M(0xf2f6ff, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), wood = M(0x6a4a2c), paper = M(0xfff0d0, { emissive: 0x332010 });
+      const gr = new THREE.Mesh(new THREE.CircleGeometry(160, 48), grass); gr.rotation.x = -Math.PI / 2; gr.position.set(SVV.x, 0, SVV.z); g.add(gr);
+      const lake = new THREE.Mesh(new THREE.CircleGeometry(SVL, 48), keep(new THREE.MeshStandardMaterial({ color: 0x3a8ac8, roughness: .1, metalness: .4, transparent: true, opacity: .9 }))); lake.rotation.x = -Math.PI / 2; lake.position.set(SVV.x, .04, SVV.z); g.add(lake); SV.lake = lake;
+      const shore = new THREE.Mesh(new THREE.RingGeometry(SVL - .2, SVL + 1.4, 48), M(0xc8b890, { flatShading: false })); shore.rotation.x = -Math.PI / 2; shore.position.set(SVV.x, .03, SVV.z); g.add(shore);
+      colliders.push({ x: SVV.x, z: SVV.z, r: SVL - .6, name: 'lago de los santuarios' });
+      for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2 + Math.random() * .2, d = 150 + Math.random() * 60, h = 70 + Math.random() * 90, r = 40 + Math.random() * 30, p = svPos(a, d);
+        const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), rock); m.position.set(p.x, h / 2 - 2, p.z); g.add(m); const s = new THREE.Mesh(new THREE.ConeGeometry(r * .39, h * .35, 7), snow); s.position.set(p.x, h - 2 - h * .175 + .5, p.z); g.add(s); }
+      for (let k = 0; k < 60; k++) { const a = Math.random() * 6.28, d = 48 + Math.random() * 90, p = svPos(a, d), t = new THREE.Group(); const tr = new THREE.Mesh(new THREE.CylinderGeometry(.25, .35, 3, 6), wood); tr.position.y = 1.5; t.add(tr); const cr = new THREE.Mesh(new THREE.ConeGeometry(1.8, 4.4, 7), M(0x2f5a34)); cr.position.y = 4.6; t.add(cr); t.position.copy(p); g.add(t); }
+      /* los cuatro santuarios */
+      SV.sh = ELEM.map((E, i) => { const p = svPos(E.a, SVR), sg = new THREE.Group(); sg.position.copy(p); sg.rotation.y = E.a + Math.PI; g.add(sg); const em = M(E.c, { emissive: E.c, emissiveIntensity: .35 });
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.6, .6, 8), stone); base.position.y = .3; sg.add(base);
+        for (let q = 0; q < 6; q++) { const aa = q / 6 * Math.PI * 2, col = new THREE.Mesh(new THREE.CylinderGeometry(.25, .3, 3.6, 8), stone); col.position.set(Math.cos(aa) * 3.4, 2.4, Math.sin(aa) * 3.4); sg.add(col); }
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(4.6, 2.4, 6), M(E.robe)); roof.position.y = 5.4; sg.add(roof); const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.6, 0), em); gem.position.y = 7.3; sg.add(gem);
+        const glow = makeGlowSprite(E.c, 5, .55); glow.position.y = 7.3; sg.add(glow);
+        const sage = makeSage(E.robe, E.c, E.crown, E.staff, 0); sage.position.set(0, .6, 0); sg.add(sage);
+        return { E, g: sg, gem, glow, sage, p, i }; });
+      /* las pruebas: tres objetivos frente a cada santuario */
+      SV.tg = []; SV.sh.forEach((S0) => { const E = S0.E, f = new THREE.Vector3(-Math.sin(E.a), 0, -Math.cos(E.a)), l = new THREE.Vector3(-f.z, 0, f.x);
+        [-1, 0, 1].forEach((s, q) => { const p = S0.p.clone().addScaledVector(f, 6.5 + (q === 1 ? 1.6 : 0)).addScaledVector(l, s * 3.2), o = new THREE.Group(); o.position.copy(p); g.add(o); let fx = null;
+          if (E.k === 'tierra') { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(.95, 0), rock); r.position.y = .8; o.add(r); fx = r; }
+          if (E.k === 'agua') { const b = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.05, .7, 10, 1, true), stone); b.position.y = .35; o.add(b); const bot = new THREE.Mesh(new THREE.CircleGeometry(.9, 12), stone); bot.rotation.x = -Math.PI / 2; bot.position.y = .08; o.add(bot);
+            fx = new THREE.Mesh(new THREE.CircleGeometry(.88, 16), keep(new THREE.MeshStandardMaterial({ color: 0x5ab8ff, emissive: 0x1a5a9a, emissiveIntensity: .6, roughness: .1, transparent: true, opacity: .9 }))); fx.rotation.x = -Math.PI / 2; fx.position.y = .1; fx.scale.setScalar(.01); o.add(fx); }
+          if (E.k === 'viento') { fx = new THREE.Group(); const lb = new THREE.Mesh(new THREE.CylinderGeometry(.32, .38, .7, 10), paper); fx.add(lb); const lg = makeGlowSprite(0xffd090, 1.6, .25); fx.add(lg); fx.userData.lg = lg; fx.position.y = .4; o.add(fx); }
+          if (E.k === 'fuego') { const st = new THREE.Mesh(new THREE.CylinderGeometry(.12, .18, 1.1, 6), M(0x3a3a40, { metalness: .6 })); st.position.y = .55; o.add(st); const bowl = new THREE.Mesh(new THREE.CylinderGeometry(.55, .3, .35, 10), M(0x4a4a50, { metalness: .6 })); bowl.position.y = 1.2; o.add(bowl);
+            fx = makeGlowSprite(0xff8a3a, 2.2, 0); fx.position.y = 1.7; o.add(fx); }
+          SV.tg.push({ e: E.k, ei: S0.i, o, fx, done: false, t: 0, v: new THREE.Vector3() }); }); });
+      /* Chikawilistli, junto a la orilla, y Xibalbá muchacho, lejos, en una colina */
+      const ck = makeSage(0x23264a, 0x7fd8ff, 0, 0, 1), cp = svPos(Math.PI * .25, SVL + 4); ck.position.copy(cp); ck.rotation.y = Math.atan2(SVV.x - cp.x, SVV.z - cp.z) + Math.PI; g.add(ck); SV.ck = ck; ck.visible = false;
+      SV.spots = [[Math.PI * .75, 66], [-Math.PI * .7, 70], [Math.PI * .1, 72], [-Math.PI * .25, 64]];
+      SV.hills = SV.spots.map(([a, d]) => { const p = svPos(a, d), h = new THREE.Mesh(new THREE.SphereGeometry(7, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), grass); h.scale.y = .35; h.position.copy(p); g.add(h); return p; });
+      const X = makeGizmogwai(THREE, { ...AV_PROFILES.xib.opt, outfit: 'black' }); X.group.scale.setScalar(avScale('xib') * .86); const xr = new THREE.Group(); xr.add(X.group); g.add(xr); SV.xib = { A: X, r: xr, spot: 0, fade: 1, away: 0 };
+      SV.ring = new THREE.Mesh(new THREE.TorusGeometry(1, .09, 8, 48), keep(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }))); SV.ring.rotation.x = Math.PI / 2; g.add(SV.ring);
+      g.visible = false;
+    }
+    function svSay(who, c, s) { setCaption(`<b style="color:#${new THREE.Color(c).getHexString()}">${who}:</b> ` + s); }
+    function elemStart() {
+      elemBuild(); Object.assign(SV, { on: true, ph: 'explora', cur: -1, learned: [], done: [false, false, false, false], cool: 0, ch: 0, distr: 0, ckT: 0 }); PTL.busy = false; S.elemBounds = { ...zoneBounds };
+      SV.tg.forEach((t) => { t.done = false; t.t = 0; t.o.position.y = 0; t.o.visible = true; if (t.e === 'tierra') { t.fx.position.set(0, .8, 0); t.fx.rotation.set(0, 0, 0); } if (t.e === 'agua') t.fx.scale.setScalar(.01); if (t.e === 'viento') t.fx.position.y = .4; if (t.e === 'fuego') t.fx.material.opacity = 0; });
+      dreamFade(() => {
+        SV.g.visible = true; SV.ck.visible = false; (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 17.1; DAY.last = -1e9; WX.hold = true; THEME.mute = false; AV.noLamp = true;
+        AV.forceKey = 'chip'; AV.child = true; zoneBounds = { minX: SVV.x - 78, maxX: SVV.x + 78, minZ: SVV.z - 78, maxZ: SVV.z + 78 };
+        zoneTitle.textContent = "Recuerdo de Chippewa 'Ol · Los santuarios de los elementos"; S.outTitle = 9; const p = svPos(Math.PI * .25, SVL + 9); setCamera(p.x, BASE_EYE, p.z, Math.atan2(p.x - SVV.x, p.z - SVV.z), -.02);
+        setCaption("<strong>Un valle entre montañas.</strong> Alrededor del lago brillan cuatro santuarios: el de la <b style='color:#9fd36a'>Tierra</b> al Norte, el del <b style='color:#5ab8ff'>Agua</b> al Este, el del <b style='color:#f0f8ff'>Viento</b> al Sur y el del <b style='color:#ff9a5a'>Fuego</b> al Oeste. Ve con cada maestro.");
+      });
+    }
+    function elemEnd() {
+      SV.on = false; SV.ph = ''; setCaption('');
+      dreamFade(() => {
+        SV.g.visible = false; (S.moonRefl || []).forEach((g) => { g.visible = true; }); DAY.hourOv = null; DAY.last = -1e9; WX.hold = false; AV.noLamp = false; AV.forceKey = null; AV.child = false;
+        zoneBounds = { ...(S.forestBounds || S.elemBounds) }; S.outTitle = -1; setCamera(AHU.x + 6, BASE_EYE, AHU.z + 7, Math.atan2(6, 7), 0);
+        PTL.s.elem = true; ptlSave(); ptlRefresh();
+        memoryShowCustom("Acto V · Los santuarios de los elementos", ['En un valle de montaña, alrededor de un lago, cuatro maestros enseñaron a la niña: la maestra Tlalli, la Tierra; la maestra Atl, el Agua; el maestro Ehēcatl, el Viento; y la maestra Tletl, el Fuego.', 'Chikawilistli quiso enseñarle también la energía del pecho… con muy poca paciencia, y con una alumna que se distraía con cada mariposa. Aun así, un día la energía respondió.', 'Ella nunca lo supo, pero desde una colina, detrás de los árboles, un muchacho la miraba siempre. Le estaba prohibido acercarse antes de tiempo, así que la cuidaba a la distancia.'], 12,
+          () => showToast(isXib() ? 'Ya conoces cómo aprendió ella sus elementos. En la última batalla pelearán espalda con espalda.' : 'Ya recuerdas tus cuatro elementos: Tierra, Agua, Viento y Fuego.', 6400));
+      });
+    }
+    function elemCycle() { if (!SV.on || !SV.learned.length) { if (SV.on) showToast('Aún no aprendes ningún elemento: visita un santuario.', 2400); return; } const i = SV.learned.indexOf(SV.cur); SV.cur = SV.learned[(i + 1) % SV.learned.length]; const E = ELEM[SV.cur]; showToast(`Elemento: <b style="color:#${new THREE.Color(E.c).getHexString()}">${E.name}</b> (${E.verb})`, 1800); try { labWing.tone([523 + SV.cur * 110], 'sine', .1, .04); } catch (e) {} }
+    function elemWave() {
+      if (!SV.on) return; if (SV.ph === 'energia') return; if (SV.cur < 0) { svSay("Chippewa 'Ol", 0xffc0e8, 'Todavía no sé llamar a ningún elemento… debo visitar un santuario.'); return; }
+      const now = performance.now(); if (now < SV.cool) return; SV.cool = now + 700; const E = ELEM[SV.cur], P = camera.position; AV.powerFx = 1;
+      SV.ring.material.color.set(E.c); SV.ring.position.set(P.x, .3, P.z); SV.ringT = 0; try { initSFX(); labWing.tone({ tierra: [131, 196], agua: [392, 523, 659], viento: [784, 988, 1175], fuego: [262, 330, 392] }[E.k], E.k === 'tierra' ? 'sawtooth' : 'sine', .14, .05); } catch (e) {}
+      let hit = 0, wrong = 0; SV.tg.forEach((t) => { if (t.done) return; const d = Math.hypot(t.o.position.x - P.x, t.o.position.z - P.z); if (d > 7.5) return; if (t.e !== E.k) { wrong++; return; } t.done = true; t.t = 0; hit++;
+        if (t.e === 'tierra') t.v.set(t.o.position.x - P.x, 0, t.o.position.z - P.z).normalize().multiplyScalar(7); });
+      if (wrong && !hit) { const W = ELEM.find((x) => x.k === SV.tg.find((t) => !t.done && Math.hypot(t.o.position.x - P.x, t.o.position.z - P.z) < 7.5).e); svSay("Chippewa 'Ol", 0xffc0e8, `Esto no responde al ${E.name.toLowerCase()}… necesito ${W.name === 'Agua' || W.name === 'Tierra' ? 'la' : 'el'} <b>${W.name}</b>. (<b>Q · R1</b> cambia de elemento)`); return; }
+      if (!hit) return; const sh = SV.sh[SV.cur], left = SV.tg.filter((t) => t.ei === SV.cur && !t.done).length;
+      if (left === 0 && !SV.done[SV.cur]) { SV.done[SV.cur] = true; svSay(E.who.replace(/^la |^el /, (m) => m.toUpperCase().charAt(0) + m.slice(1)), E.c, E.done); if (gradePass) gradePass.uniforms.uFlash.value = .3;
+        if (SV.done.every(Boolean)) setTimeout(() => elemEnergy(), 4200); else setTimeout(() => { if (SV.on && SV.ph === 'explora') setCaption(`Te faltan ${SV.done.filter((x) => !x).length} santuarios. ${ELEM.filter((x, i) => !SV.done[i]).map((x) => `<b style="color:#${new THREE.Color(x.c).getHexString()}">${x.name}</b>`).join(' · ')}`); }, 4200); }
+      else svSay(E.who.replace(/^la |^el /, (m) => m.toUpperCase().charAt(0) + m.slice(1)), E.c, `Bien… ${3 - left} de 3.`);
+    }
+    function elemEnergy() {
+      if (!SV.on) return; SV.ph = 'energia'; SV.ch = 0; SV.distr = 0; SV.ck.visible = true; const cp = SV.ck.position;
+      dreamFade(() => { const p = cp.clone().add(new THREE.Vector3(Math.sin(Math.PI * .25) * 3.5, 0, Math.cos(Math.PI * .25) * 3.5)); setCamera(p.x, BASE_EYE, p.z, Math.atan2(p.x - cp.x, p.z - cp.z), 0);
+        svSay('Chikawilistli', 0x8fe2ff, 'Los elementos ya te escuchan, niña. Ahora escucha esto: la energía no viene de afuera, nace en el pecho. <b>Mantén F · L2</b> para reunirla… y no te distraigas.'); });
+    }
+    function elemUpdate(t, dt) {
+      if (!SV.on) return; const P = camera.position;
+      if (SV.lake) SV.lake.position.y = .04 + Math.sin(t * .8) * .02;
+      if (SV.ringT !== undefined && SV.ringT >= 0) { SV.ringT += dt; const k = SV.ringT / .9; SV.ring.scale.setScalar(1 + k * 7); SV.ring.material.opacity = .85 * (1 - k); if (k >= 1) SV.ringT = -1; }
+      /* llegar con un maestro le enseña su elemento */
+      if (SV.ph === 'explora') SV.sh.forEach((S0) => { const d = Math.hypot(S0.p.x - P.x, S0.p.z - P.z); if (d < 9.5 && !SV.learned.includes(S0.i)) { SV.learned.push(S0.i); SV.cur = S0.i; const E = S0.E; svSay(E.who.charAt(0).toUpperCase() + E.who.slice(1), E.c, E.hi); try { labWing.tone([392, 523, 659, 784], 'sine', .16, .05); } catch (e) {} if (gradePass) gradePass.uniforms.uFlash.value = .2; if (SV.learned.length === 2) setTimeout(() => showToast('Ya conoces dos elementos: <b>Q · R1</b> cambia entre ellos.', 4200), 6000); } });
+      SV.sh.forEach((S0, i) => { S0.gem.rotation.y += dt * .8; S0.glow.material.opacity = (SV.done[i] ? .9 : .45) + .1 * Math.sin(t * 2 + i); S0.sage.userData.og.material.opacity = .55 + .2 * Math.sin(t * 2.3 + i); });
+      SV.tg.forEach((tg) => { if (!tg.done) { if (tg.e === 'viento') tg.fx.position.y = .4 + .05 * Math.sin(t * 2 + tg.o.position.x); return; } tg.t += dt;
+        if (tg.e === 'tierra') { if (tg.t < 1.6) { tg.fx.position.addScaledVector(tg.v, dt); tg.fx.rotation.x += tg.v.z * dt * .9; tg.fx.rotation.z -= tg.v.x * dt * .9; tg.v.multiplyScalar(Math.pow(.3, dt)); } else tg.fx.position.y = Math.max(-1.2, tg.fx.position.y - dt * .8); }
+        if (tg.e === 'agua') { const k = Math.min(1, tg.t / 1.2); tg.fx.scale.setScalar(Math.max(.01, k)); tg.fx.position.y = .1 + .45 * k + .02 * Math.sin(t * 3); }
+        if (tg.e === 'viento') { tg.fx.position.y = Math.min(9, .4 + tg.t * 2.4) + .2 * Math.sin(t * 1.5 + tg.o.position.z); tg.fx.userData.lg.material.opacity = .7; }
+        if (tg.e === 'fuego') { tg.fx.material.opacity = Math.min(.95, tg.t * 2) * (.8 + .2 * Math.sin(t * 13 + tg.o.position.x) * Math.sin(t * 5.3)); } });
+      /* Xibalbá muchacho la observa desde lejos; si ella se acerca, desaparece entre los árboles y aparece en otra colina */
+      const X = SV.xib; if (X) { const hp = SV.hills[X.spot], dx = P.x - hp.x, dz = P.z - hp.z, near = Math.hypot(dx, dz) < 24;
+        if (near && !X.away) { X.away = 1; } if (X.away) { X.fade = Math.max(0, X.fade - dt * 1.6); if (X.fade <= 0) { X.spot = (X.spot + 1 + Math.floor(Math.random() * 2)) % SV.hills.length; X.away = 0; } } else X.fade = Math.min(1, X.fade + dt * .8);
+        const h = SV.hills[X.spot]; X.r.position.set(h.x, 2.3, h.z); X.r.rotation.y = Math.atan2(P.x - h.x, P.z - h.z); X.r.scale.setScalar(Math.max(.001, X.fade)); X.r.visible = X.fade > .02;
+        X.A.update(simT, dt, null, { avatar: true, speed: 0, swim: 0, sit: 0, watch: 0, pitch: -.1, turn: 0 }); }
+      /* la lección de energía de Chikawilistli: la alumna se distrae */
+      if (SV.ph === 'energia') { const held = keys.has('f') || GP.l2; if (SV.ck) { SV.ck.userData.og.material.opacity = .55 + .2 * Math.sin(t * 2.3); }
+        if (held && !CINE.on) { SV.ch = Math.min(1, SV.ch + dt * .22); AV.powerFx = Math.max(AV.powerFx || 0, SV.ch); setCaption(`<b style="color:#8fe2ff">Energía en el pecho:</b> ${Math.round(SV.ch * 100)} %`);
+          if (SV.distr === 0 && SV.ch > .6) { SV.distr = 1; SV.ch = 0; try { labWing.tone([659, 523, 392], 'triangle', .12, .04); } catch (e) {} SV.fly = makeGlowSprite(0x8fd8ff, .9, .9); SV.fly.position.copy(P).add(new THREE.Vector3(-Math.sin(yaw) * 2, .2, -Math.cos(yaw) * 2)); SV.g.add(SV.fly); SV.flyT = 0;
+            svSay('Chikawilistli', 0x8fe2ff, '…¿Una mariposa? ¡¿Otra vez una mariposa?! Niña, por favor… <b>concéntrate</b>. Desde el principio: mantén F · L2.'); }
+          if (SV.distr === 1 && SV.ch >= 1) { SV.distr = 2; SV.ph = 'fin'; if (gradePass) gradePass.uniforms.uFlash.value = .6; try { labWing.tone([523, 659, 784, 1047, 1319], 'sine', .3, .06); } catch (e) {} SV.ring.material.color.set(0xffc0e8); SV.ring.position.set(P.x, .5, P.z); SV.ringT = 0;
+            svSay('Chikawilistli', 0x8fe2ff, '… Vaya. Vaya, vaya. Sí había energía ahí dentro. Algún día vas a necesitarla toda, pequeña: el día en que alguien te la devuelva.'); setTimeout(elemEnd, 8200); } }
+        else if (SV.ch > 0 && SV.ph === 'energia') SV.ch = Math.max(0, SV.ch - dt * .3); }
+      if (SV.fly) { SV.flyT += dt; SV.fly.position.x += Math.sin(t * 3) * dt * 1.2; SV.fly.position.y += dt * .5; SV.fly.material.opacity = Math.max(0, .9 - SV.flyT * .25); if (SV.flyT > 4) { SV.g.remove(SV.fly); SV.fly = null; } }
+    }
     function wedEnd() {
       WD.on = false; WD.ph = ''; AV.ik = null;
       dreamFade(() => {
@@ -9913,7 +10275,9 @@ renderLyrics();
     }
     function locked() { return currentZone === 'sotano' && (S.lock || !!PTL.busy); }
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
-    return { build, board, locked, onLeave, playaPose: () => playaPose() || skyPose() || swordPose(), dreamOn: () => DR.on || WD.on || PL.on || SK.on, trainOn: () => PL.on || SK.on, inLake: () => !!S.lake && !(DR.on || WD.on || PL.on || SK.on), finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+    return { build, board, locked, onLeave, playaPose: () => playaPose() || skyPose() || btPose() || swordPose(), dreamOn: () => DR.on || WD.on || PL.on || SK.on || SV.on || BT.on, trainOn: () => PL.on || SK.on || BT.on, elemOn: () => SV.on, elemQ: () => elemCycle(), btOn: () => BT.on, btMax: () => btMax(), btHug: () => btHug(),
+      diary: () => diaryOpen(), diaryKey: (ev) => diaryKey(ev), diaryOpen: () => !!(DG.el && DG.el.classList.contains('open')),
+      charge: () => { const dbl = keys.has('shift'), ok = PTL.s && (PTL.s.punch || PL.ph === 'bunker'); if (PL.on && ok) return { v: PL.ch, dbl }; if (BT.on && avKey() === 'xib' && ok) return { v: BT.gch || 0, dbl }; if (SK.on && (SK.ph === 'carga' || SK.ph === 'exceso')) return { v: SK.ch / 1.18, label: 'Energía de la espada' }; return null; }, inLake: () => !!S.lake && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on), finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };

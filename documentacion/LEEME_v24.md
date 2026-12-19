@@ -677,3 +677,72 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Si el Ahuehuete ofrece un recuerdo (la playa o el patio del cielo), el siguiente cuarzo aparece al terminarlo.
   - El orden sigue la historia: caverna → bosque norte → lago → capilla (con el reloj despierto) → niebla del acantilado → colina, volando.
 - **Salir del juego:** en Patlānāxōlōmeh, ← (Retroceso), Esc o ○/B ya no sacan del juego. Aparece «¿Quiere salir del juego?» con Sí / No; el foco empieza en «No», y ○/B o Esc lo cierran. El botón «Vestíbulo» de la barra superior sigue sirviendo para salir directamente.
+
+
+## v66 · Acto V · Los santuarios de los elementos (19 dic 2026)
+- **Dónde:** un valle entre montañas nevadas, con un lago y cuatro santuarios. Se juega con Chippewa 'Ol niña, también si entra Xibalbá.
+  - Tlalli, la Tierra, al Norte
+  - Atl, el Agua, al Este
+  - Ehēcatl, el Viento, al Sur
+  - Tletl, el Fuego, al Oeste
+- **Pruebas:** al llegar a cada santuario, su maestro le enseña el elemento. La prueba se hace con la onda (F · L2):
+  - Tierra: apartar tres rocas del sendero.
+  - Agua: llenar tres fuentes secas.
+  - Viento: elevar tres linternas de papel.
+  - Fuego: encender tres braseros.
+- **Cambiar de elemento:** Q · R1. En este recuerdo, R1 cambia de elemento en lugar de encender la lámpara. Si se usa el elemento equivocado, ella misma lo dice.
+- **La energía:** con los cuatro elementos aprendidos llega Chikawilistli: «mantén F · L2». A la mitad, una mariposa la distrae y la energía se pierde («¡¿Otra vez una mariposa?!»). Al segundo intento, la energía responde.
+- **Xibalbá a lo lejos:** Xibalbá, muchacho, la mira desde una colina. Si ella se acerca, desaparece entre los árboles y reaparece en otra colina.
+- **Cómo se llega:** el Ahuehuete lo ofrece después del patio del cielo, con 4 cuarzos o más. El siguiente cuarzo se libera al terminarlo. Queda guardado como `elem`.
+- **Boda:** los sabios de la boda ahora llevan sus nombres y su género correctos: la maestra Tlalli, la maestra Atl, el maestro Ehēcatl y la maestra Tletl.
+- **Arreglo:** la tecla F sostenida ahora se registra como sostenida en los recuerdos; antes solo contaba al presionarla.
+- **Voces nuevas:** AHUEHUETE_31 y 32.
+
+
+## v67 · Acto VII · La última batalla, espalda con espalda, y el touchpad (19 dic 2026)
+
+**Dónde y con quién:** la Llanura de las Sombras, de noche. Cada quien juega con su ajolote; el otro pelea a su lado como compañero controlado por el juego.
+
+**Cómo se desarrolla:**
+1. **Las primeras sombras:** del cielo baja el éter negro y llegan las primeras sombras: rezagadas (débiles, en grupo) y poseídas (aguantan un golpe).
+2. **Chikawilistli cae:** cae entre los primeros, y su luz se apaga y sube al cielo.
+3. **La espada se rompe:** tras 22 sombras, la espada de Xibalbá estalla por exceso de energía y desde ahí pelea con los puños.
+4. **Rodeados:** aparece un coloso. Viene el PODER MÁXIMO: el golpe doble levanta el gran búnker de cuarzos, con las puntas hacia afuera.
+5. **La Flor de Loto suprema:** sus corazones se apagan uno a uno mientras crece. Él la abraza y le da tres cuartas partes de su energía, dentro de una esfera azul.
+6. **El final:** la flor estalla y todas las sombras se vuelven luciérnagas. Los dos quedan con 5 corazones.
+
+**Controles:**
+- F · L2: atacar. Xibalbá corta con la espada y, rota la espada, golpea con el puño. Chippewa 'Ol lanza la onda de los elementos.
+- G · R2 (solo Xibalbá): mantener para cargar el puño, soltar para golpear.
+- **Touchpad del mando o T: PODER MÁXIMO.** Xibalbá hace el golpe doble y Chippewa 'Ol invoca la Flor de Loto suprema. Funciona sin pedir ningún permiso.
+- E · □ (Xibalbá): abrazarla durante la Flor de Loto. Si no lo haces a tiempo, Xibalbá la abraza solo.
+- Espalda con espalda (cerca del compañero) se recibe menos daño. En esta batalla nadie baja de 3 corazones antes del clímax.
+
+**Cómo se llega:** el Ahuehuete lo ofrece tras los santuarios, con 5 cuarzos. Al terminar se libera el último cuarzo, el de la colina, al que se llega volando. Queda guardado como `batalla`.
+
+**Touchpad, explicado:**
+- **Pulsar el touchpad** (el clic) lo lee Chrome sin permiso. Por eso el poder máximo usa ese botón.
+- **Mover el cursor con el dedo** sí requiere que Chrome autorice el mando una sola vez (WebHID). Ahora, con un mando de PlayStation conectado, el primer clic o tecla abre esa ventana; se elige «Wireless Controller» y queda recordado.
+- **Por qué antes no aparecía nada:** el aviso solo se mostraba si Chrome anunciaba el mando con un evento, y si el mando ya estaba conectado al abrir la página no lo hacía. Ya se detecta también así. Además, el botón «Activar touchpad del mando» se queda visible hasta activarlo.
+
+**Voces nuevas:** AHUEHUETE_33 y 34.
+
+
+## v68 · Diario de recuerdos, barra de carga y correcciones (19 dic 2026)
+
+**Diario de recuerdos**
+- Se abre con la tecla J o con el botón Share del mando (tocar y soltar). Si se sostiene Share, aparece la ayuda de controles.
+- Muestra los 14 recuerdos en el orden de la vida, no en el de la recolección, con su pintura y su texto. Los que faltan aparecen como «Recuerdo dormido».
+- Se navega con la cruceta o las flechas. ✕/A abre un recuerdo, L1/R1 pasan al anterior o al siguiente, y ○/B, Esc o J lo cierran.
+- El diario se llena solo al vivir cada recuerdo y se borra con REINICIAR.
+
+**Golpe doble con el mando:** ahora es L2 + R2 (antes L1 + R2): R2 carga el puño y L2 suma el segundo.
+- En la playa, L2 solo ya no lanza el mandoble por error.
+- En la última batalla, cargar los dos puños con L2 + R2 (o Shift + G) también levanta el búnker, además del touchpad o la tecla T.
+
+**Barra de carga:** una vez aprendido el golpe doble, aparece encima de la histamina una barra «Carga del puño» / «Carga del puño doble». Va de verde a rojo, de izquierda a derecha. En el patio del cielo muestra la energía de la espada.
+
+**Patio del cielo**
+- Al caer a las nubes y reaparecer en el patio, volver a volar ya no lo lanza lejos. El despegue cambiaba los límites al bosque.
+- Los aros son dorados.
+- La nieve de las cumbres ya no deja ver la roca a través. Lo mismo en el valle de los santuarios.
