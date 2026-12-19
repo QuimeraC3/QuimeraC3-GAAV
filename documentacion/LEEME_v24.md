@@ -746,3 +746,24 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - Al caer a las nubes y reaparecer en el patio, volver a volar ya no lo lanza lejos. El despegue cambiaba los límites al bosque.
 - Los aros son dorados.
 - La nieve de las cumbres ya no deja ver la roca a través. Lo mismo en el valle de los santuarios.
+
+
+## v69 · Mapa grande, viaje rápido y música por región (19 dic 2026)
+
+**Mapa grande de cuero**
+- Se abre con la tecla M (fuera del vuelo) o con OPTIONS en el mando. Se cierra con ○/B, OPTIONS, M o Esc.
+- Muestra el mapa pirograbado a pantalla completa, con el ajolote marcando dónde está.
+
+**Viaje rápido**
+- Destinos disponibles: el muelle, el Viejo Ahuehuete y cada cuarzo ya ganado. El cuarzo del lago lleva al mirador sobre el lago, y el de la capilla a su costado.
+- Se viaja tocando el punto dorado en el mapa o eligiéndolo en la lista: cruceta para elegir, ✕/A para viajar.
+- No funciona dentro de un recuerdo ni durante una cinemática.
+
+**Tierras de los recuerdos**
+- La lista muestra los Actos II a VIII.
+- La Playa de los Cuarzos, el Patio del Cielo, los Santuarios y la Llanura de las Sombras se pueden volver a vivir desde ahí.
+
+**Música por región**
+- Si existe el MP3 en `audio/patlanaxolomeh/musica/`, suena en bucle con fundido en su región: la caverna, el lago, la aldea, la playa, el patio del cielo, los santuarios, la llanura y la Flor de Loto suprema.
+- Si no existe, todo queda como antes. Los nombres vienen en `audio/patlanaxolomeh/musica/LEEME.txt`.
+- La guía para Suno, con estilos y duraciones, está en `documentacion/Canciones_Suno.md`.

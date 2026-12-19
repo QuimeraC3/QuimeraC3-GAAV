@@ -1,0 +1,17 @@
+MÚSICA POR REGIÓN · Patlānāxōlōmeh (v69)
+
+Copia aquí las canciones (MP3), con EXACTAMENTE estos nombres.
+Cada una suena en bucle, con fundido, al entrar a su región.
+Si un archivo todavía no existe, la región se queda como está ahora.
+
+  CAVERNA_DE_LOS_CUARZOS.mp3        la caverna del Sótano 01 (río, muelle y bote)
+  LAGO_DE_LAS_DOS_LUNAS.mp3         el lago, al pie de la cascada
+  ALDEA_DEL_VALLE.mp3               el sueño compartido (Acto VI)
+  PLAYA_DE_LOS_CUARZOS.mp3          Acto II
+  PATIO_DEL_CIELO.mp3               Acto IV
+  SANTUARIOS_DE_LOS_ELEMENTOS.mp3   Acto V
+  LLANURA_DE_LAS_SOMBRAS.mp3        Acto VII, la batalla
+  FLOR_DE_LOTO_SUPREMA.mp3          Acto VII, el clímax: desde que crece la flor
+
+Las guías para Suno (estilo, ánimo y duración de cada canción)
+están en documentacion/Canciones_Suno.md

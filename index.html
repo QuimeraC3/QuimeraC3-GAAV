@@ -546,6 +546,23 @@
     /* v43 · pantalla de inicio de Patlānāxōlōmeh (estilo arcade ochentero) */
     #ptl-title { position: fixed; inset: 0; z-index: 72; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5vh 4vw 6vh; pointer-events: none; color: #fff3d6; opacity: 0; transition: opacity 1.2s, transform 1.6s, filter 1.6s; }
     #ptl-title.show { opacity: 1; }
+    #big-map { position: fixed; inset: 0; z-index: 2147481000; display: none; align-items: center; justify-content: center; background: rgba(4,3,10,.72); backdrop-filter: blur(4px); }
+    #big-map.open { display: flex; }
+    #big-map .bm-c { width: min(1320px, 96vw); max-height: 94vh; display: flex; flex-direction: column; border: 1px solid #d9b46a; border-radius: 12px; background: linear-gradient(180deg, #1c1408, #0e0a06); box-shadow: 0 20px 70px rgba(0,0,0,.7); color: #f3dfb4; overflow: hidden; }
+    #big-map .bm-h { display: flex; align-items: baseline; gap: 14px; padding: 12px 18px 8px; border-bottom: 1px solid rgba(217,180,106,.35); }
+    #big-map h2 { margin: 0; font: 700 clamp(20px, 2.4vw, 30px) Cinzel, Georgia, serif; color: #ffd98a; } #big-map .bm-s { font: 600 13px Inter, Arial, sans-serif; color: #c9b68a; }
+    #big-map .bm-x { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(217,180,106,.6); background: transparent; color: #ffd98a; font-size: 20px; cursor: pointer; }
+    #big-map .bm-b { display: grid; grid-template-columns: 1fr minmax(230px, 26%); gap: 14px; padding: 12px 16px; min-height: 0; overflow: hidden; }
+    #big-map .bm-m { position: relative; align-self: start; } #big-map .bm-m canvas { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
+    #big-map .bm-pins { position: absolute; inset: 0; } #big-map .bm-pin { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 2px solid #5a2a08; background: radial-gradient(circle, #ffe7a0 0 30%, rgba(255,190,80,.85) 31% 60%, rgba(255,150,40,.0) 61%); cursor: pointer; animation: bmPulse 1.8s ease-in-out infinite; }
+    #big-map .bm-pin:hover, #big-map .bm-pin.gp-focus, #big-map .bm-pin:focus-visible { outline: 3px solid #9ff0ff; outline-offset: 2px; } #big-map .bm-pin[disabled] { opacity: .45; animation: none; cursor: default; }
+    @keyframes bmPulse { 50% { transform: scale(1.18); } }
+    #big-map .bm-side { overflow: auto; padding-right: 4px; } #big-map h3 { margin: 4px 0 8px; font: 700 15px Cinzel, Georgia, serif; color: #ffd98a; letter-spacing: .06em; }
+    #big-map .bm-t, #big-map .bm-r { display: block; width: 100%; text-align: left; margin: 0 0 6px; padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(217,180,106,.3); background: rgba(40,28,12,.6); color: #f3dfb4; font: 600 13px/1.3 Inter, Arial, sans-serif; cursor: pointer; }
+    #big-map .bm-r b { color: #d9b46a; margin-right: 6px; font-family: Cinzel, Georgia, serif; } #big-map .bm-r small { display: block; margin-top: 3px; color: #9ff0ff; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    #big-map .lock { color: rgba(243,223,180,.4); font-style: italic; } #big-map button[disabled] { cursor: default; } #big-map .bm-t:not([disabled]):hover, #big-map .bm-r:not([disabled]):hover, #big-map .bm-t.gp-focus, #big-map .bm-r.gp-focus, #big-map .bm-t:focus-visible, #big-map .bm-r:focus-visible { background: rgba(120,80,20,.75); border-color: #ffd98a; outline: 2px solid #9ff0ff; }
+    #big-map .bm-no { font: italic 13px Georgia, serif; color: #b8a47a; } #big-map .bm-k { margin: 0; padding: 8px 18px 12px; font: 600 11px Inter, Arial, sans-serif; letter-spacing: .08em; color: #b8a47a; text-transform: uppercase; border-top: 1px solid rgba(217,180,106,.25); }
+    @media (max-width: 760px) { #big-map .bm-b { grid-template-columns: 1fr; } }
     #ptl-diary { position: fixed; inset: 0; z-index: 2147481000; display: none; align-items: center; justify-content: center; background: rgba(4,3,10,.72); backdrop-filter: blur(4px); }
     #ptl-diary.open { display: flex; }
     #ptl-diary .dy-c { width: min(1180px, 94vw); max-height: 92vh; display: flex; flex-direction: column; border: 1px solid #d9b46a; border-radius: 12px; background: linear-gradient(180deg, #1c1408, #0e0a06); box-shadow: 0 20px 70px rgba(0,0,0,.7), inset 0 0 60px rgba(120,80,20,.25); color: #f3dfb4; overflow: hidden; }
@@ -1867,6 +1884,30 @@ const collections = [
     const pul = .6 + .4 * Math.sin(simT * 4); x.save(); x.strokeStyle = `rgba(120,40,5,${.35 * pul})`; x.lineWidth = 2; x.beginPath(); x.arc(px, py, 14 + 4 * pul, 0, 7); x.stroke(); x.restore();
     mapMarker(x, px, py, Math.atan2(-Math.sin(yaw), Math.cos(yaw)), out ? 'rgba(255,60,20,.9)' : null);
   }
+  /* v69 · MAPA GRANDE de cuero (M · OPTIONS): el mapa a pantalla, con viaje rápido y las tierras de los recuerdos */
+  const BM = { el: null };
+  function bigMapOpen() {
+    if (BM.el && BM.el.classList.contains('open')) { bigMapClose(); return; }
+    const D = MAP_DEF[currentZone]; if (!D || !(typeof QS !== 'undefined' && QS.on())) { showToast('Aquí no hay mapa de cuero.', 2200); return; } if (CINE.on || transitionBusy) return;
+    if (!MAPQ.bg) { MAPQ.layers = mapBuild(currentZone); MAPQ.zone = currentZone; MAPQ.bg = mapCompose(D); }
+    if (!BM.el) { const d = document.createElement('div'); d.id = 'big-map'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+      d.innerHTML = '<div class="bm-c"><div class="bm-h"><h2>Mapa de cuero</h2><span class="bm-s"></span><button type="button" class="bm-x" aria-label="Cerrar">×</button></div><div class="bm-b"><div class="bm-m"><canvas width="1008" height="672"></canvas><div class="bm-pins"></div></div><div class="bm-side"><h3>Viaje rápido</h3><div class="bm-tl"></div><h3>Tierras de los recuerdos</h3><div class="bm-rl"></div></div></div><p class="bm-k">Cruceta: elegir · ✕/A: viajar · ○/B · OPTIONS · M · Esc: cerrar</p></div>';
+      document.body.appendChild(d); BM.el = d; ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true })); d.querySelector('.bm-x').onclick = bigMapClose; }
+    const el = BM.el, cv = el.querySelector('canvas'), x = cv.getContext('2d'), sc = cv.width / MAPQ.W; x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, cv.width, cv.height); x.drawImage(MAPQ.bg, 0, 0, cv.width, cv.height);
+    const pos = AV.root && AV.root.visible ? AV.root.position : camera.position; let [px, py] = mapXY(D, pos.x, pos.z); x.save(); x.scale(sc, sc); mapMarker(x, Math.max(22, Math.min(MAPQ.W - 22, px)), Math.max(22, Math.min(MAPQ.H - 22, py)), Math.atan2(-Math.sin(yaw), Math.cos(yaw)), null); x.restore();
+    const can = currentZone === 'sotano' && typeof QB !== 'undefined' && QB.canTravel && QB.canTravel(), pts = currentZone === 'sotano' && typeof QB !== 'undefined' && QB.travelPts ? QB.travelPts() : [];
+    el.querySelector('.bm-s').textContent = currentZone === 'sotano' ? (can ? 'Toca un punto para viajar' : 'El viaje rápido no funciona dentro de un recuerdo') : '';
+    const pins = el.querySelector('.bm-pins'), tl = el.querySelector('.bm-tl'), rl = el.querySelector('.bm-rl');
+    pins.innerHTML = pts.filter((p) => p.ok).map((p) => { const [qx, qy] = mapXY(D, p.x, p.z); return `<button type="button" class="bm-pin" data-id="${p.id}" style="left:${(Math.max(22, Math.min(MAPQ.W - 22, qx)) / MAPQ.W * 100).toFixed(2)}%;top:${(Math.max(22, Math.min(MAPQ.H - 22, qy)) / MAPQ.H * 100).toFixed(2)}%" title="${p.n}" aria-label="${p.n}"${can ? '' : ' disabled'}></button>`; }).join('');
+    tl.innerHTML = pts.length ? pts.map((p) => `<button type="button" class="bm-t${p.ok ? '' : ' lock'}" data-id="${p.id}"${p.ok && can ? '' : ' disabled'}>${p.ok ? p.n : 'Lugar aún sin descubrir'}</button>`).join('') : '<p class="bm-no">Solo dentro de Patlānāxōlōmeh.</p>';
+    const rg = currentZone === 'sotano' && typeof QB !== 'undefined' && QB.regions ? QB.regions() : [];
+    rl.innerHTML = rg.length ? rg.map((r) => `<button type="button" class="bm-r${r.ok ? '' : ' lock'}" data-r="${r.i}"${r.replay && can ? '' : ' disabled'}><b>Acto ${r.acto}</b> ${r.ok ? r.n : '· · ·'}${r.replay ? '<small>Volver a vivir</small>' : ''}</button>`).join('') : '<p class="bm-no">Se descubren con el Viejo Ahuehuete.</p>';
+    el.querySelectorAll('[data-id]').forEach((b) => b.onclick = () => { if (QB.travel(b.dataset.id)) bigMapClose(); });
+    el.querySelectorAll('[data-r]').forEach((b) => b.onclick = () => { bigMapClose(); setTimeout(() => QB.replay(+b.dataset.r), 120); });
+    keys.clear(); el.classList.add('open'); document.body.classList.add('lab-ui-open'); try { initSFX(); labWing.tone([330, 440], 'triangle', .12, .03); } catch (e) {}
+    const f = el.querySelector('.bm-t:not([disabled])') || el.querySelector('.bm-x'); setTimeout(() => { try { gpSetFocus(f); } catch (e) {} }, 60);
+  }
+  function bigMapClose() { if (!BM.el) return; BM.el.classList.remove('open'); if (GP.focus && BM.el.contains(GP.focus)) gpSetFocus(null); if (!document.querySelector('.open[aria-modal="true"]:not(#big-map), #qs-modal.open')) document.body.classList.remove('lab-ui-open'); }
   function axvHud() {
     if (AXV.el) return AXV.el; const el = document.createElement('div'); el.id = 'axv-hud';
     el.innerHTML = `<div class="axv-map" aria-label="Mapa de cuero"><canvas width="504" height="336"></canvas></div><div class="axv-chg"><span class="axv-lbl">Carga del puño</span><div class="axv-bar"><i></i></div></div><div class="axv-his" title="Histamina: se consume al correr o nadar rápido"><span class="axv-lbl">Histamina</span><div class="axv-bar"><i></i></div></div><div class="axv-hearts" aria-label="Vitalidad">${Array.from({ length: 23 }, () => '<b>&#10084;</b>').join('')}</div>`;
@@ -4611,6 +4652,9 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (AV.cine) { if (['Escape', 'Enter', ' '].includes(event.key)) { event.preventDefault(); avSkip(); } return; }   // v34
     if (event.key.toLowerCase() === 'v' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { avToggle(); }
     if (event.key.toLowerCase() === 'h' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { holoToggle(); }   // v40: reloj holográfico
+    if (BM.el && BM.el.classList.contains('open')) { const k = event.key; if (k === 'Escape' || k === 'Backspace' || k.toLowerCase() === 'm') { event.preventDefault(); bigMapClose(); return; } if (k === 'Enter' || k === ' ') { event.preventDefault(); if (document.activeElement && BM.el.contains(document.activeElement)) document.activeElement.click(); return; }
+      if (/^Arrow/.test(k)) { event.preventDefault(); try { gpMoveFocus(BM.el, k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); } catch (e) {} return; } return; }
+    if (event.key.toLowerCase() === 'm' && !event.repeat && !FLY.on && !event.ctrlKey && !event.metaKey && !(event.target && event.target.matches && event.target.matches('input, textarea')) && !document.body.classList.contains('lab-ui-open')) { if (MAP_DEF[currentZone] && typeof QS !== 'undefined' && QS.on()) { event.preventDefault(); bigMapOpen(); return; } }
     if (typeof QB !== 'undefined' && QB.diaryKey && QB.diaryKey(event)) return;
     if (key0j(event)) return;
     if (EXQ.el && EXQ.el.classList.contains('open')) { event.preventDefault(); const b = [...EXQ.el.querySelectorAll('button')], f = b.indexOf(document.activeElement);
@@ -4694,7 +4738,8 @@ else setCamera(0, 1.72, 60, 0, 0);
       else if (!targetObj) phyJump(); else gpKey('Enter');   // v42: ✕/A brinca si no hay nada que abrir
       gpRumble(g);
     }
-    if (down(1) || down(9)) { gpKey('Escape'); gpRumble(g, .15, .3, 50); }   // ○ / B · OPTIONS / MENU
+    if (down(1) || (down(9) && ui)) { gpKey('Escape'); gpRumble(g, .15, .3, 50); }   // ○ / B (y OPTIONS con un menú abierto)
+    else if (down(9) && !ui) { if (MAP_DEF[currentZone] && typeof QS !== 'undefined' && QS.on()) bigMapOpen(); else gpKey('Escape'); }   /* v69: OPTIONS = mapa grande de cuero */
     GP.l2 = !ui && !!B[6]; GP.up = !ui && FLY.on && !!B[0]; GP.down = !ui && FLY.on && !!B[6];        // v50: en vuelo ✕/A sube y L2 baja
     if (down(6) && !ui && !FLY.on && !(B[7] && typeof QB !== 'undefined' && QB.trainOn && QB.trainOn())) gpKey('f');                                // L2: poder azul (v49)
     if (down(2) && !ui) { if (typeof QB !== 'undefined' && QB.btOn && QB.btOn() && QB.btHug()) {} else gpKey(FLY.on ? 'm' : 'e'); }                           // □ / X: interactuar (alternativo); en vuelo, tomarse de la mano
@@ -8471,6 +8516,21 @@ renderLyrics();
     /* v55 · una sola canción a la vez: las piezas de escena (Tango Crepuscular y las que vengan para cada escenario) tienen prioridad;
        el Vals del Bosque espera a que terminen para comenzar (o se retira suavemente si una empieza) */
     const MUSIC = { prio: new Set(), busy() { for (const a of this.prio) if (a && !a.paused && !a.ended) return true; return false; } };
+    /* v69 · MÚSICA POR REGIÓN: si existe el archivo en audio/patlanaxolomeh/musica/, suena en bucle al entrar a la región (con fundido);
+       si todavía no existe, la región queda como antes (silencio o el vals). Así basta con copiar las canciones de Suno a esa carpeta. */
+    const RMUS = { a: null, name: '', want: '', miss: new Set() };
+    function regionMusic(name) {
+      RMUS.want = name || ''; if (RMUS.name === RMUS.want) return; const old = RMUS.a; RMUS.name = RMUS.want; RMUS.a = null;
+      if (old) { MUSIC.prio.delete(old); const v0 = old.volume, t0 = performance.now(); const f = () => { const k = Math.min(1, (performance.now() - t0) / 1600); old.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(f); else old.pause(); }; f(); }
+      if (!RMUS.want || RMUS.miss.has(RMUS.want)) return; const nm = RMUS.want, a = new Audio(encodeURI('audio/patlanaxolomeh/musica/' + nm + '.mp3')); a.loop = true; a.volume = 0;
+      a.addEventListener('error', () => { RMUS.miss.add(nm); MUSIC.prio.delete(a); if (RMUS.a === a) RMUS.a = null; }, { once: true });
+      a.play().then(() => { if (RMUS.a !== a) { a.pause(); return; } MUSIC.prio.add(a); const t0 = performance.now(), f = () => { if (RMUS.a !== a) return; const k = Math.min(1, (performance.now() - t0) / 2200); a.volume = (ambientOn ? .8 : 0) * k; if (k < 1) requestAnimationFrame(f); }; f(); }).catch(() => {}); RMUS.a = a;
+    }
+    setInterval(() => { if (currentZone !== 'sotano' && RMUS.name) regionMusic(''); }, 1000);
+    function regionMusicTick() { if (RMUS.a) { if (!ambientOn) RMUS.a.volume = 0; else if (RMUS.lastAmb === false) RMUS.a.volume = .8; } RMUS.lastAmb = ambientOn;
+      if (currentZone !== 'sotano') { if (RMUS.name) regionMusic(''); return; }
+      const want = PL.on ? 'PLAYA_DE_LOS_CUARZOS' : SK.on ? 'PATIO_DEL_CIELO' : SV.on ? 'SANTUARIOS_DE_LOS_ELEMENTOS' : BT.on ? (BT.lotK || BT.ph === 'estallido' ? 'FLOR_DE_LOTO_SUPREMA' : 'LLANURA_DE_LAS_SOMBRAS') : DR.on ? 'ALDEA_DEL_VALLE' : WD.on ? '' : S.lake ? 'LAGO_DE_LAS_DOS_LUNAS' : (!TT.on && camera.position.z > MOUTH_Z && !(SND && SND.hush)) ? 'CAVERNA_DE_LOS_CUARZOS' : '';
+      if (want !== RMUS.name) regionMusic(want); }
     function themeStep(dt, want) {
       const busy = MUSIC.busy(); want = want && !busy;
       if (want && !THEME.a) { THEME.a = new Audio(encodeURI("audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/02._Vals_Del_Bosque.mp3")); THEME.a.loop = true; THEME.a.volume = 0; }
@@ -8660,7 +8720,7 @@ renderLyrics();
         document.body.classList.toggle('qb-cine', !!CINE.on);
         clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
         if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
-        lotusBob(t); boatUpdate(t, dt); swordStep(dt); elemUpdate(t, dt); btUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+        lotusBob(t); boatUpdate(t, dt); swordStep(dt); elemUpdate(t, dt); btUpdate(t, dt); try { regionMusicTick(); } catch (e) {} titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
       });
       setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
       setTimeout(() => { if (currentZone !== 'sotano') return; const sup = typeof QS !== 'undefined' && QS.on(); if (sup && /[?&]final=1/.test(location.search)) { S.done = true; finaleStart(); return; } if ((o.from === 'elevcab' || o.title) && sup) titleStart(); else arrivalCine(); }, 350);
@@ -9293,6 +9353,37 @@ renderLyrics();
         memoryShowCustom('El sueño compartido · La caverna', ['Ella despertó en la caverna, a la luz de los cuarzos.', 'Él había aprendido a volar solo, siendo niño, después de caer del acantilado; un sabio lo rescató del mar y lo crió en esta misma caverna.', 'Ahora, poco a poco y con toda la paciencia del mundo, le enseñó a ella a volar de nuevo.', 'Desde entonces la llamaron la Maestra de los Elementos, y a él, su guardián.'], 6, () => { setTimeout(() => { if (DR.npc && !DR.on) Object.values(DR.npc).forEach((n) => { n.r.visible = false; }); }, 20000); showToast('Vuelve con el Viejo Ahuehuete: tiene algo que contarles sobre la capilla.', 5200); });
       });
     }
+    /* v69 · VIAJE RÁPIDO desde el mapa grande: el muelle, el Ahuehuete y cada cuarzo ya ganado se vuelven puntos de viaje.
+       Las tierras de los recuerdos (playa, patio del cielo, santuarios, llanura) se pueden volver a vivir desde el mapa. */
+    const TRAVEL = [
+      { id: 'muelle', n: 'Muelle de la caverna', x: RIVER_W / 2 + 2.2, z: DOCK.z + 5, ok: () => true },
+      { id: 'ahu', n: 'El Viejo Ahuehuete', x: AHU.x + 6, z: AHU.z + 7, ok: () => PTL.s && PTL.s.met },
+      { id: 'q0', n: 'Cuarzo de la caverna', x: -11, z: -50, ok: () => PTL.s && PTL.s.got[0] },
+      { id: 'q1', n: 'Cuarzo del bosque norte', x: -58, z: -202, ok: () => PTL.s && PTL.s.got[1] },
+      { id: 'q2', n: 'Mirador del Lago de las Dos Lunas', x: 34, z: EDGE_Z + 9, ok: () => PTL.s && PTL.s.got[2] },
+      { id: 'q3', n: 'La capilla del reloj', x: CHAPEL.x + 11, z: CHAPEL.z, ok: () => PTL.s && PTL.s.got[3] },
+      { id: 'q4', n: 'Borde del acantilado (la niebla)', x: 46, z: EDGE_Z + 9, ok: () => PTL.s && PTL.s.got[4] },
+      { id: 'q5', n: 'La colina frente al Instituto', x: 6, z: -40, ok: () => PTL.s && PTL.s.got[5] }
+    ];
+    function travelOK() { return currentZone === 'sotano' && !!PTL.s && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on) && !CINE.on && !TT.on && !PTL.busy && !transitionBusy; }
+    function travelPts() { return TRAVEL.map((t) => ({ id: t.id, n: t.n, x: t.x, z: t.z, ok: !!t.ok() })); }
+    function travelGo(id) {
+      const T = TRAVEL.find((t) => t.id === id); if (!T || !T.ok() || !travelOK()) return false;
+      dreamFade(() => { FLY.on = false; S.lake = false; AXV.swimK = 0; if (S.forestBounds) zoneBounds = { ...S.forestBounds }; vel.set(0, 0, 0); PHY.vy = 0; PHY.foot = 0;
+        const yw = T.id === 'ahu' ? Math.atan2(6, 7) : yaw; setCamera(T.x, BASE_EYE + .3, T.z, yw, 0); S.outTitle = -1; try { initSFX(); labWing.tone([392, 587, 784], 'sine', .2, .04); } catch (e) {} showToast(`🗺️ Viajaste a <b>${T.n}</b>.`, 2600); });
+      return true;
+    }
+    const REGIONS = [
+      { k: 'playa', n: 'La Playa de los Cuarzos', acto: 'II', ok: () => PTL.s.playa, go: () => playaStart() },
+      { k: 'colina', n: 'La colina de la niña', acto: 'III', ok: () => PTL.s.sky, go: null },
+      { k: 'cielo', n: 'El Patio del Cielo', acto: 'IV', ok: () => PTL.s.sky, go: () => skyStart() },
+      { k: 'santuarios', n: 'Los Santuarios de los Elementos', acto: 'V', ok: () => PTL.s.elem, go: () => elemStart() },
+      { k: 'aldea', n: 'La Aldea del Valle', acto: 'VI', ok: () => PTL.s.dream, go: null },
+      { k: 'llanura', n: 'La Llanura de las Sombras', acto: 'VII', ok: () => PTL.s.batalla, go: () => btStart() },
+      { k: 'capilla', n: 'La capilla del acantilado', acto: 'VIII', ok: () => PTL.s.wed, go: null }
+    ];
+    function regionList() { return PTL.s ? REGIONS.map((r, i) => ({ i, n: r.n, acto: r.acto, ok: !!r.ok(), replay: !!(r.ok() && r.go) })) : []; }
+    function regionReplay(i) { const r = REGIONS[i]; if (!r || !r.go || !r.ok() || !travelOK()) return false; r.go(); return true; }
     /* v68 · DIARIO DE RECUERDOS (J · Share): las pinturas y los textos ya vividos, en el orden de la vida (no en el de la recolección) */
     const DKEY = () => 'institutoQuimera.patla.diario.' + avKey();
     function diaryLoad() { try { return JSON.parse(localStorage.getItem(DKEY()) || '{}'); } catch (e) { return {}; } }
@@ -10276,6 +10367,7 @@ renderLyrics();
     function locked() { return currentZone === 'sotano' && (S.lock || !!PTL.busy); }
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
     return { build, board, locked, onLeave, playaPose: () => playaPose() || skyPose() || btPose() || swordPose(), dreamOn: () => DR.on || WD.on || PL.on || SK.on || SV.on || BT.on, trainOn: () => PL.on || SK.on || BT.on, elemOn: () => SV.on, elemQ: () => elemCycle(), btOn: () => BT.on, btMax: () => btMax(), btHug: () => btHug(),
+      travelPts: () => travelPts(), travel: (id) => travelGo(id), regions: () => regionList(), replay: (k) => regionReplay(k), canTravel: () => travelOK(),
       diary: () => diaryOpen(), diaryKey: (ev) => diaryKey(ev), diaryOpen: () => !!(DG.el && DG.el.classList.contains('open')),
       charge: () => { const dbl = keys.has('shift'), ok = PTL.s && (PTL.s.punch || PL.ph === 'bunker'); if (PL.on && ok) return { v: PL.ch, dbl }; if (BT.on && avKey() === 'xib' && ok) return { v: BT.gch || 0, dbl }; if (SK.on && (SK.ph === 'carga' || SK.ph === 'exceso')) return { v: SK.ch / 1.18, label: 'Energía de la espada' }; return null; }, inLake: () => !!S.lake && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on), finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
