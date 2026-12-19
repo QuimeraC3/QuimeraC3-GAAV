@@ -1248,7 +1248,9 @@ function setLoader(p, msg) {
       import('three/addons/utils/BufferGeometryUtils.js'),
       import('three/addons/loaders/GLTFLoader.js')
     ]);
-    await start(THREE, { EffectComposer: ec.EffectComposer, RenderPass: rp.RenderPass, UnrealBloomPass: ub.UnrealBloomPass, OutputPass: op.OutputPass, ShaderPass: sp.ShaderPass, mergeGeometries: bu.mergeGeometries, GLTFLoader: gl.GLTFLoader });
+    if (new URLSearchParams(location.search).has('gtao')) window.__GTAO = true;
+    let gt = null; try { gt = await import('three/addons/postprocessing/GTAOPass.js'); } catch (e) { console.warn('GTAO no disponible', e); }
+    await start(THREE, { EffectComposer: ec.EffectComposer, RenderPass: rp.RenderPass, UnrealBloomPass: ub.UnrealBloomPass, OutputPass: op.OutputPass, ShaderPass: sp.ShaderPass, mergeGeometries: bu.mergeGeometries, GLTFLoader: gl.GLTFLoader, GTAOPass: gt && gt.GTAOPass });
   } catch (err) {
     console.error(err);
     $('webgl-fallback').classList.add('show');
@@ -1403,7 +1405,7 @@ const collections = [
   function makeGizmogwai(THREE, opt = {}) {
     let aura = null;
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
-    const G = new THREE.Group(); G.name = 'DrGizMOgwai';
+    const G = new THREE.Group(); G.name = 'DrGizMOgwai'; G.userData.noDet = true;
     const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
     const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   
@@ -2526,7 +2528,8 @@ function drawSpectrumLoop() {
 }
 
   function showToast(message, ms = 2600) {
-    toast.textContent = message;
+    /* v71: los avisos del juego pueden llevar negritas (<b>); se interpretan solo si únicamente contienen esas etiquetas */
+    const m = String(message), tags = m.match(/<[^>]*>/g) || []; if (tags.length && tags.every((t) => /^<\/?(b|strong|i|em|br)( style="color:#[0-9a-fA-F]{3,6}")?\s*\/?>$/.test(t))) toast.innerHTML = m; else toast.textContent = m;
     toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), ms);
@@ -3243,6 +3246,7 @@ function drawSpectrumLoop() {
     composer = new A.EffectComposer(renderer, rt);
     composer.setPixelRatio(pr); composer.setSize(w, h);
     renderPass = new A.RenderPass(scene, camera); composer.addPass(renderPass);
+    if (A.GTAOPass && Q.level >= 3 && window.__GTAO) {   /* v71: desactivado por defecto (los brillos de sprite dejan cuadros negros); ?gtao lo activa para pruebas */ try { const ao = new A.GTAOPass(scene, camera, w, h); ao.blendIntensity = .85; ao.updateGtaoMaterial({ radius: .6, distanceExponent: 1.6, thickness: 1.2, scale: 1, samples: 12 }); composer.addPass(ao); } catch (e) { console.warn('GTAO', e); } }   /* v71: oclusión ambiental (Ultra) */
     sanitizePass = new A.ShaderPass(SANITIZE); composer.addPass(sanitizePass);
     bloomPass = new A.UnrealBloomPass(new THREE.Vector2(w, h), .55, .7, .98); bloomPass.enabled = Q.bloom[Q.level]; composer.addPass(bloomPass);
     outputPass = new A.OutputPass(); composer.addPass(outputPass);
@@ -4673,6 +4677,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (event.key === ' ' && FLY.on) { event.preventDefault(); keys.add(' '); return; }
     if (event.key === ' ' && !targetObj) { event.preventDefault(); if (!event.repeat) phyJump(); return; }   // v42: barra espaciadora = brincar (si no hay nada que abrir enfrente)
     if (key === 'q' && !event.repeat && typeof QB !== 'undefined' && QB.elemOn && QB.elemOn()) { QB.elemQ(); return; }
+    if (key === 't' && !event.repeat && typeof QB !== 'undefined' && !(QB.btOn && QB.btOn()) && QB.fwMax && QB.fwMax()) return;
+    if (key === 'q' && !event.repeat && typeof QB !== 'undefined' && !(QB.elemOn && QB.elemOn()) && QB.fwQ && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { QB.fwQ(); return; }
     if ((key === 't' || key === 'e') && !event.repeat && typeof QB !== 'undefined' && QB.btOn && QB.btOn()) { if (key === 't') { QB.btMax(); return; } if (QB.btHug()) return; }   /* v67: T = poder máximo · E = abrazar (última batalla) */   /* v66: Q cambia de elemento en el Acto V */
     if (key === 'l' && !event.repeat && !event.ctrlKey && !event.metaKey) { lampToggle(); return; }       // v42: lámpara de la frente
     if (key === 'f' && !event.ctrlKey && !event.metaKey) { keys.add('f'); if (!event.repeat && typeof QB !== 'undefined' && QB.power) QB.power(); return; }   // v49: poder azul
@@ -4741,7 +4747,10 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (down(1) || (down(9) && ui)) { gpKey('Escape'); gpRumble(g, .15, .3, 50); }   // ○ / B (y OPTIONS con un menú abierto)
     else if (down(9) && !ui) { if (MAP_DEF[currentZone] && typeof QS !== 'undefined' && QS.on()) bigMapOpen(); else gpKey('Escape'); }   /* v69: OPTIONS = mapa grande de cuero */
     GP.l2 = !ui && !!B[6]; GP.up = !ui && FLY.on && !!B[0]; GP.down = !ui && FLY.on && !!B[6];        // v50: en vuelo ✕/A sube y L2 baja
-    if (down(6) && !ui && !FLY.on && !(B[7] && typeof QB !== 'undefined' && QB.trainOn && QB.trainOn())) gpKey('f');                                // L2: poder azul (v49)
+    { const fwP = !ui && !FLY.on && typeof QB !== 'undefined' && QB.fwPunchOK && QB.fwPunchOK();   /* v71: en el mundo abierto, L2 tocado = espada · L2 sostenido = puño cargado */
+      if (fwP) { if (down(6)) { GP.l2T = now; GP.l2G = false; } if (B[6] && GP.l2T && !GP.l2G && now - GP.l2T > 300) { GP.l2G = true; keys.add('g'); } if (!B[6] && P[6] && GP.l2T) { if (GP.l2G) keys.delete('g'); else gpKey('f'); GP.l2T = 0; GP.l2G = false; } }
+      else { if (GP.l2G) { keys.delete('g'); GP.l2G = false; } GP.l2T = 0; if (down(6) && !ui && !FLY.on && !(B[7] && typeof QB !== 'undefined' && QB.trainOn && QB.trainOn())) gpKey('f'); } }
+    if (down(10) && !ui && typeof QB !== 'undefined' && QB.fwQ) QB.fwQ();   /* v71: L3 = cambiar de elemento (Chippewa 'Ol) */                                // L2: poder azul (v49)
     if (down(2) && !ui) { if (typeof QB !== 'undefined' && QB.btOn && QB.btOn() && QB.btHug()) {} else gpKey(FLY.on ? 'm' : 'e'); }                           // □ / X: interactuar (alternativo); en vuelo, tomarse de la mano
     if (ui) { if (down(4)) gpKey('PageUp'); if (down(5)) gpKey('PageDown'); }
     GP.rev = !ui && !!B[4];   // L1 sostenido: ver a tu ajolote de frente
@@ -4750,7 +4759,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (down(5) && !ui) { if (typeof QB !== 'undefined' && QB.elemOn && QB.elemOn()) QB.elemQ(); else lampToggle(); }                                         // R1/RB: lámpara de la frente (v42)
     if (down(3) && !ui) gpKey('h');                                          // △/Y: reloj holográfico del ajolote
     if (down(8)) GP.shT = now; if (B[8] && GP.shT && now - GP.shT > 700) { GP.shT = 0; showToast(gpHelp(), 9000); } if (!B[8] && P[8] && GP.shT) { GP.shT = 0; if (typeof QB !== 'undefined' && QB.diary && currentZone === 'sotano') QB.diary(); else showToast(gpHelp(), 7000); }   /* v68: SHARE breve = diario de recuerdos · sostenido = ayuda de controles */                     // SHARE/VIEW o △/Y: ayuda de controles
-    if (down(17)) { if (typeof QB !== 'undefined' && QB.btOn && QB.btOn()) QB.btMax(); else if (!TP.dev) tpClick(); }   /* v67: en la última batalla, pulsar el touchpad = PODER MÁXIMO */                                      // v63: pulsar el touchpad = clic (sin WebHID, en el cursor o al centro)
+    if (down(17)) { if (typeof QB !== 'undefined' && QB.btOn && QB.btOn()) QB.btMax(); else if (!ui && typeof QB !== 'undefined' && QB.fwMax && QB.fwMax()) {} else if (!TP.dev) tpClick(); }   /* v67: en la última batalla, pulsar el touchpad = PODER MÁXIMO */                                      // v63: pulsar el touchpad = clic (sin WebHID, en el cursor o al centro)
     GP.prev = B;
   }
   window.addEventListener('gamepadconnected', (e) => {
@@ -8720,7 +8729,7 @@ renderLyrics();
         document.body.classList.toggle('qb-cine', !!CINE.on);
         clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
         if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
-        lotusBob(t); boatUpdate(t, dt); acUpdate(t, dt); ahUpdate(t, dt); swordStep(dt); elemUpdate(t, dt); btUpdate(t, dt); try { regionMusicTick(); } catch (e) {} titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+        lotusBob(t); boatUpdate(t, dt); try { fwUpdate(t, dt); } catch (e) { if (!FW.err) { FW.err = 1; console.warn('FW', e); } } acUpdate(t, dt); ahUpdate(t, dt); swordStep(dt); elemUpdate(t, dt); btUpdate(t, dt); try { regionMusicTick(); } catch (e) {} titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
       });
       setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
       setTimeout(() => { if (currentZone !== 'sotano') return; const sup = typeof QS !== 'undefined' && QS.on(); if (sup && /[?&]final=1/.test(location.search)) { S.done = true; finaleStart(); return; } if ((o.from === 'elevcab' || o.title) && sup) titleStart(); else arrivalCine(); }, 350);
@@ -9122,7 +9131,7 @@ renderLyrics();
       if (performance.now() < PTL.cool) return; if (AXV.his < .22) { showToast('Te falta aliento para tu poder.', 2200); return; }
       AXV.his -= .22; PTL.cool = performance.now() + 1100; AV.powerFx = 1;
       try { labWing.tone(isXib() ? [880, 1320, 1760] : [440, 660, 880], 'sine', .14, .04); } catch (e) {}
-      if (isXib()) swordSwing(); else { PTL.bubble = 5; const P = camera.position, f = PTL.fogs.find((f) => f.alive > .5 && Math.hypot(P.x - f.x, P.z - f.z) < f.r + 7);
+      if (isXib()) { swordSwing(); setTimeout(() => fwArc(), 300); } else if (PTL.s.elem && FW.el >= 0) { fwWave(FW.el, 7); } else { PTL.bubble = 5; fwWave(-1, 3.2); const P = camera.position, f = PTL.fogs.find((f) => f.alive > .5 && Math.hypot(P.x - f.x, P.z - f.z) < f.r + 7);
         if (f) { f.alive = 0; PTL.s.fogGone = true; ptlSave(); ptlRefresh(); showToast('¡El agua y el aire de tu Escudo de los Elementos disipan la Niebla del Olvido!', 3400); if (gradePass) gradePass.uniforms.uFlash.value = .35; }
         else showToast('Escudo de los Elementos: la niebla no te alcanza y flotas al caer.', 2600); }
     }
@@ -9195,7 +9204,7 @@ renderLyrics();
       for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dz * dz > 5) continue; const x2 = cx + dx, z2 = cz + dz; if (x2 < 0 || z2 < 0 || x2 > 79 || z2 > 119) continue; const k = x2 + z2 * 80; if (!PTL.ex[k]) { PTL.ex[k] = 1; ch = true; } }
       if (ch) { MAPQ.dirty = true; clearTimeout(PTL.exT); PTL.exT = setTimeout(() => { let b = ''; for (let i = 0; i < PTL.ex.length; i++) b += String.fromCharCode(PTL.ex[i]); s.ex = btoa(b); ptlSave(); }, 1500); }
     }
-    if (DEBUG) window.__PTL = { ac: () => acStart(), acS: () => ({ on: AC.on, ph: AC.ph, t: +AC.t.toFixed(1), taps: AC.taps }), acSet: (o) => Object.assign(AC, o), acTap: () => acTapped(), ah: () => ahStart(), ahS: () => ({ on: AH.on, ph: AH.ph }), ahSet: (o) => Object.assign(AH, o), act: () => AC.on ? 'AC' : AH.on ? 'AH' : PL.on ? 'PL' : SK.on ? 'SK' : SV.on ? 'SV' : BT.on ? 'BT' : DR.on ? 'DR' : WD.on ? 'WD' : '', endAct: () => { if (AC.on) acEnd(); else if (AH.on) ahEnd(); else if (PL.on) playaEnd(); else if (SK.on) skyEnd(); else if (SV.on) elemEnd(); else if (BT.on) btEnd(); else if (DR.on) dreamEnd(); else if (WD.on) wedEnd(); }, bt: () => btStart(), btS: () => ({ on: BT.on, ph: BT.ph, kills: BT.kills, alive: BT.sh.length, broken: BT.broken, hugged: BT.hugged, lotK: +(BT.lotK || 0).toFixed(2), oh: BT.oh, h: AXV.hearts, s: PTL.s.batalla }), btKillN: (n) => { BT.sh.filter((s) => s.kind !== 'coloso').slice(0, n).forEach((s) => btKill(s)); }, btAtk: () => { BT.cool = 0; btAttack(); }, btMax: () => btMax(), btHug: () => btHug(), btSet: (o) => Object.assign(BT, o), elem: () => elemStart(), sv: () => ({ on: SV.on, ph: SV.ph, cur: SV.cur, learned: SV.learned.slice(), done: SV.done.slice(), ch: +SV.ch.toFixed(2), distr: SV.distr, s: PTL.s.elem }), svTo: (i, o = 9) => { const p = SV.sh[i].p, f = new THREE.Vector3(-Math.sin(ELEM[i].a), 0, -Math.cos(ELEM[i].a)); setCamera(p.x + f.x * o, BASE_EYE, p.z + f.z * o, Math.atan2(f.x, f.z), 0); }, svWave: () => { SV.cool = 0; elemWave(); }, svCh: (v) => { SV.ch = v; }, sw: () => swordSwing(), swT: (t) => { swordMesh(); SWD.t = t; }, rel: () => ({ rel: ptlRelease(), on: PTL.q.map((q) => q.on), call: PTL.s.call }), sky: () => skyStart(), sk: () => ({ on: SK.on, ph: SK.ph, ring: SK.ring, hits: SK.hits, ch: +SK.ch.toFixed(2), sw: SK.sword && SK.sword.visible, s: { sky: PTL.s.sky, sword: PTL.s.sword } }), skRing: () => { const r = SK.rings[SK.ring]; if (r) skyRingDone(r); }, skLand: () => skyLanded(), skTo: (i) => { const d = SK.dum[i].g.position; setCamera(d.x, BASE_EYE, d.z + 2.6, 0, 0); }, skSwing: () => { SK.swT = 0; skySwing(); }, skCh: (v) => { SK.ch = v; SK.hold = true; }, playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
+    if (DEBUG) window.__PTL = { fw: () => ({ c: FW.c, ob: FW.ob.map((r) => r.k + (r.done ? '*' : '')).join(','), sh: FW.sh.length, el: FW.el, gch: +FW.gch.toFixed(2) }), fwSpawn: () => { fwBuild(); fwSpawn(); }, fwPunch: (k, d) => fwPunch(k, d), fwWave: (i) => fwWave(i, 7), fwMax: () => fwMax(), fwQ: () => fwCycle(), ac: () => acStart(), acS: () => ({ on: AC.on, ph: AC.ph, t: +AC.t.toFixed(1), taps: AC.taps }), acSet: (o) => Object.assign(AC, o), acTap: () => acTapped(), ah: () => ahStart(), ahS: () => ({ on: AH.on, ph: AH.ph }), ahSet: (o) => Object.assign(AH, o), act: () => AC.on ? 'AC' : AH.on ? 'AH' : PL.on ? 'PL' : SK.on ? 'SK' : SV.on ? 'SV' : BT.on ? 'BT' : DR.on ? 'DR' : WD.on ? 'WD' : '', endAct: () => { if (AC.on) acEnd(); else if (AH.on) ahEnd(); else if (PL.on) playaEnd(); else if (SK.on) skyEnd(); else if (SV.on) elemEnd(); else if (BT.on) btEnd(); else if (DR.on) dreamEnd(); else if (WD.on) wedEnd(); }, bt: () => btStart(), btS: () => ({ on: BT.on, ph: BT.ph, kills: BT.kills, alive: BT.sh.length, broken: BT.broken, hugged: BT.hugged, lotK: +(BT.lotK || 0).toFixed(2), oh: BT.oh, h: AXV.hearts, s: PTL.s.batalla }), btKillN: (n) => { BT.sh.filter((s) => s.kind !== 'coloso').slice(0, n).forEach((s) => btKill(s)); }, btAtk: () => { BT.cool = 0; btAttack(); }, btMax: () => btMax(), btHug: () => btHug(), btSet: (o) => Object.assign(BT, o), elem: () => elemStart(), sv: () => ({ on: SV.on, ph: SV.ph, cur: SV.cur, learned: SV.learned.slice(), done: SV.done.slice(), ch: +SV.ch.toFixed(2), distr: SV.distr, s: PTL.s.elem }), svTo: (i, o = 9) => { const p = SV.sh[i].p, f = new THREE.Vector3(-Math.sin(ELEM[i].a), 0, -Math.cos(ELEM[i].a)); setCamera(p.x + f.x * o, BASE_EYE, p.z + f.z * o, Math.atan2(f.x, f.z), 0); }, svWave: () => { SV.cool = 0; elemWave(); }, svCh: (v) => { SV.ch = v; }, sw: () => swordSwing(), swT: (t) => { swordMesh(); SWD.t = t; }, rel: () => ({ rel: ptlRelease(), on: PTL.q.map((q) => q.on), call: PTL.s.call }), sky: () => skyStart(), sk: () => ({ on: SK.on, ph: SK.ph, ring: SK.ring, hits: SK.hits, ch: +SK.ch.toFixed(2), sw: SK.sword && SK.sword.visible, s: { sky: PTL.s.sky, sword: PTL.s.sword } }), skRing: () => { const r = SK.rings[SK.ring]; if (r) skyRingDone(r); }, skLand: () => skyLanded(), skTo: (i) => { const d = SK.dum[i].g.position; setCamera(d.x, BASE_EYE, d.z + 2.6, 0, 0); }, skSwing: () => { SK.swT = 0; skySwing(); }, skCh: (v) => { SK.ch = v; SK.hold = true; }, playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
     function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: i === ptlRelease() })), ex: PTL.ex, ahu: AHU } : null; }
 
     /* =====================================================================================
@@ -9361,6 +9370,7 @@ renderLyrics();
     const TRAVEL = [
       { id: 'muelle', n: 'Muelle de la caverna', x: RIVER_W / 2 + 2.2, z: DOCK.z + 5, ok: () => true },
       { id: 'ahu', n: 'El Viejo Ahuehuete', x: AHU.x + 6, z: AHU.z + 7, ok: () => PTL.s && PTL.s.met },
+      { id: 'claro', n: 'El Claro de los Guardianes', get x() { return FW.c ? FW.c.x + 4 : AHU.x; }, get z() { return FW.c ? FW.c.z + 4 : AHU.z; }, ok: () => PTL.s && PTL.s.power && !!FW.c },
       { id: 'q0', n: 'Cuarzo de la caverna', x: -11, z: -50, ok: () => PTL.s && PTL.s.got[0] },
       { id: 'q1', n: 'Cuarzo del bosque norte', x: -58, z: -202, ok: () => PTL.s && PTL.s.got[1] },
       { id: 'q2', n: 'Mirador del Lago de las Dos Lunas', x: 34, z: EDGE_Z + 9, ok: () => PTL.s && PTL.s.got[2] },
@@ -9860,6 +9870,110 @@ renderLyrics();
       if (SK.sage) { SK.sage.userData.og.material.opacity = .55 + .2 * Math.sin(t * 2.3); const dx = P.x - SK.sage.position.x, dz = P.z - SK.sage.position.z; SK.sage.rotation.y += (Math.atan2(dx, dz) - SK.sage.rotation.y) * Math.min(1, dt * 2); }
     }
     function skyPose() { if (!SK.on || !SK.sword || !SK.sword.visible) return null; const p = new THREE.Vector3(); SK.sword.getWorldPosition(p); return { ik: { R: p }, glow: SK.ph === 'carga' || SK.ph === 'exceso' ? .4 + SK.ch : .3 }; }
+
+    /* ---------- v71 · EL MUNDO ABIERTO PARA LUCIR LOS PODERES ----------
+       · El Claro de los Guardianes (junto al Ahuehuete): bloques de cuarzo que estallan con el puño de Xibalbá, un muñeco de paja para la espada,
+         rocas (Tierra), braseros (Fuego), linternas (Viento) y una fuente (Agua) para los elementos de Chippewa 'Ol. Todo vuelve a su sitio con el tiempo.
+       · Ecos de sombra: de noche, restos del éter negro rondan el bosque; al vencerlos se vuelven luciérnagas y devuelven aliento.
+       Controles: F · L2 espada / onda · G (mantener) · L2 sostenido = puño cargado · Shift + G o TOUCHPAD = golpe doble (búnker)
+                  Q · L3 = cambiar de elemento (Chippewa 'Ol, tras el Acto V) · TOUCHPAD = onda de los cuatro elementos */
+    const FW = { g: null, built: false, c: null, ob: [], sh: [], fl: [], spikes: [], el: -1, gch: 0, gHold: false, cool: 0, spawnT: 0, hurtT: 0, told: false };
+    const FWE = [{ k: 'tierra', n: 'Tierra', c: 0x9fd36a }, { k: 'agua', n: 'Agua', c: 0x5ab8ff }, { k: 'viento', n: 'Viento', c: 0xf0f8ff }, { k: 'fuego', n: 'Fuego', c: 0xff7a2a }];
+    function fwActive() { return currentZone === 'sotano' && !!PTL.s && PTL.s.met && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on) && !TT.on; }
+    function fwPunchOK() { return fwActive() && isXib() && !!PTL.s.punch; }
+    function fwBuild() {
+      if (FW.built && FW.world === world) return; FW.built = true; FW.world = world; const g = new THREE.Group(); world.add(g); FW.g = g; FW.ob = []; FW.sh = []; FW.fl = [];
+      /* el claro: el lugar más despejado cerca del Ahuehuete */
+      let best = null, bs = -1; for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2, d = 16 + (k % 3) * 6, c = { x: AHU.x + Math.cos(a) * d, z: AHU.z + Math.sin(a) * d }; if (c.z > MOUTH_Z - 10 || c.z < EDGE_Z + 20 || Math.hypot(c.x - CHAPEL.x, c.z - CHAPEL.z) < 30 || Math.hypot(c.x + 26, c.z + 28) < 30) continue;
+        let m = 1e9; colliders.forEach((o) => { if (o.r > 15) return; const s = Math.hypot(o.x - c.x, o.z - c.z) - o.r; if (s < m) m = s; }); if (m > bs) { bs = m; best = c; } }
+      FW.c = best || { x: AHU.x + 18, z: AHU.z + 8 }; const C = FW.c;
+      for (let i = colliders.length - 1; i >= 0; i--) { const o = colliders[i]; if (o.r < 3 && Math.hypot(o.x - C.x, o.z - C.z) < 9.5) colliders.splice(i, 1); }   // abre el claro
+      const M = (c, o = {}) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true, ...o }));
+      const ring = new THREE.Mesh(new THREE.RingGeometry(8.6, 9.2, 48), M(0x8a7e6a)); ring.rotation.x = -Math.PI / 2; ring.position.set(C.x, .03, C.z); g.add(ring);
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(8.6, 40), M(0x5c6e44)); disc.rotation.x = -Math.PI / 2; disc.position.set(C.x, .02, C.z); g.add(disc);
+      const stone = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.8, .35), M(0x7a7266)); stone.position.set(C.x, .9, C.z - 9.6); g.add(stone);
+      const add = (k, a, mk) => { const o = new THREE.Group(); o.position.set(C.x + Math.cos(a) * 6.2, 0, C.z + Math.sin(a) * 6.2); g.add(o); const r = { k, o, a, done: 0, t: 0, v: new THREE.Vector3() }; mk(o, r); FW.ob.push(r); colliders.push({ x: o.position.x, z: o.position.z, r: k === 'rock' ? .9 : .6, fw: r }); return r; };
+      const L = [['qz', 0], ['qz', .55], ['qz', 1.1], ['dummy', 1.75], ['rock', 2.4], ['rock', 2.9], ['brz', 3.55], ['brz', 4.0], ['lan', 4.6], ['lan', 5.05], ['bas', 5.65]];
+      L.forEach(([k, a]) => add(k, a, (o, r) => {
+        if (k === 'qz') { const m = qzM(); [[0, 0, 1.6, .32], [.32, .18, 1.1, .22], [-.3, .12, 1.2, .24]].forEach(([ox, oz, h, rr]) => { const s = quartzSpike(h, rr, m); s.position.set(ox, .2, oz); s.rotation.z = ox * .5; o.add(s); }); r.gl = makeGlowSprite(0x9fe8ff, 2.6, 0); r.gl.position.y = 1; o.add(r.gl); r.body = o.children.slice(0, 3); }
+        if (k === 'dummy') { const p = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, 2.4, 7), M(0x7a5634)); p.position.y = 1.2; o.add(p); const b = new THREE.Mesh(new THREE.CylinderGeometry(.42, .36, 1.1, 8), M(0xd8b86a)); b.position.y = 1.35; o.add(b); const h = new THREE.Mesh(new THREE.SphereGeometry(.3, 8, 6), M(0xd8b86a)); h.position.y = 2.2; o.add(h); r.gl = makeGlowSprite(0x9fe8ff, 2.4, 0); r.gl.position.y = 1.5; o.add(r.gl); }
+        if (k === 'rock') { r.fx = new THREE.Mesh(new THREE.DodecahedronGeometry(.85, 0), M(0x6a6a72)); r.fx.position.y = .75; o.add(r.fx); }
+        if (k === 'brz') { const st = new THREE.Mesh(new THREE.CylinderGeometry(.12, .18, 1.1, 6), M(0x3a3a40, { metalness: .6 })); st.position.y = .55; o.add(st); const bw = new THREE.Mesh(new THREE.CylinderGeometry(.55, .3, .35, 10), M(0x4a4a50, { metalness: .6 })); bw.position.y = 1.2; o.add(bw); r.fx = makeGlowSprite(0xff8a3a, 2.2, 0); r.fx.position.y = 1.7; o.add(r.fx); r.lt = new THREE.PointLight(0xff8a3a, 0, 9, 2); r.lt.position.y = 1.7; o.add(r.lt); }
+        if (k === 'lan') { r.fx = new THREE.Group(); const lb = new THREE.Mesh(new THREE.CylinderGeometry(.32, .38, .7, 10), M(0xfff0d0, { emissive: 0x332010 })); r.fx.add(lb); r.lg = makeGlowSprite(0xffd090, 1.6, .25); r.fx.add(r.lg); r.fx.position.y = .4; o.add(r.fx); }
+        if (k === 'bas') { const b = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.05, .7, 12, 1, true), M(0xb0a890)); b.position.y = .35; o.add(b); const bt = new THREE.Mesh(new THREE.CircleGeometry(.9, 12), M(0xb0a890)); bt.rotation.x = -Math.PI / 2; bt.position.y = .08; o.add(bt);
+          r.fx = new THREE.Mesh(new THREE.CircleGeometry(.88, 16), keep(new THREE.MeshStandardMaterial({ color: 0x5ab8ff, emissive: 0x1a5a9a, emissiveIntensity: .6, roughness: .1, transparent: true, opacity: .9 }))); r.fx.rotation.x = -Math.PI / 2; r.fx.position.y = .1; r.fx.scale.setScalar(.01); o.add(r.fx); }
+      }));
+      FW.ring = new THREE.Mesh(new THREE.TorusGeometry(1, .09, 8, 48), keep(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }))); FW.ring.rotation.x = Math.PI / 2; g.add(FW.ring);
+      FW.shM = keep(new THREE.MeshStandardMaterial({ color: 0x050308, roughness: 1, transparent: true, opacity: .88 })); FW.shG = new THREE.IcosahedronGeometry(.6, 1);
+    }
+    function fwRing(P, c, max) { FW.ring.material.color.set(c); FW.ring.position.set(P.x, .4, P.z); FW.ring.userData.t = 0; FW.ring.userData.max = max; }
+    function fwFlies(c, n, s = 1) { for (let k = 0; k < n; k++) { const f = makeGlowSprite(0xffe890, .45 + Math.random() * .4, .95); f.position.set(c.x + (Math.random() - .5) * 1.4 * s, .6 + Math.random() * 1.4 * s, c.z + (Math.random() - .5) * 1.4 * s); FW.g.add(f); FW.fl.push({ o: f, v: new THREE.Vector3((Math.random() - .5) * .8, .6 + Math.random() * 1.1, (Math.random() - .5) * .8), t: 0, life: 5 + Math.random() * 4 }); } }
+    function fwSpawn() {
+      const P = camera.position, a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 12, x = P.x + Math.cos(a) * d, z = P.z + Math.sin(a) * d; if (z > MOUTH_Z - 6 || z < EDGE_Z + 6) return;
+      const g = new THREE.Group(); for (let q = 0; q < 2; q++) { const m = new THREE.Mesh(FW.shG, FW.shM); m.position.set((Math.random() - .5) * .4, .8 + q * .45, (Math.random() - .5) * .4); m.scale.setScalar(1 - q * .25); g.add(m); }
+      [-1, 1].forEach((s) => { const ey = makeGlowSprite(0xff5a4a, .26, .95); ey.position.set(s * .17, 1.3, .42); g.add(ey); }); g.scale.setScalar(.8); g.position.set(x, 0, z); FW.g.add(g);
+      FW.sh.push({ g, hp: 2, alive: true, kb: new THREE.Vector3(), ph: Math.random() * 6, sp: 1.3 + Math.random() * .6 });
+    }
+    function fwKill(s) { if (!s.alive) return; s.alive = false; FW.g.remove(s.g); fwFlies(s.g.position, 7); AXV.his = Math.min(1, AXV.his + .15); try { labWing.tone([784, 988, 1175], 'sine', .1, .03); } catch (e) {} if (!FW.toldK) { FW.toldK = 1; showToast('El eco de sombra se deshace en <b>luciérnagas</b>… y te devuelve un poco de aliento.', 3600); } }
+    function fwHitSh(P, R, dmg, front) { const f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)); let n = 0; FW.sh.forEach((s) => { if (!s.alive) return; const d = s.g.position.clone().sub(P).setY(0), L = d.length(); if (L > R) return; if (front && L > 1 && d.normalize().dot(f) < .15) return; s.hp -= dmg; s.kb.copy(s.g.position).sub(P).setY(0).normalize().multiplyScalar(7); n++; if (s.hp <= 0) fwKill(s); }); return n; }
+    function fwArc() { if (!fwActive()) return; const P = camera.position.clone().setY(0), f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)); fwHitSh(P, 5, 1, true);
+      FW.ob.forEach((r) => { if (r.k !== 'dummy') return; const d = r.o.position.clone().sub(P), L = d.length(); if (L < 4.8 && d.normalize().dot(f) > .2) { r.spin = 16; r.glow = 1; if (!FW.toldD) { FW.toldD = 1; showToast('¡Corte limpio! El muñeco gira con la fuerza del <b>Mandoble de Luz</b>.', 2600); } } }); }
+    function fwPunch(k, dbl) {
+      if (!fwPunchOK()) return; const cost = dbl ? .38 : .1; if (AXV.his < cost) { showToast('Te falta aliento para el puño.', 2000); return; } AXV.his -= cost;
+      const P = camera.position.clone().setY(0), f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+      if (dbl && k >= .85 && PTL.s.playa) { fwBunker(P); return; }
+      const R = 3 + 2.6 * k; fwRing(P.clone().addScaledVector(f, 1.3), 0x9fe8ff, 2 + 3 * k); AV.powerFx = 1; if (gradePass) gradePass.uniforms.uFlash.value = .12 + .2 * k; try { labWing.tone([262 + 300 * k], 'triangle', .14, .06); } catch (e) {}
+      fwHitSh(P, R, k > .8 ? 3 : 2, true);
+      FW.ob.forEach((r) => { if (r.k !== 'qz' || r.done) return; const d = r.o.position.clone().sub(P), L = d.length(); if (L < R && d.normalize().dot(f) > .2) { if (k < .35) { r.glow = 1; showToast('El cuarzo brilla… carga más el puño (mantén G · L2) para romperlo.', 2400); return; } fwShatter(r); } });
+    }
+    function fwShatter(r) { r.done = 1; r.t = 0; r.body.forEach((b) => { b.visible = false; }); r.gl.material.opacity = .9; if (gradePass) gradePass.uniforms.uFlash.value = .3; try { labWing.tone([880, 1320, 660], 'square', .08, .05); } catch (e) {}
+      for (let i = 0; i < 12; i++) { const s = quartzSpike(.25 + Math.random() * .3, .06, qzM()); s.position.copy(r.o.position).add(new THREE.Vector3(0, .8, 0)); FW.g.add(s); const a = Math.random() * 6.28; FW.fl.push({ o: s, v: new THREE.Vector3(Math.cos(a) * 4, 3 + Math.random() * 3, Math.sin(a) * 4), t: 0, life: 2.2, shard: true }); }
+      if (!FW.toldQ) { FW.toldQ = 1; showToast('¡El cuarzo estalla! Como en la playa de Chikawilistli. Volverá a crecer dentro de un rato.', 3600); } }
+    function fwBunker(P) {
+      fwRing(P, 0x9fe8ff, 12); if (gradePass) gradePass.uniforms.uFlash.value = .6; try { labWing.tone([131, 196, 262, 392], 'sawtooth', .5, .05); } catch (e) {}
+      FW.spikes.forEach((o) => FW.g.remove(o.o)); FW.spikes = []; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, rr = 2.6 + (i % 2) * .5, h = 1.8 + (i % 3) * .7, o = quartzSpike(h, h * .17, qzM()); o.position.set(P.x + Math.cos(a) * rr, 0, P.z + Math.sin(a) * rr); o.rotation.order = 'YXZ'; o.rotation.y = Math.atan2(Math.cos(a), Math.sin(a)); o.rotation.x = .42; o.scale.setScalar(.01); FW.g.add(o); FW.spikes.push({ o, t: 0 }); }
+      fwHitSh(P, 7, 9, false); FW.ob.forEach((r) => { if (r.k === 'qz' && !r.done && r.o.position.distanceTo(P) < 7) fwShatter(r); });
+      if (!FW.toldB) { FW.toldB = 1; showToast('¡Golpe doble! Nace el <b>búnker de cuarzos</b> a tu alrededor.', 3000); } }
+    function fwWave(ei, R) {
+      if (!fwActive()) return; const P = camera.position.clone().setY(0), E = ei >= 0 ? FWE[ei] : { k: 'escudo', c: 0x7fd8ff }; fwRing(P, E.c, R); AV.powerFx = 1;
+      fwHitSh(P, R, E.k === 'fuego' ? 2 : 1, false);
+      let hit = 0; FW.ob.forEach((r) => { if (r.done || r.o.position.distanceTo(P) > R + .5) return;
+        if (E.k === 'tierra' && r.k === 'rock') { r.done = 1; r.t = 0; r.v.set(r.o.position.x - P.x, 0, r.o.position.z - P.z).normalize().multiplyScalar(6); hit++; }
+        if (E.k === 'agua' && r.k === 'bas') { r.done = 1; r.t = 0; hit++; } if (E.k === 'viento' && r.k === 'lan') { r.done = 1; r.t = 0; hit++; } if (E.k === 'fuego' && r.k === 'brz') { r.done = 1; r.t = 0; hit++; } });
+      if (hit && !FW['told' + E.k]) { FW['told' + E.k] = 1; showToast({ tierra: 'La <b>Tierra</b> empuja las rocas.', agua: 'El <b>Agua</b> llena la fuente.', viento: 'El <b>Viento</b> eleva las linternas.', fuego: 'El <b>Fuego</b> enciende los braseros.' }[E.k], 2400); }
+      else if (!hit && ei >= 0 && FW.c && Math.hypot(P.x - FW.c.x, P.z - FW.c.z) < 10 && !FW.toldX) { FW.toldX = 1; showToast('Cada cosa del claro responde a un elemento distinto: <b>Q · L3</b> para cambiarlo.', 3200); }
+    }
+    function fwCycle() { if (!fwActive() || isXib() || !PTL.s.elem) { if (fwActive() && !isXib()) showToast('Tus elementos despiertan en el recuerdo de los santuarios.', 2400); return; } FW.el = FW.el >= 3 ? -1 : FW.el + 1; const E = FW.el >= 0 ? FWE[FW.el] : null;
+      showToast(E ? `Elemento: <b style="color:#${new THREE.Color(E.c).getHexString()}">${E.n}</b> · F · L2 para lanzar la onda` : 'Escudo de los Elementos (sin elemento)', 2000); try { labWing.tone([523 + (FW.el + 1) * 110], 'sine', .1, .04); } catch (e) {} }
+    function fwMax() { if (!fwActive()) return false; if (isXib()) { if (!PTL.s.playa) return false; if (AXV.his < .38) { showToast('Te falta aliento para el golpe doble.', 2000); return true; } AXV.his -= .38; fwBunker(camera.position.clone().setY(0)); return true; }
+      if (!PTL.s.elem) return false; if (AXV.his < .5) { showToast('Te falta aliento para la onda de los cuatro elementos.', 2000); return true; } AXV.his -= .5; [0, 1, 2, 3].forEach((i) => setTimeout(() => fwWave(i, 9), i * 180)); if (gradePass) gradePass.uniforms.uFlash.value = .4; return true; }
+    function fwUpdate(t, dt) {
+      if (!fwActive()) { if (FW.gHold) { FW.gHold = false; FW.gch = 0; } return; } if (!PTL.s.power) return; fwBuild(); const P = camera.position;
+      if (FW.c && !FW.told && Math.hypot(P.x - FW.c.x, P.z - FW.c.z) < 11) { FW.told = true; showToast(isXib() ? 'El <b>Claro de los Guardianes</b>: corta el muñeco con F · L2' + (PTL.s.punch ? ', rompe los cuarzos con el puño cargado (mantén G · L2)' : '') + (PTL.s.playa ? ' y prueba el golpe doble (Shift + G · touchpad).' : '.') : 'El <b>Claro de los Guardianes</b>: ' + (PTL.s.elem ? 'cambia de elemento con Q · L3 y lanza la onda con F · L2 sobre rocas, fuente, linternas y braseros.' : 'aquí podrás practicar tus elementos cuando los recuerdes.'), 7000); }
+      /* puño cargado (G · L2 sostenido) */
+      if (fwPunchOK()) { const gk = keys.has('g'); if (gk && !CINE.on) { FW.gch = Math.min(1, FW.gch + dt * 1.2); FW.gHold = true; AV.powerFx = Math.max(AV.powerFx || 0, FW.gch * .6); } else if (FW.gHold) { FW.gHold = false; fwPunch(FW.gch, keys.has('shift')); FW.gch = 0; } }
+      /* anillo */
+      const R = FW.ring; if (R.userData.t !== undefined && R.userData.t >= 0) { R.userData.t += dt; const k = R.userData.t / .8; R.scale.setScalar(1 + k * R.userData.max); R.material.opacity = .85 * (1 - k); if (k >= 1) R.userData.t = -1; }
+      /* objetos del claro: animación y regreso */
+      FW.ob.forEach((r) => { if (r.spin) { r.o.rotation.y += r.spin * dt; r.spin *= Math.pow(.25, dt); if (r.spin < .05) r.spin = 0; } if (r.gl) { r.glow = Math.max(0, (r.glow || 0) - dt * .8); if (r.k !== 'qz' || !r.done) r.gl.material.opacity = Math.min(.8, r.glow * .7); }
+        if (!r.done) { if (r.k === 'lan') r.fx.position.y = .4 + .05 * Math.sin(t * 2 + r.a); return; } r.t += dt;
+        if (r.k === 'qz') { r.gl.material.opacity = Math.max(0, .9 - r.t); if (r.t > 45) { r.done = 0; r.body.forEach((b) => { b.visible = true; }); } }
+        if (r.k === 'rock') { if (r.t < 1.6) { r.fx.position.addScaledVector(r.v, dt); r.fx.rotation.x += r.v.z * dt; r.fx.rotation.z -= r.v.x * dt; r.v.multiplyScalar(Math.pow(.3, dt)); } if (r.t > 30) { r.done = 0; r.fx.position.set(0, .75, 0); } }
+        if (r.k === 'bas') { const k = Math.min(1, r.t / 1.2) * (r.t > 55 ? Math.max(0, 1 - (r.t - 55) / 5) : 1); r.fx.scale.setScalar(Math.max(.01, k)); r.fx.position.y = .1 + .45 * k; if (r.t > 60) r.done = 0; }
+        if (r.k === 'lan') { r.fx.position.y = Math.min(7, .4 + r.t * 2) + .2 * Math.sin(t * 1.5 + r.a); r.lg.material.opacity = .7; if (r.t > 40) { r.done = 0; r.lg.material.opacity = .25; } }
+        if (r.k === 'brz') { const on = r.t < 60; r.fx.material.opacity = on ? Math.min(.95, r.t * 2) * (.8 + .2 * Math.sin(t * 13 + r.a)) : 0; r.lt.intensity = on ? 6 * (.85 + .15 * Math.sin(t * 11 + r.a)) : 0; if (!on) r.done = 0; } });
+      FW.spikes = FW.spikes.filter((s) => { s.t += dt; const k = s.t < .4 ? s.t / .4 : s.t > 6 ? Math.max(0, 1 - (s.t - 6) / .8) : 1; s.o.scale.setScalar(Math.max(.01, k)); if (s.t > 6.8) { FW.g.remove(s.o); return false; } return true; });
+      FW.fl = FW.fl.filter((f) => { f.t += dt; f.o.position.addScaledVector(f.v, dt); if (f.shard) { f.v.y -= 9.8 * dt; if (f.o.position.y < .05) { f.o.position.y = .05; f.v.multiplyScalar(.3); } } else { f.v.x += Math.sin(t * 2 + f.t) * dt * .4; if (f.o.material) f.o.material.opacity = Math.min(.95, (f.life - f.t) / 2); } if (f.t > f.life) { FW.g.remove(f.o); return false; } return true; });
+      /* ecos de sombra: solo de noche, en el bosque */
+      const inForest = P.z < MOUTH_Z - 4 && !S.lake && !FLY.on, night = !!DAY.night || P.z < -175;   /* de noche en todo el bosque; en lo hondo del bosque norte, a cualquier hora */
+      FW.spawnT -= dt; if (night && inForest && FW.spawnT <= 0 && FW.sh.filter((s) => s.alive).length < 3) { FW.spawnT = 18 + Math.random() * 14; fwSpawn(); if (!FW.toldS) { FW.toldS = 1; showToast('Algo oscuro se mueve entre los árboles… un <b>eco de sombra</b>. ' + (isXib() ? 'Córtalo con F · L2 o golpéalo con el puño.' : 'Tu onda (F · L2) lo deshace en luz.'), 5200); } }
+      if (!night && !DAY.night) FW.sh.forEach((s) => { if (s.alive && s.g.position.z > -170) { s.alive = false; FW.g.remove(s.g); fwFlies(s.g.position, 5); } });
+      FW.sh.forEach((s) => { if (!s.alive) return; const G = s.g.position, d = P.clone().setY(0).sub(G), L = d.length(); if (L > 60) { s.alive = false; FW.g.remove(s.g); return; }
+        if (L > .9) G.addScaledVector(d.normalize(), s.sp * dt); if (s.kb.lengthSq() > .01) { G.addScaledVector(s.kb, dt); s.kb.multiplyScalar(Math.pow(.08, dt)); }
+        s.g.rotation.y = Math.atan2(P.x - G.x, P.z - G.z); s.g.children.forEach((m, q) => { if (m.isMesh) m.position.y = .8 + q * .45 + .08 * Math.sin(t * 3 + s.ph + q); });
+        if (L < 1.4 && !(PTL.bubble > 0)) { FW.hurtT -= dt; if (FW.hurtT <= 0) { FW.hurtT = 2; AXV.hearts = Math.max(3, AXV.hearts - .5); if (gradePass) gradePass.uniforms.uFlash.value = .1; } } });
+      FW.sh = FW.sh.filter((s) => s.alive);
+    }
 
     /* ---------- v70 · ACTO I · EL ACANTILADO (infancia de Xibalbá) ----------
        Un risco sobre el mar al atardecer. El hermano mayor corre al borde e intenta volar; se pierde en la bruma. El niño corre tras él y salta:
@@ -10469,8 +10583,10 @@ renderLyrics();
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
     return { build, board, locked, onLeave, playaPose: () => playaPose() || skyPose() || btPose() || swordPose(), dreamOn: () => DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on, trainOn: () => PL.on || SK.on || BT.on, elemOn: () => SV.on, elemQ: () => elemCycle(), btOn: () => BT.on, btMax: () => btMax(), btHug: () => btHug(),
       travelPts: () => travelPts(), travel: (id) => travelGo(id), regions: () => regionList(), replay: (k) => regionReplay(k), canTravel: () => travelOK(),
+      fwPunchOK: () => fwPunchOK(), fwQ: () => fwCycle(), fwMax: () => fwMax(),
+      outdoors: () => (DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on) || (camera.position.z < MOUTH_Z - 2 && !TT.on),
       diary: () => diaryOpen(), diaryKey: (ev) => diaryKey(ev), diaryOpen: () => !!(DG.el && DG.el.classList.contains('open')),
-      charge: () => { const dbl = keys.has('shift'), ok = PTL.s && (PTL.s.punch || PL.ph === 'bunker'); if (PL.on && ok) return { v: PL.ch, dbl }; if (BT.on && avKey() === 'xib' && ok) return { v: BT.gch || 0, dbl }; if (SK.on && (SK.ph === 'carga' || SK.ph === 'exceso')) return { v: SK.ch / 1.18, label: 'Energía de la espada' }; return null; }, inLake: () => !!S.lake && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on), finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+      charge: () => { const dbl = keys.has('shift'), ok = PTL.s && (PTL.s.punch || PL.ph === 'bunker'); if (PL.on && ok) return { v: PL.ch, dbl }; if (BT.on && avKey() === 'xib' && ok) return { v: BT.gch || 0, dbl }; if (FW.gHold && fwPunchOK()) return { v: FW.gch || 0, dbl }; if (SK.on && (SK.ph === 'carga' || SK.ph === 'exceso')) return { v: SK.ch / 1.18, label: 'Energía de la espada' }; return null; }, inLake: () => !!S.lake && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on), finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };
@@ -13671,6 +13787,47 @@ renderLyrics();
   /* ==================================================================
      BUCLE PRINCIPAL, CALIDAD ADAPTATIVA Y ARRANQUE
      ================================================================== */
+  /* v71 · PULIDO GRÁFICO de Patlānāxōlōmeh:
+     · sombras del sol (luz «fill») que siguen a la cámara, en calidad Alta y Ultra, al aire libre y en los recuerdos
+     · textura de detalle procedural en espacio de mundo para piedra, tierra, arena, madera y follaje (rompe el plano liso del low-poly)
+     · todas las piezas de los escenarios proyectan y reciben sombra */
+  const GFX = { n: 0, C: new THREE.Vector3(), D: new THREE.Vector3(), set: false };
+  const DET_GLSL = `varying vec3 vWPd;
+float dHash(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float dNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(dHash(i), dHash(i + vec3(1,0,0)), f.x), mix(dHash(i + vec3(0,1,0)), dHash(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(dHash(i + vec3(0,0,1)), dHash(i + vec3(1,0,1)), f.x), mix(dHash(i + vec3(0,1,1)), dHash(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
+  function gfxDetail(m) {
+    if (!m || m.userData.det || !m.isMeshStandardMaterial || m.map || m.transparent || m.userData.noDet) return; m.userData.det = 1;
+    const prev = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => { if (prev) prev(sh, r);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPd;').replace('#include <begin_vertex>', '#include <begin_vertex>\n{ vec4 wq = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wq = instanceMatrix * wq;\n#endif\n vWPd = (modelMatrix * wq).xyz; }');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + DET_GLSL).replace('#include <color_fragment>', '#include <color_fragment>\n{ float dn = dNoise(vWPd * .9) * .55 + dNoise(vWPd * 3.7) * .3 + dNoise(vWPd * 11.0) * .15; diffuseColor.rgb *= .8 + .32 * dn; }');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor * (.85 + .3 * dNoise(vWPd * 2.3)), .04, 1.0);'); };
+    const pk = m.customProgramCacheKey ? m.customProgramCacheKey.bind(m) : null; m.customProgramCacheKey = () => (pk ? pk() : '') + '|det1'; m.needsUpdate = true;
+  }
+  function gfxScan(root) {
+    const walk = (o, skip) => { if (o.userData && o.userData.noDet) skip = true;
+      if (o.isMesh && !o.isSprite) { const ms = Array.isArray(o.material) ? o.material : [o.material], tr = ms.some((m) => !m || m.transparent || m.isMeshBasicMaterial || m.blending === THREE.AdditiveBlending);
+        if (!tr) { o.castShadow = !(o.isInstancedMesh && o.count > 800); o.receiveShadow = true; } else o.receiveShadow = !ms.some((m) => m && m.isMeshBasicMaterial);
+        if (!skip && Q.level >= 1) ms.forEach(gfxDetail); }
+      o.children.forEach((c) => walk(c, skip)); };
+    walk(root, false);
+  }
+  if (DEBUG) window.__GFX = () => ({ map: !!(fill.shadow.map), hemi: +hemi.intensity.toFixed(2), env: +(scene.environmentIntensity || 0).toFixed(2), fp: fill.position.clone().sub(fill.target.position).normalize().toArray().map((v) => +v.toFixed(2)), cs: fill && fill.castShadow, fi: fill && +fill.intensity.toFixed(2), au: renderer.shadowMap.autoUpdate, out: typeof QB !== 'undefined' && QB.outdoors && QB.outdoors(), lv: Q.level, n: GFX.n });
+  function gfxStep() {
+    if (!fill || !world) return; GFX.n++; const sot = currentZone === 'sotano';
+    if (sot && (GFX.n % 30 === 0 || world.children.length !== GFX.wc)) GFX.wc = world.children.length, world.children.forEach((c) => { if (c.userData.gx !== world.uuid || (c.children.length !== c.userData.gxn)) { c.userData.gx = world.uuid; c.userData.gxn = c.children.length; gfxScan(c); } });
+    const out = sot && typeof QB !== 'undefined' && QB.outdoors && QB.outdoors(), want = out && Q.level >= 2 && (GFX.fb && fill.intensity === GFX.fw ? GFX.fb : fill.intensity) > .25;
+    if (want) { if (!GFX.set) { GFX.set = true; const s = fill.shadow; s.mapSize.set(Q.shadow[Q.level], Q.shadow[Q.level]); const c = s.camera; c.left = -58; c.right = 58; c.top = 58; c.bottom = -58; c.near = 1; c.far = 520; c.updateProjectionMatrix(); s.bias = -.0006; s.normalBias = .035; s.radius = 2.5; if (s.map) { s.map.dispose(); s.map = null; } }
+      fill.castShadow = true; renderer.shadowMap.autoUpdate = true;
+      /* con sombras de sol, menos luz de relleno del cielo y un sol un poco más intenso: las sombras se leen y el volumen aparece */
+      if (Math.abs(hemi.intensity - (GFX.hw || -1)) > 1e-4) GFX.hb = hemi.intensity; hemi.intensity = GFX.hw = GFX.hb * .68;
+      if (Math.abs(fill.intensity - (GFX.fw || -1)) > 1e-4) GFX.fb = fill.intensity; fill.intensity = GFX.fw = GFX.fb * 1.18;
+      GFX.D.copy(fill.position).sub(fill.target.position); if (GFX.D.lengthSq() < 1) GFX.D.set(.4, 1, .3); GFX.D.normalize(); const tex = 116 / Q.shadow[Q.level];
+      GFX.C.copy(camera.position); GFX.C.x = Math.round(GFX.C.x / tex) * tex; GFX.C.z = Math.round(GFX.C.z / tex) * tex; GFX.C.y = Math.round(GFX.C.y / tex) * tex;
+      fill.target.position.copy(GFX.C); fill.target.updateMatrixWorld(); fill.position.copy(GFX.C).addScaledVector(GFX.D, 220); }
+    else if (fill.castShadow) { if (GFX.hw && Math.abs(hemi.intensity - GFX.hw) < 1e-4) hemi.intensity = GFX.hb; if (GFX.fw && Math.abs(fill.intensity - GFX.fw) < 1e-4) fill.intensity = GFX.fb; GFX.hw = GFX.fw = 0; fill.castShadow = false; if (currentZone !== 'exterior') renderer.shadowMap.autoUpdate = false; GFX.set = false; }
+  }
   const SH_R = 72, _L = new THREE.Vector3(), _R = new THREE.Vector3(), _U = new THREE.Vector3(), _C = new THREE.Vector3();
   function updateMoon() {
     if (currentZone !== 'exterior') return;
@@ -13709,7 +13866,7 @@ renderLyrics();
     musicLevel += (mt - musicLevel) * Math.min(1, dt * 7);
     updateExteriorLighting(); DAY.apply(); WX.tick(dt, DAY.w);
     updateLightPool(simT, dt);
-    sky.position.copy(camera.position); updateMoon();
+    sky.position.copy(camera.position); updateMoon(); try { gfxStep(); } catch (e) { if (!GFX.err) { GFX.err = 1; console.warn('gfx', e); } }
     avPush();   // v34: cámara detrás de Xibalbá solo para dibujar
     if (reflection && reflection.enabled && Q.refl[Q.level] > 0 && (Q.level >= 2 || (reflTick++ & 1) === 0)) reflection.update(renderer, scene, camera, [sky]);
     if (gradePass.uniforms.uFlash.value > 0) gradePass.uniforms.uFlash.value = Math.max(0, gradePass.uniforms.uFlash.value - dt * 1.4);

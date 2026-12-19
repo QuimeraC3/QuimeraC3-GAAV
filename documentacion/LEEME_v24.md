@@ -786,3 +786,39 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Con 6: el sueño de la aldea (VI), la boda (VIII), el Gran Cristal y el Recuerdo mayor.
 - **Partida completa revisada** en el simulador, de cero a la boda, con Xibalbá y con Chippewa 'Ol: cada cuarzo se libera en orden y cada acto lleva al siguiente sin trabarse.
 - **Diario:** suma el «Acto I · El acantilado» (15 recuerdos en total).
+
+
+## v71 · Poderes en el mundo abierto, ecos de sombra y pulido gráfico (19 dic 2026)
+
+**El Claro de los Guardianes**
+- Está en el bosque, cerca del Ahuehuete. Aparece en el viaje rápido del mapa.
+- Para Xibalbá:
+  - Muñeco de paja: se corta con el Mandoble de Luz (F · L2).
+  - Tres bloques de cuarzo: estallan con el puño cargado.
+  - Golpe doble: levanta un búnker de cuarzos alrededor.
+- Para Chippewa 'Ol, tras el Acto V, cada cosa responde a su elemento: rocas (Tierra), fuente (Agua), linternas (Viento) y braseros (Fuego).
+- Todo vuelve a su lugar con el tiempo.
+
+**Ecos de sombra**
+- Restos del éter negro que rondan el bosque de noche, y en lo hondo del bosque norte a cualquier hora.
+- Al vencerlos se vuelven luciérnagas y devuelven aliento (histamina).
+- Si te tocan quitan medio corazón, pero nunca te dejan con menos de 3.
+
+**Controles nuevos en el mundo abierto**
+
+| Acción | Teclado | Mando |
+|---|---|---|
+| Espada (Xibalbá) | F | L2 tocado |
+| Puño cargado (Xibalbá) | G sostenido | L2 sostenido |
+| Golpe doble (Xibalbá) | Shift + G | touchpad |
+| Cambiar de elemento (Chippewa 'Ol) | Q | L3 |
+| Lanzar la onda (Chippewa 'Ol) | F | L2 |
+| Onda de los cuatro elementos (Chippewa 'Ol) | T | touchpad |
+
+Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
+
+**Pulido gráfico**
+- En calidad Alta y Ultra, el sol proyecta sombras que siguen a la cámara: en el bosque, en el claro y en todos los recuerdos. Dentro de la caverna se apagan.
+- Todos los escenarios de Patlānāxōlōmeh tienen ahora una textura de detalle procedural en piedra, tierra, arena, madera, corteza y montañas, con brillo variable, para que no se vean lisos.
+- Con sombras activas, la luz del cielo baja un poco y el sol sube, para que el volumen se note.
+- Los avisos del juego ya muestran sus negritas: antes se veía «<b>» como texto.
