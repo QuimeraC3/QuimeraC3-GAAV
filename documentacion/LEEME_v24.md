@@ -847,3 +847,48 @@ Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
 - Filtrado anisótropo en los mapas de oleaje, para que el agua se vea nítida a lo lejos.
 
 **Corrección:** el risco del Acto I tenía el medio disco de pasto del lado del mar; ahora está del lado de tierra.
+
+
+## v73 · Kenjutsu, elementos, sanación, temple de la espada y rostros (19 dic 2026)
+
+**Rostros y pasto**
+- **Maestros:** rostro de ajolote sabio, con ojos (iris del color de su elemento, brillo y párpados que parpadean), cejas, sonrisa, mejillas y branquias plumosas.
+  - Llevan mangas y manos, túnica con pliegues, faja y cuello.
+  - Las maestras llevan diadema y aretes de luz; los maestros, barba de filamentos.
+  - Respiran, parpadean y giran la cabeza hacia quien se acerca.
+- **Barba del Ahuehuete:** 96 mechones finos de 5 segmentos articulados que cuelgan y se mecen como heno.
+- **Pasto:** matas de 5 briznas curvas que se mecen con el viento. Hay más matas según la calidad (Baja ×1, Media ×1.8, Alta ×3.2, Ultra ×4.2), en el bosque, los valles, el risco y la llanura.
+
+**Kenjutsu de Xibalbá** (F · L2 tocado, en combo)
+1. Nukitsuke: corte al desenvainar.
+2. Kesa-giri: diagonal descendente.
+3. Gyaku-kesa: diagonal ascendente.
+4. Dō: corte horizontal.
+5. Tsuki: estocada, de largo alcance.
+6. Men (Karatake-wari): corte vertical desde lo alto, con onda.
+
+- El nombre de cada técnica aparece en pantalla, y el combo se reinicia si pasa un segundo sin golpear.
+- **Hoja de Fuego Azul:** mantén F · L2 para cargar ki. La hoja se enciende en fuego azul y la barra «Ki de la espada» muestra la carga; al soltar, corte giratorio de 360°.
+- **Sin temple:** si se carga de más, la hoja de luz se quiebra y se rehace en 12 s.
+- **En el mando:** el puño cargado de Xibalbá pasa a L1 sostenido en el bosque, porque L2 sostenido ahora carga el ki.
+
+**Elementos de Chippewa 'Ol** (Q · L3 elige el elemento; mantener F · L2 = poder grande)
+- **Tierra:** terremoto; picos de roca brotan en onda y la cámara tiembla.
+- **Agua:** maremoto, un muro de agua que avanza. A toda carga, también lluvia.
+- **Viento:** tornado que atrae y eleva a las sombras.
+- **Fuego:** bola de fuego que estalla; enciende braseros y derrite el hielo.
+- **Combinaciones:**
+  - Fuego sobre un tornado: tornado de fuego.
+  - Agua + viento: ventisca. Congela los pies de las sombras durante 6 s y congela el lago cercano (el de las Dos Lunas o el de los santuarios) para patinar con impulso; el fuego lo derrite.
+  - Energía (escudo) + agua + tierra + viento seguidos: todo florece, con 160 flores, luciérnagas y +1 corazón.
+- También funcionan en la última batalla.
+
+**Sanación mutua**
+- Con el otro ajolote conectado y cerca, mantén X (mando: L1 + R1): un lazo de luz le da 1 corazón cada 5 segundos.
+- Los dos pueden sanarse a la vez.
+- No funciona en la última batalla.
+
+**El temple de la espada (después de la boda)**
+- Él le regala la espada que sobrevivió, y ella vierte su fuego (mantén F · L2) hasta que la hoja pasa del rojo al blanco y al azul.
+- Desde entonces la espada es irrompible: el ki se carga al máximo sin quebrarse y la hoja conserva un fuego azul.
+- Queda en el diario como «El temple de la espada».
