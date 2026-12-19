@@ -539,6 +539,13 @@
     /* v43 · pantalla de inicio de Patlānāxōlōmeh (estilo arcade ochentero) */
     #ptl-title { position: fixed; inset: 0; z-index: 72; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5vh 4vw 6vh; pointer-events: none; color: #fff3d6; opacity: 0; transition: opacity 1.2s, transform 1.6s, filter 1.6s; }
     #ptl-title.show { opacity: 1; }
+    #ptl-exit { position: fixed; inset: 0; z-index: 2147482000; display: none; align-items: center; justify-content: center; background: rgba(2,4,10,.55); backdrop-filter: blur(3px); }
+    #ptl-exit.open { display: flex; }
+    #ptl-exit .px-c { min-width: min(420px, 88vw); padding: 26px 28px 22px; border: 1px solid #ffd77a; border-radius: 10px; background: linear-gradient(180deg, rgba(22,16,34,.96), rgba(10,8,18,.96)); box-shadow: 0 18px 60px rgba(0,0,0,.6), 0 0 24px rgba(255,215,122,.18); text-align: center; color: #ffe9a8; }
+    #ptl-exit .px-q { margin: 0 0 18px; font: 700 clamp(20px, 2.6vw, 28px)/1.25 Cinzel, Georgia, serif; letter-spacing: .03em; }
+    #ptl-exit .px-r { display: flex; gap: 16px; justify-content: center; }
+    #ptl-exit button { min-width: 120px; padding: 11px 22px; border-radius: 6px; border: 1.5px solid rgba(255,215,122,.75); background: rgba(10,8,20,.6); color: #ffe9a8; font: 700 18px/1 Cinzel, Georgia, serif; letter-spacing: .12em; cursor: pointer; }
+    #ptl-exit button:hover, #ptl-exit button:focus-visible, #ptl-exit button.gp-focus { background: rgba(120,80,20,.75); outline: 2px solid #9ff0ff; outline-offset: 2px; }
     #ptl-title.go { opacity: 0; transform: scale(1.35); filter: blur(6px); }
     #ptl-title::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 58%, transparent 38%, rgba(2,4,12,.78) 100%), repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px); pointer-events: none; }
     #ptl-title .ptl-top { position: relative; text-align: center; }
@@ -1499,7 +1506,7 @@ const collections = [
     }
     const R = arm(1), Lh = arm(-1), _ikV = new THREE.Vector3(), _ikD = new THREE.Vector3(0, -1, 0);
     /* v42 · reloj del Instituto en la muñeca IZQUIERDA (el avatar mira a +z: su izquierda es +x, el brazo R) */
-    const watch = new THREE.Group(); watch.position.set(0, .03, 0); R.hand.add(watch);
+    const watch = new THREE.Group(); watch.name = 'qwatch'; watch.position.set(0, .03, 0); R.hand.add(watch);
     const goldW = new THREE.MeshStandardMaterial({ color: 0xd9b25a, roughness: .25, metalness: .9, emissive: 0x2a1c06 });
     const wband = new THREE.Mesh(new THREE.TorusGeometry(.05, .012, 8, 24), goldW); wband.rotation.x = Math.PI / 2; watch.add(wband);
     const wface = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .014, 24), goldW); wface.rotation.z = Math.PI / 2; wface.position.x = .058; watch.add(wface);
@@ -1814,7 +1821,7 @@ const collections = [
     } else o.drawImage(L.marks, 0, 0);
     if (X && X.met) {
       burn(o, () => { const [ax, ay] = mapXY(D, X.ahu.x, X.ahu.z); o.lineWidth = 1.6; o.beginPath(); o.arc(ax, ay - 6, 7, 0, 7); o.stroke(); o.fillRect(ax - 1.5, ay, 3, 7);
-        X.q.forEach((q) => { const [qx, qy] = mapXY(D, q.x, q.z), px = Math.max(22, Math.min(W - 22, qx)), py = Math.max(22, Math.min(H - 22, qy)); o.beginPath(); o.moveTo(px, py - 8); o.lineTo(px + 5, py); o.lineTo(px, py + 8); o.lineTo(px - 5, py); o.closePath(); if (q.got) o.fill(); else { o.lineWidth = 1.8; o.stroke(); } }); });
+        X.q.forEach((q) => { if (!q.got && !q.on) return; /* v65: solo el cuarzo liberado */ const [qx, qy] = mapXY(D, q.x, q.z), px = Math.max(22, Math.min(W - 22, qx)), py = Math.max(22, Math.min(H - 22, qy)); o.beginPath(); o.moveTo(px, py - 8); o.lineTo(px + 5, py); o.lineTo(px, py + 8); o.lineTo(px - 5, py); o.closePath(); if (q.got) o.fill(); else { o.lineWidth = 1.8; o.stroke(); } }); });
       mapTitle(o, `Cuarzos de la Memoria · ${X.n}/6`, W / 2, H - 24, 12);
     } else if (currentZone === 'sotano') mapTitle(o, 'Sótano 01 · Mundo de Tere', W / 2, H - 24, 12);
     return out;
@@ -1920,17 +1927,18 @@ const collections = [
     const want = HOLO.on && typeof QS !== 'undefined' && QS.on() && AXV.swimK < .3; HOLO.k += ((want ? 1 : 0) - HOLO.k) * Math.min(1, dt * 5);
     HOLO.spr.visible = HOLO.k > .02; if (!HOLO.spr.visible) { if (HOLO.beam) HOLO.beam.visible = false; return; } holoDraw();
     const fl = .82 + .12 * Math.sin(simT * 21) * Math.sin(simT * 7.3); HOLO.spr.material.opacity = HOLO.k * fl;
-    const s = .5 + .5 * HOLO.k; HOLO.spr.scale.set(1.0 * s, .906 * s, 1);
+    const s = (.5 + .5 * HOLO.k) * (AV.root && AV.root.visible ? 1 : .46); HOLO.spr.scale.set(1.0 * s, .906 * s, 1);   /* v65: en primera persona, más pequeño y cercano */
     if (!HOLO.beam) {   // v42: haz de luz que nace de la muñeca y da origen al holograma
       const bc = makeCanvas(32, 128), bx = bc.getContext('2d'), bg = bx.createLinearGradient(0, 0, 0, 128); bg.addColorStop(0, 'rgba(150,240,255,.05)'); bg.addColorStop(.7, 'rgba(150,240,255,.55)'); bg.addColorStop(1, 'rgba(230,255,255,1)'); bx.fillStyle = bg; bx.fillRect(0, 0, 32, 128);
       const bt = canvasTex(bc, true, false); HOLO.beam = new THREE.Mesh(new THREE.CylinderGeometry(1, .06, 1, 24, 1, true).translate(0, .5, 0), new THREE.MeshBasicMaterial({ map: bt, color: 0x9ff0ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false }));
       HOLO.beam.renderOrder = 19; HOLO.beam.frustumCulled = false; scene.add(HOLO.beam); HOLO.wp = new THREE.Vector3(); HOLO.bq = new THREE.Quaternion(); HOLO.up = new THREE.Vector3(0, 1, 0); HOLO.dv = new THREE.Vector3();
     }
-    const onAv = AV.root && AV.root.visible && AV.A && AV.A.watch; HOLO.beam.visible = !!onAv && HOLO.k > .02;
+    const onAv = (AV.root && AV.root.visible && AV.A && AV.A.watch) || (FPA.vis && FPA.watch); HOLO.beam.visible = !!onAv && HOLO.k > .02;
     if (onAv) {
-      const W = HOLO.wp; AV.A.watch.getWorldPosition(W); const P = HOLO.spr.position, rise = THREE.MathUtils.smoothstep(HOLO.k, .15, 1);
+      const W = HOLO.wp; (AV.root && AV.root.visible ? AV.A.watch : FPA.watch).getWorldPosition(W); const P = HOLO.spr.position, rise = THREE.MathUtils.smoothstep(HOLO.k, .15, 1);
       /* más adelante y más arriba que antes, para que la cabeza del ajolote no choque con el marco */
-      P.set(W.x - Math.sin(yaw) * .55 * rise + Math.cos(yaw) * .06, W.y + (.2 + 1.05 * rise), W.z - Math.cos(yaw) * .55 * rise - Math.sin(yaw) * .06);
+if (AV.root && AV.root.visible) P.set(W.x - Math.sin(yaw) * .55 * rise + Math.cos(yaw) * .06, W.y + (.2 + 1.05 * rise), W.z - Math.cos(yaw) * .55 * rise - Math.sin(yaw) * .06);
+      else { const cx = camera.position.x - Math.sin(yaw) * .95, cy = camera.position.y - .05, cz = camera.position.z - Math.cos(yaw) * .95; P.set(W.x + (cx - W.x) * rise, W.y + (cy - W.y) * rise, W.z + (cz - W.z) * rise); }   /* v65: en primera persona el holograma brota del reloj y sube frente a los ojos */
       const bot = HOLO.dv.set(P.x, P.y - .36 * s, P.z).sub(W), L = Math.max(.01, bot.length()); bot.divideScalar(L);
       HOLO.beam.position.copy(W); HOLO.beam.quaternion.setFromUnitVectors(HOLO.up, bot); HOLO.beam.scale.set(.42 * s * rise + .02, L, .3 * s * rise + .02);
       HOLO.beam.material.opacity = (.28 + .12 * Math.sin(simT * 13)) * HOLO.k; HOLO.spr.material.opacity *= rise;
@@ -1943,7 +1951,31 @@ const collections = [
   const angLerp = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
   const AV_SEEN = 'institutoQuimera.xibalba.v1';
   const avSeen = () => { try { return sessionStorage.getItem(AV_SEEN + '.' + avKey()) === '1'; } catch (e) { return false; } };
-  function avUpdate(dt) { try { avUpdate_(dt); } catch (e) { if (!AV.err) { AV.err = 1; console.warn('Xibalbá:', e); } } }
+  function avUpdate(dt) { try { avUpdate_(dt); } catch (e) { if (!AV.err) { AV.err = 1; console.warn('Xibalbá:', e); } } try { fpArm(dt); } catch (e) { if (!AV.errF) { AV.errF = 1; console.warn('mano FP:', e); } } }
+  /* v65 · PRIMERA PERSONA: el brazo izquierdo del ajolote entra a la vista con su reloj cuando la lámpara está encendida
+     (la luz nace del reloj e ilumina el camino) o cuando se abre el reloj/calendario holográfico (el holograma emerge del reloj) */
+  if (DEBUG) window.__FPA = () => { const v = new THREE.Vector3(); if (FPA.watch) { FPA.watch.getWorldPosition(v); v.project(camera); } return { vis: FPA.vis, k: FPA.k, scr: v.toArray().map((a) => +a.toFixed(2)), n: FPA.arm ? FPA.arm.children.length : 0 }; };
+  const FPA = { k: 0, vis: false, g: null, src: null, watch: null, spot: null, spotT: null, q: new THREE.Quaternion(), wp: new THREE.Vector3() };
+  function fpArm(dt) {
+    const sup = typeof QS !== 'undefined' && QS.on(), fp = sup && !AV.pov && !avBlocked() && !CINE.on && !AV.cine;
+    if (fp && !AV.A) avEnsure();
+    const lampWant = AV.lampOn && !AV.noLamp && LAMP_ZONES.includes(currentZone) && AXV.swimK < .5 && !(AV.sit > .5);
+    const want = fp && AV.A && ((lampWant && !FLY.on) || HOLO.on);
+    FPA.k += ((want ? 1 : 0) - FPA.k) * Math.min(1, dt * 5); FPA.vis = FPA.k > .02;
+    if (AV.A && FPA.src !== AV.A) { if (FPA.g) camera.remove(FPA.g); const sh = AV.A.hand.parent.parent, c = sh.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.traverse((o) => { o.frustumCulled = false; o.renderOrder = 30; });
+      FPA.g = new THREE.Group(); FPA.arm = c; FPA.g.add(c); camera.add(FPA.g); FPA.watch = c.getObjectByName('qwatch'); FPA.src = AV.A; FPA.hand = c.getObjectByName('qwatch').parent; FPA.el = FPA.hand.parent; }
+    if (!FPA.g) return; FPA.g.visible = FPA.vis; if (!FPA.vis) { if (FPA.spot) FPA.spot.intensity = 0; return; }
+    /* pose: el antebrazo sube desde la esquina inferior izquierda; con el holograma la muñeca gira hacia arriba */
+    const k = THREE.MathUtils.smoothstep(FPA.k, 0, 1), h = HOLO.k, sway = Math.sin(simT * 1.7) * .006, bob = Math.hypot(vel.x, vel.z) > .3 ? Math.sin(simT * 9) * .008 : 0;
+    FPA.g.position.set(-.21 + .04 * h, -.86 + .5 * k + bob + sway + .02 * h, -.26);
+    FPA.g.rotation.order = 'ZXY'; FPA.g.rotation.set(2.15 - .15 * h, .2, -.38 - .1 * h);
+    FPA.arm.scale.setScalar(.9); if (FPA.el) FPA.el.rotation.set(.25 + .2 * h, 0, 0); if (FPA.hand) FPA.hand.rotation.set(.1, 1.05 + h * .3, 0);
+    if (AV.A.watchGlow) AV.A.watchGlow(Math.max(AV.lampK, h));
+    /* la luz del reloj, desde la muñeca hacia donde se mira */
+    if (!FPA.spot) { FPA.spot = new THREE.SpotLight(0xfff1d6, 0, 26, .5, .5, 1.2); FPA.spotT = new THREE.Object3D(); scene.add(FPA.spot, FPA.spotT); FPA.spot.target = FPA.spotT; }
+    FPA.watch.getWorldPosition(FPA.wp); FPA.spot.position.copy(FPA.wp); const cp = Math.cos(pitch), I = lampWant && !FLY.on ? 110 * AV.lampK * k : 0; FPA.spot.intensity += (I - FPA.spot.intensity) * Math.min(1, dt * 4);
+    FPA.spotT.position.set(FPA.wp.x - Math.sin(yaw) * cp * 10, FPA.wp.y + Math.sin(pitch) * 10 - 1.2, FPA.wp.z - Math.cos(yaw) * cp * 10);
+  }
   function avUpdate_(dt) {
     if (!camera || !appReady) return;
     const sup = typeof QS !== 'undefined' && QS.on(), xb = $('xib-button'); if (xb && xb.hidden === sup) { xb.hidden = !sup; const lb = $('lamp-button'); if (lb) { lb.hidden = !sup; lb.textContent = 'Lámpara: ' + (AV.lampOn ? 'Sí' : 'No'); } }
@@ -4415,7 +4447,7 @@ else setCamera(0, 1.72, 60, 0, 0);
       ix += GP.mx; iz += GP.mz;   // v33: stick izquierdo del control (analógico)
     }
     /* v39 · ajolotes: crisis de asma (quietos 2 s), nado y límite de carrera por histamina */
-    const inBoat = (typeof QB !== 'undefined' && QB.locked()) || CINE.on, sup = axvOn(); let wv = sup && !inBoat && !FLY.on ? waterAt(camera.position.x, camera.position.z) : null; if (wv && camera.position.y - (wv.y + .95) > 4 && AXV.swimK < .5) wv = null;   // v50: volando o muy arriba del agua no se nada
+    const inBoat = (typeof QB !== 'undefined' && QB.locked()) || CINE.on, sup = axvOn(); const lakeNow = typeof QB !== 'undefined' && QB.inLake && QB.inLake() && !FLY.on; let wv = sup && (!inBoat || (lakeNow && !CINE.on)) && !FLY.on ? waterAt(camera.position.x, camera.position.z) : null; if (wv && camera.position.y - (wv.y + .95) > 4 && AXV.swimK < .5 && !lakeNow) wv = null;   /* v65: dentro del Lago de las Dos Lunas se sigue nadando aunque un recuerdo haya interrumpido el nado (antes quedaba flotando a la altura del bosque) */   // v50: volando o muy arriba del agua no se nada
     if (sup && AXV.frozen()) { ix = 0; iz = 0; }
     AXV.swimK += ((wv ? 1 : 0) - AXV.swimK) * Math.min(1, dt * 4); if (wv) AXV.surf = wv.y;
     const len = Math.hypot(ix, iz); if (len > 1) { ix /= len; iz /= len; }
@@ -4556,6 +4588,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (AV.cine) { if (['Escape', 'Enter', ' '].includes(event.key)) { event.preventDefault(); avSkip(); } return; }   // v34
     if (event.key.toLowerCase() === 'v' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { avToggle(); }
     if (event.key.toLowerCase() === 'h' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { holoToggle(); }   // v40: reloj holográfico
+    if (EXQ.el && EXQ.el.classList.contains('open')) { event.preventDefault(); const b = [...EXQ.el.querySelectorAll('button')], f = b.indexOf(document.activeElement);
+      if (event.key === 'Escape' || event.key === 'Backspace') exitAskClose(); else if (event.key === 'Enter' || event.key === ' ') (f >= 0 ? b[f] : b[1]).click(); else if (/^Arrow(Left|Right|Up|Down)$/.test(event.key)) { const n = b[(Math.max(0, f) + 1) % 2]; try { gpSetFocus(n); } catch (e) { n.focus(); } } return; }
     if (labWing.onKey(event)) return;
     if (imageOverlay.classList.contains('open')) { if (event.key === 'Escape') closeArtwork(); if (event.key === 'ArrowLeft') changeArtwork(-1); if (event.key === 'ArrowRight') changeArtwork(1); return; }
     if (audioOverlay.classList.contains('open')) {
@@ -4565,7 +4599,7 @@ else setCamera(0, 1.72, 60, 0, 0);
       else if (event.key === 'ArrowUp' || event.key === 'PageUp') { event.preventDefault(); $('playlist').scrollBy({ top: event.key === 'PageUp' ? -$('playlist').clientHeight * .82 : -86, behavior: 'smooth' }); }
       return;
     }
-    if (event.key === 'Escape' || event.key === 'Backspace') { event.preventDefault(); if (currentZone !== 'exterior') goBack(); return; }
+    if (event.key === 'Escape' || event.key === 'Backspace') { event.preventDefault(); if (EXQ.el && EXQ.el.classList.contains('open')) { exitAskClose(); return; } if (currentZone === 'sotano') { if (!event.repeat) exitAsk(); return; } if (currentZone !== 'exterior') goBack(); return; }
     const key = event.key.toLowerCase();
     if (event.key === ' ' && FLY.on) { event.preventDefault(); keys.add(' '); return; }
     if (event.key === ' ' && !targetObj) { event.preventDefault(); if (!event.repeat) phyJump(); return; }   // v42: barra espaciadora = brincar (si no hay nada que abrir enfrente)
@@ -4838,6 +4872,17 @@ else setCamera(0, 1.72, 60, 0, 0);
   else if (zone === 'collection') buildCollectionRoom(activeCollection);
 }
 
+  /* v65 · en Patlānāxōlōmeh, ← / Esc / ○ ya no sacan del juego de golpe: primero preguntan */
+  const EXQ = { el: null };
+  function exitAsk() {
+    if (!EXQ.el) { const d = document.createElement('div'); d.id = 'ptl-exit'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+      d.innerHTML = '<div class="px-c"><p class="px-q">¿Quiere salir del juego?</p><div class="px-r"><button type="button" class="px-yes">Sí</button><button type="button" class="px-no">No</button></div></div>'; document.body.appendChild(d); EXQ.el = d;
+      ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
+      d.querySelector('.px-no').onclick = () => exitAskClose(); d.querySelector('.px-yes').onclick = () => { exitAskClose(); goBack(); }; }
+    if (EXQ.el.classList.contains('open')) return; keys.clear(); EXQ.el.classList.add('open'); document.body.classList.add('lab-ui-open'); try { initSFX(); labWing.tone([523, 392], 'sine', .1, .03); } catch (e) {}
+    const no = EXQ.el.querySelector('.px-no'); setTimeout(() => { try { gpSetFocus(no); } catch (e) { no.focus(); } }, 60);
+  }
+  function exitAskClose() { if (!EXQ.el) return; EXQ.el.classList.remove('open'); if (GP.focus && EXQ.el.contains(GP.focus)) gpSetFocus(null); if (!document.querySelector('.open[aria-modal="true"]:not(#ptl-exit), #qs-modal.open')) document.body.classList.remove('lab-ui-open'); }
   function goBack() {
   if (transitionBusy) return;
   const fromZone = currentZone;
@@ -8530,7 +8575,10 @@ renderLyrics();
       const ropeGeo = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 16 }, () => new THREE.Vector3()));
       const rope = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0xd8c08a })); world.add(rope);
       /* muelle de tablas */
-      const db = new Batch(); db.box(2.4, .14, 4.2, woodD, RIVER_W / 2 - .2, .02, DOCK.z + .4); [-1.6, 0, 1.6].forEach((z) => db.cyl(.1, .1, 1.2, 8, woodD, RIVER_W / 2 + .9, -.4, DOCK.z + .4 + z)); db.build(world);
+      /* v65: un muelle en cada orilla, para quien baje por el elevador 01 (Este) o por el 02 (Oeste) */
+      const db = new Batch(); [-1, 1].forEach((s) => { db.box(2.4, .14, 4.2, woodD, s * (RIVER_W / 2 - .2), .02, DOCK.z + .4); [-1.6, 0, 1.6].forEach((z) => db.cyl(.1, .1, 1.2, 8, woodD, s * (RIVER_W / 2 + .9), -.4, DOCK.z + .4 + z)); }); db.build(world);
+      { const p2 = new Batch(); p2.cyl(.16, .2, 1.1, 10, woodD, 0, .55, 0); p2.cyl(.22, .22, .08, 10, iron, 0, .95, 0); const g2 = new THREE.Group(); g2.position.set(-(RIVER_W / 2 + .8), 0, DOCK.z + 2.2); world.add(g2); p2.build(g2); colliders.push({ x: g2.position.x, z: g2.position.z, r: .35 });
+        const rope2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(g2.position.x, 1.0, g2.position.z), new THREE.Vector3(-.9, .7, DOCK.z + 2.4), new THREE.Vector3(-.9, .95 + .0, DOCK.z + 2.4)]), new THREE.LineBasicMaterial({ color: 0xd8c08a })); world.add(rope2); S.rope2 = rope2; }
       S.boat = { g, anchor, chain, rope, post, deckY: .55, L, ropeOn: 1, anchorUp: 0, z: DOCK.z, sway: 0 };
       const hit = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.2, 6.6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 1; g.add(hit); hit.userData = { action: 'sotanoBoat', data: {}, label: 'Subir al bote vikingo' }; interactables.push(hit); S.boat.hit = hit;
       boatRope();
@@ -8539,7 +8587,7 @@ renderLyrics();
     function boatRope() {
       const B = S.boat; if (!B) return; const P = B.rope.geometry.attributes.position, a = B.ropeA || new THREE.Vector3(B.post.position.x, 1.0, B.post.position.z), b = new THREE.Vector3(.9, .95, B.ropeA ? -1.4 : B.L / 2 - .8).applyMatrix4(B.g.matrixWorld);
       for (let i = 0; i < 16; i++) { const u = i / 15, v = new THREE.Vector3().lerpVectors(a, b, u); v.y -= Math.sin(u * Math.PI) * (.25 + (1 - B.ropeOn) * .2); if (B.ropeOn < 1) v.lerpVectors(B.ropeA ? b : a, v, B.ropeOn); P.setXYZ(i, v.x, v.y, v.z); }
-      P.needsUpdate = true; B.rope.visible = B.ropeOn > .02;
+      P.needsUpdate = true; B.rope.visible = B.ropeOn > .02; if (S.rope2) S.rope2.visible = B.ropeOn > .5 && B.z === DOCK.z;
     }
 
     /* ---------- elevador de regreso (en el muro posterior, a la extrema izquierda al mirar hacia atrás) ---------- */
@@ -8581,7 +8629,7 @@ renderLyrics();
         document.body.classList.toggle('qb-cine', !!CINE.on);
         clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
         if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
-        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+        lotusBob(t); boatUpdate(t, dt); swordStep(dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
       });
       setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
       setTimeout(() => { if (currentZone !== 'sotano') return; const sup = typeof QS !== 'undefined' && QS.on(); if (sup && /[?&]final=1/.test(location.search)) { S.done = true; finaleStart(); return; } if ((o.from === 'elevcab' || o.title) && sup) titleStart(); else arrivalCine(); }, 350);
@@ -8740,7 +8788,10 @@ renderLyrics();
       FLY.onLand = (p, g) => { if (SK.on) { skyLanded(); return; } if (DR.on || WD.on || PL.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
     }
     const hillH = (x, z) => -3 + 34 * Math.sqrt(Math.max(0, 1 - (x / 64) ** 2 - ((z + 20) / 50) ** 2)) + 1.5;   // sobre la caverna no se aterriza: se vuela por encima de la colina
-    function ptlRefresh() { PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && (!q.d.clock || PTL.s.clock); q.on = on; q.locked = !!q.d.fog && !PTL.s.fogGone;   /* v55: el cuarzo de la niebla no se toma hasta disiparla con F */ q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
+    /* v65 · los cuarzos aparecen UNO POR UNO: el siguiente se libera solo después de platicar con el Ahuehuete (y de vivir el recuerdo que él ofrezca) */
+    function ptlActPending() { const s = PTL.s, n = s.n; return n < 6 && ((s.power && !s.playa && n >= 2) || (s.playa && !s.sky && n >= 3)); }
+    function ptlRelease() { const s = PTL.s; if (!s.met || s.call || ptlActPending()) return -1; return s.got.findIndex((g) => !g); }
+    function ptlRefresh() { const rel = ptlRelease(); PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && i === rel && (!q.d.clock || PTL.s.clock); q.on = on; q.locked = !!q.d.fog && !PTL.s.fogGone;   /* v55: el cuarzo de la niebla no se toma hasta disiparla con F */ q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
     function buildAhuehuete() {
       const g = new THREE.Group(); g.position.copy(AHU); world.add(g); const bark = keep(new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: .95, flatShading: true })), leaf = keep(new THREE.MeshStandardMaterial({ color: 0x2c5a34, roughness: .9, flatShading: true, emissive: 0x0a1a0c })), moss = keep(new THREE.MeshStandardMaterial({ color: 0x8a9a7a, roughness: 1, flatShading: true }));
       const tg = new THREE.CylinderGeometry(1.6, 2.9, 9, 11, 6); const pa = tg.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), a = Math.atan2(pa.getZ(i), pa.getX(i)), w = 1 + .18 * Math.sin(a * 5 + y) + .1 * Math.sin(a * 11 - y * 2); pa.setX(i, pa.getX(i) * w); pa.setZ(i, pa.getZ(i) * w); } tg.computeVertexNormals();
@@ -8836,10 +8887,10 @@ renderLyrics();
       const next = () => { k++; if (k < lines.length) { show(); return; } try { if (PTL.voice) PTL.voice.pause(); } catch (e) {} el.classList.remove('show'); setTimeout(() => { el.hidden = true; }, 400); PTL.busy = false; PTL.dlgOn = false; el.onclick = null; PTL.dlgNext = null; if (done) done(); };
       el.onclick = next; PTL.dlgNext = next; show();
     }
-    function nextHint() { const i = PTL.q.findIndex((q, i) => !PTL.s.got[i] && (!q.d.sky || FLY.learned) && (!q.d.fog || PTL.s.power) && (!q.d.clock || true)); return i < 0 ? null : QDEF[i]; }
+    function nextHint() { const i = PTL.s.got.findIndex((g) => !g); return i < 0 || ptlActPending() ? null : QDEF[i]; }
     function ahuTalk() {
-      const s = PTL.s, n = s.n; if (s.call) { s.call = false; ptlSave(); }
-      if (!s.met) { dlg([['Ah… por fin despiertan. Llevo siglos escuchando el viento, esperando el aleteo de dos guardianes.', '01'], ['No me miren así: sé quiénes fueron. Ella se formaba para proteger el mundo antiguo; tú eras su guardián. Volaban tomados de la mano.', '02'], ['La Niebla del Olvido rompió el Corazón del Instituto en seis <b>Cuarzos de la Memoria</b>. Cada uno guarda un recuerdo de su vida anterior.', '03'], ['Uno duerme en la caverna, otro en lo hondo del bosque, otro en el lago bajo la cascada, otro espera a que despierte el reloj de la capilla, otro se esconde en la niebla del acantilado… y el último, donde solo llegan quienes vuelan.', '04'], ['Ya los dibujé en su <b>mapa de cuero</b>; el mapa se irá pirograbando a medida que caminen. Vayan, pequeños. Aquí estaré, con mis raíces en la tierra y mis ramas en el cielo.', '05']], () => { s.met = true; ptlSave(); ptlRefresh(); MAPQ.zone = null; showToast('Los seis Cuarzos de la Memoria aparecen en tu mapa de cuero.', 4200); }); return; }
+      const s = PTL.s, n = s.n; if (s.call) { s.call = false; ptlSave(); } setTimeout(() => { try { ptlRefresh(); } catch (e) {} }, 0);
+      if (!s.met) { dlg([['Ah… por fin despiertan. Llevo siglos escuchando el viento, esperando el aleteo de dos guardianes.', '01'], ['No me miren así: sé quiénes fueron. Ella se formaba para proteger el mundo antiguo; tú eras su guardián. Volaban tomados de la mano.', '02'], ['La Niebla del Olvido rompió el Corazón del Instituto en seis <b>Cuarzos de la Memoria</b>. Cada uno guarda un recuerdo de su vida anterior.', '03'], ['Uno duerme en la caverna, otro en lo hondo del bosque, otro en el lago bajo la cascada, otro espera a que despierte el reloj de la capilla, otro se esconde en la niebla del acantilado… y el último, donde solo llegan quienes vuelan.', '04'], ['Ya los dibujé en su <b>mapa de cuero</b>; el mapa se irá pirograbando a medida que caminen. Vayan, pequeños. Aquí estaré, con mis raíces en la tierra y mis ramas en el cielo.', '05']], () => { s.met = true; ptlSave(); ptlRefresh(); MAPQ.zone = null; showToast('El primer Cuarzo de la Memoria aparece en tu mapa de cuero. Después de cada cuarzo, vuelve con el Ahuehuete: él liberará el siguiente.', 6200); }); return; }
       if (n >= 6 && !s.dream) { dlg([['Los seis cuarzos han vuelto. El Corazón late otra vez, ¿lo sienten?', '11'], ['Pero hay un sueño que todavía les duele: una aldea en un valle entre montañas nevadas, cabañas de madera alrededor de un lago… y sombras de energía oscura.', '12'], ['Cierren los ojos, pequeños. Vamos a soñarlo juntos.', '13']], () => dreamStart()); return; }
       if (n >= 6 && s.dream && !s.wed) { dlg([['Ahora saben por qué ella perdió el vuelo… y quién se lo devolvió.', '14'], ['¿Reconocen la capilla? En otra vida, al pie de un castillo al borde de un acantilado, ahí mismo se casaron.', '15'], ['Cierren los ojos otra vez. Esta vez el sueño huele a mar y a flores.', '17']], () => wedStart()); return; }
       if (n >= 6 && s.wed && !s.fin) { dlg([['Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta.', '18'], ['Todavía queda un último recuerdo, el más grande de todos. No lo guardo yo: lo guarda el Gran Cristal del Instituto.', '20'],
@@ -8958,10 +9009,36 @@ renderLyrics();
       if (performance.now() < PTL.cool) return; if (AXV.his < .22) { showToast('Te falta aliento para tu poder.', 2200); return; }
       AXV.his -= .22; PTL.cool = performance.now() + 1100; AV.powerFx = 1;
       try { labWing.tone(isXib() ? [880, 1320, 1760] : [440, 660, 880], 'sine', .14, .04); } catch (e) {}
-      if (isXib()) destello(); else { PTL.bubble = 5; const P = camera.position, f = PTL.fogs.find((f) => f.alive > .5 && Math.hypot(P.x - f.x, P.z - f.z) < f.r + 7);
+      if (isXib()) swordSwing(); else { PTL.bubble = 5; const P = camera.position, f = PTL.fogs.find((f) => f.alive > .5 && Math.hypot(P.x - f.x, P.z - f.z) < f.r + 7);
         if (f) { f.alive = 0; PTL.s.fogGone = true; ptlSave(); ptlRefresh(); showToast('¡El agua y el aire de tu Escudo de los Elementos disipan la Niebla del Olvido!', 3400); if (gradePass) gradePass.uniforms.uFlash.value = .35; }
         else showToast('Escudo de los Elementos: la niebla no te alcanza y flotas al caer.', 2600); }
     }
+    /* v65 · MANDOBLE: la mano derecha de Xibalbá saca la espada de la espalda (sobre el hombro izquierdo), corta en arco y la guarda */
+    const SWD = { t: -1, D: .95, m: null, g: null };
+    function swordMesh() {
+      if (SWD.g && SWD.g.parent === world) return SWD.g; const sw = new THREE.Group(); SWD.mat = SWD.mat || keep(new THREE.MeshStandardMaterial({ color: 0xd8e4ee, metalness: .85, roughness: .25, emissive: 0x4fc8ff, emissiveIntensity: 1.6, transparent: true, opacity: 1 }));
+      const bl = new THREE.Mesh(new THREE.BoxGeometry(.07, 1.15, .025), SWD.mat); bl.position.y = .7; sw.add(bl); const tip = new THREE.Mesh(new THREE.ConeGeometry(.05, .16, 4), SWD.mat); tip.position.y = 1.35; tip.scale.z = .35; sw.add(tip);
+      const gd = new THREE.Mesh(new THREE.BoxGeometry(.32, .05, .07), SWD.gold || (SWD.gold = keep(new THREE.MeshStandardMaterial({ color: 0xc8a050, metalness: .6, roughness: .4, transparent: true })))); gd.position.y = .12; sw.add(gd);
+      const hl = new THREE.Mesh(new THREE.CylinderGeometry(.03, .035, .24, 6), SWD.gold); sw.add(hl); SWD.glow = makeGlowSprite(0x9fe8ff, 1.8, .6); SWD.glow.position.y = .7; sw.add(SWD.glow);
+      sw.traverse((o) => { o.frustumCulled = false; }); sw.visible = false; world.add(sw); SWD.g = sw; return sw;
+    }
+    function swordSwing() { if (SWD.t >= 0 && SWD.t < SWD.D * .75) return; swordMesh(); SWD.t = 0; try { labWing.tone([392, 523], 'triangle', .05, .03); } catch (e) {} setTimeout(() => { try { labWing.tone([880, 1320, 1760], 'sine', .14, .04); destello(); } catch (e) {} }, 300); }
+    const _sw = { f: new THREE.Vector3(), r: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3(), h: new THREE.Vector3(), sh: new THREE.Vector3(), d: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0) };
+    function swordStep(dt) {
+      if (SWD.t < 0 || !SWD.g) return; SWD.t += dt; const u = SWD.t / SWD.D; if (u >= 1) { SWD.t = -1; SWD.g.visible = false; return; }
+      const av = AV.root && AV.root.visible, base = av ? AV.root.position : camera.position.clone().setY(camera.position.y - BASE_EYE), sc = av ? avScale('xib') * (AV.child === 'teen' ? .88 : AV.child ? .72 : 1) : 1;
+      const f = _sw.f.set(-Math.sin(yaw), 0, -Math.cos(yaw)), r = _sw.r.set(Math.cos(yaw), 0, -Math.sin(yaw));
+      /* trayectoria de la mano derecha: reposo → hombro izquierdo (desenvaina) → arriba-izquierda → frente → abajo-derecha → reposo */
+      const K = [[0, .26, .62, .12], [.28, -.16, 1.18, -.12], [.38, -.36, 1.24, .2], [.55, .08, 1.0, .44], [.72, .5, .62, .26], [1, .26, .62, .12]];
+      let i = 0; while (i < K.length - 2 && u > K[i + 1][0]) i++; const A = K[i], B = K[i + 1], w0 = (u - A[0]) / (B[0] - A[0]), w = w0 * w0 * (3 - 2 * w0);
+      const lx = A[1] + (B[1] - A[1]) * w, ly = A[2] + (B[2] - A[2]) * w, lz = A[3] + (B[3] - A[3]) * w;
+      const H = _sw.h.copy(base).addScaledVector(r, lx * sc).addScaledVector(f, lz * sc); H.y = base.y + ly * sc; SWD.hand = H;
+      const SH = _sw.sh.copy(base).addScaledVector(r, .2 * sc); SH.y = base.y + .9 * sc;   // hombro derecho
+      const D = _sw.d.copy(H).sub(SH); if (u < .3) D.set(0, 1, 0).addScaledVector(f, -.3); else D.addScaledVector(f, .5).y += .25; D.normalize();
+      SWD.g.position.copy(H); SWD.g.quaternion.setFromUnitVectors(_sw.up, D); SWD.g.scale.setScalar(sc * .95); SWD.g.visible = true;
+      const vis = u < .06 ? u / .06 : u > .86 ? (1 - u) / .14 : 1; SWD.mat.opacity = vis; SWD.gold.opacity = vis; SWD.mat.emissiveIntensity = u > .3 && u < .72 ? 2.6 : 1.2; SWD.glow.material.opacity = (u > .3 && u < .72 ? .8 : .35) * vis;
+    }
+    function swordPose() { if (SWD.t < 0 || !SWD.hand || !(AV.root && AV.root.visible)) return null; return { ik: { R: SWD.hand.clone() }, glow: .5 }; }
     function destello() {
       const P = AV.root && AV.root.visible ? AV.root.position.clone().add(new THREE.Vector3(0, .9, 0)) : camera.position.clone(), dir = new THREE.Vector3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)), L = 16;
       if (!PTL.beam) { PTL.beam = new THREE.Mesh(new THREE.TorusGeometry(2.4, .07, 6, 48, Math.PI * .95).rotateX(Math.PI / 2).rotateY(Math.PI * .025), new THREE.MeshBasicMaterial({ color: 0xbff2ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false })); PTL.beam.frustumCulled = false; }   /* arco del mandoble de luz */
@@ -9005,8 +9082,8 @@ renderLyrics();
       for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dz * dz > 5) continue; const x2 = cx + dx, z2 = cz + dz; if (x2 < 0 || z2 < 0 || x2 > 79 || z2 > 119) continue; const k = x2 + z2 * 80; if (!PTL.ex[k]) { PTL.ex[k] = 1; ch = true; } }
       if (ch) { MAPQ.dirty = true; clearTimeout(PTL.exT); PTL.exT = setTimeout(() => { let b = ''; for (let i = 0; i < PTL.ex.length; i++) b += String.fromCharCode(PTL.ex[i]); s.ex = btoa(b); ptlSave(); }, 1500); }
     }
-    if (DEBUG) window.__PTL = { sky: () => skyStart(), sk: () => ({ on: SK.on, ph: SK.ph, ring: SK.ring, hits: SK.hits, ch: +SK.ch.toFixed(2), sw: SK.sword && SK.sword.visible, s: { sky: PTL.s.sky, sword: PTL.s.sword } }), skRing: () => { const r = SK.rings[SK.ring]; if (r) skyRingDone(r); }, skLand: () => skyLanded(), skTo: (i) => { const d = SK.dum[i].g.position; setCamera(d.x, BASE_EYE, d.z + 2.6, 0, 0); }, skSwing: () => { SK.swT = 0; skySwing(); }, skCh: (v) => { SK.ch = v; SK.hold = true; }, playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
-    function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: PTL.q[i] && PTL.q[i].on })), ex: PTL.ex, ahu: AHU } : null; }
+    if (DEBUG) window.__PTL = { sw: () => swordSwing(), swT: (t) => { swordMesh(); SWD.t = t; }, rel: () => ({ rel: ptlRelease(), on: PTL.q.map((q) => q.on), call: PTL.s.call }), sky: () => skyStart(), sk: () => ({ on: SK.on, ph: SK.ph, ring: SK.ring, hits: SK.hits, ch: +SK.ch.toFixed(2), sw: SK.sword && SK.sword.visible, s: { sky: PTL.s.sky, sword: PTL.s.sword } }), skRing: () => { const r = SK.rings[SK.ring]; if (r) skyRingDone(r); }, skLand: () => skyLanded(), skTo: (i) => { const d = SK.dum[i].g.position; setCamera(d.x, BASE_EYE, d.z + 2.6, 0, 0); }, skSwing: () => { SK.swT = 0; skySwing(); }, skCh: (v) => { SK.ch = v; SK.hold = true; }, playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
+    function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: i === ptlRelease() })), ex: PTL.ex, ahu: AHU } : null; }
 
     /* =====================================================================================
        v51 · EL SUEÑO COMPARTIDO · La aldea del valle
@@ -9417,7 +9494,7 @@ renderLyrics();
         PL.g.visible = false; PL.grow.forEach((c) => PL.g.remove(c.o)); PL.grow = []; PL.frags.forEach((f) => PL.g.remove(f.o)); PL.frags = [];
         (S.moonRefl || []).forEach((g) => { g.visible = true; }); DAY.hourOv = null; DAY.last = -1e9; WX.hold = false; AV.noLamp = false; AV.forceKey = null; AV.child = false;
         zoneBounds = { ...(S.forestBounds || S.playaBounds) }; S.outTitle = -1; setCamera(AHU.x + 6, BASE_EYE, AHU.z + 7, Math.atan2(6, 7), 0);
-        PTL.s.playa = true; PTL.s.punch = true; ptlSave();
+        PTL.s.playa = true; PTL.s.punch = true; ptlSave(); ptlRefresh();
         memoryShowCustom('Acto II · La playa de los cuarzos', ['Chikawilistli le enseñó que la energía nace en el pecho y viaja hasta las manos. Con cada golpe, débil al principio, los cuarzos se iluminaban.', 'Con el tiempo, la fuerza del golpe los hacía estallar; y con la maestría, al golpear el suelo salino y arenoso, nacían cuarzos nuevos.', 'Un día, recordando a su hermano, golpeó la arena con los dos puños, con toda la rabia de no haberlo podido salvar. Y a su alrededor nació su primer búnker de cuarzos.'], 9,
           () => showToast(isXib() ? 'Ya sabes de dónde viene tu energía. Tus puños volverán a pelear en los próximos recuerdos.' : 'Ahora sabes de dónde viene la energía de tu guardián.', 6400));
       });
@@ -9542,7 +9619,7 @@ renderLyrics();
         SK.g.visible = false; SK.sword.visible = false; SK.frags.forEach((f) => SK.g.remove(f.o)); SK.frags = []; FLY.on = false; FLY.dream = false; FLY.learned = !!PTL.s.fly; PHY.foot = 0;
         (S.moonRefl || []).forEach((g) => { g.visible = true; }); DAY.hourOv = null; DAY.last = -1e9; WX.hold = false; AV.noLamp = false; AV.forceKey = null; AV.child = false;
         zoneBounds = { ...(S.forestBounds || S.skyBounds) }; S.outTitle = -1; setCamera(AHU.x + 6, BASE_EYE, AHU.z + 7, Math.atan2(6, 7), 0);
-        PTL.s.sky = true; PTL.s.sword = true; ptlSave();
+        PTL.s.sky = true; PTL.s.sword = true; ptlSave(); ptlRefresh();
         memoryShowCustom('Acto IV · El cielo y la espada', ['En un patio de piedra por encima de las nubes, Chikawilistli le enseñó que la energía no se queda en el pecho: viaja a las manos y sale por las palmas y por las plantas de los pies. Así aprendió a volar.', 'Después le dio una espada de metal y le enseñó a pasarle la energía, hasta que la hoja brillaba de azul y cortaba el viento.', 'Un día le pasó más energía de la que el metal podía soportar, y la espada estalló en mil pedazos. «No importa el temple», le dijo su maestro: «el exceso de energía destruye cualquier metal. Algún día eso te salvará la vida.»'], 10,
           () => showToast(isXib() ? 'Ya recuerdas el vuelo y la espada. En la última batalla los vas a necesitar.' : 'Ahora sabes cómo aprendió a volar y a pelear tu guardián.', 6400));
       });
@@ -9836,7 +9913,7 @@ renderLyrics();
     }
     function locked() { return currentZone === 'sotano' && (S.lock || !!PTL.busy); }
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
-    return { build, board, locked, onLeave, playaPose: () => playaPose() || skyPose(), dreamOn: () => DR.on || WD.on || PL.on || SK.on, trainOn: () => PL.on || SK.on, finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+    return { build, board, locked, onLeave, playaPose: () => playaPose() || skyPose() || swordPose(), dreamOn: () => DR.on || WD.on || PL.on || SK.on, trainOn: () => PL.on || SK.on, inLake: () => !!S.lake && !(DR.on || WD.on || PL.on || SK.on), finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };

@@ -662,3 +662,18 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - Mando: en la playa de los cuarzos y en el patio, R2 carga (como G) y L1 suma el segundo puño (como Shift).
 - Corrección: la tecla G sostenida no se registraba con el teclado en la playa de los cuarzos; ya funciona.
 - Voces nuevas: AHUEHUETE_28 a 30 (ver Guion_Voz_Ahuehuete.md).
+
+
+## v65 · Mano en primera persona, espada, cuarzos uno por uno y salida con confirmación (19 dic 2026)
+- **Muelle en las dos orillas:** al bajar por el elevador 02 (orilla Oeste) también hay un muelle de tablas y un poste de amarre junto al bote vikingo, igual que en el lado del elevador 01.
+- **Primera persona:**
+  - Con la lámpara encendida, el brazo izquierdo entra a la vista y la luz sale del reloj de la muñeca e ilumina el camino.
+  - Al abrir el reloj/calendario (H · △/Y), el holograma brota del reloj y sube frente a los ojos.
+- **Mandoble de Luz (F · L2):** la mano derecha de Xibalbá saca la espada de la espalda, sobre el hombro izquierdo. Corta en arco de arriba-izquierda a abajo-derecha, y la espada se desvanece al guardarla. El corte de luz sale a la mitad del movimiento.
+- **Corrección del Lago de las Dos Lunas:** al volver del recuerdo del cuarzo del lago, el ajolote ya no queda flotando a la altura del bosque. Dentro del lago se sigue nadando aunque un recuerdo haya interrumpido el nado.
+- **Cuarzos uno por uno:**
+  - Solo aparece un Cuarzo de la Memoria a la vez, en el mapa y en el mundo.
+  - Al tomarlo hay que volver con el Ahuehuete; al platicar con él se libera el siguiente.
+  - Si el Ahuehuete ofrece un recuerdo (la playa o el patio del cielo), el siguiente cuarzo aparece al terminarlo.
+  - El orden sigue la historia: caverna → bosque norte → lago → capilla (con el reloj despierto) → niebla del acantilado → colina, volando.
+- **Salir del juego:** en Patlānāxōlōmeh, ← (Retroceso), Esc o ○/B ya no sacan del juego. Aparece «¿Quiere salir del juego?» con Sí / No; el foco empieza en «No», y ○/B o Esc lo cierran. El botón «Vestíbulo» de la barra superior sigue sirviendo para salir directamente.
