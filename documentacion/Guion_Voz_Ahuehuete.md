@@ -54,3 +54,10 @@ Suno está hecho para música, así que para voz hablada los resultados varían:
 |---|---|---|
 | `AHUEHUETE_26.mp3` | Tras despertar el poder azul (2 cuarzos o más) | Antes de seguir, deben recordar de dónde viene la energía de Xibalbá. No nace en las manos… |
 | `AHUEHUETE_27.mp3` | Antes de la playa | Cierren los ojos. Hay una playa de arena salina, un mar en calma y un niño que acaba de perderlo todo. |
+
+## v64 · Antes de los actos III y IV (la niña a la distancia · el cielo y la espada)
+| Archivo | Momento | Texto |
+|---|---|---|
+| `AHUEHUETE_28.mp3` | Tras la playa, con 3 cuarzos o más | Ya saben de dónde nace la energía. Ahora deben recordar cómo aprendió a sacarla al mundo: por las palmas, por las plantas de los pies… y por el filo de una espada. |
+| `AHUEHUETE_29.mp3` | Antes del Acto III | Pero antes del cielo hubo una colina, y una niña vista a lo lejos. Cierren los ojos. |
+| `AHUEHUETE_30.mp3` | Tras el Acto III, antes del patio del cielo | Los años pasaron. Hay un patio de piedra encima de las nubes, y un muchacho que ya no es niño. |

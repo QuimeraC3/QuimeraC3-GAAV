@@ -635,3 +635,30 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - A 6 s del final de «Patlānāxōlōmeh - Ajolotes En Vuelo», la imagen de la dedicatoria se desvanece a negro.
 - A 5 s aparece FIN.webp desde el negro y, debajo, «Donde tú vueles, yo volaré.». La palabra «Fin» del rodillo se quitó.
 - Archivo nuevo: img/patlanaxolomeh/FIN.webp.
+
+
+## v64 · Actos III y IV, rostro del Ahuehuete, teclado numérico y silencio en la portada (19 dic 2026)
+
+**Teclado numérico en pantalla (EPP) para los códigos de 6 dígitos**
+- Con un mando de Xbox o PlayStation conectado (o en pantalla táctil) aparece un teclado 1-9 · ⌫ · 0 · ✓ debajo del código del acertijo del guardián y del código de inicio de sesión en dos pasos.
+- Se usa así: cruceta para elegir, ✕/A para pulsar, ✓ para aceptar. Si el mando se conecta con la ventana ya abierta, el teclado aparece solo.
+- Volver a vincular la llave pide la contraseña, que sigue necesitando teclado.
+
+**Silencio de la caverna en la portada**
+- Mientras está la pantalla de inicio de Patlānāxōlōmeh, el río, el zumbido de los cristales y los goteos callan.
+- Vuelven poco a poco al elegir INICIAR o al confirmar REINICIAR.
+
+**El nuevo rostro del Viejo Ahuehuete**
+- Una cara tallada en la corteza: frente alta con surcos, cejas y bigote de heno, ojos hundidos color café con luz verde, nariz de nudo y barba de heno larga.
+- Parpadea despacio y sus ojos siguen a quien se le acerca. Al hablar mueve el mentón y la luz de sus ojos se aviva.
+
+**Acto III · La niña a la distancia** (recuerdo pintado)
+- **Acto IV · El patio del cielo y la espada** (se juega con Xibalbá adolescente):
+  1. Vuelo: salta y vuelve a saltar en el aire (Espacio · ✕/A) para cruzar seis anillos de viento.
+  2. Espada: aterriza en el patio y corta dos muñecos de práctica con F · L2.
+  3. Carga: mantén G · R2 hasta la marca dorada y corta el muñeco grande.
+  4. Exceso: sigue cargando hasta que la espada estalla: «el exceso de energía destruye cualquier metal».
+- Cómo se llega: el Ahuehuete los ofrece juntos después de la playa, con 3 cuarzos o más. Queda guardado como `sky` y `sword`.
+- Mando: en la playa de los cuarzos y en el patio, R2 carga (como G) y L1 suma el segundo puño (como Shift).
+- Corrección: la tecla G sostenida no se registraba con el teclado en la playa de los cuarzos; ya funciona.
+- Voces nuevas: AHUEHUETE_28 a 30 (ver Guion_Voz_Ahuehuete.md).

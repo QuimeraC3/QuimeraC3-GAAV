@@ -888,6 +888,36 @@
     @media (max-width: 560px) { .acad-foot { padding: 6px 8px; gap: 6px; } .acad-foot .acad-btn { padding: 7px 9px; font-size: .6rem; letter-spacing: .06em; } .acad-mid { gap: 5px; } .acad-head { padding-top: 12px; padding-bottom: 6px; } .acad-lead { font-size: .85rem; } }
   </style>
 <script>
+/* v64 · teclado numérico en pantalla (EPP) para escribir códigos de 6 dígitos con el mando de Xbox/PlayStation (o en pantallas táctiles) */
+(function () {
+  const css = `.qx-np{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin:12px auto 4px}
+.qx-np button{height:52px;border-radius:12px;border:1px solid rgba(227,194,127,.55);background:linear-gradient(180deg,#1b2331,#0c111a);color:#ffe7b0;font:700 1.35rem/1 Consolas,ui-monospace,monospace;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.qx-np button:hover,.qx-np button.gp-focus,.qx-np button:focus-visible{outline:2px solid #72c9d8;outline-offset:2px;background:linear-gradient(180deg,#26405a,#132233)}
+.qx-np button:active,.qx-np button.qx-hit{transform:scale(.94);background:#c79a55;color:#140d05}
+.qx-np .qx-ok{background:linear-gradient(180deg,#c79a55,#9c7438);color:#140d05}.qx-np .qx-del{font-size:1.05rem}
+.qx-np-h{font-size:.72rem;color:#b9c3cf;text-align:center;margin:4px 0 0;letter-spacing:.04em}`;
+  const wanted = () => { try { if ([...(navigator.getGamepads ? navigator.getGamepads() : [])].some((p) => p && p.connected)) return true; } catch (e) {} return matchMedia('(pointer: coarse)').matches; };
+  function attach(inp, opts = {}) {
+    if (!inp || inp.dataset.qxnp || !(opts.force || wanted())) return null; inp.dataset.qxnp = '1';
+    if (!document.getElementById('qx-np-css')) { const s = document.createElement('style'); s.id = 'qx-np-css'; s.textContent = css; document.head.appendChild(s); }
+    const max = +inp.maxLength > 0 ? +inp.maxLength : 6, pad = document.createElement('div'); pad.className = 'qx-np'; pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', 'Teclado numérico');
+    pad.innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map((k) => `<button type="button" data-np="${k}" class="${k === 'ok' ? 'qx-ok' : k === 'del' ? 'qx-del' : ''}" aria-label="${k === 'del' ? 'Borrar' : k === 'ok' ? 'Aceptar' : k}">${k === 'del' ? '⌫' : k === 'ok' ? '✓' : k}</button>`).join('');
+    const hint = document.createElement('p'); hint.className = 'qx-np-h'; hint.textContent = 'Con el mando: cruceta para elegir · ✕ / A para pulsar · ✓ para aceptar';
+    const form = inp.form, at = opts.after || form || inp; at.insertAdjacentElement('afterend', pad); pad.insertAdjacentElement('afterend', hint);
+    inp.setAttribute('inputmode', 'none'); inp.readOnly = !!opts.readOnly;
+    pad.addEventListener('click', (e) => { const b = e.target.closest('[data-np]'); if (!b) return; e.preventDefault(); const k = b.dataset.np;
+      b.classList.add('qx-hit'); setTimeout(() => b.classList.remove('qx-hit'), 130);
+      if (k === 'ok') { if (form) (form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }))); return; }
+      inp.value = k === 'del' ? inp.value.slice(0, -1) : (inp.value + k).slice(0, max); inp.dispatchEvent(new Event('input', { bubbles: true }));
+      if (opts.auto && inp.value.length === max && form) setTimeout(() => form.requestSubmit && form.requestSubmit(), 120); });
+    setTimeout(() => { const first = pad.querySelector('[data-np="1"]'); if (window.__gpSetFocus) window.__gpSetFocus(first); }, 120);
+    return pad;
+  }
+  window.QXNumPad = { attach, wanted };
+  window.addEventListener('gamepadconnected', () => setTimeout(() => { document.querySelectorAll('#qs-modal.open .qs-f .qs-code, #qxmfa input[autocomplete="one-time-code"]').forEach((i) => attach(i, { force: true, after: i.closest('#qxmfa') ? i.parentElement.querySelector('.e') : i.form })); }, 300));
+})();
+</script>
+<script>
 /* v33 · Instituto Quimera — verificación en dos pasos (opcional) con app de autenticación (TOTP nativo de Firebase Authentication con Identity Platform) */
 (function () {
   if (window.QXMFA) return;
@@ -927,6 +957,7 @@
       return await new Promise((resolve, reject) => {
         shell(`<p class="k">Instituto Quimera · Verificación en dos pasos</p><h2>Código del autenticador</h2><p>Abre tu app de autenticación y escribe el código de 6 dígitos de <strong>Instituto Quimera</strong>.</p><form><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Código de 6 dígitos"><p class="e"></p><div class="row"><button type="button" data-x>Cancelar</button><button class="p" type="submit">Verificar</button></div></form>`);
         const inp = $('input'); inp.addEventListener('input', () => { inp.value = six(inp.value); if (inp.value.length === 6) $('form').requestSubmit(); });
+        if (window.QXNumPad) window.QXNumPad.attach(inp, { after: $('.e') });
         $('[data-x]').onclick = () => { close(); const e = new Error('Inicio de sesión cancelado.'); e.code = 'auth/cancelled-popup-request'; reject(e); };
         $('form').onsubmit = async (e) => { e.preventDefault(); const code = six(inp.value); if (code.length !== 6) { msg('Escribe los 6 dígitos.'); return; }
           const b = $('button.p'); b.disabled = true; msg('');
@@ -1834,7 +1865,7 @@ const collections = [
   const avKey = () => { try { return (typeof QS !== 'undefined' && QS.email && QS.email() === 'kemamialma@hotmail.com') ? 'chip' : 'xib'; } catch (e) { return 'xib'; } };
   const avP = () => AV_PROFILES[AV.key || AV.forceKey || avKey()];
   try { const v = localStorage.getItem('institutoQuimera.avatarPOV.v1'); if (v === '0') AV.pov = false; } catch (e) {}
-  function avEnsure() { const key = AV.forceKey || avKey(), kid = !!AV.child; if (AV.A && AV.key === key && AV.kid === kid) return; AV.kid = kid; if (AV.root) { scene.remove(AV.root); } AV.key = key; AV.A = makeGizmogwai(THREE, avP().opt); AV.A.group.scale.setScalar(avScale(key) * (kid ? .72 : 1)); AV.D = 1.75 * avScale(key) * (kid ? .8 : 1) / 1.12; AV.root = new THREE.Group(); AV.root.add(AV.A.group); AV.root.visible = false; AV.root.traverse((o) => { o.frustumCulled = false; }); scene.add(AV.root); }
+  function avEnsure() { const key = AV.forceKey || avKey(), kid = AV.child === 'teen' ? .88 : AV.child ? .72 : 1; if (AV.A && AV.key === key && AV.kid === kid) return; AV.kid = kid; if (AV.root) { scene.remove(AV.root); } AV.key = key; AV.A = makeGizmogwai(THREE, avP().opt); AV.A.group.scale.setScalar(avScale(key) * kid); AV.D = 1.75 * avScale(key) * (kid < 1 ? (kid > .8 ? .9 : .8) : 1) / 1.12; AV.root = new THREE.Group(); AV.root.add(AV.A.group); AV.root.visible = false; AV.root.traverse((o) => { o.frustumCulled = false; }); scene.add(AV.root); }
   /* v39 · la lámpara de auscultación ilumina hacia donde mira el ajolote (solo en el Sótano y el mundo mágico de Tere) */
   const LAMP_ZONES = ['sotano'];
   function avLamp(dt) {
@@ -4543,6 +4574,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (key === 'm' && !event.repeat && !event.ctrlKey && !event.metaKey && FLY.on) { FLY.wantHand = !FLY.wantHand; showToast(FLY.wantHand ? 'Extiendes la mano… acércate a tu compañero en el aire.' : 'Sueltas la mano.', 2600); return; }   // v50
     if ((key === 'c' || key === 'control' || event.key === ' ') && FLY.on) { event.preventDefault(); keys.add(event.key === ' ' ? ' ' : key); return; }
     if (event.key === 'Enter' || event.key === ' ' || key === 'e') { event.preventDefault(); if (!event.repeat) interactNearest(); return; }
+    if (key === 'g' && !event.ctrlKey && !event.metaKey) { event.preventDefault(); keys.add('g'); return; }   /* v64: G sostenida = cargar energía (playa de los cuarzos, patio del cielo) */
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', 'r'].includes(key) && !(key === 'r' && (event.ctrlKey || event.metaKey))) { if (key !== 'shift' && key !== 'r') event.preventDefault(); keys.add(key); }
   });
   window.addEventListener('keyup', (event) => { keys.delete(event.key.toLowerCase()); });
@@ -4564,6 +4596,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     return [...root.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"]), [data-k], [data-pad], [data-r], [data-sv], .playlist-item, li[data-index]')]
       .filter((el) => !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
   }
+  window.__gpSetFocus = (el) => gpSetFocus(el);
   function gpSetFocus(el) { if (GP.focus) GP.focus.classList.remove('gp-focus'); GP.focus = el; if (el) { el.classList.add('gp-focus'); try { el.focus({ preventScroll: true }); } catch (e) {} el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
   function gpMoveFocus(root, dx, dy) {
     const f = gpFocusables(root); if (!f.length) return; if (!GP.focus || !f.includes(GP.focus)) { gpSetFocus(f[0]); return; }
@@ -4581,6 +4614,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     const B = g.buttons.map((b) => b.pressed || b.value > .5), P = GP.prev, down = (i) => B[i] && !P[i];
     const ui = gpUIRoot(), lookOnly = !appReady;
     const ax = dz(g.axes[0] || 0), ay = dz(g.axes[1] || 0), rx = dz(g.axes[2] || 0), ry = dz(g.axes[3] || 0);
+    { const tr = !ui && typeof QB !== 'undefined' && QB.trainOn && QB.trainOn(); if (tr) { const r2 = !!(B[7] || (g.buttons[7] && g.buttons[7].value > .4)); if (r2) keys.add('g'); else if (GP.gHeld) keys.delete('g'); GP.gHeld = r2; if (B[4]) keys.add('shift'); else if (GP.sHeld) keys.delete('shift'); GP.sHeld = !!B[4]; } else if (GP.gHeld || GP.sHeld) { keys.delete('g'); if (GP.sHeld) keys.delete('shift'); GP.gHeld = GP.sHeld = false; } }   /* v64: R2 carga (G) y L1 suma el segundo puño (Shift) en los recuerdos de entrenamiento */
     GP.mx = ui || lookOnly ? 0 : ax; GP.mz = ui || lookOnly ? 0 : -ay; GP.run = !!(B[7] || B[10] || (g.buttons[7] && g.buttons[7].value > .4));
     if (!ui && appReady && (rx || ry)) { targetYaw -= rx * Math.abs(rx) * dt * 2.9; targetPitch = THREE.MathUtils.clamp(targetPitch - ry * Math.abs(ry) * dt * 2.0, -Math.PI / 3.2, Math.PI / 3.2); }
     /* cruceta (12↑ 13↓ 14← 15→) con repetición al mantener */
@@ -6801,7 +6835,8 @@ renderLyrics();
     }
     function bindCode(fn) {
       const f = S.el.querySelector('.qs-f'), inp = f.querySelector('.qs-code'), err = S.el.querySelector('.qs-err');
-      setTimeout(() => inp.focus(), 60); inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); });
+      inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); });
+      const np = window.QXNumPad && window.QXNumPad.attach(inp, { after: f }); if (!np) setTimeout(() => inp.focus(), 60);   /* v64: con mando, teclado numérico en pantalla */
       f.addEventListener('submit', async (e) => { e.preventDefault(); if (inp.value.length !== 6) { err.textContent = 'Son seis dígitos.'; return; } const b = f.querySelector('button'); b.disabled = true; const m = await fn(inp.value); if (m && err.isConnected) { err.textContent = m; b.disabled = false; inp.select(); } });
     }
 
@@ -7976,13 +8011,15 @@ renderLyrics();
     /* sonido envolvente: corriente del río, zumbido de los cristales, goteos con eco y crujir del bote */
     const SND = { nodes: [] };
     function caveAudioStart() {
-      try { initSFX(); if (!audioCtx || SND.on) return; const ctx = audioCtx, out = ctx.createGain(); out.gain.value = 0; out.connect(sfxBus || ctx.destination); out.gain.linearRampToValueAtTime(1, ctx.currentTime + 3); SND.out = out; SND.on = true;
+      try { initSFX(); if (!audioCtx || SND.on) return; const ctx = audioCtx, out = ctx.createGain(); out.gain.value = 0; out.connect(sfxBus || ctx.destination); out.gain.linearRampToValueAtTime(SND.hush ? 0 : 1, ctx.currentTime + 3); SND.out = out; SND.on = true;
         if (noiseBuf) { const n = ctx.createBufferSource(); n.buffer = noiseBuf; n.loop = true; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650; const bp = ctx.createBiquadFilter(); bp.type = 'peaking'; bp.frequency.value = 220; bp.gain.value = 6; const g = ctx.createGain(); g.gain.value = .085; n.connect(lp); lp.connect(bp); bp.connect(g); g.connect(out); n.start(); SND.nodes.push(n); SND.river = g;
           const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .13; lg.gain.value = .025; lfo.connect(lg); lg.connect(g.gain); lfo.start(); SND.nodes.push(lfo); }
         [[55, .035], [82.4, .022], [110, .015], [164.8, .01]].forEach(([f, v], i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; o.detune.value = (i - 1.5) * 4; g.gain.value = v; o.connect(g); g.connect(out); o.start(); SND.nodes.push(o); });
         const dl = ctx.createDelay(1.5), fb = ctx.createGain(), wet = ctx.createGain(); dl.delayTime.value = .37; fb.gain.value = .42; wet.gain.value = .5; dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(out); SND.echo = dl;
       } catch (e) {}
     }
+    /* v64: durante la pantalla de inicio de Patlānāxōlōmeh la caverna guarda silencio; vuelve al elegir INICIAR o REINICIAR */
+    function caveHush(on) { SND.hush = !!on; try { if (!SND.on || !SND.out) return; const g = SND.out.gain, now = audioCtx.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(on ? 0 : 1, now + (on ? .35 : 2.5)); } catch (e) {} }
     function dripSfx() { try { if (!SND.on) return; const ctx = audioCtx, now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; const f = 1300 + Math.random() * 1500; o.frequency.setValueAtTime(f, now); o.frequency.exponentialRampToValueAtTime(f * .55, now + .12); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.05, now + .005); g.gain.exponentialRampToValueAtTime(.0001, now + .25); o.connect(g); g.connect(SND.out); g.connect(SND.echo); o.start(now); o.stop(now + .3); } catch (e) {} }
     function creakSfx() { try { if (!SND.on || !noiseBuf) return; const ctx = audioCtx, now = ctx.currentTime, n = ctx.createBufferSource(); n.buffer = noiseBuf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 340 + Math.random() * 200; bp.Q.value = 12; const g = ctx.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.08, now + .15); g.gain.exponentialRampToValueAtTime(.0001, now + .7); n.connect(bp); bp.connect(g); g.connect(SND.out); n.start(now, Math.random(), .8); } catch (e) {} }
     function caveAudioStop() { if (!SND.on) return; try { const ctx = audioCtx; SND.out.gain.linearRampToValueAtTime(0, ctx.currentTime + .8); const nodes = SND.nodes.slice(); setTimeout(() => nodes.forEach((n) => { try { n.stop(); } catch (e) {} }), 1000); } catch (e) {} SND.nodes = []; SND.on = false; }
@@ -8367,7 +8404,7 @@ renderLyrics();
     function forestUpdate(t, dt) {
       themeStep(dt, !S.fin && !THEME.mute && (camera.position.z < MOUTH_Z - 1 || !!S.lake || !!THEME.force));
       if (TT.tango) TT.tango.volume = ambientOn && !document.hidden ? (TT.duck ? .22 : .85) : 0;
-      { const outT = DR.on || WD.on || PL.on ? S.outTitle : S.lake ? 2 : camera.position.z < MOUTH_Z - 1 ? 1 : 0; if (outT !== S.outTitle) { S.outTitle = outT; zoneTitle.textContent = ['Sótano 01 · El corazón del Instituto', 'Bosque de las Luciérnagas', 'Lago de las Dos Lunas'][outT]; } }   // v41
+      { const outT = DR.on || WD.on || PL.on || SK.on ? S.outTitle : S.lake ? 2 : camera.position.z < MOUTH_Z - 1 ? 1 : 0; if (outT !== S.outTitle) { S.outTitle = outT; zoneTitle.textContent = ['Sótano 01 · El corazón del Instituto', 'Bosque de las Luciérnagas', 'Lago de las Dos Lunas'][outT]; } }   // v41
       if (S.sky) S.sky.position.copy(camera.position);
       if (S.fallTex) S.fallTex.offset.y += dt * 1.6;
       if (S.wisps) wispUpdate(t, dt); chapelUpdate(dt); lakeUpdate(t, dt);
@@ -8544,7 +8581,7 @@ renderLyrics();
         document.body.classList.toggle('qb-cine', !!CINE.on);
         clusters.forEach((c) => { const k = .75 + .25 * Math.sin(t * .9 + c.ph); c.gl.material.opacity = (c.hang ? .5 : .28) * k; if (c.mat) c.mat.emissiveIntensity = 1.1 + .5 * k; });
         if (S.motes) { S.motes.rotation.y = Math.sin(t * .05) * .02; S.motes.position.y = Math.sin(t * .4) * .15; }
-        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
+        lotusBob(t); boatUpdate(t, dt); titleUpdate(t, dt); finaleStep(t, dt); ptlUpdate(t, dt); dreamUpdate(t, dt); wedUpdate(t, dt); playaUpdate(t, dt); skyUpdate(t, dt); if (M.lotus) M.lotus.emissiveIntensity = .45 + .2 * Math.sin(t * 1.3);
       });
       setCaption('<strong>Sótano 01</strong> · El corazón del Instituto Quimera.');
       setTimeout(() => { if (currentZone !== 'sotano') return; const sup = typeof QS !== 'undefined' && QS.on(); if (sup && /[?&]final=1/.test(location.search)) { S.done = true; finaleStart(); return; } if ((o.from === 'elevcab' || o.title) && sup) titleStart(); else arrivalCine(); }, 350);
@@ -8571,7 +8608,7 @@ renderLyrics();
     const TT = { on: false, started: false };
     window.addEventListener('keydown', (ev) => { if (TT.on && !TT.started && (ev.key === 'Enter' || ev.key === ' ') && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('.ptl-confirm, .ptl-reset'))) { ev.preventDefault(); ev.stopImmediatePropagation(); titlePress(); return; } if (typeof PTL !== 'undefined' && PTL.dlgNext && (ev.key === 'Enter' || ev.key === ' ' || ev.key.toLowerCase() === 'e') && !ev.repeat) { ev.preventDefault(); ev.stopImmediatePropagation(); PTL.dlgNext(); } }, true);
     function titleStart() {
-      const SX = S.side || 1; Object.assign(TT, { on: true, started: false, t: 0, D: new THREE.Vector3(SX * 5.2, 0, 4.6), SX, fade: 1 }); S.lock = true;
+      caveHush(true); const SX = S.side || 1; Object.assign(TT, { on: true, started: false, t: 0, D: new THREE.Vector3(SX * 5.2, 0, 4.6), SX, fade: 1 }); S.lock = true;
       document.body.classList.add('ptl-on', 'ptl-ui');
       TT.pair = [['xib', 1], ['chip', -1]].map(([k, role]) => { const A = makeGizmogwai(THREE, { ...AV_PROFILES[k].opt, outfit: 'black' }); A.group.scale.setScalar(avScale(k)); const r = new THREE.Group(); r.add(A.group); world.add(r); return { A, r, role, face: 0 }; });
       if (S.ttLight !== world) { S.ttLight = world; addEmitter(new THREE.Vector3(TT.D.x, 3.0, TT.D.z + 1.6), 0xffd6a0, 34, 10, 0); }   // luz cálida del «escenario» (sin luces nuevas: no recompila sombreadores)
@@ -8580,7 +8617,7 @@ renderLyrics();
       logo.onload = () => el.classList.add('has-logo'); logo.onerror = () => el.classList.remove('has-logo'); logo.src = 'img/patlanaxolomeh/Patlanaxolomeh_Titulo.webp';
       el.querySelector('.ptl-start').onclick = () => titlePress();
       { const cf = el.querySelector('.ptl-confirm'); cf.hidden = true; el.querySelector('.ptl-reset').onclick = () => { cf.hidden = false; try { cf.querySelector('.pc-no').focus({ preventScroll: true }); } catch (e) {} };
-        cf.querySelector('.pc-no').onclick = () => { cf.hidden = true; }; cf.querySelector('.pc-yes').onclick = () => { cf.hidden = true; ptlReset(); showToast('Patlānāxōlōmeh se reinició: comienza desde el principio. (Tu progreso en el Instituto Quimera se conserva.)', 5200); try { labWing.tone([784, 523], 'triangle', .1, .04); } catch (e) {} }; } setTimeout(() => { try { el.querySelector('.ptl-start').focus({ preventScroll: true }); } catch (e) {} }, 400);
+        cf.querySelector('.pc-no').onclick = () => { cf.hidden = true; }; cf.querySelector('.pc-yes').onclick = () => { cf.hidden = true; ptlReset(); caveHush(false); showToast('Patlānāxōlōmeh se reinició: comienza desde el principio. (Tu progreso en el Instituto Quimera se conserva.)', 5200); try { labWing.tone([784, 523], 'triangle', .1, .04); } catch (e) {} }; } setTimeout(() => { try { el.querySelector('.ptl-start').focus({ preventScroll: true }); } catch (e) {} }, 400);
       setCaption('');
       try { initSFX(); } catch (e) {}
       if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); MUSIC.prio.delete(TT.tango); } TT.tango = new Audio(encodeURI('audio/albumes/quimera-electrotango/21._Tango_Crepuscular.mp3')); TT.tango.volume = ambientOn ? .85 : 0; MUSIC.prio.add(TT.tango);
@@ -8588,7 +8625,7 @@ renderLyrics();
       TT.tango.play().catch(() => { TT.needTap = true; });
     }
     function titlePress() {
-      if (!TT.on || TT.started) return false; TT.started = true; document.body.classList.remove('ptl-ui'); const el = $('ptl-title'); el.classList.add('go'); setTimeout(() => { el.hidden = true; el.classList.remove('show', 'go'); }, 1700);
+      if (!TT.on || TT.started) return false; TT.started = true; caveHush(false); document.body.classList.remove('ptl-ui'); const el = $('ptl-title'); el.classList.add('go'); setTimeout(() => { el.hidden = true; el.classList.remove('show', 'go'); }, 1700);
       if (TT.needTap || (TT.tango && TT.tango.paused)) TT.tango.play().catch(() => { THEME.force = true; });
       try { labWing.tone([523, 659, 784, 1047], 'square', .09, .05); } catch (e) {}
       introCine(); return true;
@@ -8630,7 +8667,7 @@ renderLyrics();
     }
     if (DEBUG) window.__TTPAIR = () => TT.pair.map((p) => ({ x: p.r.position.x, z: p.r.position.z, th: p.r.rotation.y }));
     function titleEnd() {
-      if (!TT.on) return; TT.on = false; document.body.classList.remove('ptl-on', 'ptl-ui'); const el = $('ptl-title'); el.hidden = true; el.classList.remove('show', 'go');
+      if (!TT.on) return; TT.on = false; caveHush(false); document.body.classList.remove('ptl-on', 'ptl-ui'); const el = $('ptl-title'); el.hidden = true; el.classList.remove('show', 'go');
       (TT.pair || []).forEach((p) => world.remove(p.r)); if (TT.glow) world.remove(TT.glow);
     }
     function introCine() {
@@ -8698,9 +8735,9 @@ renderLyrics();
       ptlRefresh();
       /* vuelo: suelo bajo el ajolote (lago más allá del acantilado), límites y aterrizajes */
       FLY.can = () => currentZone === 'sotano' && (camera.position.z < MOUTH_Z - 1 || !!S.lake);
-      FLY.ground = (x, z) => DR.on || WD.on || PL.on ? phySupport(x, z) : z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
+      FLY.ground = (x, z) => DR.on || WD.on || PL.on || SK.on ? phySupport(x, z) : z < EDGE_Z - .6 ? LAKE_Y - BASE_EYE + .95 : (z > MOUTH_Z - 2 ? hillH(x, z) : phySupport(x, z));
       FLY.onTake = () => { S.lake = false; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: 19 }; AXV.swimK = 0; };
-      FLY.onLand = (p, g) => { if (DR.on || WD.on || PL.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
+      FLY.onLand = (p, g) => { if (SK.on) { skyLanded(); return; } if (DR.on || WD.on || PL.on) return; if (g < -100) { S.lake = true; zoneBounds = { minX: -320, maxX: 260, minZ: EDGE_Z - 600, maxZ: EDGE_Z - 8 }; AXV.swimK = 1; AXV.surf = LAKE_Y; PHY.foot = 0; } else if (S.forestBounds) zoneBounds = { ...S.forestBounds }; };
     }
     const hillH = (x, z) => -3 + 34 * Math.sqrt(Math.max(0, 1 - (x / 64) ** 2 - ((z + 20) / 50) ** 2)) + 1.5;   // sobre la caverna no se aterriza: se vuela por encima de la colina
     function ptlRefresh() { PTL.q.forEach((q, i) => { const on = PTL.s.met && !PTL.s.got[i] && (!q.d.clock || PTL.s.clock); q.on = on; q.locked = !!q.d.fog && !PTL.s.fogGone;   /* v55: el cuarzo de la niebla no se toma hasta disiparla con F */ q.g.visible = on; const k = interactables.indexOf(q.hit); if (on && k < 0) interactables.push(q.hit); else if (!on && k >= 0) interactables.splice(k, 1); }); }
@@ -8713,14 +8750,81 @@ renderLyrics();
       const crown = new THREE.Group(); crown.position.y = 12; g.add(crown); PTL.crown = crown;
       for (let k = 0; k < 14; k++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6 + Math.random() * 1.8, 0), leaf); s.position.set((Math.random() - .5) * 9, (Math.random() - .3) * 3, (Math.random() - .5) * 9); crown.add(s); }
       for (let k = 0; k < 40; k++) { const a = Math.random() * 6.28, r = 2 + Math.random() * 4.2, h = 2 + Math.random() * 3, m = new THREE.Mesh(new THREE.CylinderGeometry(.04, .02, h, 4), moss); m.position.set(Math.cos(a) * r, 10.5 - h / 2, Math.sin(a) * r); g.add(m); }   // heno que cuelga de las ramas
-      /* el rostro del sabio: dos ojos de luz y una boca de corteza, mirando hacia el camino */
-      const face = new THREE.Group(); face.position.set(1.9, 5.2, 1.3); face.rotation.y = Math.atan2(1.9, 1.3); g.add(face); PTL.eyes = [];
-      [-.55, .55].forEach((dx) => { const e = makeGlowSprite(0xffe2a0, .9, .9); e.position.set(dx, 0, .35); face.add(e); PTL.eyes.push(e); });
-      const mouth = new THREE.Mesh(new THREE.TorusGeometry(.42, .07, 6, 14, Math.PI), keep(new THREE.MeshStandardMaterial({ color: 0x2a1a10 }))); mouth.rotation.set(0, 0, Math.PI); mouth.position.set(0, -.75, .38); face.add(mouth);
+      /* v64 · EL ROSTRO DEL SABIO, rehecho: una cara tallada por los siglos en la corteza (inspirada en el arquetipo de los pastores de árboles:
+         frente alta y pesada, cejas de heno, ojos hundidos color café con destellos verdes, nariz de nudo, barba de heno que cuelga). Mira hacia el camino. */
+      buildAhuFace(g, bark, moss);
       const blos = []; for (let k = 0; k < 120; k++) { const s = makeGlowSprite([0xffb8d8, 0xfff0c0, 0xd8b8ff][k % 3], .55, 0); s.position.set((Math.random() - .5) * 11, 11 + (Math.random() - .3) * 4, (Math.random() - .5) * 11); g.add(s); blos.push(s); } PTL.blos = blos;   // flores para el día en que florezca
       colliders.push({ x: AHU.x, z: AHU.z, r: 3.4, h: 9, climb: true, top: false, name: 'Ahuehuete' });
       addEmitter(new THREE.Vector3(AHU.x + 3, 4, AHU.z + 3), 0xffd49a, 16, 12, .2);
       const hit = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 6, 12), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 3; hit.userData = { action: 'ptl', data: { fn: () => ahuTalk() }, label: 'Hablar con el Viejo Ahuehuete' }; g.add(hit); interactables.push(hit);
+    }
+    function buildAhuFace(g, bark, moss) {
+      const face = new THREE.Group(); face.position.set(1.72, 5.0, 1.18); face.rotation.y = Math.atan2(1.9, 1.3); face.scale.setScalar(1.12); g.add(face); PTL.face = face;
+      const M = (c, o = {}) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .92, flatShading: true, ...o }));
+      const barkL = M(0x5c4431), barkD = M(0x3a281b), hollow = M(0x0d0805, { roughness: 1 }), mossL = M(0xaeb3a6, { roughness: 1 }), mossD = M(0x868f7c, { roughness: 1 }), noseM = M(0x6a4f39);
+      const noisy = (geo, amp, seed = 1) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + amp * (Math.sin(x * 7.1 + seed) * Math.cos(y * 5.3 - seed) + .5 * Math.sin(z * 9.7 + y * 3.1 + seed * 2)); p.setXYZ(i, x * n, y * n, z * n); } geo.computeVertexNormals(); return geo; };
+      const add = (geo, mat, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0, par = face) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz); par.add(m); return m; };
+      const UP = new THREE.Vector3(0, 1, 0), strand = (x, y, z, dx, dy, dz, len, th, mat, par = face) => { const d = new THREE.Vector3(dx, dy, dz).normalize(), m = new THREE.Mesh(new THREE.ConeGeometry(th, len, 4), mat); m.quaternion.setFromUnitVectors(UP, d); m.position.set(x, y, z).addScaledVector(d, len / 2); par.add(m); return m; };   /* mechón: de la raíz (gruesa) a la punta */
+      /* la máscara: una protuberancia de corteza sobre el tronco, con pómulos y frente */
+      add(noisy(new THREE.SphereGeometry(1, 14, 12), .06, 2), barkL, 0, .1, -.35, 1.45, 2.05, .78);
+      add(noisy(new THREE.SphereGeometry(1, 10, 8), .08, 5), barkL, 0, 1.05, -.05, 1.25, .55, .55);            // frente alta
+      [-1, 1].forEach((s) => add(noisy(new THREE.SphereGeometry(1, 9, 7), .07, 3 + s), barkL, s * .8, -.08, .16, .3, .26, .3));   /* pómulos */
+      /* surcos de la corteza (arrugas de mil años) */
+      for (let k = 0; k < 5; k++) add(new THREE.CylinderGeometry(.025, .025, 1.6 - k * .12, 5), barkD, 0, 1.0 + k * .16, .42 - k * .03, 1, 1, 1, 0, 0, Math.PI / 2 + (k % 2 ? .05 : -.05));
+      [-1, 1].forEach((s) => { for (let k = 0; k < 3; k++) add(new THREE.CylinderGeometry(.02, .02, .34, 4), barkD, s * (.98 + k * .02), .3 - k * .14, .2, 1, 1, 1, 0, 0, s * (.9 + k * .35)); });   // patas de gallo
+      /* ojos hundidos: cuenca oscura, ojo café con luz verde, párpados de corteza que parpadean */
+      PTL.eyesF = [];
+      [-1, 1].forEach((s) => {
+        const ex = s * .5, ey = .38, ez = .43;
+        add(new THREE.SphereGeometry(.3, 12, 10), hollow, ex, ey, ez - .1, 1.15, .85, .55);
+        const eye = new THREE.Group(); eye.position.set(ex, ey, ez); face.add(eye);
+        add(new THREE.SphereGeometry(.19, 16, 12), M(0xcdb98e, { roughness: .45, flatShading: false, emissive: 0x2a2210, emissiveIntensity: .5 }), 0, 0, 0, 1, 1, 1, 0, 0, 0, eye);
+        const iris = add(new THREE.CircleGeometry(.105, 20), M(0x5a3a16, { roughness: .35, flatShading: false, emissive: 0x3f8a2a, emissiveIntensity: .55 }), 0, 0, .186, 1, 1, 1, 0, 0, 0, eye);
+        add(new THREE.CircleGeometry(.05, 16), M(0x050302, { roughness: .2, flatShading: false }), 0, 0, .19, 1, 1, 1, 0, 0, 0, eye);
+        const glint = makeGlowSprite(0xfff3d0, .09, .9); glint.position.set(-.04, .05, .2); eye.add(glint);
+        const glow = makeGlowSprite(0x9fe08a, .55, .22); glow.position.set(0, 0, .12); eye.add(glow);
+        const lid = add(new THREE.SphereGeometry(.215, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), barkL, ex, ey, ez, 1.05, 1, 1.02, -.15);   // párpado superior
+        add(new THREE.SphereGeometry(.21, 12, 6, 0, Math.PI * 2, Math.PI * .62, Math.PI * .38), barkL, ex, ey, ez, 1.05, 1, 1.02);      // párpado inferior (fijo)
+        PTL.eyesF.push({ eye, lid, glow, iris, s });
+      });
+      /* arco de las cejas */
+      [-1, 1].forEach((s) => { add(noisy(new THREE.CylinderGeometry(.13, .16, .78, 7), .06, 7 + s), barkL, s * .52, .72, .32, 1, 1, 1, 0, 0, Math.PI / 2 - s * .16); });
+      /* nariz de nudo: larga, torcida, con un nudo en la punta */
+      const nose = new THREE.Group(); nose.position.set(0, .42, .46); face.add(nose);
+      add(noisy(new THREE.CylinderGeometry(.11, .2, .9, 8), .06, 11), noseM, 0, -.36, .2, 1, 1, 1, .5, 0, .06, nose);          // puente largo, inclinado hacia afuera
+      add(noisy(new THREE.SphereGeometry(.2, 10, 8), .09, 13), noseM, .03, -.78, .46, 1.2, .9, 1.05, 0, 0, 0, nose);              // nudo de la punta
+      add(noisy(new THREE.SphereGeometry(.08, 6, 5), .1, 21), noseM, -.08, -.38, .3, 1, 1, 1, 0, 0, 0, nose);                     // nudillo a media nariz
+      [-1, 1].forEach((s) => { add(noisy(new THREE.SphereGeometry(.11, 8, 6), .08, 15 + s), noseM, s * .17, -.84, .38, 1, .8, 1, 0, 0, 0, nose); add(new THREE.SphereGeometry(.05, 6, 5), hollow, s * .1, -.9, .42, 1, .6, 1, 0, 0, 0, nose); });
+      /* bigote de heno, boca de corteza con labio que se mueve al hablar */
+      const mouth = new THREE.Group(); mouth.position.set(0, -.68, .3); face.add(mouth); PTL.mouth = mouth;
+      add(new THREE.SphereGeometry(.4, 14, 8), hollow, 0, 0, -.02, 1.05, .22, .45, 0, 0, 0, mouth);
+      PTL.jaw = add(noisy(new THREE.SphereGeometry(.42, 12, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), .05, 17), barkL, 0, -.02, 0, 1.05, .8, .62, 0, 0, 0, mouth);   // labio y mentón
+      add(noisy(new THREE.CylinderGeometry(.06, .08, .82, 6), .05, 19), barkL, 0, .1, .1, 1, 1, 1, 0, 0, Math.PI / 2 + .02, mouth);   // labio superior
+      [-1, 1].forEach((s) => { for (let k = 0; k < 8; k++) { const u = k / 7; strand(s * (.06 + u * .3), .1, .26, s * (.3 + u * .9), -1, .25, .45 + u * .35 + Math.random() * .15, .05, k % 2 ? mossL : mossD, mouth); } });   /* bigote que cae hacia los lados */
+      /* barba de heno (como el musgo que cuelga de los ahuehuetes viejos): mechones largos que el viento mece */
+      const beard = new THREE.Group(); beard.position.set(0, -.95, .25); face.add(beard); PTL.beard = beard;
+      for (let k = 0; k < 54; k++) { const a = (k / 53 - .5) * 2.6, l = 1.4 + Math.random() * 1.4 - Math.abs(a) * .4, x = Math.sin(a) * .62, y = Math.cos(a) * .18 - .04 * Math.abs(a); const c = strand(x, y, .12 + Math.cos(a) * .12, Math.sin(a) * .18 + (Math.random() - .5) * .1, -1, .42 + Math.random() * .18, l, .05 + Math.random() * .04, k % 3 ? mossL : mossD, beard); c.userData.ph = Math.random() * 6.28; }
+      /* el antiguo brillo de los ojos, ahora como luz interior que se aviva al hablar */
+      PTL.eyes = PTL.eyesF.map((f) => f.glow);
+      /* cejas de heno: mechones grises que caen sobre los ojos */
+      [-1, 1].forEach((s) => { for (let k = 0; k < 11; k++) { const u = k / 10; strand(s * (.18 + u * .6), .8 - u * .06, .44, s * (.35 + u * .9), -.55 - u * .35, .5, .34 + u * .2 + Math.random() * .12, .045, k % 2 ? mossL : mossD); } });
+      PTL.blinkT = 2 + Math.random() * 3; PTL.blink = 0;
+    }
+    function ahuFaceUpdate(t, dt) {
+      if (!PTL.face || !PTL.eyesF) return; const P = camera.position, near = Math.hypot(P.x - AHU.x, P.z - AHU.z) < 16, talk = !!PTL.dlgOn;
+      /* parpadeo lento, como de árbol */
+      PTL.blinkT -= dt; if (PTL.blinkT <= 0) { PTL.blink = 1; PTL.blinkT = 3 + Math.random() * 4.5; } PTL.blink = Math.max(0, PTL.blink - dt * 2.6);
+      const closed = Math.sin(Math.min(1, PTL.blink) * Math.PI), sleepy = PTL.s && PTL.s.fin && S.fin ? 1 : 0;
+      const wp = new THREE.Vector3(); PTL.eyesF.forEach((f) => {
+        f.lid.rotation.x = -.15 + Math.max(closed, sleepy) * 1.45;   /* el párpado baja */
+        f.eye.getWorldPosition(wp); const lp = f.eye.parent.worldToLocal(P.clone()).sub(f.eye.position);   // los ojos siguen al jugador cuando está cerca
+        const ty = near ? THREE.MathUtils.clamp(Math.atan2(lp.x, lp.z), -.45, .45) : Math.sin(t * .23) * .2, tx = near ? THREE.MathUtils.clamp(-Math.atan2(lp.y, Math.hypot(lp.x, lp.z)), -.35, .35) : 0;
+        f.eye.rotation.y += (ty - f.eye.rotation.y) * Math.min(1, dt * 3); f.eye.rotation.x += (tx - f.eye.rotation.x) * Math.min(1, dt * 3);
+        f.glow.material.opacity = (near ? .28 : .14) + (talk ? .16 + .08 * Math.sin(t * 6) : 0); f.iris.material.emissiveIntensity = .45 + (talk ? .35 : 0) + .1 * Math.sin(t * 1.3);
+      });
+      /* la boca: al hablar el mentón sube y baja como sílabas lentas */
+      const sy = talk ? .5 + .5 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 2.9 + 1)) : 0; PTL.jaw.position.y += ((-.02 - sy * .14) - PTL.jaw.position.y) * Math.min(1, dt * 12);
+      PTL.beard.rotation.z = Math.sin(t * .6) * .03; PTL.beard.rotation.x = Math.sin(t * .45 + 1) * .04 - (PTL.jaw.position.y + .02) * .6;
     }
     /* ---------- diálogo del Ahuehuete ---------- */
     function dlg(lines, done) {
@@ -8742,6 +8846,8 @@ renderLyrics();
         ['Mi tarea termina aquí. Los ahuehuetes vivimos mil años para cuidar los recuerdos de quienes se aman… y los suyos ya despertaron.', '21'], ['Esta noche, las luciérnagas del bosque subirán al cielo para despedirme. Quédense conmigo y mírenlas.', '22']], () => { S.done = true; finaleStart(); }); return; }
       if (n >= 6 && s.fin) { dlg([['La estrella dorada cayó sobre el Instituto. El <b>Gran Cristal del Primer Piso</b> los espera: suban por cualquiera de los dos elevadores y pulsen el <b>1</b>.', '23']], () => finAgain()); return; }
       if (s.power && !s.playa && n >= 2 && n < 6) { dlg([['Antes de seguir, deben recordar de dónde viene la energía de Xibalbá. No nace en las manos…', '26'], ['Cierren los ojos. Hay una playa de arena salina, un mar en calma y un niño que acaba de perderlo todo.', '27']], () => playaStart()); return; }
+      if (s.playa && !s.sky && n >= 3 && n < 6) { dlg([['Ya saben de dónde nace la energía. Ahora deben recordar cómo aprendió a sacarla al mundo: por las palmas, por las plantas de los pies… y por el filo de una espada.', '28'], ['Pero antes del cielo hubo una colina, y una niña vista a lo lejos. Cierren los ojos.', '29']], () => memoryShowCustom('Acto III · La niña a la distancia', ['Un atardecer, Chikawilistli llevó al niño a lo alto de una colina. Abajo, lejos, entre los santuarios de los elementos, una niña jugaba con el agua y con el viento.', '«Esa niña será la Maestra de los Elementos», le dijo. «Tu misión será ser su guardián… y ayudarla a convertirse en su propia guardiana.» El niño la miró y la reconoció de otras vidas. Ahí mismo se enamoró.', 'Desde entonces entrenó más allá de sus límites. Su corazón se detuvo varias veces, y cada vez su guardián lo trajo de vuelta. Le estaba prohibido acercarse a ella antes de tiempo, así que la cuidó siempre a la distancia.'], 11,
+        () => setTimeout(() => dlg([['Los años pasaron. Hay un patio de piedra encima de las nubes, y un muchacho que ya no es niño.', '30']], () => skyStart()), 600))); return; }
       const L = [`Llevan <b>${n} de 6</b> Cuarzos de la Memoria.`];
       if (!s.clock) L.push(['El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora soñada: no la de ahora, sino la del crepúsculo, cuando el sol se despide del mar.', '19']);
       if (s.power && !s.fogGone && !s.got[4]) L.push(isXib() ? ['En el borde del acantilado, la niebla esconde un cuarzo. Tu <b>Mandoble de Luz</b> (tecla F · L2) puede cortarla.', '07'] : ['En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu <b>Escudo de los Elementos</b> (tecla F · L2) no podrá robarte el aliento.', '08']);
@@ -8774,11 +8880,11 @@ renderLyrics();
     }
     function paintMemory(cv, k) {
       const x = cv.getContext('2d'), W = cv.width, H = cv.height, R = (a) => Math.random() * a;
-      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a'], ['#06040c', '#1a1030'], ['#3a2458', '#f2a35e'], ['#03051a', '#2a2060'], ['#7fb6d8', '#f4e2bc']];
+      const skies = [['#2a1e48', '#e8925a'], ['#0b1030', '#3a3a7a'], ['#7fb8e0', '#f6e0b0'], ['#140c28', '#5a3a78'], ['#3a4a70', '#e8c890'], ['#05081c', '#24306a'], ['#06040c', '#1a1030'], ['#3a2458', '#f2a35e'], ['#03051a', '#2a2060'], ['#7fb6d8', '#f4e2bc'], ['#5a9ad8', '#f8e4c0'], ['#3a2a5a', '#f0a868']];
       const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, skies[k][0]); g.addColorStop(1, skies[k][1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      if (k !== 2 && k !== 7 && k !== 9) for (let i = 0; i < (k === 8 ? 320 : 160); i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
+      if (k !== 2 && k !== 7 && k !== 9 && k !== 10 && k !== 11) for (let i = 0; i < (k === 8 ? 320 : 160); i++) { x.fillStyle = `rgba(255,255,240,${R(.8)})`; x.fillRect(R(W), R(H * .6), 1.5, 1.5); }
       const moon = (mx, my, r, c) => { x.fillStyle = c; x.shadowColor = c; x.shadowBlur = 30; x.beginPath(); x.arc(mx, my, r, 0, 7); x.fill(); x.shadowBlur = 0; };
-      if (k === 7) moon(W * .8, H * .6, 44, '#ffcf7a'); else if (k === 8) {} else if (k === 9) moon(W * .2, H * .18, 34, '#fff6d8'); else if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
+      if (k === 7) moon(W * .8, H * .6, 44, '#ffcf7a'); else if (k === 8) {} else if (k === 9) moon(W * .2, H * .18, 34, '#fff6d8'); else if (k === 10) moon(W * .82, H * .16, 30, '#fffbe6'); else if (k === 11) moon(W * .16, H * .52, 40, '#ffc878'); else if (k !== 2) { moon(W * .78, H * .2, 26, '#fff4d8'); moon(W * .86, H * .3, 14, '#d8c8ff'); } else moon(W * .8, H * .2, 40, '#fff8d0');
       const ink = '#0d0a14', fig = (px, py, s, girl, robe) => { x.fillStyle = ink; x.beginPath(); x.arc(px, py - 22 * s, 6 * s, 0, 7); x.fill(); x.beginPath(); x.moveTo(px - (robe ? 9 : 6) * s, py); x.lineTo(px + (robe ? 9 : 6) * s, py); x.lineTo(px + 3 * s, py - 16 * s); x.lineTo(px - 3 * s, py - 16 * s); x.closePath(); x.fill(); if (girl) { x.beginPath(); x.moveTo(px - 5 * s, py - 24 * s); x.quadraticCurveTo(px - 11 * s, py - 14 * s, px - 7 * s, py - 8 * s); x.lineTo(px - 4 * s, py - 18 * s); x.fill(); } };
       const glow = (px, py, r) => { const gg = x.createRadialGradient(px, py, 0, px, py, r); gg.addColorStop(0, 'rgba(140,220,255,.95)'); gg.addColorStop(1, 'rgba(80,160,255,0)'); x.fillStyle = gg; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
       const ground = (yy, c) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 12; i++) x.lineTo(i / 12 * W, yy + Math.sin(i * 1.7) * 10); x.lineTo(W, H); x.fill(); };
@@ -8787,6 +8893,20 @@ renderLyrics();
         x.fillStyle = '#5a4c42'; x.beginPath(); x.moveTo(W * .7, H * .67); x.lineTo(W * .78, H * .2); x.lineTo(W, H * .1); x.lineTo(W, H * .67); x.fill();
         for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI, cx = W * .4 + Math.cos(a) * 90, cy = H * .86 - Math.sin(a) * 12; x.fillStyle = 'rgba(190,235,255,.9)'; x.beginPath(); x.moveTo(cx - 6, cy); x.lineTo(cx + Math.cos(a) * 26, cy - 46 - (i % 3) * 10); x.lineTo(cx + 6, cy); x.fill(); }
         fig(W * .4, H * .86, .8, 0, 0); glow(W * .4, H * .8, 40); fig(W * .62, H * .84, 1.25, 0, 1); }
+      if (k === 11) {   /* v64 · Acto III: desde la colina, la niña a lo lejos entre los santuarios */
+        x.fillStyle = '#4a3a5a'; x.beginPath(); x.moveTo(0, H * .62); for (let i = 0; i <= 10; i++) x.lineTo(i / 10 * W, H * .58 - Math.sin(i * 1.3) * 26); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+        x.fillStyle = 'rgba(120,180,220,.75)'; x.beginPath(); x.ellipse(W * .64, H * .7, 120, 18, 0, 0, 7); x.fill();
+        [[.5, '#a07040'], [.58, '#4a90c8'], [.72, '#c8e0ff'], [.8, '#e86a3a']].forEach(([u, c]) => { x.fillStyle = '#2a2236'; x.fillRect(W * u - 9, H * .66 - 26, 18, 26); x.beginPath(); x.moveTo(W * u - 13, H * .66 - 26); x.lineTo(W * u, H * .66 - 40); x.lineTo(W * u + 13, H * .66 - 26); x.fill(); x.fillStyle = c; x.fillRect(W * u - 3, H * .66 - 18, 6, 8); });
+        { const gg = x.createRadialGradient(W * .66, H * .69, 0, W * .66, H * .69, 26); gg.addColorStop(0, 'rgba(255,220,240,.95)'); gg.addColorStop(1, 'rgba(255,200,230,0)'); x.fillStyle = gg; x.beginPath(); x.arc(W * .66, H * .69, 26, 0, 7); x.fill(); } fig(W * .66, H * .7, .35, 1, 0);
+        x.fillStyle = '#140e1c'; x.beginPath(); x.moveTo(0, H); x.lineTo(0, H * .78); x.quadraticCurveTo(W * .2, H * .7, W * .42, H * .86); x.lineTo(W * .42, H); x.fill();
+        fig(W * .18, H * .76, .9, 0, 0); fig(W * .25, H * .76, 1.3, 0, 1); }
+      if (k === 10) {   /* v64 · Acto IV: el patio sobre las nubes, los anillos de viento y la espada que se rompe */
+        x.fillStyle = '#e8eef8'; for (let i = 0; i < 5; i++) { const px = W * (.1 + i * .22), ph = H * (.25 + (i % 2) * .12); x.fillStyle = '#6a7894'; x.beginPath(); x.moveTo(px - 120, H * .62); x.lineTo(px, ph); x.lineTo(px + 120, H * .62); x.fill(); x.fillStyle = '#f4f8ff'; x.beginPath(); x.moveTo(px - 30, ph + H * .08); x.lineTo(px, ph); x.lineTo(px + 30, ph + H * .08); x.fill(); }
+        x.fillStyle = 'rgba(255,255,255,.92)'; for (let i = 0; i < 40; i++) { x.beginPath(); x.arc(R(W), H * .6 + R(H * .1), 30 + R(50), 0, 7); x.fill(); }
+        x.fillStyle = '#8a8070'; x.beginPath(); x.ellipse(W * .45, H * .78, 230, 46, 0, 0, 7); x.fill(); x.fillStyle = '#6a6052'; x.fillRect(W * .45 - 230, H * .78, 460, 40);
+        x.strokeStyle = 'rgba(150,235,255,.85)'; x.lineWidth = 5; [[.2, .3, 26], [.32, .2, 22], [.7, .26, 24]].forEach(([u, v, r]) => { x.beginPath(); x.ellipse(W * u, H * v, r * .55, r, .3, 0, 7); x.stroke(); });
+        fig(W * .42, H * .78, 1.0, 0, 0); glow(W * .42, H * .72, 46); fig(W * .6, H * .79, 1.25, 0, 1);
+        x.fillStyle = 'rgba(200,240,255,.95)'; for (let i = 0; i < 9; i++) { const a = R(6.28), d = 18 + R(40); x.save(); x.translate(W * .45 + Math.cos(a) * d, H * .66 + Math.sin(a) * d * .6); x.rotate(a); x.fillRect(-2, -9, 4, 18); x.restore(); } }
       if (k === 8) {   /* v61 · el zócalo de Puebla al crepúsculo, con llovizna: la catedral de dos torres, los faroles y ellos dos */
         const sky = x.createLinearGradient(0, 0, 0, H * .7); sky.addColorStop(0, '#2a2a52'); sky.addColorStop(.6, '#8a5a70'); sky.addColorStop(1, '#e8a070'); x.fillStyle = sky; x.fillRect(0, 0, W, H * .7);
         const cx = W * .5, base = H * .7, tw = (tx, th) => { x.fillRect(tx - 22, base - th, 44, th); x.fillRect(tx - 17, base - th - 34, 34, 34); x.beginPath(); x.arc(tx, base - th - 34, 17, Math.PI, 0); x.fill(); x.fillRect(tx - 2, base - th - 70, 4, 22); x.fillRect(tx - 8, base - th - 62, 16, 3); };
@@ -8832,6 +8952,7 @@ renderLyrics();
     }
     /* ---------- poderes azules ---------- */
     function ptlPower() {
+      if (SK.on) { skySwing(); return; }
       if (DR.on) { dreamPower(); return; }
       if (currentZone !== 'sotano' || !PTL.s || !PTL.s.power) { showToast('Aún no despierta tu poder azul.', 2400); return; }
       if (performance.now() < PTL.cool) return; if (AXV.his < .22) { showToast('Te falta aliento para tu poder.', 2200); return; }
@@ -8852,7 +8973,7 @@ renderLyrics();
     function ptlUpdate(t, dt) {
       if (!PTL.s) return; const P = camera.position;
       PTL.q.forEach((q, i) => { if (!q.on) return; q.m.rotation.y += dt * .9; q.g.position.y = q.d.y + .15 * Math.sin(t * 1.4 + i); q.gl.material.opacity = .45 + .2 * Math.sin(t * 2 + i); });
-      if (PTL.eyes) PTL.eyes.forEach((e, k) => { const near = Math.hypot(P.x - AHU.x, P.z - AHU.z) < 14; e.material.opacity = (near ? .95 : .55) * (Math.sin(t * .7 + k) > -.97 ? 1 : .1); });
+      ahuFaceUpdate(t, dt);
       if (PTL.crown) PTL.crown.rotation.y = Math.sin(t * .15) * .05;
       /* v55 · columna de luz sobre el Ahuehuete cuando tiene una misión nueva que contar */
       if (!PTL.beacon || PTL.beacon.parent !== world) { const b = new THREE.Group(); for (let k = 0; k < 7; k++) { const s = makeGlowSprite(0x9fe8ff, 7, .5); s.material.fog = false; s.scale.set(5, 16, 1); s.position.set(AHU.x, 10 + k * 13, AHU.z); b.add(s); } world.add(b); PTL.beacon = b; }
@@ -8884,7 +9005,7 @@ renderLyrics();
       for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dz * dz > 5) continue; const x2 = cx + dx, z2 = cz + dz; if (x2 < 0 || z2 < 0 || x2 > 79 || z2 > 119) continue; const k = x2 + z2 * 80; if (!PTL.ex[k]) { PTL.ex[k] = 1; ch = true; } }
       if (ch) { MAPQ.dirty = true; clearTimeout(PTL.exT); PTL.exT = setTimeout(() => { let b = ''; for (let i = 0; i < PTL.ex.length; i++) b += String.fromCharCode(PTL.ex[i]); s.ex = btoa(b); ptlSave(); }, 1500); }
     }
-    if (DEBUG) window.__PTL = { playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
+    if (DEBUG) window.__PTL = { sky: () => skyStart(), sk: () => ({ on: SK.on, ph: SK.ph, ring: SK.ring, hits: SK.hits, ch: +SK.ch.toFixed(2), sw: SK.sword && SK.sword.visible, s: { sky: PTL.s.sky, sword: PTL.s.sword } }), skRing: () => { const r = SK.rings[SK.ring]; if (r) skyRingDone(r); }, skLand: () => skyLanded(), skTo: (i) => { const d = SK.dum[i].g.position; setCamera(d.x, BASE_EYE, d.z + 2.6, 0, 0); }, skSwing: () => { SK.swT = 0; skySwing(); }, skCh: (v) => { SK.ch = v; SK.hold = true; }, playa: () => playaStart(), pl: () => ({ on: PL.on, ph: PL.ph, cnt: PL.cnt, ch: PL.ch, blocks: PL.blocks.map((b) => [b.g.position.x, b.g.position.z, b.broken]) }), hit: (v, dbl) => { PL.pT = 0; PL.ch = v; playaRelease(!!dbl); }, wed: () => wedStart(), wph: (p) => ({ walk: wedWalk, look: wedLook, altar: wedAltar, gaze: wedGaze, end: wedEnd })[p](), wd: () => ({ on: WD.on, ph: WD.ph, hH: WD.hH }), s: () => PTL.s, talk: () => ahuTalk(), take: (i) => takeQuartz(i), clock: () => clockOpen(), mem: (k) => memoryShow(k, null), next: () => PTL.dlgNext && PTL.dlgNext(), leap: () => leapCine(), dream: () => dreamStart(), moon: () => moonCine(), loto: () => lotusCine(), dr: () => ({ ph: DR.ph, t: DR.t, on: DR.on, killed: DR.killed, hov: DR.hov }), fly: () => { FLY.learned = true; return flyStart(); }, fly2: () => FLY };
     function mapExtra() { return PTL.s ? { met: PTL.s.met, n: PTL.s.n, q: QDEF.map((d, i) => ({ x: d.x, z: d.z, got: !!PTL.s.got[i], on: PTL.q[i] && PTL.q[i].on })), ex: PTL.ex, ahu: AHU } : null; }
 
     /* =====================================================================================
@@ -9356,6 +9477,132 @@ renderLyrics();
         return PL.kind === 2 ? { ik: { R: tgt(-1), L: tgt(1) }, glow: 1.6 * (1 - u) } : { ik: { R: tgt(-1) }, glow: 1.2 * (1 - u) }; }
       if (PL.hold) { const tgt = (side) => P.clone().addScaledVector(f, .08 * S).addScaledVector(l, side * .32 * S).setY(P.y + .62 * S); return { ik: keys.has('shift') ? { R: tgt(-1), L: tgt(1) } : { R: tgt(-1) }, glow: .3 + 1.3 * PL.ch }; }
       return null; }
+    /* ---------- v64 · ACTO IV · EL CIELO Y LA ESPADA (adolescencia de Xibalbá) ----------
+       Un patio de piedra encima de las nubes. Chikawilistli le enseña a sacar la energía del pecho por las palmas y las plantas
+       de los pies (vuelo por seis anillos de viento) y después a pasarla a la espada (tres muñecos de práctica), hasta descubrir
+       que el exceso de energía destruye el metal. Controles: Espacio (dos veces) = volar · F / L2 = cortar · G / R2 mantener = cargar la espada */
+    const SKV = new THREE.Vector3(-2600, 0, -2600), SKR = 19;
+    const SK = { on: false, built: false, ph: '', ring: 0, rings: [], dum: [], hits: 0, ch: 0, hold: false, swT: 0, frags: [] };
+    function skyBuild() {
+      if (SK.built && SK.world === world) return; SK.built = true; SK.world = world; const g = new THREE.Group(); world.add(g); SK.g = g;
+      const M = (c, o = {}) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true, ...o }));
+      const stone = M(0x9a9080), stoneD = M(0x6e6658), rockM = M(0x5a5a66), snowM = M(0xf2f6ff, { roughness: .7 }), woodM = M(0x7a5634), strawM = M(0xd8b86a), clothM = M(0x2f4f9a, { side: THREE.DoubleSide });
+      /* la cima: un pilar de roca y el patio circular de losas */
+      const pil = new THREE.Mesh(new THREE.CylinderGeometry(SKR + 1, SKR + 14, 120, 18, 4), rockM); pil.position.set(SKV.x, -60.4, SKV.z); g.add(pil);
+      { const p = pil.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), y = p.getY(i); if (y < 59) { const w = 1 + .12 * Math.sin(a * 7 + y * .1); p.setX(i, p.getX(i) * w); p.setZ(i, p.getZ(i) * w); } } pil.geometry.computeVertexNormals(); }
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(SKR, SKR, .4, 40), stone); top.position.set(SKV.x, -.2, SKV.z); g.add(top);
+      for (let r = 4; r < SKR; r += 4) { const ring = new THREE.Mesh(new THREE.RingGeometry(r - .06, r + .06, 64), stoneD); ring.rotation.x = -Math.PI / 2; ring.position.set(SKV.x, .01, SKV.z); g.add(ring); }
+      const sun = new THREE.Mesh(new THREE.CircleGeometry(2.2, 6), keep(new THREE.MeshStandardMaterial({ color: 0x7fd8ff, emissive: 0x2a7aa8, emissiveIntensity: .6, roughness: .4 }))); sun.rotation.x = -Math.PI / 2; sun.position.set(SKV.x, .02, SKV.z); g.add(sun);
+      /* muro bajo con columnas y estandartes azules */
+      for (let k = 0; k < 28; k++) { const a = k / 28 * Math.PI * 2; if (k % 7 === 0) continue; const b = new THREE.Mesh(new THREE.BoxGeometry(3.6, .7 + (k % 3) * .15, .7), stone); b.position.set(SKV.x + Math.cos(a) * (SKR - .4), .35, SKV.z + Math.sin(a) * (SKR - .4)); b.rotation.y = -a + Math.PI / 2; g.add(b); }
+      for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + .2, x = SKV.x + Math.cos(a) * (SKR - 1.5), z = SKV.z + Math.sin(a) * (SKR - 1.5), c = new THREE.Mesh(new THREE.CylinderGeometry(.45, .55, 6.5, 8), stone); c.position.set(x, 3.25, z); g.add(c);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.4, .4, 1.4), stoneD); cap.position.set(x, 6.7, z); g.add(cap); const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 3.2, 1, 6), clothM); fl.position.set(x, 4.6, z); fl.rotation.y = -a; g.add(fl); }
+      /* montañas nevadas que asoman entre las nubes */
+      for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2 + Math.random() * .2, d = 320 + Math.random() * 260, h = 90 + Math.random() * 150, r = 70 + Math.random() * 60, x = SKV.x + Math.cos(a) * d, z = SKV.z + Math.sin(a) * d;
+        const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), rockM); m.position.set(x, h / 2 - 60, z); g.add(m); const s = new THREE.Mesh(new THREE.ConeGeometry(r * .36, h * .36, 7), snowM); s.position.set(x, h - 60 - h * .18 + .5, z); g.add(s); }
+      /* el mar de nubes */
+      const cm = keep(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .93 })); const cs = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000, 30, 30), cm); cs.rotation.x = -Math.PI / 2; cs.position.set(SKV.x, -16, SKV.z);
+      { const p = cs.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * .02) * 3 + Math.cos(p.getY(i) * .025) * 3); cs.geometry.computeVertexNormals(); } g.add(cs); SK.clouds = cs;
+      for (let k = 0; k < 60; k++) { const a = Math.random() * 6.28, d = 40 + Math.random() * 400, puff = new THREE.Mesh(new THREE.IcosahedronGeometry(6 + Math.random() * 14, 1), cm); puff.scale.y = .45; puff.position.set(SKV.x + Math.cos(a) * d, -14 + Math.random() * 4, SKV.z + Math.sin(a) * d); g.add(puff); }
+      /* seis anillos de viento: una ruta alrededor de la cima, cada vez más alta */
+      SK.rings = []; [[26, 7, .3], [38, 12, 1.25], [30, 18, 2.3], [46, 24, 3.2], [24, 30, 4.3], [0, 15, 0]].forEach(([d, y, a], i) => {
+        const o = new THREE.Group(); o.position.set(SKV.x + Math.cos(a) * d, y, SKV.z + Math.sin(a) * d); const tm = keep(new THREE.MeshBasicMaterial({ color: 0x9ff0ff, transparent: true, opacity: .25, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
+        const t = new THREE.Mesh(new THREE.TorusGeometry(3.4, .16, 8, 40), tm); o.add(t); const gl = makeGlowSprite(0x9ff0ff, 7, 0); o.add(gl); g.add(o); SK.rings.push({ o, t, tm, gl, done: false, i }); });
+      SK.rings.forEach((r, i) => { const nx = SK.rings[i + 1] ? SK.rings[i + 1].o.position : new THREE.Vector3(SKV.x, 0, SKV.z); r.o.lookAt(nx); });
+      /* tres muñecos de práctica de madera y paja */
+      SK.dum = []; [[-7, -6], [7, -6], [0, 8]].forEach(([dx, dz], i) => { const d = new THREE.Group(); d.position.set(SKV.x + dx, 0, SKV.z + dz);
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, 2.4, 7), woodM); post.position.y = 1.2; d.add(post); const arm = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 1.9, 6), woodM); arm.rotation.z = Math.PI / 2; arm.position.y = 1.75; d.add(arm);
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(.42, .36, 1.1, 8), strawM); body.position.y = 1.35; d.add(body); const head = new THREE.Mesh(new THREE.SphereGeometry(.3, 8, 6), strawM); head.position.y = 2.2; d.add(head);
+        const gl = makeGlowSprite(0x9fe8ff, 3, 0); gl.position.y = 1.5; d.add(gl); g.add(d); SK.dum.push({ g: d, gl, hit: 0, spin: 0, glow: 0, big: i === 2 }); });
+      SK.dum[2].g.scale.setScalar(1.35);
+      /* Chikawilistli, con su espada a la espalda */
+      const sg = makeSage(0x23264a, 0x7fd8ff, 0, 0, 1); sg.position.set(SKV.x - 3, 0, SKV.z - 11); sg.rotation.y = Math.atan2(SKV.x - sg.position.x, SKV.z - sg.position.z); g.add(sg); SK.sage = sg;
+      /* la espada del muchacho: hoja de metal que se enciende en azul */
+      const sw = new THREE.Group(); SK.bladeM = keep(new THREE.MeshStandardMaterial({ color: 0xd8e4ee, metalness: .85, roughness: .25, emissive: 0x4fc8ff, emissiveIntensity: 0 }));
+      const bl = new THREE.Mesh(new THREE.BoxGeometry(.07, 1.15, .025), SK.bladeM); bl.position.y = .7; sw.add(bl); const tip = new THREE.Mesh(new THREE.ConeGeometry(.05, .16, 4), SK.bladeM); tip.position.y = 1.35; tip.scale.z = .35; sw.add(tip);
+      const gd = new THREE.Mesh(new THREE.BoxGeometry(.32, .05, .07), M(0xc8a050, { metalness: .6, roughness: .4 })); gd.position.y = .12; sw.add(gd); const hl = new THREE.Mesh(new THREE.CylinderGeometry(.03, .035, .24, 6), M(0x3a2414)); sw.add(hl);
+      SK.swGlow = makeGlowSprite(0x9fe8ff, 1.6, 0); SK.swGlow.position.y = .7; sw.add(SK.swGlow); sw.visible = false; g.add(sw); SK.sword = sw;
+      g.visible = false;
+    }
+    function skySay(s) { setCaption('<b style="color:#8fe2ff">Chikawilistli:</b> ' + s); }
+    function skyStart() {
+      skyBuild(); SK.on = true; SK.ph = 'vuelo'; SK.ring = 0; SK.hits = 0; SK.ch = 0; SK.hold = false; SK.swT = 0; PTL.busy = false; S.skyBounds = { ...zoneBounds };
+      dreamFade(() => {
+        SK.g.visible = true; SK.sword.visible = false; SK.rings.forEach((r) => { r.done = false; r.o.visible = true; }); SK.dum.forEach((d) => { d.hit = 0; d.spin = 0; d.glow = 0; d.g.visible = true; d.g.rotation.y = 0; });
+        (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 15.6; DAY.last = -1e9; WX.hold = true; THEME.mute = false; AV.noLamp = true;
+        AV.forceKey = 'xib'; AV.child = 'teen'; SK.flyWas = FLY.learned; FLY.learned = true; FLY.dream = true; skyBounds(false);
+        zoneTitle.textContent = 'Recuerdo de Xibalbá · El patio del cielo'; S.outTitle = 9; setCamera(SKV.x + 2, BASE_EYE, SKV.z - 4, Math.atan2(-(SKV.x - 3 - SKV.x - 2), -(SKV.z - 11 - SKV.z + 4)), 0);
+        skySay('Ya no eres un niño. La energía que nace en tu pecho debe salir al mundo: por las <b>palmas</b> y por las <b>plantas de los pies</b>. Salta y, en el aire, vuelve a saltar (<b>Espacio · ✕/A</b>) para elevarte. Cruza los <b>seis anillos de viento</b>.');
+      });
+    }
+    function skyBounds(wide) { const r = wide ? 110 : SKR - .8; zoneBounds = { minX: SKV.x - r, maxX: SKV.x + r, minZ: SKV.z - r, maxZ: SKV.z + r }; }
+    function skyEnd() {
+      SK.on = false; SK.ph = ''; setCaption('');
+      dreamFade(() => {
+        SK.g.visible = false; SK.sword.visible = false; SK.frags.forEach((f) => SK.g.remove(f.o)); SK.frags = []; FLY.on = false; FLY.dream = false; FLY.learned = !!PTL.s.fly; PHY.foot = 0;
+        (S.moonRefl || []).forEach((g) => { g.visible = true; }); DAY.hourOv = null; DAY.last = -1e9; WX.hold = false; AV.noLamp = false; AV.forceKey = null; AV.child = false;
+        zoneBounds = { ...(S.forestBounds || S.skyBounds) }; S.outTitle = -1; setCamera(AHU.x + 6, BASE_EYE, AHU.z + 7, Math.atan2(6, 7), 0);
+        PTL.s.sky = true; PTL.s.sword = true; ptlSave();
+        memoryShowCustom('Acto IV · El cielo y la espada', ['En un patio de piedra por encima de las nubes, Chikawilistli le enseñó que la energía no se queda en el pecho: viaja a las manos y sale por las palmas y por las plantas de los pies. Así aprendió a volar.', 'Después le dio una espada de metal y le enseñó a pasarle la energía, hasta que la hoja brillaba de azul y cortaba el viento.', 'Un día le pasó más energía de la que el metal podía soportar, y la espada estalló en mil pedazos. «No importa el temple», le dijo su maestro: «el exceso de energía destruye cualquier metal. Algún día eso te salvará la vida.»'], 10,
+          () => showToast(isXib() ? 'Ya recuerdas el vuelo y la espada. En la última batalla los vas a necesitar.' : 'Ahora sabes cómo aprendió a volar y a pelear tu guardián.', 6400));
+      });
+    }
+    function skyRingDone(r) {
+      r.done = true; SK.ring++; if (gradePass) gradePass.uniforms.uFlash.value = .22; try { labWing.tone([523 + SK.ring * 90, 784 + SK.ring * 90], 'sine', .14, .05); } catch (e) {}
+      if (SK.ring >= SK.rings.length) { SK.ph = 'aterriza'; skySay('Bien. El viento ya te conoce. Ahora <b>baja al patio</b> (C · L2 para descender) y ponte frente a mí.'); }
+      else skySay(['El aire responde a tus palmas…', 'No luches contra el viento: apóyate en él.', 'Más alto. La energía también sale por tus pies.', 'Así se vuela cuando el corazón no duda.', 'El último está sobre el patio, encima de mí.'][SK.ring - 1] + ` <b>${SK.ring} de ${SK.rings.length}</b>`);
+    }
+    function skyLanded() {
+      if (!SK.on) return; const P = camera.position;
+      if (Math.hypot(P.x - SKV.x, P.z - SKV.z) > SKR - 1) { dreamFade(() => { setCamera(SKV.x + 2, BASE_EYE, SKV.z - 4, yaw, 0); PHY.foot = 0; skyBounds(SK.ph === 'vuelo'); }); skySay('Las nubes no sostienen a nadie, muchacho. Te traje de vuelta al patio.'); return; }
+      if (SK.ph === 'aterriza') { SK.ph = 'espada'; skyBounds(false); SK.sword.visible = true; SK.hits = 0;
+        skySay('Ahora la espada. La energía que vuela por tus manos puede vivir también en el metal. Acércate a un muñeco de práctica y córtalo: <b>F · L2</b>. Tres muñecos.'); }
+    }
+    function skySwing() {
+      if (!SK.on) return; if (SK.ph !== 'espada' && SK.ph !== 'carga') { showToast('Primero termina la lección de vuelo.', 2200); return; } if (SK.swT > 0) return;
+      SK.swT = .42; try { initSFX(); labWing.tone([660, 990], 'triangle', .08, .05); } catch (e) {} try { destello(); } catch (e) {}
+      const P = camera.position, f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+      const d = SK.dum.filter((d) => d.g.visible && Math.hypot(d.g.position.x - P.x, d.g.position.z - P.z) < 4.6 && ((d.g.position.x - P.x) * f.x + (d.g.position.z - P.z) * f.z) > .2).sort((a, b) => Math.hypot(a.g.position.x - P.x, a.g.position.z - P.z) - Math.hypot(b.g.position.x - P.x, b.g.position.z - P.z))[0];
+      if (!d) { if (SK.ph === 'espada') skySay('Acércate a un muñeco y míralo de frente antes de cortar.'); return; }
+      if (SK.ph === 'espada') { if (d.big) { skySay('Ese es para después. Primero los dos pequeños.'); d.spin = 4; return; } d.spin = 14; d.glow = 1; if (!d.hit) { d.hit = 1; SK.hits++; }
+        if (SK.hits >= 2) { SK.ph = 'carga'; SK.ch = 0; setTimeout(() => skySay('Ahora pásale <b>más energía</b> a la hoja: <b>mantén G · R2</b>. Suelta cuando brille de azul, en la marca dorada, y corta el <b>muñeco grande</b> con <b>F · L2</b>.'), 700); }
+        else skySay(`La hoja corta el aire… ${SK.hits} de 2.`); return; }
+      if (SK.ph === 'carga') { if (!d.big) { d.spin = 10; skySay('El grande, muchacho. El del centro.'); return; }
+        if (SK.ch < .55) { d.spin = 6; skySay('La hoja apenas brilla. Dale más energía (mantén G · R2).'); return; }
+        d.spin = 26; d.glow = 1.6; d.hit = 1; if (gradePass) gradePass.uniforms.uFlash.value = .4; SK.ph = 'exceso'; SK.ch = .8;
+        setTimeout(() => skySay('¡Eso es! Ahora escucha bien, porque esta lección es la más importante. Sigue dándole energía a la espada… <b>mantén G · R2</b> y no la sueltes.'), 900); }
+    }
+    function skyBreak() {
+      SK.ph = 'rota'; SK.hold = false; const c = new THREE.Vector3(); SK.sword.getWorldPosition(c); if (gradePass) gradePass.uniforms.uFlash.value = .7; try { labWing.tone([1760, 1320, 880, 440], 'square', .09, .06); } catch (e) {}
+      for (let i = 0; i < 22; i++) { const o = new THREE.Mesh(new THREE.BoxGeometry(.05, .12 + Math.random() * .2, .02), SK.bladeM); o.position.copy(c).add(new THREE.Vector3(0, .5, 0)); SK.g.add(o); const a = Math.random() * 6.28; SK.frags.push({ o, v: new THREE.Vector3(Math.cos(a) * (2 + Math.random() * 4), 2 + Math.random() * 5, Math.sin(a) * (2 + Math.random() * 4)), s: new THREE.Vector3(Math.random() * 9, Math.random() * 9, Math.random() * 9), t: 3 }); }
+      SK.sword.visible = false; SK.ch = 0;
+      setTimeout(() => skySay('… ¿Lo ves? No importa el temple ni el herrero: <b>el exceso de energía destruye cualquier metal</b>. Recuérdalo. Algún día, cuando no te quede otra arma que tus puños, eso te salvará.'), 1200);
+      setTimeout(skyEnd, 9500);
+    }
+    function skyUpdate(t, dt) {
+      if (!SK.on) return; const P = camera.position;
+      if (SK.clouds) SK.clouds.position.y = -16 + Math.sin(t * .2) * .6;
+      if (SK.ph === 'vuelo' || SK.ph === 'aterriza') { if (FLY.on) skyBounds(true); else if (!FLY.on && SK.ph === 'vuelo' && Math.hypot(P.x - SKV.x, P.z - SKV.z) < SKR) skyBounds(false); }
+      SK.rings.forEach((r, i) => { if (r.done) { r.tm.opacity = Math.max(0, r.tm.opacity - dt); r.gl.material.opacity = Math.max(0, r.gl.material.opacity - dt); if (r.tm.opacity <= 0) r.o.visible = false; return; }
+        const cur = i === SK.ring; r.tm.opacity = cur ? .7 + .25 * Math.sin(t * 4) : .14; r.gl.material.opacity = cur ? .35 + .15 * Math.sin(t * 4) : 0; r.t.rotation.z += dt * (cur ? 1.2 : .3);
+        if (cur && SK.ph === 'vuelo' && P.distanceTo(r.o.position) < 3.8) skyRingDone(r); });
+      /* la espada en la mano derecha del muchacho (sigue al avatar o, en primera persona, a la cámara) */
+      if (SK.sword.visible) { const f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), l = new THREE.Vector3(-f.z, 0, f.x), base = AV.root && AV.root.visible ? AV.root.position : P.clone().setY(P.y - BASE_EYE), sc = .88 * avScale('xib'), u = SK.swT > 0 ? 1 - SK.swT / .42 : 0;
+        const sw = SK.sword; sw.position.copy(base).addScaledVector(f, (.32 + .2 * Math.sin(u * Math.PI)) * sc).addScaledVector(l, (-.3 + .55 * u) * sc).setY(base.y + .78 * sc); sw.rotation.set(0, yaw, 0); sw.rotateX(-.55 - 1.1 * Math.sin(u * Math.PI)); sw.rotateZ(.35 - .9 * u); sw.scale.setScalar(sc);
+        const k = SK.ph === 'carga' || SK.ph === 'exceso' ? SK.ch : SK.swT > 0 ? .6 : .15; SK.bladeM.emissiveIntensity = k * 2.4; SK.swGlow.material.opacity = Math.min(.9, k * .8) * (SK.ch > .95 ? .6 + .4 * Math.sin(t * 40) : 1); SK.swGlow.scale.setScalar(1.6 + k * 1.6); }
+      SK.swT = Math.max(0, SK.swT - dt);
+      const g = keys.has('g');
+      if ((SK.ph === 'carga' || SK.ph === 'exceso') && g && !CINE.on) { SK.hold = true; SK.ch = Math.min(1.2, SK.ch + dt * (SK.ph === 'exceso' ? .16 : .32)); }
+      else if (SK.hold && !g) { SK.hold = false; if (SK.ph === 'exceso' && SK.ch < 1.05) skySay('No la sueltes… sigue, <b>mantén G · R2</b>. Quiero que veas lo que pasa.'); }
+      if (SK.ph === 'carga' && SK.hold) setCaption(`<b style="color:#8fe2ff">Energía en la hoja:</b> ${Math.round(SK.ch * 100)} % ${SK.ch >= .55 && SK.ch <= .9 ? '· <b style="color:#ffd77a">¡en la marca dorada! Suelta y corta con F · L2</b>' : SK.ch > .9 ? '· <b style="color:#ff9a7a">demasiada… el metal tiembla</b>' : ''}`);
+      if (SK.ph === 'carga' && SK.ch > 1.08) { SK.ph = 'exceso'; }
+      if (SK.ph === 'exceso' && SK.hold) setCaption(`<b style="color:#ff9a7a">La hoja tiembla:</b> ${Math.round(SK.ch * 100)} %`);
+      if (SK.ph === 'exceso' && SK.ch >= 1.18) skyBreak();
+      SK.dum.forEach((d) => { d.g.rotation.y += d.spin * dt; d.spin *= Math.pow(.25, dt); d.glow = Math.max(0, d.glow - dt * .7); d.gl.material.opacity = Math.min(.8, d.glow * .6); });
+      SK.frags = SK.frags.filter((f) => { f.t -= dt; f.v.y -= 9.8 * dt; f.o.position.addScaledVector(f.v, dt); if (f.o.position.y < .05) { f.o.position.y = .05; f.v.multiplyScalar(.35); } f.o.rotation.x += f.s.x * dt; f.o.rotation.z += f.s.z * dt; if (f.t <= 0) { SK.g.remove(f.o); return false; } return true; });
+      if (SK.sage) { SK.sage.userData.og.material.opacity = .55 + .2 * Math.sin(t * 2.3); const dx = P.x - SK.sage.position.x, dz = P.z - SK.sage.position.z; SK.sage.rotation.y += (Math.atan2(dx, dz) - SK.sage.rotation.y) * Math.min(1, dt * 2); }
+    }
+    function skyPose() { if (!SK.on || !SK.sword || !SK.sword.visible) return null; const p = new THREE.Vector3(); SK.sword.getWorldPosition(p); return { ik: { R: p }, glow: SK.ph === 'carga' || SK.ph === 'exceso' ? .4 + SK.ch : .3 }; }
     function wedEnd() {
       WD.on = false; WD.ph = ''; AV.ik = null;
       dreamFade(() => {
@@ -9589,7 +9836,7 @@ renderLyrics();
     }
     function locked() { return currentZone === 'sotano' && (S.lock || !!PTL.busy); }
     function onLeave() { if (S.fin) finaleEnd(true); if (THEME.a) { THEME.a.pause(); THEME.v = 0; } THEME.force = false; if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); } if (TT.msg) TT.msg.pause(); titleEnd(); S.ride = null; S.lock = false; S.boat = null; S.li = null; S.fx = null; caveAudioStop(); document.body.classList.remove('qb-cine'); }
-    return { build, board, locked, onLeave, playaPose: () => playaPose(), dreamOn: () => DR.on || WD.on || PL.on, finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+    return { build, board, locked, onLeave, playaPose: () => playaPose() || skyPose(), dreamOn: () => DR.on || WD.on || PL.on || SK.on, trainOn: () => PL.on || SK.on, finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };
