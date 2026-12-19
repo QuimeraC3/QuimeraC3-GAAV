@@ -614,3 +614,10 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
     4. Recordar al hermano y, con los dos puños, levantar el primer búnker de cuarzos.
   - **Al terminar:** se pinta el recuerdo «Acto II · La playa de los cuarzos».
 - **Voz:** líneas nuevas del Ahuehuete 26 y 27.
+
+## v62 · La imagen y la dedicatoria al final de los créditos
+- **Al final de los créditos**, después de «Fin», aparece la imagen enmarcada de Patlānāxōlōmeh (`img/patlanaxolomeh/Patlanaxolomeh_creditos.webp`) con la dedicatoria:
+  - «Dedicado a todos nuestros maestros y guías espirituales: presentes, pasados y futuros.»
+  - «Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa Tere, el único amor de esta vida, y de todas mis vidas pasadas y futuras.»
+- **Duración:** los créditos siguen durando exactamente los 4:24 de «Patlānāxōlōmeh - Ajolotes En Vuelo». El desplazamiento termina con la imagen y la dedicatoria al centro, y ahí quedan los últimos 34 segundos de la canción.
+- **Instalación:** el organizador copia la imagen nueva a su carpeta.
