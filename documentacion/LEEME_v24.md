@@ -621,3 +621,17 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - «Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa Tere, el único amor de esta vida, y de todas mis vidas pasadas y futuras.»
 - **Duración:** los créditos siguen durando exactamente los 4:24 de «Patlānāxōlōmeh - Ajolotes En Vuelo». El desplazamiento termina con la imagen y la dedicatoria al centro, y ahí quedan los últimos 34 segundos de la canción.
 - **Instalación:** el organizador copia la imagen nueva a su carpeta.
+
+
+## v63 · Touchpad del mando de PS4 y pantalla FIN (19 dic 2026)
+
+**Touchpad como ratón (Instituto Quimera 3D y Patlānāxōlōmeh)**
+- En Chrome o Edge de la computadora, al conectar el mando aparece el botón «🎮 Activar touchpad del mando». Se presiona una sola vez y se elige «Wireless Controller» en la ventana de permiso; después el navegador lo recuerda.
+- Deslizar el dedo mueve un cursor dorado; pulsar el touchpad hace clic (botones, menús, rockola, objetos del mundo 3D).
+- Si el navegador no permite el acceso, pulsar el touchpad hace clic en el centro de la pantalla (o donde quedó el cursor).
+- Funciona por USB y Bluetooth, con DualShock 4 y DualSense.
+
+**Final de los créditos**
+- A 6 s del final de «Patlānāxōlōmeh - Ajolotes En Vuelo», la imagen de la dedicatoria se desvanece a negro.
+- A 5 s aparece FIN.webp desde el negro y, debajo, «Donde tú vueles, yo volaré.». La palabra «Fin» del rodillo se quitó.
+- Archivo nuevo: img/patlanaxolomeh/FIN.webp.

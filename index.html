@@ -292,6 +292,10 @@
     #axv-hud .axv-hearts b.on { color: #ff8ec2; text-shadow: 0 0 8px rgba(255,120,190,.7), 0 1px 1px rgba(0,0,0,.6); }
     #axv-hud .axv-hearts b.pop { animation: axv-pop .6s ease-out; } @keyframes axv-pop { 30% { transform: scale(1.7); } 100% { transform: scale(1); } }
     body:has(#axv-hud.show) #scene-caption { transform: translate(-50%, -24px); }
+    #tp-cursor { position: fixed; left: 0; top: 0; z-index: 9999; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: rgba(114,201,216,.35); box-shadow: 0 0 10px rgba(114,201,216,.8), 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; transition: background .12s; }
+    #tp-cursor[hidden], #tp-enable[hidden] { display: none !important; } #tp-cursor.tp-press { background: rgba(255,215,122,.85); }
+    #tp-enable { position: fixed; z-index: 9998; right: 16px; top: 96px; padding: 9px 14px; border-radius: 8px; border: 1px solid #72c9d8; background: rgba(8,14,26,.9); color: #dff6ff; font: 700 13px Manrope, Arial; cursor: pointer; }
+    .tp-hover { outline: 2px solid rgba(114,201,216,.8) !important; outline-offset: 2px; }
     .gp-focus { outline: 3px solid #72c9d8 !important; outline-offset: 3px !important; box-shadow: 0 0 0 2px rgba(10,16,24,.9), 0 0 18px rgba(114,201,216,.85) !important; }
     #toast { position: fixed; z-index: 50; left: 50%; bottom: 76px; transform: translate(-50%, 12px); max-width: calc(100vw - 40px); padding: 10px 16px; border: 1px solid rgba(114,201,216,.4); background: rgba(4,10,18,.92); color: #dce5ed; font-size: .68rem; letter-spacing: .04em; opacity: 0; visibility: hidden; transition: .25s; text-align: center; }
     #toast.show { opacity: 1; visibility: visible; transform: translate(-50%,0); }
@@ -582,6 +586,8 @@
     #ptl-credits .cr-roll { position: absolute; left: 50%; top: 100%; width: min(760px, 90vw); transform: translateX(-50%); will-change: transform; }
     #ptl-credits h1 { font: 700 2.6rem/1.1 Cinzel, Georgia, serif; color: #ffe2a0; margin: 0 0 .3em; letter-spacing: .04em; } #ptl-credits h2 { font: 600 .82rem/1 Cinzel, Georgia, serif; letter-spacing: .22em; color: #8fe2ff; margin: 6em 0 .9em; text-transform: uppercase; }
     #ptl-credits p { font-size: 1.35rem; line-height: 1.5; margin: .25em 0; } #ptl-credits .cr-sub { font-style: italic; color: #cfc3e8; } #ptl-credits .cr-fig { margin: 7em auto 0; width: min(900px, 92vw); position: relative; left: 50%; transform: translateX(-50%); } #ptl-credits .cr-fig img { width: 100%; display: block; border-radius: 6px; box-shadow: 0 0 60px rgba(255,210,120,.25); } #ptl-credits .cr-fig figcaption { margin-top: 1.2em; } #ptl-credits .cr-fig figcaption p { font-style: italic; color: #f3e6c8; font-size: 1.3rem; line-height: 1.55; margin: .5em 0; }
+    #ptl-credits .cr-final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; opacity: 0; pointer-events: none; background: #000; }
+    #ptl-credits .cr-final img { width: min(1100px, 92vw); max-height: 76vh; object-fit: contain; border-radius: 6px; box-shadow: 0 0 70px rgba(255,210,120,.3); } #ptl-credits .cr-final .cr-end { margin: 0; }
     #ptl-credits .cr-end { margin-top: 9em; font: 700 2rem Cinzel, Georgia, serif; color: #ffe2a0; } #ptl-credits .cr-hint { position: absolute; right: 18px; bottom: 14px; font: 600 .7rem Manrope, Arial; color: #8a90a8; letter-spacing: .1em; }
     /* v55 · indicador de vuelo */
     #fly-hud { position: fixed; z-index: 18; left: 16px; bottom: 150px; width: 214px; padding: 10px 12px 9px; border: 1px solid rgba(127,216,255,.45); border-radius: 12px; background: linear-gradient(180deg, rgba(6,14,28,.78), rgba(4,8,18,.66)); color: #dff6ff; font: 600 .72rem/1.35 var(--sans, Manrope, Arial); pointer-events: none; box-shadow: 0 0 18px rgba(80,180,255,.18); }
@@ -4548,7 +4554,7 @@ else setCamera(0, 1.72, 60, 0, 0);
      ================================================================== */
   const GP = { mx: 0, mz: 0, run: false, rev: false, idx: -1, prev: [], name: '', ps: false, focus: null, invited: false, rep: {} };
   function gpLabels() { return GP.ps ? { a: '✕', b: '○', x: '□', y: '△', rt: 'R2', lb: 'L1', rb: 'R1', st: 'OPTIONS' } : { a: 'A', b: 'B', x: 'X', y: 'Y', rt: 'RT', lb: 'LB', rb: 'RB', st: 'MENU' }; }
-  function gpHelp() { const L = gpLabels(); return `Stick izquierdo: moverte · Stick derecho: mirar · ${L.a}: interactuar, elegir o brincar · ${L.b}: regresar o cerrar · ${L.rt} o L3: correr · Cruceta: moverte entre botones de los menús · ${L.lb}/${L.rb}: página anterior/siguiente en los menús · ${L.lb} sostenido (supervisión): ver a tu ajolote de frente · R3: su vista o la primera persona · ${L.rb} (supervisión): lámpara de la frente · △/Y: reloj holográfico`; }
+  function gpHelp() { const L = gpLabels(); return `Stick izquierdo: moverte · Stick derecho: mirar · ${L.a}: interactuar, elegir o brincar · ${L.b}: regresar o cerrar · ${L.rt} o L3: correr · Cruceta: moverte entre botones de los menús · ${L.lb}/${L.rb}: página anterior/siguiente en los menús · ${L.lb} sostenido (supervisión): ver a tu ajolote de frente · R3: su vista o la primera persona · ${L.rb} (supervisión): lámpara del reloj · △/Y: reloj holográfico${GP.ps ? ' · Touchpad: desliza para mover el cursor y púlsalo para hacer clic' : ''}`; }
   function gpKey(key, type = 'keydown') { const t = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body; t.dispatchEvent(new KeyboardEvent(type, { key, code: key, bubbles: true, cancelable: true })); }
   function gpUIRoot() {
     const list = [...document.querySelectorAll('.open[aria-modal="true"], .open[role="dialog"], #qs-modal.open, .overlay.open, .cine-ui.open, .open.qs-modal')].filter((el) => el.offsetParent !== null || getComputedStyle(el).position === 'fixed');
@@ -4604,6 +4610,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (down(5) && !ui) lampToggle();                                         // R1/RB: lámpara de la frente (v42)
     if (down(3) && !ui) gpKey('h');                                          // △/Y: reloj holográfico del ajolote
     if (down(8)) showToast(gpHelp(), 7000);                     // SHARE/VIEW o △/Y: ayuda de controles
+    if (down(17) && !TP.dev) tpClick();                                      // v63: pulsar el touchpad = clic (sin WebHID, en el cursor o al centro)
     GP.prev = B;
   }
   window.addEventListener('gamepadconnected', (e) => {
@@ -4612,6 +4619,51 @@ else setCamera(0, 1.72, 60, 0, 0);
   });
   window.addEventListener('gamepaddisconnected', (e) => { if (e.gamepad.index === GP.idx) { GP.idx = -1; GP.mx = GP.mz = 0; GP.run = false; gpSetFocus(null); showToast('Control desconectado. Puedes volver a conectarlo cuando quieras: presiona cualquier botón al hacerlo.', 5000); } });
   requestAnimationFrame(gpLoop);
+  /* v63 · TOUCHPAD del mando de PlayStation (DualShock 4 / DualSense) como ratón.
+     El navegador no entrega la posición del dedo por la API de mandos; se lee el mando directamente con WebHID (Chrome y Edge),
+     con un permiso que se da una sola vez (botón «Activar touchpad»). Deslizar = mover el cursor; pulsar el touchpad = clic.
+     Sin WebHID, pulsar el touchpad (botón 17) hace clic donde esté el cursor (al centro si no se ha movido). */
+  const TP = { dev: null, x: innerWidth / 2, y: innerHeight / 2, last: null, down: false, shownT: 0, clickT: 0, el: null, btn: null, moved: false };
+  function tpEnsureUI() {
+    if (TP.el) return; const c = document.createElement('div'); c.id = 'tp-cursor'; c.hidden = true; document.body.appendChild(c); TP.el = c;
+    const b = document.createElement('button'); b.id = 'tp-enable'; b.type = 'button'; b.hidden = true; b.textContent = '🎮 Activar touchpad del mando'; b.onclick = tpRequest; document.body.appendChild(b); TP.btn = b;
+  }
+  function tpShow() { tpEnsureUI(); TP.el.hidden = false; TP.el.style.transform = `translate(${TP.x - 11}px, ${TP.y - 11}px)`; TP.shownT = performance.now(); }
+  function tpMove(dx, dy) {
+    TP.x = THREE.MathUtils.clamp(TP.x + dx, 0, innerWidth - 1); TP.y = THREE.MathUtils.clamp(TP.y + dy, 0, innerHeight - 1); TP.moved = true; tpShow();
+    const el = document.elementFromPoint(TP.x, TP.y); document.querySelectorAll('.tp-hover').forEach((n) => { if (n !== el) n.classList.remove('tp-hover'); });
+    if (el === canvas) { try { canvas.dispatchEvent(new PointerEvent('pointermove', { clientX: TP.x, clientY: TP.y, pointerType: 'mouse', bubbles: true })); } catch (e) {} }
+    else if (el) { const t = el.closest('button, a, [role="button"], .track-item, input, select, label') || el; t.classList.add('tp-hover'); }
+  }
+  function tpClick() {
+    const now = performance.now(); if (now - TP.clickT < 180) return; TP.clickT = now; initSFX();
+    if (!TP.moved) { TP.x = innerWidth / 2; TP.y = innerHeight / 2; }
+    tpShow(); TP.el.classList.add('tp-press'); setTimeout(() => TP.el && TP.el.classList.remove('tp-press'), 160);
+    const el = document.elementFromPoint(TP.x, TP.y); if (!el) return;
+    if (el === canvas) { if (appReady && !transitionBusy) interactAt(TP.x, TP.y); return; }
+    const SEL = 'button, a, [role="button"], .track-item, label, input, select, textarea'; let t = el.closest(SEL);
+    if (!t) for (const [ox, oy] of [[0, -8], [0, 8], [-8, 0], [8, 0], [0, -14], [0, 14]]) { const n = document.elementFromPoint(TP.x + ox, TP.y + oy); const c = n && n.closest(SEL); if (c) { t = c; break; } }
+    if (!t) t = el;
+    if (t.matches('input, textarea, select')) { t.focus(); return; }
+    try { t.dispatchEvent(new PointerEvent('pointerdown', { clientX: TP.x, clientY: TP.y, bubbles: true })); t.dispatchEvent(new PointerEvent('pointerup', { clientX: TP.x, clientY: TP.y, bubbles: true })); } catch (e) {}
+    t.click();
+  }
+  function tpReport(e) {
+    const d = e.data, id = e.reportId, pid = e.device.productId, sense = pid === 0x0ce6 || pid === 0x0df2; let st, bt;
+    if (sense) { const o = id === 0x31 ? 1 : 0; if (d.byteLength < 36 + o) return; st = 32 + o; bt = d.getUint8(9 + o) & 0x02; }
+    else { const o = id === 0x11 ? 2 : 0; if (d.byteLength < 38 + o) return; st = 34 + o; bt = d.getUint8(6 + o) & 0x02; }
+    const s = d.getUint8(st), touching = !(s & 0x80), x = d.getUint8(st + 1) | ((d.getUint8(st + 2) & 0x0f) << 8), y = (d.getUint8(st + 2) >> 4) | (d.getUint8(st + 3) << 4);
+    if (touching) { if (TP.last) { const k = innerWidth / 1920 * 1.5; const dx = (x - TP.last.x) * k, dy = (y - TP.last.y) * k * 1.9; if (Math.abs(dx) + Math.abs(dy) > .4 && Math.abs(dx) + Math.abs(dy) < 400) tpMove(dx, dy); } TP.last = { x, y }; } else TP.last = null;
+    if (bt && !TP.down) tpClick(); TP.down = !!bt;
+  }
+  async function tpOpen(dev) { try { if (!dev.opened) await dev.open(); dev.oninputreport = tpReport; TP.dev = dev; try { if (dev.productId !== 0x0ce6) await dev.receiveFeatureReport(0x02); } catch (e) {} if (TP.btn) TP.btn.hidden = true; showToast('Touchpad activado: desliza el dedo para mover el cursor y púlsalo para hacer clic.', 5200); return true; } catch (e) { console.warn('touchpad', e); return false; } }
+  async function tpRequest() { if (!('hid' in navigator)) { showToast('Este navegador no permite leer el touchpad. Usa Chrome o Edge en la computadora.', 5200); return; }
+    try { const ds = await navigator.hid.requestDevice({ filters: [{ vendorId: 0x054c }] }); if (ds && ds[0]) await tpOpen(ds[0]); } catch (e) { console.warn(e); } }
+  function tpOffer() { tpEnsureUI(); if (TP.dev || !('hid' in navigator) || !GP.ps) return; TP.btn.hidden = false; setTimeout(() => { if (TP.btn && !TP.dev) TP.btn.hidden = true; }, 20000); }
+  if ('hid' in navigator) { navigator.hid.getDevices().then((ds) => { const d = ds.find((x) => x.vendorId === 0x054c); if (d) tpOpen(d); }).catch(() => {}); navigator.hid.addEventListener('connect', (e) => { if (e.device.vendorId === 0x054c) tpOpen(e.device); }); }
+  window.addEventListener('gamepadconnected', () => setTimeout(tpOffer, 600));
+  if (DEBUG) window.__TP = { feed: (bytes, id, pid) => tpReport({ data: new DataView(new Uint8Array(bytes).buffer), reportId: id, device: { productId: pid } }), st: () => ({ x: TP.x, y: TP.y }) };
+  setInterval(() => { if (TP.el && !TP.el.hidden && performance.now() - TP.shownT > 4500) TP.el.hidden = true; }, 1000);
   function gpInvite() { if (GP.invited) return; GP.invited = true; const has = navigator.getGamepads && [...navigator.getGamepads()].some((p) => p && p.connected); if (has || !('getGamepads' in navigator)) return;
     showToast('🎮 ¿Tienes un control de PlayStation o Xbox? Conéctalo por USB o Bluetooth y presiona cualquier botón: podrás recorrer todo el Instituto con él. También puedes conectarlo más tarde.', 9000); }
   window.addEventListener('blur', () => { keys.clear(); Object.keys(touchDir).forEach((k) => { touchDir[k] = false; }); });
@@ -9394,10 +9446,10 @@ renderLyrics();
       /* v57 · la canción de cierre: «Patlānāxōlōmeh - Ajolotes En Vuelo» (4:24); los créditos duran exactamente la canción */
       const DUR = 264.4, t0 = performance.now(); let a = null;
       try { if (PTL.credA) PTL.credA.pause(); a = new Audio(encodeURI("audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/03._Patlānāxōlōmeh_-_Ajolotes_En_Vuelo.mp3")); a.volume = ambientOn ? .9 : 0; PTL.credA = a; MUSIC.prio.add(a); a.play().catch(() => {}); a.onended = () => close(); } catch (e) {}
-      const roll = el.querySelector('.cr-roll'), endL = roll.querySelector('.cr-fig') || roll.querySelector('.cr-end');
+      const roll = el.querySelector('.cr-roll'), endL = roll.querySelector('.cr-fig') || roll.querySelector('.cr-end'), finL = el.querySelector('.cr-final'); finL.style.opacity = 0; roll.style.opacity = 1;
       const step = () => { if (el.hidden) return; const T = a && isFinite(a.duration) && a.duration > 30 ? a.duration : DUR, tm = a && !a.paused && a.currentTime > 0 ? a.currentTime : (performance.now() - t0) / 1000;
         const H = innerHeight, stop = endL.offsetTop + Math.min(endL.offsetHeight, H) / 2 - H * .5, p = Math.min(1, tm / (T - 34));   // v62: la imagen y la dedicatoria quedan al centro los últimos 34 s de la canción
-        roll.style.transform = `translate(-50%, ${-p * (stop + H)}px)`; if (tm >= T + 1.5 && !(a && !a.ended && !a.paused)) { close(); return; } PTL.credRaf = requestAnimationFrame(step); };
+        roll.style.transform = `translate(-50%, ${-p * (stop + H)}px)`; { const rem = T - tm; roll.style.opacity = THREE.MathUtils.clamp(rem - 5, 0, 1); finL.style.opacity = THREE.MathUtils.clamp((5 - rem) / 1.2, 0, 1); }   /* v63: a 6 s del final se apaga a negro; a 5 s aparece FIN desde el negro */ if (tm >= T + 1.5 && !(a && !a.ended && !a.paused && a.currentTime > 0)) { close(); return; } PTL.credRaf = requestAnimationFrame(step); };
       roll.style.top = '100%'; roll.style.transform = 'translate(-50%, 0)'; PTL.credRaf = requestAnimationFrame(step);
       const close = () => { if (el.hidden) return; cancelAnimationFrame(PTL.credRaf); el.hidden = true; document.body.classList.remove('ptl-on'); PTL.busy = false; try { PTL.credA.pause(); MUSIC.prio.delete(PTL.credA); } catch (e) {} el.onclick = null; clearTimeout(PTL.credT); ptlReset(); showToast('Patlānāxōlōmeh · Fin. Donde tú vueles, yo volaré. (El juego queda listo para volver a comenzar.)', 7000); };
       el.onclick = null; el.querySelector('.cr-hint').onclick = (ev) => { ev.stopPropagation(); close(); }; PTL.credT = setTimeout(close, 280000); PTL.credClose = close;
@@ -12888,8 +12940,7 @@ renderLyrics();
 <h2>Música</h2><p>«Sosteniendo el viento»</p><p class="cr-sub">María Teresa Rivera Sánchez</p><p>«Tango Crepuscular»</p><p>«Vals del Bosque»</p><p>«Patlānāxōlōmeh - Ajolotes En Vuelo»</p><p class="cr-sub">Dr. C. César Cerezo Camacho</p>
 <h2>Mundo, programación y arte</h2><p>Instituto Quimera</p><p class="cr-sub">con la ayuda de Claude</p>
 <h2>Dedicatoria</h2><p class="cr-sub">A la memoria de mi padre: un hombre complejo, un gran amigo.<br>Entre tus luces y sombras encontré una gran lección de vida.</p><p class="cr-sub">Un homenaje para Tere y para mi suegro.</p>
-<p class="cr-end">Donde tú vueles, yo volaré.</p><p class="cr-sub">Fin</p>
-<figure class="cr-fig"><img src="img/patlanaxolomeh/Patlanaxolomeh_creditos.webp" alt="Patlānāxōlōmeh · Ajolotes en Vuelo" loading="eager"><figcaption><p>Dedicado a todos nuestros maestros y guías espirituales: presentes, pasados y futuros.</p><p>Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa Tere, el único amor de esta vida, y de todas mis vidas pasadas y futuras.</p></figcaption></figure></div><div class="cr-hint" style="cursor:pointer;pointer-events:auto">CERRAR ✕</div></div>
+<figure class="cr-fig"><img src="img/patlanaxolomeh/Patlanaxolomeh_creditos.webp" alt="Patlānāxōlōmeh · Ajolotes en Vuelo" loading="eager"><figcaption><p>Dedicado a todos nuestros maestros y guías espirituales: presentes, pasados y futuros.</p><p>Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa Tere, el único amor de esta vida, y de todas mis vidas pasadas y futuras.</p></figcaption></figure></div><div class="cr-final"><img src="img/patlanaxolomeh/FIN.webp" alt="Fin"><p class="cr-end">Donde tú vueles, yo volaré.</p></div><div class="cr-hint" style="cursor:pointer;pointer-events:auto">CERRAR ✕</div></div>
 <div id="ptl-dlg" hidden><div class="d-n">El Viejo Ahuehuete</div><div class="d-t"></div><div class="d-k">Enter · clic · ✕/A para continuar</div></div>
 <div id="ptl-mem" hidden><div class="m-h"></div><canvas width="960" height="540"></canvas><div class="m-t"></div><div class="m-k">Enter · clic · ✕/A</div></div>
 <div id="fly-hud" hidden><div class="fh-t">Vuelo de los guardianes</div><div class="fh-r"><b>Altura</b><div class="fh-bar"><i class="fh-ab"></i></div><span class="fh-a">0 m</span></div><div class="fh-r"><b>Velocidad</b><div class="fh-bar"><i class="fh-vb"></i></div><span class="fh-v">0 km/h</span></div><div class="fh-r"><b>Energía</b><div class="fh-bar"><i class="fh-eb"></i></div><span class="fh-e"></span></div><div class="fh-k"><kbd>W</kbd>avanzar · <kbd>Espacio</kbd>subir · <kbd>C</kbd>bajar<br><kbd>Shift</kbd>rápido · <kbd>M</kbd>de la mano · <kbd>F</kbd>poder</div><div class="fh-d" hidden>Descenso vertical…</div></div>
