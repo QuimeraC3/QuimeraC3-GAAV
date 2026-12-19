@@ -767,3 +767,22 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - Si existe el MP3 en `audio/patlanaxolomeh/musica/`, suena en bucle con fundido en su región: la caverna, el lago, la aldea, la playa, el patio del cielo, los santuarios, la llanura y la Flor de Loto suprema.
 - Si no existe, todo queda como antes. Los nombres vienen en `audio/patlanaxolomeh/musica/LEEME.txt`.
 - La guía para Suno, con estilos y duraciones, está en `documentacion/Canciones_Suno.md`.
+
+
+## v70 · Actos I y III jugables y partida completa revisada (19 dic 2026)
+- **Acto I · El acantilado:** se vive con Xibalbá niño.
+  1. En un risco al atardecer, su hermano mayor corre al borde, salta intentando volar y la bruma del mar se lo lleva.
+  2. Corres tras él y saltas. Durante la caída, al pulsar Espacio · ✕ una y otra vez, las manos se encienden de azul y frenan la caída.
+  3. El golpe contra el mar lo deja inconsciente y despierta en la Playa de los Cuarzos con Chikawilistli: el Acto II empieza ahí mismo.
+- **Acto III · La colina:**
+  1. Subes con Chikawilistli a una colina sobre el valle de los santuarios.
+  2. En la cima, una cinemática muestra a la niña jugando a lo lejos, Chikawilistli explica la misión y él la reconoce de otras vidas.
+  3. Si intentas bajar al valle, Chikawilistli te detiene: está prohibido acercarse antes de tiempo. Al volver con él empieza el Acto IV.
+- **El orden con el Ahuehuete:**
+  - Con 2 cuarzos: Acto I y luego II.
+  - Con 3: Acto III y luego IV.
+  - Con 4: Acto V.
+  - Con 5: Acto VII.
+  - Con 6: el sueño de la aldea (VI), la boda (VIII), el Gran Cristal y el Recuerdo mayor.
+- **Partida completa revisada** en el simulador, de cero a la boda, con Xibalbá y con Chippewa 'Ol: cada cuarzo se libera en orden y cada acto lleva al siguiente sin trabarse.
+- **Diario:** suma el «Acto I · El acantilado» (15 recuerdos en total).
