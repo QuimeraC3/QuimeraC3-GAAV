@@ -822,3 +822,28 @@ Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
 - Todos los escenarios de Patlānāxōlōmeh tienen ahora una textura de detalle procedural en piedra, tierra, arena, madera, corteza y montañas, con brillo variable, para que no se vean lisos.
 - Con sombras activas, la luz del cielo baja un poco y el sol sube, para que el volumen se note.
 - Los avisos del juego ya muestran sus negritas: antes se veía «<b>» como texto.
+
+
+## v72 · Agua con oleaje, pasto y flores, sombras Ultra (19 dic 2026)
+
+**Agua nueva en lagos y mares**
+- **Dónde:**
+  - el Lago de las Dos Lunas
+  - el lago de la aldea del sueño
+  - el mar de la boda
+  - el mar de la playa
+  - el mar del acantilado
+  - el lago de los santuarios
+- **Cómo se ve:** es agua física con dos capas de oleaje en movimiento, barniz brillante, reflejos del cielo y del entorno, y destellos del sol y de las lunas.
+- **El río de la caverna** ya tenía este tipo de agua.
+
+**Pasto y flores**
+- En el valle de los santuarios: hasta 9 000 briznas, cada una con su altura, inclinación y tono, y 900 flores de cinco colores.
+- En el risco del Acto I: 4 500 briznas y 300 flores.
+- En calidad Baja y Media se ponen menos, para no perder fluidez.
+
+**Más nitidez**
+- Sombras de 4096 px en calidad Ultra.
+- Filtrado anisótropo en los mapas de oleaje, para que el agua se vea nítida a lo lejos.
+
+**Corrección:** el risco del Acto I tenía el medio disco de pasto del lado del mar; ahora está del lado de tierra.
