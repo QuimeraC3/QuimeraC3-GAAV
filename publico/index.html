@@ -555,6 +555,14 @@
     #ptl-title.show { opacity: 1; }
     #sw-move { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); z-index: 60; pointer-events: none; font: 700 clamp(16px, 2.2vw, 26px) Cinzel, Georgia, serif; letter-spacing: .08em; color: #dff6ff; text-shadow: 0 0 12px rgba(95,200,255,.9), 0 2px 4px #000; opacity: 0; }
     #sw-move.on { animation: swMv 1.3s ease-out forwards; } @keyframes swMv { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.96); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -8px); } }
+    #diag { position: fixed; inset: 0; z-index: 2147481600; display: none; align-items: center; justify-content: center; background: rgba(3,6,12,.78); backdrop-filter: blur(4px); }
+    #diag.open { display: flex; } #diag .dg-c { width: min(1100px, 95vw); max-height: 92vh; display: flex; flex-direction: column; border: 1px solid #6fb6d9; border-radius: 12px; background: linear-gradient(180deg, #0b1626, #070d18); color: #e6f0fb; box-shadow: 0 20px 60px rgba(0,0,0,.6); font: 14px/1.45 Manrope, Inter, Arial, sans-serif; }
+    #diag .dg-h { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid rgba(111,182,217,.35); flex-wrap: wrap; } #diag h2 { margin: 0; font: 700 26px Cinzel, Georgia, serif; color: #bfe6ff; } #diag .dg-h .sp { flex: 1; }
+    #diag button { font: 600 13px Manrope, Arial, sans-serif; padding: 7px 13px; border-radius: 999px; border: 1px solid #6fb6d9; background: #10243b; color: #e6f0fb; cursor: pointer; } #diag button:hover, #diag button:focus-visible { background: #1d4166; outline: none; } #diag button.on { background: #6fb6d9; color: #061220; }
+    #diag .dg-b { overflow: auto; padding: 12px 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } #diag .dg-b section { background: rgba(255,255,255,.03); border: 1px solid rgba(111,182,217,.2); border-radius: 10px; padding: 10px 12px; } #diag .dg-b section.w { grid-column: 1 / -1; }
+    #diag h3 { margin: 0 0 6px; font: 700 15px Cinzel, Georgia, serif; color: #ffd27a; } #diag table { width: 100%; border-collapse: collapse; } #diag td { padding: 2px 4px; vertical-align: top; } #diag td:first-child { color: #9fb6cf; width: 42%; }
+    #diag .ok { color: #8fe3a5; } #diag .bad { color: #ff9a9a; } #diag .mid { color: #ffd27a; } #diag pre { margin: 0; white-space: pre-wrap; font: 12px/1.4 Consolas, monospace; color: #d7e6f5; max-height: 220px; overflow: auto; }
+    #diag canvas { width: 100%; height: 70px; display: block; background: #050a13; border-radius: 6px; } #diag .dg-q { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
     #ctl-help { position: fixed; inset: 0; z-index: 2147481500; display: none; align-items: center; justify-content: center; background: rgba(4,3,10,.74); backdrop-filter: blur(4px); }
     #ctl-help.open { display: flex; } #ctl-help .ct-c { width: min(1100px, 95vw); max-height: 92vh; display: flex; flex-direction: column; border: 1px solid #d9b46a; border-radius: 12px; background: linear-gradient(180deg, #1c1408, #0e0a06); color: #f3dfb4; box-shadow: 0 20px 70px rgba(0,0,0,.7); }
     #ctl-help .ct-h { display: flex; align-items: baseline; gap: 14px; padding: 12px 18px 8px; border-bottom: 1px solid rgba(217,180,106,.35); flex-wrap: wrap; } #ctl-help h2 { margin: 0; font: 700 clamp(20px, 2.4vw, 30px) Cinzel, Georgia, serif; color: #ffd98a; } #ctl-help .ct-h span { font: 600 12px Inter, Arial, sans-serif; color: #c9b68a; }
@@ -659,6 +667,7 @@
     .pub-row { margin-top: 1.4rem; } #pub-install { font: inherit; font-size: 1rem; padding: .7em 1.4em; border-radius: 999px; border: 0; background: #ffd27a; color: #2a1c05; cursor: pointer; font-weight: 600; }
     #ptl-credits .cr-pubfig { font-family: Georgia, serif; font-size: 3.2rem; color: #ffe7b0; text-shadow: 0 0 30px rgba(255,200,120,.45); padding: 1em 0; }
     .pub-n { margin-top: 1.4rem; font-size: .85rem; color: #9fb2cc; } body.pub-on #ptl-title { display: none !important; } #home-button { display: none !important; } 
+    #ptl-credits .cr-yt a { pointer-events: auto; display: inline-block; margin-top: .2em; padding: .25em .9em; border-radius: 999px; border: 1px solid rgba(255,120,120,.55); color: #ffd0d0; text-decoration: none; font-size: 1.05rem; background: rgba(120,20,20,.35); } #ptl-credits .cr-yt a:hover { background: rgba(180,30,30,.55); color: #fff; }
     #ptl-credits p { font-size: 1.35rem; line-height: 1.5; margin: .25em 0; } #ptl-credits .cr-sub { font-style: italic; color: #cfc3e8; } #ptl-credits .cr-fig { margin: 7em auto 0; width: min(900px, 92vw); position: relative; left: 50%; transform: translateX(-50%); } #ptl-credits .cr-fig img { width: 100%; display: block; border-radius: 6px; box-shadow: 0 0 60px rgba(255,210,120,.25); } #ptl-credits .cr-fig figcaption { margin-top: 1.2em; } #ptl-credits .cr-fig figcaption p { font-style: italic; color: #f3e6c8; font-size: 1.3rem; line-height: 1.55; margin: .5em 0; }
     #ptl-credits .cr-final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; opacity: 0; pointer-events: none; background: #000; }
     #ptl-credits .cr-final img { width: min(1100px, 92vw); max-height: 76vh; object-fit: contain; border-radius: 6px; box-shadow: 0 0 70px rgba(255,210,120,.3); } #ptl-credits .cr-final .cr-end { margin: 0; }
@@ -1915,19 +1924,100 @@ const collections = [
     mapMarker(x, px, py, Math.atan2(-Math.sin(yaw), Math.cos(yaw)), out ? 'rgba(255,60,20,.9)' : null);
   }
   /* v74 · PANTALLA DE CONTROLES (K · Share sostenido · botón «Controles» del mapa): teclado y mando, por personaje */
+  /* ==================================================================
+     v76 · DIAGNÓSTICO (F9 · botón en Controles): cuadros por segundo, tirones, calidad, equipo, errores y revisión de audios.
+     «Copiar reporte» deja todo en el portapapeles para enviárselo a Claude.
+     ================================================================== */
+  const DIAG = { el: null, ft: new Float32Array(900), fi: 0, fn: 0, hitches: [], errs: [], t0: performance.now(), audio: null, timer: 0 };
+  function diagFrame(raw) { DIAG.ft[DIAG.fi] = raw; DIAG.fi = (DIAG.fi + 1) % DIAG.ft.length; DIAG.fn = Math.min(DIAG.fn + 1, DIAG.ft.length);
+    if (raw > .2 && performance.now() - DIAG.t0 > 8000 && !document.hidden) { DIAG.hitches.push({ t: new Date().toLocaleTimeString('es-MX'), ms: Math.round(raw * 1000), z: typeof currentZone !== 'undefined' ? currentZone : '?' }); if (DIAG.hitches.length > 30) DIAG.hitches.shift(); } }
+  function diagErr(kind, msg) { const s = String(msg || '').slice(0, 300); if (!s) return; const last = DIAG.errs[DIAG.errs.length - 1]; if (last && last.m === s) { last.n++; return; }
+    DIAG.errs.push({ t: new Date().toLocaleTimeString('es-MX'), k: kind, m: s, n: 1, z: typeof currentZone !== 'undefined' ? currentZone : '?' }); if (DIAG.errs.length > 40) DIAG.errs.shift(); }
+  window.addEventListener('error', (ev) => diagErr('error', ev.message ? `${ev.message} (${String(ev.filename || '').split('/').pop()}:${ev.lineno || 0})` : (ev.target && ev.target.src ? 'no cargó: ' + decodeURI(ev.target.src.split('/').slice(-2).join('/')) : '')), true);
+  window.addEventListener('unhandledrejection', (ev) => { const r = ev.reason; if (r && r.name === 'AbortError') return; if (r && r.name === 'NotAllowedError') return; diagErr('promesa', r && (r.message || r.code) || r); });
+  { const ce = console.error.bind(console), cw = console.warn.bind(console); console.error = (...a) => { diagErr('consola', a.map((x) => x && x.message || x).join(' ')); ce(...a); }; console.warn = (...a) => { diagErr('aviso', a.map((x) => x && x.message || x).join(' ')); cw(...a); }; }
+  function diagStats() { const n = DIAG.fn; if (!n) return null; const a = []; for (let i = 0; i < n; i++) a.push(DIAG.ft[(DIAG.fi - 1 - i + DIAG.ft.length) % DIAG.ft.length]);
+    const last = a.slice(0, Math.min(n, 600)), avg = last.reduce((s, x) => s + x, 0) / last.length, srt = [...last].sort((x, y) => y - x), p1 = srt[Math.max(0, Math.floor(srt.length * .01) - 1)] || srt[0];
+    return { fps: 1 / avg, low: 1 / p1, worst: srt[0] * 1000, n: last.length, a }; }
+  function diagGPU() { try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); return { gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), tex: gl.getParameter(gl.MAX_TEXTURE_SIZE) }; } catch (e) { return { gpu: '?', tex: 0 }; } }
+  const DIAG_AUDIO = () => {
+    const L = [], M = ['CAVERNA_DE_LOS_CUARZOS', 'LAGO_DE_LAS_DOS_LUNAS', 'ALDEA_DEL_VALLE', 'PLAYA_DE_LOS_CUARZOS', 'PATIO_DEL_CIELO', 'SANTUARIOS_DE_LOS_ELEMENTOS', 'LLANURA_DE_LAS_SOMBRAS', 'FLOR_DE_LOTO_SUPREMA'];
+    M.forEach((m) => L.push(['Música de región', m, 'audio/patlanaxolomeh/musica/' + m + '.mp3']));
+    L.push(['Final', 'Sosteniendo el viento', 'audio/patlanaxolomeh/SOSTENIENDO_EL_VIENTO.mp3'], ['Final', 'Letra sincronizada (.lrc)', 'audio/patlanaxolomeh/SOSTENIENDO_EL_VIENTO.lrc'],
+      ['Créditos', 'Patlānāxōlōmeh - Ajolotes En Vuelo', 'audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/03._Patlānāxōlōmeh_-_Ajolotes_En_Vuelo.mp3'], ['Tema', 'Vals del Bosque', 'audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/02._Vals_Del_Bosque.mp3'], ['Tema', 'Tango Crepuscular', 'audio/albumes/quimera-electrotango/21._Tango_Crepuscular.mp3']);
+    
+    for (let i = 1; i <= 34; i++) { const id = String(i).padStart(2, '0'); L.push(['Voz del Ahuehuete', 'Línea ' + id, 'audio/voces/ahuehuete/AHUEHUETE_' + id + '.mp3']); }
+    return L; };
+  async function diagAudioCheck() {
+    const L = DIAG_AUDIO(); DIAG.audio = L.map((r) => ({ g: r[0], n: r[1], u: r[2], st: '…' })); diagRender();
+    await Promise.all(DIAG.audio.map(async (r) => { try { const res = await fetch(encodeURI(r.u), { method: 'HEAD', cache: 'no-store' }); const len = +res.headers.get('content-length') || 0;
+      r.st = res.ok ? (len ? (len / 1048576).toFixed(1) + ' MB' : 'sí') : 'falta'; r.ok = res.ok; } catch (e) { r.st = 'falta'; r.ok = false; } }));
+    diagRender(); }
+  function diagReport() {
+    const s = diagStats(), g = diagGPU(), i = renderer ? renderer.info : null, nav = navigator, mem = performance.memory;
+    let st = null; try { st = JSON.parse(localStorage.getItem(PTLK()) || 'null'); } catch (e) {}
+    const lines = [`Patlānāxōlōmeh · reporte de diagnóstico · v76 · ${new Date().toLocaleString('es-MX')}`,
+      `Edición: ${window.__PUBLIC__ ? 'pública' : 'Instituto'} · personaje: ${typeof avKey === 'function' ? avKey() : '?'} · zona: ${currentZone}`,
+      s ? `Rendimiento (últimos ${s.n} cuadros): ${s.fps.toFixed(1)} fps promedio · 1 % más lento: ${s.low.toFixed(1)} fps · peor cuadro: ${s.worst.toFixed(0)} ms` : 'Rendimiento: sin datos',
+      `Calidad: ${Q.names[Q.level]}${Q.auto ? ' (automática)' : ' (fija)'} · resolución dinámica ${Math.round(DRS.k * 100)} % · pixel ratio ${renderer ? renderer.getPixelRatio().toFixed(2) : '?'}`,
+      i ? `Escena: ${DIAG.calls || 0} draw calls · ${((DIAG.tris || 0) / 1e3).toFixed(0)} k triángulos · ${i.memory.geometries} geometrías · ${i.memory.textures} texturas · ${i.programs ? i.programs.length : '?'} shaders` : '',
+      `Equipo: ${g.gpu} · textura máx. ${g.tex} · ${nav.hardwareConcurrency || '?'} núcleos · ${nav.deviceMemory ? nav.deviceMemory + ' GB' : '? GB'} RAM${mem ? ` · JS ${(mem.usedJSHeapSize / 1048576).toFixed(0)}/${(mem.jsHeapSizeLimit / 1048576).toFixed(0)} MB` : ''}`,
+      `Pantalla: ${screen.width}×${screen.height} · ventana ${innerWidth}×${innerHeight} · DPR ${devicePixelRatio} · ${nav.userAgent}`,
+      `Mandos: ${[...(nav.getGamepads ? nav.getGamepads() : [])].filter(Boolean).map((p) => p.id).join(' | ') || 'ninguno'}`,
+      st ? `Avance: ${Object.entries(st).filter(([k, v]) => v === true).map(([k]) => k).join(', ') || '—'}${st.n !== undefined ? ' · cuarzos ' + st.n : ''}` : 'Avance: —',
+      `Tirones (>200 ms): ${DIAG.hitches.length ? DIAG.hitches.map((h) => `${h.t} ${h.ms} ms en ${h.z}`).join(' · ') : 'ninguno'}`,
+      `Errores (${DIAG.errs.length}):`, ...DIAG.errs.map((x) => `  ${x.t} [${x.k}${x.n > 1 ? ' ×' + x.n : ''}] (${x.z}) ${x.m}`)];
+    if (DIAG.audio) { lines.push('Audios:'); DIAG.audio.forEach((r) => lines.push(`  ${r.ok ? '✓' : '✗'} ${r.g} · ${r.n}: ${r.st}`)); }
+    return lines.filter((x) => x !== '').join('\n'); }
+  function diagRender() {
+    if (!DIAG.el || !DIAG.el.classList.contains('open')) return; const s = diagStats(), g = diagGPU(), i = renderer.info, esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const cls = (f) => f >= 50 ? 'ok' : f >= 30 ? 'mid' : 'bad', T = (rows) => `<table>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+    const qb = ['auto', 0, 1, 2, 3].map((q) => `<button type="button" data-q="${q}" class="${(q === 'auto' ? Q.auto : !Q.auto && Q.level === q) ? 'on' : ''}">${q === 'auto' ? 'Automática' : Q.names[q]}</button>`).join('');
+    let aud = '<p>Pulse «Revisar audios» para comprobar qué canciones y voces ya están en el repositorio.</p>';
+    if (DIAG.audio) { const ok = DIAG.audio.filter((r) => r.ok).length; aud = `<p>${ok} de ${DIAG.audio.length} archivos presentes.</p><table>${DIAG.audio.map((r) => `<tr><td>${esc(r.g)} · ${esc(r.n)}</td><td class="${r.st === '…' ? '' : r.ok ? 'ok' : 'bad'}">${r.st === '…' ? '…' : (r.ok ? '✓ ' : '✗ ') + esc(r.st)}</td></tr>`).join('')}</table>`; }
+    if (!DIAG.el.querySelector('.dg-c')) DIAG.el.innerHTML = `<div class="dg-c"><div class="dg-h"><h2>Diagnóstico</h2><span class="sp"></span><button type="button" data-a="copy">📋 Copiar reporte</button><button type="button" data-a="audio">🔊 Revisar audios</button><button type="button" data-a="x" aria-label="Cerrar">× Cerrar</button></div><div class="dg-b">
+      <section><h3>Rendimiento</h3><div class="dg-perf"></div><canvas width="500" height="70"></canvas></section>
+      <section><h3>Calidad gráfica</h3><div class="dg-qual"></div><div class="dg-q">${qb}</div></section>
+      <section><h3>Equipo</h3><div class="dg-eq"></div></section>
+      <section><h3>Errores y tirones</h3><pre class="dg-err"></pre></section>
+      <section class="w"><h3>Audios</h3><div class="dg-aud"></div></section></div></div>`;
+    const put = (sel, html) => { const el = DIAG.el.querySelector(sel); if (el && el.innerHTML !== html) el.innerHTML = html; };
+    put('.dg-perf', s ? T([['Promedio', `<b class="${cls(s.fps)}">${s.fps.toFixed(1)} fps</b>`], ['El 1 % más lento', `<span class="${cls(s.low)}">${s.low.toFixed(1)} fps</span>`], ['Peor cuadro', s.worst.toFixed(0) + ' ms'], ['Tirones (&gt; 200 ms)', DIAG.hitches.length]]) : 'Midiendo…');
+    put('.dg-qual', T([['Nivel', `${Q.names[Q.level]}${Q.auto ? ' · automática' : ' · fija'}`], ['Resolución dinámica', Math.round((Q.auto ? DRS.k : 1) * 100) + ' %'], ['Pixel ratio', renderer.getPixelRatio().toFixed(2)], ['Draw calls · triángulos', `${DIAG.calls || 0} · ${((DIAG.tris || 0) / 1e3).toFixed(0)} k`], ['Texturas · geometrías', `${i.memory.textures} · ${i.memory.geometries}`]]));
+    DIAG.el.querySelectorAll('.dg-q button').forEach((b) => { const q = b.dataset.q; b.classList.toggle('on', q === 'auto' ? Q.auto : !Q.auto && Q.level === +q); });
+    put('.dg-eq', T([['Tarjeta gráfica', esc(g.gpu)], ['Núcleos · RAM', `${navigator.hardwareConcurrency || '?'} · ${navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '?'}`], ['Pantalla', `${screen.width}×${screen.height} (DPR ${devicePixelRatio})`], ['Mandos', esc([...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(Boolean).map((p) => p.id.split('(')[0]).join(', ') || 'ninguno')]]));
+    put('.dg-err', DIAG.errs.length || DIAG.hitches.length ? esc([...DIAG.errs.map((x) => `${x.t} [${x.k}${x.n > 1 ? ' ×' + x.n : ''}] ${x.m}`), ...DIAG.hitches.map((h) => `${h.t} tirón de ${h.ms} ms en ${h.z}`)].join('\n')) : 'Sin errores. ✓');
+    put('.dg-aud', aud);
+    const cv = DIAG.el.querySelector('canvas'); if (cv && s) { const x = cv.getContext('2d'), W = cv.width, H = cv.height, a = s.a.slice(0, 300).reverse(); x.clearRect(0, 0, W, H);
+      x.strokeStyle = 'rgba(255,255,255,.18)'; [1 / 60, 1 / 30].forEach((v) => { const y = H - Math.min(1, v / (1 / 15)) * H; x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); });
+      a.forEach((v, k) => { const h = Math.min(1, v / (1 / 15)) * H; x.fillStyle = v < 1 / 50 ? '#8fe3a5' : v < 1 / 30 ? '#ffd27a' : '#ff8a8a'; x.fillRect(k * W / a.length, H - h, Math.max(1, W / a.length - .3), h); }); }
+  }
+  function diagOpen() {
+    if (DIAG.el && DIAG.el.classList.contains('open')) { diagClose(); return; }
+    if (!DIAG.el) { const d = document.createElement('div'); d.id = 'diag'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.appendChild(d); DIAG.el = d;
+      ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation()));
+      d.addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b) { if (e.target === d) diagClose(); return; }
+        if (b.dataset.a === 'x') diagClose(); else if (b.dataset.a === 'audio') diagAudioCheck();
+        else if (b.dataset.a === 'copy') { const t = diagReport(); try { await navigator.clipboard.writeText(t); showToast('Reporte copiado: péguelo en el chat con Claude.', 3600); } catch (er) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToast('Reporte copiado.', 3000); } catch (er2) {} ta.remove(); } }
+        else if (b.dataset.q !== undefined) { const q = b.dataset.q; if (q === 'auto') { Q.auto = true; Q.mode = 'auto'; } else { Q.auto = false; Q.mode = q; DRS.k = 1; } try { localStorage.setItem('quimera.quality', Q.mode); } catch (er) {} applyQuality(q === 'auto' ? Q.level : +q, true); onResize(); diagRender(); } }); }
+    DIAG.el.classList.add('open'); document.body.classList.add('lab-ui-open'); if (CTL.el && CTL.el.classList.contains('open')) ctrlClose(); if (document.pointerLockElement) document.exitPointerLock(); diagRender(); clearInterval(DIAG.timer); DIAG.timer = setInterval(diagRender, 1000);
+    setTimeout(() => { const b = DIAG.el.querySelector('button'); if (b && typeof gpSetFocus === 'function' && [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(Boolean)) gpSetFocus(b); }, 50);
+  }
+  function diagClose() { if (!DIAG.el) return; DIAG.el.classList.remove('open'); clearInterval(DIAG.timer); if (!document.querySelector('.open[aria-modal="true"]:not(#diag), #qs-modal.open')) document.body.classList.remove('lab-ui-open'); if (typeof GP !== 'undefined' && GP.focus && DIAG.el.contains(GP.focus)) gpSetFocus(null); }
+  if (DEBUG) window.__DIAG = { open: diagOpen, report: diagReport, audio: diagAudioCheck, st: () => ({ ...diagStats(), a: undefined, k: DRS.k, q: Q.level }) };
   const CTL = { el: null };
   function ctrlOpen() {
     if (CTL.el && CTL.el.classList.contains('open')) { ctrlClose(); return; }
     if (!CTL.el) { const d = document.createElement('div'); d.id = 'ctl-help'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.appendChild(d); CTL.el = d; ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true })); }
     const R = (a, k, p) => `<tr><td>${a}</td><td><kbd>${k}</kbd></td><td><kbd class="pad">${p}</kbd></td></tr>`, H = (t) => `<tr class="h"><td colspan="3">${t}</td></tr>`;
-    CTL.el.innerHTML = `<div class="ct-c"><div class="ct-h"><h2>Controles</h2><span>Teclado · Mando de PlayStation (Xbox: A = ✕, B = ○, X = □, Y = △)</span><button type="button" class="ct-x" aria-label="Cerrar">×</button></div><div class="ct-b"><table>
+    CTL.el.innerHTML = `<div class="ct-c"><div class="ct-h"><h2>Controles</h2><span>Teclado · Mando de PlayStation (Xbox: A = ✕, B = ○, X = □, Y = △)</span><button type="button" class="ct-dg" style="margin-left:auto;font:600 13px Manrope,Arial,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid #d9b46a;background:#2a1d0c;color:#f3e2bd;cursor:pointer">🩺 Diagnóstico · F9</button><button type="button" class="ct-x" aria-label="Cerrar">×</button></div><div class="ct-b"><table>
       ${H('Moverse y mirar')}${R('Caminar', 'W A S D · flechas', 'Stick izquierdo')}${R('Correr', 'Shift', 'R2 · L3')}${R('Mirar', 'Ratón', 'Stick derecho')}${R('Saltar · volar (dos veces en el aire)', 'Espacio', '✕')}${R('Bajar en vuelo', 'C', 'L2')}${R('Tomarse de la mano al volar', 'M', '□')}
-      ${H('Interactuar y menús')}${R('Interactuar · hablar', 'E · Enter', '□ · ✕')}${R('Lámpara del reloj', 'L', 'R1')}${R('Reloj y calendario holográfico', 'H', '△')}${R('Vista: tu ajolote · primera persona', 'V', 'R3')}${R('Mapa de cuero y viaje rápido', 'M', 'OPTIONS')}${R('Diario de recuerdos', 'J', 'Share (tocar)')}${R('Esta pantalla de controles', 'K', 'Share (sostener)')}${R('Salir del juego (con confirmación)', 'Esc · Retroceso', '○')}${R('Mover el cursor · hacer clic', 'Ratón', 'Touchpad')}
+      ${H('Interactuar y menús')}${R('Interactuar · hablar', 'E · Enter', '□ · ✕')}${R('Lámpara del reloj', 'L', 'R1')}${R('Reloj y calendario holográfico', 'H', '△')}${R('Vista: tu ajolote · primera persona', 'V', 'R3')}${R('Mapa de cuero y viaje rápido', 'M', 'OPTIONS')}${R('Diario de recuerdos', 'J', 'Share (tocar)')}${R('Esta pantalla de controles', 'K', 'Share (sostener)')}${R('Diagnóstico: rendimiento, errores y audios', 'F9', '—')}${R('Salir del juego (con confirmación)', 'Esc · Retroceso', '○')}${R('Mover el cursor · hacer clic', 'Ratón', 'Touchpad')}
       ${H('Xibalbá · espada y puños')}${R('Técnicas de espada en combo: Nukitsuke · Kesa-giri · Gyaku-kesa · Dō · Tsuki · Men', 'F (tocar)', 'L2 (tocar)')}${R('Ki de la espada → Hoja de Fuego Azul', 'F (mantener y soltar)', 'L2 (mantener y soltar)')}${R('Puño cargado', 'G (mantener y soltar)', 'L1 (mantener) · R2 en los recuerdos')}${R('Golpe doble · búnker de cuarzos', 'Shift + G · T', 'Touchpad · L2 + R2 en los recuerdos')}
       ${H("Chippewa 'Ol · elementos")}${R('Escudo de los Elementos · onda del elemento', 'F (tocar)', 'L2 (tocar)')}${R('Cambiar de elemento (Tierra, Agua, Viento, Fuego)', 'Q', 'L3')}${R('Poder grande: terremoto · maremoto · tornado · bola de fuego', 'F (mantener y soltar)', 'L2 (mantener y soltar)')}${R('Onda de los cuatro elementos · Flor de Loto suprema', 'T', 'Touchpad')}${R('Combinaciones', 'Fuego sobre tornado · Agua + Viento · Energía + Agua + Tierra + Viento', '')}
       ${H('Los dos')}${R('Sanarse mutuamente (+1 corazón cada 5 s)', 'X (mantener)', 'L1 + R1 (mantener)')}${R('Abrazar (última batalla)', 'E', '□')}
       </table></div><p class="ct-k">○ · Esc · K: cerrar</p></div>`;
-    CTL.el.querySelector('.ct-x').onclick = ctrlClose; keys.clear(); CTL.el.classList.add('open'); document.body.classList.add('lab-ui-open'); setTimeout(() => { try { gpSetFocus(CTL.el.querySelector('.ct-x')); } catch (e) {} }, 60);
+    CTL.el.querySelector('.ct-x').onclick = ctrlClose; CTL.el.querySelector('.ct-dg').onclick = () => { ctrlClose(); diagOpen(); }; keys.clear(); CTL.el.classList.add('open'); document.body.classList.add('lab-ui-open'); setTimeout(() => { try { gpSetFocus(CTL.el.querySelector('.ct-x')); } catch (e) {} }, 60);
   }
   function ctrlClose() { if (!CTL.el) return; CTL.el.classList.remove('open'); if (GP.focus && CTL.el.contains(GP.focus)) gpSetFocus(null); if (!document.querySelector('.open[aria-modal="true"]:not(#ctl-help), #qs-modal.open')) document.body.classList.remove('lab-ui-open'); }
   /* v69 · MAPA GRANDE de cuero (M · OPTIONS): el mapa a pantalla, con viaje rápido y las tierras de los recuerdos */
@@ -2978,7 +3068,9 @@ function drawSpectrumLoop() {
   };
   try { const s = localStorage.getItem('quimera.quality'); if (s && s !== 'auto') { Q.auto = false; Q.level = Math.min(3, Math.max(0, +s)); Q.mode = s; } } catch (e) {}
   if (params.has('q')) { Q.auto = false; Q.level = Math.min(3, Math.max(0, +params.get('q'))); Q.mode = String(Q.level); }
-  const effectivePR = () => Math.min(window.devicePixelRatio || 1, Q.pr[Q.level]);
+  /* v76 · RESOLUCIÓN DINÁMICA: en automático, antes de bajar la calidad se reduce la resolución interna (hasta 65 %) y vuelve a subir sola */
+  const DRS = { k: 1, dropT: 0, good: 0 };
+  const effectivePR = () => Math.min(window.devicePixelRatio || 1, Q.pr[Q.level]) * (Q.auto ? DRS.k : 1);
 
   function patchFog() {
     const C = THREE.ShaderChunk;
@@ -4734,6 +4826,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (AV.cine) { if (['Escape', 'Enter', ' '].includes(event.key)) { event.preventDefault(); avSkip(); } return; }   // v34
     if (event.key.toLowerCase() === 'v' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { avToggle(); }
     if (event.key.toLowerCase() === 'h' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { holoToggle(); }   // v40: reloj holográfico
+    if (event.key === 'F9' && !event.repeat) { event.preventDefault(); diagOpen(); return; }   // v76: diagnóstico
+    if (DIAG.el && DIAG.el.classList.contains('open')) { const k = event.key; if (k === 'Escape' || k === 'Backspace') { event.preventDefault(); diagClose(); } else if (k === 'ArrowDown' || k === 'PageDown') { event.preventDefault(); DIAG.el.querySelector('.dg-b').scrollBy(0, 140); } else if (k === 'ArrowUp' || k === 'PageUp') { event.preventDefault(); DIAG.el.querySelector('.dg-b').scrollBy(0, -140); } return; }
     if (CTL.el && CTL.el.classList.contains('open')) { const k = event.key; event.preventDefault(); if (k === 'Escape' || k === 'Backspace' || k.toLowerCase() === 'k' || k === 'Enter') ctrlClose(); else if (k === 'ArrowDown' || k === 'PageDown') CTL.el.querySelector('.ct-b').scrollBy(0, 120); else if (k === 'ArrowUp' || k === 'PageUp') CTL.el.querySelector('.ct-b').scrollBy(0, -120); return; }
     if (event.key.toLowerCase() === 'k' && !event.repeat && !event.ctrlKey && !event.metaKey && !(event.target && event.target.matches && event.target.matches('input, textarea')) && !document.body.classList.contains('lab-ui-open')) { event.preventDefault(); ctrlOpen(); return; }
     if (BM.el && BM.el.classList.contains('open')) { const k = event.key; if (k === 'Escape' || k === 'Backspace' || k.toLowerCase() === 'm') { event.preventDefault(); bigMapClose(); return; } if (k === 'Enter' || k === ' ') { event.preventDefault(); if (document.activeElement && BM.el.contains(document.activeElement)) document.activeElement.click(); return; }
@@ -10827,7 +10921,8 @@ renderLyrics();
         roll.style.transform = `translate(-50%, ${-p * (stop + H)}px)`; { const rem = T - tm; roll.style.opacity = THREE.MathUtils.clamp(rem - 5, 0, 1); finL.style.opacity = THREE.MathUtils.clamp((5 - rem) / 1.2, 0, 1); }   /* v63: a 6 s del final se apaga a negro; a 5 s aparece FIN desde el negro */ if (tm >= T + 1.5 && !(a && !a.ended && !a.paused && a.currentTime > 0)) { close(); return; } PTL.credRaf = requestAnimationFrame(step); };
       roll.style.top = '100%'; roll.style.transform = 'translate(-50%, 0)'; PTL.credRaf = requestAnimationFrame(step);
       const close = () => { if (el.hidden) return; cancelAnimationFrame(PTL.credRaf); el.hidden = true; document.body.classList.remove('ptl-on'); PTL.busy = false; try { PTL.credA.pause(); MUSIC.prio.delete(PTL.credA); } catch (e) {} el.onclick = null; clearTimeout(PTL.credT); ptlReset(); showToast('Patlānāxōlōmeh · Fin. Donde tú vueles, yo volaré. (El juego queda listo para volver a comenzar.)', 7000); };
-      el.onclick = null; el.querySelector('.cr-hint').onclick = (ev) => { ev.stopPropagation(); close(); }; PTL.credT = setTimeout(close, 280000); PTL.credClose = close;
+      el.onclick = null; el.querySelector('.cr-hint').onclick = (ev) => { ev.stopPropagation(); close(); };
+      { const yt = el.querySelector('.cr-yt a'); if (yt) yt.onclick = (ev) => { ev.stopPropagation(); try { PTL.credA.pause(); } catch (e) {} if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }; } PTL.credT = setTimeout(close, 280000); PTL.credClose = close;
     }
     /* v59 · «Volver a repetir» Sosteniendo el viento */
     function finAgain() { const el = $('fin-again'); if (!el) return; el.hidden = false; clearTimeout(PTL.faT); PTL.faT = setTimeout(() => { el.hidden = true; }, 30000);
@@ -14228,10 +14323,15 @@ float dNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
     const now = performance.now();
     if (now - lastZoneChange < 3000 || now - startWall < 6000) { govAcc = 0; govN = 0; return; }
     govAcc += rawDt; govN++;
-    if (govN >= 75) {
+    if (govN >= 60) {   /* v76: baja la resolución primero, después la calidad; y vuelve a subir cuando sobra potencia */
       const avg = govAcc / govN; govAcc = 0; govN = 0;
-      if (avg > 1 / 33) govBad++; else govBad = Math.max(0, govBad - 1);
-      if (govBad >= 2 && Q.level > 0) { govBad = 0; applyQuality(Q.level - 1, true); showToast(`Rendimiento ajustado automáticamente: gráficos ${Q.names[Q.level]}.`); }
+      if (avg > 1 / 38) { govBad++; DRS.good = 0; } else { govBad = Math.max(0, govBad - 1); DRS.good = avg < 1 / 56 ? DRS.good + 1 : 0; }
+      if (govBad >= 2) { govBad = 0; DRS.dropT = now;
+        if (DRS.k > .7) { DRS.k = Math.max(.65, +(DRS.k - .1).toFixed(2)); onResize(); }
+        else if (Q.level > 0) { DRS.k = .9; applyQuality(Q.level - 1, true); onResize(); showToast(`Rendimiento ajustado automáticamente: gráficos ${Q.names[Q.level]}.`); } }
+      else if (DRS.good >= 4) { DRS.good = 0;
+        if (DRS.k < 1) { DRS.k = Math.min(1, +(DRS.k + .1).toFixed(2)); onResize(); }
+        else if (Q.level < 2 && now - DRS.dropT > 90000) { applyQuality(Q.level + 1, true); onResize(); } }
     }
   }
 
@@ -14240,7 +14340,7 @@ float dNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
     if (!appReady && !camera) return;
     const raw = lastT ? (now - lastT) / 1000 : .016; lastT = now;
     const dt = Math.min(raw, .05); simT += dt; timeU.value = simT;
-    governor(raw);
+    governor(raw); diagFrame(raw);
     updateMovement(dt); avUpdate(dt); MP.tick(dt); holoUpdate(dt); mapUpdate(dt); axvHudUpdate(); compassUpdate(dt); updateTargeting();
     for (let i = 0; i < animatedObjects.length; i++) { const a = animatedObjects[i]; a.object.rotation[a.axis] += a.speed * dt; }
     for (let i = 0; i < updaters.length; i++) updaters[i](simT, dt);
@@ -14255,9 +14355,10 @@ float dNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
     if (gradePass.uniforms.uFlash.value > 0) gradePass.uniforms.uFlash.value = Math.max(0, gradePass.uniforms.uFlash.value - dt * 1.4);
     composer.render(dt);
     avPop();
+    if (!DEBUG) { const ri = renderer.info; if (DIAG.el && DIAG.el.classList.contains('open')) { if (ri.autoReset) ri.autoReset = false; else { DIAG.calls = ri.render.calls; DIAG.tris = ri.render.triangles; } ri.reset(); } else if (!ri.autoReset) ri.autoReset = true; }
     if (DEBUG) {
       fpsAcc += raw; fpsN++;
-      if (now - fpsShow > 500) { const i = renderer.info; $('fps-meter').textContent = `${(fpsN / fpsAcc).toFixed(0)} fps · Q${Q.level}${Q.auto ? 'a' : ''} · ${i.render.calls} calls · ${(i.render.triangles / 1000).toFixed(0)}k tri · ${i.memory.geometries} geo · ${i.memory.textures} tex · ${i.programs.length} prog`; fpsShow = now; fpsAcc = 0; fpsN = 0; }
+      if (now - fpsShow > 500) { const i = renderer.info; DIAG.calls = i.render.calls; DIAG.tris = i.render.triangles; $('fps-meter').textContent = `${(fpsN / fpsAcc).toFixed(0)} fps · Q${Q.level}${Q.auto ? 'a' : ''} · ${i.render.calls} calls · ${(i.render.triangles / 1000).toFixed(0)}k tri · ${i.memory.geometries} geo · ${i.memory.textures} tex · ${i.programs.length} prog`; fpsShow = now; fpsAcc = 0; fpsN = 0; }
       renderer.info.reset();
     }
   }
@@ -14362,7 +14463,7 @@ float dNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
 <div id="ptl-credits" hidden><div class="cr-roll"><h1>Patlānāxōlōmeh</h1><p class="cr-sub">Ajolotes en Vuelo</p><p class="cr-sub" data-pp="creditoSub">Un juego del Instituto Quimera</p>
 <h2>Los sueños y la historia</h2><p>Dr. C. César Cerezo Camacho</p><p data-pp="creditoSueños">TRS</p>
 <h2>Reparto</h2><p>Xibalbá, el guardián</p><p>Chippewa 'Ol, la Maestra de los Elementos</p><p>El Viejo Ahuehuete</p><p>Tlalli, Atl, Ehēcatl y Tletl, los maestros de los elementos</p><p>Chikawilistli, el maestro de espada y de vuelo</p>
-<h2>Música</h2><p>«Sosteniendo el viento»</p><p class="cr-sub">©2006 TRS</p><p>«Tango Crepuscular»</p><p>«Vals del Bosque»</p><p>«Patlānāxōlōmeh - Ajolotes En Vuelo»</p><p class="cr-sub">Dr. C. César Cerezo Camacho</p>
+<h2>Música</h2><p>«Sosteniendo el viento»</p><p class="cr-sub">©2006 TRS</p><p class="cr-yt"><a href="https://youtu.be/11oMJ3nYpVA" target="_blank" rel="noopener">▶ Escúchala en YouTube</a></p><p>«Tango Crepuscular»</p><p>«Vals del Bosque»</p><p>«Patlānāxōlōmeh - Ajolotes En Vuelo»</p><p class="cr-sub">Dr. C. César Cerezo Camacho</p>
 <h2>Mundo, programación y arte</h2><p>Instituto Quimera</p><p class="cr-sub">con la ayuda de Claude</p>
 <h2>Dedicatoria</h2><p class="cr-sub">A la memoria de mi padre: un hombre complejo, un gran amigo.<br>Entre tus luces y sombras encontré una gran lección de vida.</p><p class="cr-sub">Un homenaje para <span data-pp="homenaje">mi esposa</span> y para mi suegro.</p>
 <figure class="cr-fig"><img src="img/patlanaxolomeh/Patlanaxolomeh_creditos.webp" alt="Patlānāxōlōmeh · Ajolotes en Vuelo" loading="eager"><figcaption><p>Dedicado a todos nuestros maestros y guías espirituales: presentes, pasados y futuros.</p><p>Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa<span data-pp="esposaNombre"></span>, el único amor de esta vida, y de todas mis vidas pasadas y futuras.</p></figcaption></figure></div><div class="cr-final"><img src="img/patlanaxolomeh/FIN.webp" alt="Fin"><p class="cr-end">Donde tú vueles, yo volaré.</p></div><div class="cr-hint" style="cursor:pointer;pointer-events:auto">CERRAR ✕</div></div>

@@ -941,3 +941,26 @@ Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
    3. Elegir `paquete_privado.json`, de la carpeta `PRIVADO_no_subir` del zip, y pulsar Subir.
 4. Pulse «Comprobar lectura». Si quiere, entre con la cuenta de TRS y vuelva a comprobar.
 5. Guarde la carpeta `PRIVADO_no_subir` fuera del repositorio. El organizador nunca la copia.
+
+
+## v76 · Diagnóstico, resolución dinámica y «Escúchala en YouTube»
+
+**Diagnóstico (F9, o el botón «🩺 Diagnóstico» de la pantalla de Controles)**
+- **Rendimiento:** cuadros por segundo promedio, el 1 % más lento, el peor cuadro y una gráfica de los últimos cuadros: verde es fluido, amarillo es aceptable y rojo es lento.
+- **Tirones:** cada pausa de más de 200 ms, con la hora y la zona donde ocurrió.
+- **Calidad gráfica:** nivel, resolución dinámica, draw calls y texturas, con botones para fijar Automática, Baja, Media, Alta o Ultra.
+- **Equipo:** tarjeta gráfica, núcleos, memoria, pantalla y mandos conectados.
+- **Errores:** de la página y de la consola, con la zona donde ocurrieron.
+- **Revisar audios:** comprueba en el repositorio las 8 músicas de región, «Sosteniendo el viento» y su .lrc, los temas, el mensaje y las 34 líneas del Ahuehuete. Marca ✓ con el tamaño, o ✗ si falta.
+- **📋 Copiar reporte:** copia todo como texto. Basta con pegarlo en el chat con Claude.
+
+**Rendimiento automático**
+- En calidad automática, si el juego baja de unos 38 cuadros por segundo, primero reduce la resolución interna, hasta el 65 %. Solo si no alcanza, baja un nivel de calidad.
+- Cuando sobra potencia, vuelve a subir: primero la resolución, y después la calidad, hasta Alta y nunca antes de 90 s desde la última bajada.
+
+**Créditos**
+- Debajo de «Sosteniendo el viento · ©2006 TRS» hay un botón «▶ Escúchala en YouTube», en las dos ediciones. Al pulsarlo se pausa la música de los créditos y se sale de pantalla completa.
+
+**Reinicio del historial**
+- Está en la carpeta `REINICIO_HISTORIAL` de este zip. El organizador no la copia al repositorio.
+- Instrucciones en su LEEME_REINICIO.md.
