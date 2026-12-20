@@ -222,10 +222,10 @@ foreach ($line in ($MAP -split "`r?`n")) {
 }
 # archivos nuevos del paquete: index.html y guías
 Copy-Item -LiteralPath (Join-Path $Pkg 'index.html') -Destination (Join-Path $Repo 'index.html') -Force
-foreach ($rel in @('audio\LEEME.txt', 'documentacion\LEEME_ESTRUCTURA.md', 'documentacion\LEEME_v24.md', 'documentacion\Guion_Voz_Ahuehuete.md', 'img\patlanaxolomeh\Patlanaxolomeh_creditos.webp', 'img\patlanaxolomeh\FIN.webp', 'audio\patlanaxolomeh\musica\LEEME.txt', 'documentacion\Canciones_Suno.md')) {
+foreach ($rel in @('audio\LEEME.txt', 'documentacion\LEEME_ESTRUCTURA.md', 'documentacion\LEEME_v24.md', 'documentacion\Guion_Voz_Ahuehuete.md', 'img\patlanaxolomeh\Patlanaxolomeh_creditos.webp', 'img\patlanaxolomeh\FIN.webp', 'audio\patlanaxolomeh\musica\LEEME.txt', 'documentacion\Canciones_Suno.md', 'publico\index.html', 'publico\manifest.webmanifest', 'publico\sw.js', 'publico\icono-192.png', 'publico\icono-512.png', 'publico\icono-maskable-512.png', 'herramientas\paquete_privado.html')) {
   $from = Join-Path $Pkg $rel; if (Test-Path -LiteralPath $from) { $to = Join-Path $Repo $rel; New-Item -ItemType Directory -Force -Path (Split-Path -Parent $to) | Out-Null; Copy-Item -LiteralPath $from -Destination $to -Force }
 }
-foreach ($dir in @('audio\voces\ahuehuete', 'audio\efectos', 'audio\narraciones', 'audio\patlanaxolomeh', 'audio\patlanaxolomeh\musica')) { New-Item -ItemType Directory -Force -Path (Join-Path $Repo $dir) | Out-Null }
+foreach ($dir in @('audio\voces\ahuehuete', 'audio\efectos', 'audio\narraciones', 'audio\patlanaxolomeh', 'audio\patlanaxolomeh\musica', 'publico')) { New-Item -ItemType Directory -Force -Path (Join-Path $Repo $dir) | Out-Null }
 
 # comprobación: todo lo que el index necesita debe existir
 $NEED = @'
@@ -386,5 +386,5 @@ $logFile = Join-Path (Split-Path -Parent $Repo) 'QuimeraC3-GAAV_organizacion_log
 Write-Host ''; Write-Host "Movidos: $moved   Ya en su lugar: $skipped   No encontrados: $absent" -ForegroundColor Green
 if ($missing.Count) { Write-Host "ATENCIÓN: faltan $($missing.Count) archivos que el index usa (ver el registro)." -ForegroundColor Yellow } else { Write-Host 'Comprobación: el index encuentra todos sus archivos.' -ForegroundColor Green }
 Write-Host "Registro: $logFile"
-Write-Host 'Ahora abre GitHub Desktop: verás los archivos «renombrados» (movidos). Escribe un resumen como «v73 · Kenjutsu, elementos, sanación, temple de la espada y rostros», Commit y Push.' -ForegroundColor Cyan
+Write-Host 'Ahora abre GitHub Desktop: verás los archivos «renombrados» (movidos). Escribe un resumen como «v75 · Paquete privado en Firebase y Sosteniendo el viento en la edición pública», Commit y Push.' -ForegroundColor Cyan
 Read-Host 'Enter para cerrar'

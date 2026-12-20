@@ -7,7 +7,7 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
 | Elevador | Archivo | Contenido |
 |---|---|---|
 | Derecho (junto al Área de Investigación) · sube al primer piso | `video/ELEVADOR_01_PRIMER_PISO.mp4` | Bienvenida al primer piso, fin de la búsqueda de los seis cuarzos y qué esperar al llegar |
-| Izquierdo (junto al Área Académica) · baja al Sótano 01 | `video/ELEVADOR_02_SOTANO_01.mp4` | Bienvenida a Tere al Sótano 01 y qué encontrará al llegar |
+| Izquierdo (junto al Área Académica) · baja al Sótano 01 | `video/ELEVADOR_02_SOTANO_01.mp4` | Bienvenida a TRS al Sótano 01 y qué encontrará al llegar |
 
 - **Formato recomendado:** MP4 (H.264 + AAC), horizontal 16:9.
 - **Cuándo se reproducen:** en las dos pantallas LED laterales de la cabina, solo en el viaje hacia el primer piso o hacia el Sótano 01. Los viajes de regreso a la planta baja no llevan video.
@@ -81,7 +81,7 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
 - **Botones:** ambos elevadores tienen tres: 1, PB y S1.
   - **Acceso:** los usuarios comunes pueden usar los elevadores cuando completan la búsqueda de los seis cristales.
   - **Nivel S1:** siempre abre el Encrypting PIN Pad, para todos.
-  - **Dr. Cerezo y Tere:** la primera vez deben activar el acertijo con las cinco pulsaciones de Enter en el vestíbulo. Desde entonces, el PIN Pad se abre directamente al elegir S1 (queda recordado en ese navegador).
+  - **Dr. Cerezo y TRS:** la primera vez deben activar el acertijo con las cinco pulsaciones de Enter en el vestíbulo. Desde entonces, el PIN Pad se abre directamente al elegir S1 (queda recordado en ese navegador).
 - **Runas del Futhark:** se dibujan con trazos vectoriales nítidos en el teclado y en la pantalla del PIN Pad, para que ᛖ, ᛗ y ᛞ se distingan con claridad.
 - **Recuadro «Cristales de cuarzo»:** queda debajo de la barra superior, y la barra queda en la extrema derecha.
 
@@ -97,7 +97,7 @@ Súbelos a la carpeta `video/` del repositorio **QuimeraC3-GAAV** con estos nomb
 ## v31
 
 - **Mensaje del modo de supervisión:** dice ahora «Modo de Supervisión Dr. Gizmo Mogwai…» y explica que ambos elevadores llevan a los tres pisos.
-- **Nivel S1 (Dr. Cerezo y Tere):** al elegirlo, primero se pide el código de 6 dígitos del autenticador y después aparece el Encrypting PIN Pad.
+- **Nivel S1 (Dr. Cerezo y TRS):** al elegirlo, primero se pide el código de 6 dígitos del autenticador y después aparece el Encrypting PIN Pad.
 - **Minirreproductor:**
   - **Álbum:** «QUIMERA - ELECTROTANGO» va arriba, en un solo renglón, y se extiende sobre los botones.
   - **Canción:** su nombre está más abajo y en letra más grande.
@@ -174,15 +174,15 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
   - **Corrección:** ahora solo cambia a primera persona al sentarte en la butaca y durante las cinemáticas.
   - **Cámara en espacios estrechos:** la cámara se acerca para no atravesar los muros. Si aun así no cabe detrás, el ajolote se adelanta un poco para que siempre se vea completo.
 - **Control:** L1/R1 ya no envían flechas fuera de los menús, lo que antes podía dejar al personaje caminando solo. Ahora L1 sostenido es la vista de reversa.
-- **Chippewa 'Ol, el ajolote de Tere:** cuando la cuenta en supervisión es kemamialma@hotmail.com, el avatar es Chippewa 'Ol.
+- **Chippewa 'Ol, el ajolote de TRS:** cuando la cuenta en supervisión es la cuenta de TRS, el avatar es Chippewa 'Ol.
   - **Aspecto:** ajolote silvestre de piel verde olivo con manchas oscuras y destellos dorados, ojos con anillo dorado y branquias violáceas.
-  - **Vestuario:** bata con «TERE» en el bolsillo y gafete «Chippewa 'Ol».
+  - **Vestuario:** bata con «TRS» en el bolsillo y gafete «Chippewa 'Ol».
   - **Funciones:** tiene la misma cinemática, la vista POV, la vista de reversa y el botón «Chippewa: sí/no».
 - **Espejo frontal:** ahora es más pequeño e inclinado en ambos ajolotes.
 
 ### Audio por grabar · audio/SUPERVISION_02_CHIPPEWA.mp3
 
-> «¡Bienvenida al Modo de Supervisión, Tere! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.»
+> «¡Bienvenida al Modo de Supervisión, TRS! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.»
 
 ## v37
 
@@ -220,7 +220,7 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
 ### Audio por grabar · audio/ASMA_AJOLOTE.mp3
 Respiración asmática de unos 2 s. Mientras no exista, suena una respiración sibilante sintetizada.
 
-## v40 · El bosque mágico de Tere
+## v40 · El bosque mágico de TRS
 
 ### El ajolote en las cinemáticas
 - **Error corregido:** el ajolote ya aparece en las cinemáticas del Sótano. Antes, cualquier cinemática lo ocultaba; ahora, solo en el Sótano, camina desde el elevador hacia el bote con la cámara detrás de él.
@@ -325,7 +325,7 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - **Música:** suena `21._Tango_Crepuscular.mp3`, el mismo archivo de la rocola en la raíz del sitio. Se repite mientras no se elija INICIAR. Al elegirlo, la pieza sigue hasta terminar y entonces comienza el **Vals del Bosque**, que acompaña toda la travesía.
 - **Al iniciar:** la cámara se eleva alrededor de los bailarines, que se desvanecen en luz, y recorre la caverna con dos frases del despertar. Después sigue la cinemática del bote, ya sin la narración anterior. Si el bote ya se usó, quedas libre en el muelle.
 - **Imagen del título:** guarda tu imagen sin fondo como `Patlanaxolomeh_Titulo.webp` en la raíz del sitio, junto a `index.html`. Si existe, sustituye al título de texto.
-- **Mensaje para Tere:** guárdalo como `audio/MENSAJE_PARA_TERE.mp3`. Suena después de la bienvenida, solo en el perfil de Tere, y la música baja mientras se escucha. Para escucharlo desde tu cuenta, agrega `?mensaje=1` a la dirección.
+- **Mensaje para TRS:** guárdalo como `audio/MENSAJE_PARA_TRS.mp3`. Suena después de la bienvenida, solo en el perfil de TRS, y la música baja mientras se escucha. Para escucharlo desde tu cuenta, agrega `?mensaje=1` a la dirección.
 
 ### Clima real del Servicio Meteorológico Nacional
 - Llueve, se nubla o sale el sol según el clima de Puebla, en el sendero de acceso y en el bosque. Dentro de la caverna y de la capilla no llueve.
@@ -343,7 +343,7 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - **Para probar:** agrega `?clima=lluvia`, `?clima=nublado` o `?clima=soleado` a la dirección; puedes combinarlo con `&hora=17`.
 
 ### Arreglos
-- **Tere en el mapa:** su marcador ahora brilla en **verde jade**, ya no en rosa.
+- **TRS en el mapa:** su marcador ahora brilla en **verde jade**, ya no en rosa.
 - **Gotas de la caverna:** ahora son el triple. Caen de distintas alturas, con ondas de varios tamaños y pausas largas, para que no parezca lluvia.
 - **Capilla:**
   - Las bancas miran al **norte**, hacia el altar.
@@ -367,10 +367,10 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - **`audio/VALS_DEL_BOSQUE.mp3`** es ahora la versión de Suno (3 min 19 s). Sustituye a la maqueta sintetizada en el bosque, en el lago y después del tango.
 
 
-## v45 · Final: «Sosteniendo el viento», de Tere
-- `audio/SOSTENIENDO_EL_VIENTO.mp3` es la canción de Tere para su papá, de 5 min 19 s.
+## v45 · Final: «Sosteniendo el viento», de TRS
+- `audio/SOSTENIENDO_EL_VIENTO.mp3` es la canción de TRS para su papá, de 5 min 19 s.
 - **La cinemática dura toda la canción.** El cielo se vuelve noche sin importar la hora real, la lluvia y las nubes se retiran, y la música del bosque calla.
-  1. Empieza frente a la capilla, con las puertas abiertas y las luciérnagas encendidas. Aparece «Sosteniendo el viento · María Teresa Rivera Sánchez».
+  1. Empieza frente a la capilla, con las puertas abiertas y las luciérnagas encendidas. Aparece «Sosteniendo el viento · TRS».
   2. Las **5 400 luciérnagas** suben en espiral, por oleadas, y cada una se vuelve una **estrella**. La cámara sube sobre los árboles y mira al cielo.
   3. El firmamento se llena de estrellas que titilan y crece la aurora.
   4. Al final, las estrellas dibujan una constelación: **el ciclo sin fin**, las dos flechas del título que se persiguen. En su centro nace una **estrella dorada** que late suavemente.
@@ -379,10 +379,10 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - **Para verla ya:** entra en modo de supervisión y baja al Sótano 01 con `?final=1` en la dirección. El botón «Saltar cinemática» la detiene.
 
 
-## v46 · La letra de Tere en el final
-- `audio/SOSTENIENDO_EL_VIENTO.lrc` (junto al mp3) tiene la letra con sus tiempos. Los versos aparecen sincronizados con la voz de Tere, al pie de la pantalla, en letra Cinzel cursiva con un brillo suave; cada verso se desvanece al llegar el siguiente.
+## v46 · La letra de TRS en el final
+- `audio/SOSTENIENDO_EL_VIENTO.lrc` (junto al mp3) tiene la letra con sus tiempos. Los versos aparecen sincronizados con la voz de TRS, al pie de la pantalla, en letra Cinzel cursiva con un brillo suave; cada verso se desvanece al llegar el siguiente.
   - En los interludios instrumentales la pantalla queda limpia, para mirar las luciérnagas y las estrellas.
-- Al inicio aparece el título: «Sosteniendo el viento · María Teresa Rivera Sánchez».
+- Al inicio aparece el título: «Sosteniendo el viento · TRS».
 - La dedicatoria es la misma de la canción:
   > A la memoria de mi padre: un hombre complejo, un gran amigo.
   > Entre tus luces y sombras encontré una gran lección de vida.
@@ -459,7 +459,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 ## v51 · El sueño compartido: la aldea del valle
 - **Cómo se llega:** con los seis Cuarzos de la Memoria, habla con el Viejo Ahuehuete. Él los invita a soñar juntos y el sueño comienza.
 - **El valle:** está entre montañas nevadas, con cabañas de madera alrededor de un lago que alimenta un río. Es casi medianoche, con la Luna llena en el cenit. Las cabañas arden, suben brasas y se escucha el crujir de la madera.
-- **Para Tere (Chippewa 'Ol, la Maestra de los Elementos):**
+- **Para TRS (Chippewa 'Ol, la Maestra de los Elementos):**
   1. Las sombras de energía oscura avanzan desde las montañas. Con **F / L2** lanzas una onda de elementos que las deshace, y al deshacerse se vuelven la Niebla del Olvido.
   2. Cuando son demasiadas, **mantén F** para liberar la energía de la **Flor de Loto**: florece un loto de luz enorme y una onda barre todas las sombras.
   3. La aldea ya ardía y el Loto casi le cuesta la vida. Ella queda sentada en el suelo, abrazando sus piernas.
@@ -601,7 +601,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - El plan de ampliación (siete actos, cuatro regiones nuevas, combate y calendario hasta el 24 de diciembre) está en la pestaña «Plan de ampliación» del documento de diseño.
 
 ## v61 · El Recuerdo mayor verdadero y el Acto II: la playa de los cuarzos
-- **Recuerdo mayor:** «Zócalo de Puebla, 23 de mayo de 2013». Un jueves de llovizna a las seis de la tarde; las cuatro horas de plática; el doctorado; la boda del 9 de abril de 2016. La pintura muestra la catedral de dos torres, los faroles y la llovizna.
+- **Recuerdo mayor:** su texto verdadero vive en el paquete privado (Firestore, `privado/patla`).
 - **Acto II · La playa de los cuarzos:** es un recuerdo jugable de la primera infancia de Xibalbá.
   - **Cuándo:** el Ahuehuete lo ofrece en cuanto despierta el poder azul (con 2 cuarzos o más).
   - **Cómo se vive:** con los ojos de Xibalbá niño, también si juega Chippewa 'Ol.
@@ -618,7 +618,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 ## v62 · La imagen y la dedicatoria al final de los créditos
 - **Al final de los créditos**, después de «Fin», aparece la imagen enmarcada de Patlānāxōlōmeh (`img/patlanaxolomeh/Patlanaxolomeh_creditos.webp`) con la dedicatoria:
   - «Dedicado a todos nuestros maestros y guías espirituales: presentes, pasados y futuros.»
-  - «Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa Tere, el único amor de esta vida, y de todas mis vidas pasadas y futuras.»
+  - «Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa TRS, el único amor de esta vida, y de todas mis vidas pasadas y futuras.»
 - **Duración:** los créditos siguen durando exactamente los 4:24 de «Patlānāxōlōmeh - Ajolotes En Vuelo». El desplazamiento termina con la imagen y la dedicatoria al centro, y ahí quedan los últimos 34 segundos de la canción.
 - **Instalación:** el organizador copia la imagen nueva a su carpeta.
 
@@ -892,3 +892,52 @@ Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
 - Él le regala la espada que sobrevivió, y ella vierte su fuego (mantén F · L2) hasta que la hoja pasa del rojo al blanco y al azul.
 - Desde entonces la espada es irrompible: el ki se carga al máximo sin quebrarse y la hoja conserva un fuego azul.
 - Queda en el diario como «El temple de la espada».
+
+## v74 · Controles, guardado en la nube y edición pública instalable
+
+**Pantalla de controles**
+- Tecla K, mantener Share en el mando, o el botón «🎮 Controles» del mapa grande.
+- Muestra cada acción con su tecla y su botón de PlayStation (equivalencias de Xbox arriba).
+
+**Guardado en la nube (edición privada)**
+- El avance de Patlānāxōlōmeh (cuarzos, actos, diario, luciérnagas, corazones) se guarda en la cuenta, en el mismo documento `visitantes/{uid}` (campos `patla` y `patlaT`). No hacen falta reglas nuevas de Firestore.
+- Se sube cada 15 segundos si hubo cambios, y al cerrar la página. Al entrar con la cuenta en otra computadora se recupera la copia más reciente.
+
+**Edición pública (carpeta `publico/`)**
+- Dirección: `https://quimerac3.github.io/QuimeraC3-GAAV/publico/`
+- Abre directo en Patlānāxōlōmeh con una pantalla para elegir personaje (Xibalbá o Chippewa 'Ol). Sin cuentas, sin supervisión y sin Instituto.
+- Se instala como aplicación: en Chrome o Edge, botón «⬇ Instalar como aplicación» o el ícono de instalar de la barra de direcciones. En Android: menú › Instalar aplicación. En iPhone: Compartir › Agregar a inicio.
+- Después de jugar una vez, abre también sin internet (guarda lo que ya usó).
+- El avance se guarda en el dispositivo, aparte del Instituto.
+- **Qué no incluye:**
+  - El Recuerdo mayor real: en su lugar hay un epílogo genérico, «Recuerdo mayor · Esta vida».
+  - «Sosteniendo el viento» y su letra (el final usa «Vals del Bosque»).
+  - El mensaje para TRS, la narración de bienvenida y las dedicatorias.
+  - Los nombres en runas, en las bolsas de la bata y en los créditos.
+  - Los correos.
+- Se genera desde el mismo index.html, con marcas `PRIV`/`PUB` y el script `build_public.py`. El script revisa que no quede ningún dato privado; si encuentra uno, no genera la edición.
+
+## v75 · Paquete privado en Firebase y «Sosteniendo el viento» en la edición pública
+
+**Qué cambió en la página pública**
+- El index.html del repositorio ya no contiene datos privados:
+  - El Recuerdo mayor verdadero, el nombre completo y los nombres de las runas, de la bolsa de la bata y de los créditos viven ahora en Firestore, en el documento `privado/patla`.
+  - Los correos ya no aparecen: las dos cuentas se reconocen por su huella SHA-256.
+- Si el paquete no carga (otra cuenta, sin internet o la regla sin publicar), el juego usa los textos públicos y funciona igual.
+
+**Créditos**
+- Son los mismos en las dos ediciones: «Sosteniendo el viento» aparece como ©2006 TRS y las demás canciones con el nombre del Dr. C. César Cerezo Camacho.
+- Se conservan la imagen enmarcada y las dedicatorias. Los nombres privados se completan con el paquete.
+
+**Edición pública (`publico/`)**
+- El final ya es «Sosteniendo el viento», con su letra sincronizada y «©2006 TRS» en el título.
+
+**Instalación del paquete (una sola vez)**
+1. Aplique esta versión con el organizador, haga Commit y Push.
+2. Abra `https://quimerac3.github.io/QuimeraC3-GAAV/herramientas/paquete_privado.html` en el mismo navegador donde entra al Instituto.
+3. Siga los tres pasos de esa página:
+   1. Entrar con su cuenta.
+   2. Pegar la regla con los dos UID en Firestore › Reglas y pulsar Publicar.
+   3. Elegir `paquete_privado.json`, de la carpeta `PRIVADO_no_subir` del zip, y pulsar Subir.
+4. Pulse «Comprobar lectura». Si quiere, entre con la cuenta de TRS y vuelva a comprobar.
+5. Guarde la carpeta `PRIVADO_no_subir` fuera del repositorio. El organizador nunca la copia.

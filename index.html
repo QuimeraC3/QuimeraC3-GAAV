@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#070b14">
   <meta name="description" content="Instituto Quimera: un recorrido inmersivo por su Galería de Arte, sus áreas Académica, de Investigación y Formativa.">
   <title>Instituto Quimera · Ecosistema Quimera</title>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -548,6 +549,15 @@
     #ptl-title.show { opacity: 1; }
     #sw-move { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); z-index: 60; pointer-events: none; font: 700 clamp(16px, 2.2vw, 26px) Cinzel, Georgia, serif; letter-spacing: .08em; color: #dff6ff; text-shadow: 0 0 12px rgba(95,200,255,.9), 0 2px 4px #000; opacity: 0; }
     #sw-move.on { animation: swMv 1.3s ease-out forwards; } @keyframes swMv { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.96); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -8px); } }
+    #ctl-help { position: fixed; inset: 0; z-index: 2147481500; display: none; align-items: center; justify-content: center; background: rgba(4,3,10,.74); backdrop-filter: blur(4px); }
+    #ctl-help.open { display: flex; } #ctl-help .ct-c { width: min(1100px, 95vw); max-height: 92vh; display: flex; flex-direction: column; border: 1px solid #d9b46a; border-radius: 12px; background: linear-gradient(180deg, #1c1408, #0e0a06); color: #f3dfb4; box-shadow: 0 20px 70px rgba(0,0,0,.7); }
+    #ctl-help .ct-h { display: flex; align-items: baseline; gap: 14px; padding: 12px 18px 8px; border-bottom: 1px solid rgba(217,180,106,.35); flex-wrap: wrap; } #ctl-help h2 { margin: 0; font: 700 clamp(20px, 2.4vw, 30px) Cinzel, Georgia, serif; color: #ffd98a; } #ctl-help .ct-h span { font: 600 12px Inter, Arial, sans-serif; color: #c9b68a; }
+    #ctl-help .ct-x { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(217,180,106,.6); background: transparent; color: #ffd98a; font-size: 20px; cursor: pointer; }
+    #ctl-help .ct-b { overflow: auto; padding: 6px 18px 12px; } #ctl-help table { width: 100%; border-collapse: collapse; font: 500 14px/1.35 Inter, Arial, sans-serif; } #ctl-help td { padding: 6px 8px; border-bottom: 1px solid rgba(217,180,106,.15); vertical-align: top; } #ctl-help td:first-child { width: 46%; }
+    #ctl-help tr.h td { padding-top: 14px; font: 700 15px Cinzel, Georgia, serif; color: #ffd98a; letter-spacing: .06em; border-bottom: 1px solid rgba(217,180,106,.45); }
+    #ctl-help kbd { display: inline-block; padding: 2px 8px; border-radius: 5px; background: rgba(40,28,12,.9); border: 1px solid rgba(217,180,106,.45); font: 600 12.5px Inter, Arial, sans-serif; color: #fff1c8; } #ctl-help kbd.pad { border-color: rgba(120,200,255,.55); color: #d8f2ff; background: rgba(12,26,40,.9); } #ctl-help kbd:empty { display: none; }
+    #ctl-help .ct-k { margin: 0; padding: 8px 18px 12px; font: 600 11px Inter, Arial, sans-serif; letter-spacing: .08em; color: #b8a47a; text-transform: uppercase; border-top: 1px solid rgba(217,180,106,.25); }
+    #big-map .bm-ctl { margin-left: auto; padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(217,180,106,.6); background: rgba(40,28,12,.6); color: #ffd98a; font: 600 13px Inter, Arial, sans-serif; cursor: pointer; } #big-map .bm-ctl + .bm-x { margin-left: 8px; }
     #big-map { position: fixed; inset: 0; z-index: 2147481000; display: none; align-items: center; justify-content: center; background: rgba(4,3,10,.72); backdrop-filter: blur(4px); }
     #big-map.open { display: flex; }
     #big-map .bm-c { width: min(1320px, 96vw); max-height: 94vh; display: flex; flex-direction: column; border: 1px solid #d9b46a; border-radius: 12px; background: linear-gradient(180deg, #1c1408, #0e0a06); box-shadow: 0 20px 70px rgba(0,0,0,.7); color: #f3dfb4; overflow: hidden; }
@@ -633,6 +643,7 @@
     #ptl-credits { position: fixed; inset: 0; z-index: 80; background: radial-gradient(ellipse at 50% 30%, #121a3a 0%, #04050d 70%); overflow: hidden; cursor: pointer; color: #f3e6c8; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; }
     #ptl-credits .cr-roll { position: absolute; left: 50%; top: 100%; width: min(760px, 90vw); transform: translateX(-50%); will-change: transform; }
     #ptl-credits h1 { font: 700 2.6rem/1.1 Cinzel, Georgia, serif; color: #ffe2a0; margin: 0 0 .3em; letter-spacing: .04em; } #ptl-credits h2 { font: 600 .82rem/1 Cinzel, Georgia, serif; letter-spacing: .22em; color: #8fe2ff; margin: 6em 0 .9em; text-transform: uppercase; }
+    
     #ptl-credits p { font-size: 1.35rem; line-height: 1.5; margin: .25em 0; } #ptl-credits .cr-sub { font-style: italic; color: #cfc3e8; } #ptl-credits .cr-fig { margin: 7em auto 0; width: min(900px, 92vw); position: relative; left: 50%; transform: translateX(-50%); } #ptl-credits .cr-fig img { width: 100%; display: block; border-radius: 6px; box-shadow: 0 0 60px rgba(255,210,120,.25); } #ptl-credits .cr-fig figcaption { margin-top: 1.2em; } #ptl-credits .cr-fig figcaption p { font-style: italic; color: #f3e6c8; font-size: 1.3rem; line-height: 1.55; margin: .5em 0; }
     #ptl-credits .cr-final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; opacity: 0; pointer-events: none; background: #000; }
     #ptl-credits .cr-final img { width: min(1100px, 92vw); max-height: 76vh; object-fit: contain; border-radius: 6px; box-shadow: 0 0 70px rgba(255,210,120,.3); } #ptl-credits .cr-final .cr-end { margin: 0; }
@@ -1412,7 +1423,7 @@ const collections = [
     const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   
     /* ---------- materiales ---------- */
-    const WILD = opt.variant === 'wild';   // v36: ajolote silvestre (Chippewa 'Ol, de Tere)
+    const WILD = opt.variant === 'wild';   
     const skinC = cv(512, 512), sx = skinC.getContext('2d');   // piel leucística: blanco rosado translúcido con pecas doradas muy tenues
     if (WILD) {   // silvestre: verde olivo-pardo con manchas oscuras y destellos dorados de iridóforos
       sx.fillStyle = '#5d5a3c'; sx.fillRect(0, 0, 512, 512);
@@ -1866,7 +1877,7 @@ const collections = [
       burn(o, () => { const [ax, ay] = mapXY(D, X.ahu.x, X.ahu.z); o.lineWidth = 1.6; o.beginPath(); o.arc(ax, ay - 6, 7, 0, 7); o.stroke(); o.fillRect(ax - 1.5, ay, 3, 7);
         X.q.forEach((q) => { if (!q.got && !q.on) return; /* v65: solo el cuarzo liberado */ const [qx, qy] = mapXY(D, q.x, q.z), px = Math.max(22, Math.min(W - 22, qx)), py = Math.max(22, Math.min(H - 22, qy)); o.beginPath(); o.moveTo(px, py - 8); o.lineTo(px + 5, py); o.lineTo(px, py + 8); o.lineTo(px - 5, py); o.closePath(); if (q.got) o.fill(); else { o.lineWidth = 1.8; o.stroke(); } }); });
       mapTitle(o, `Cuarzos de la Memoria · ${X.n}/6`, W / 2, H - 24, 12);
-    } else if (currentZone === 'sotano') mapTitle(o, 'Sótano 01 · Mundo de Tere', W / 2, H - 24, 12);
+    } else if (currentZone === 'sotano') mapTitle(o, PP('mapa', 'Sótano 01 · Patlānāxōlōmeh'), W / 2, H - 24, 12);
     return out;
   }
   function mapMarker(x, px, py, ang, col) {   // marcador pirograbado: cabeza de ajolote con branquias que apunta hacia donde mira
@@ -1888,6 +1899,22 @@ const collections = [
     const pul = .6 + .4 * Math.sin(simT * 4); x.save(); x.strokeStyle = `rgba(120,40,5,${.35 * pul})`; x.lineWidth = 2; x.beginPath(); x.arc(px, py, 14 + 4 * pul, 0, 7); x.stroke(); x.restore();
     mapMarker(x, px, py, Math.atan2(-Math.sin(yaw), Math.cos(yaw)), out ? 'rgba(255,60,20,.9)' : null);
   }
+  /* v74 · PANTALLA DE CONTROLES (K · Share sostenido · botón «Controles» del mapa): teclado y mando, por personaje */
+  const CTL = { el: null };
+  function ctrlOpen() {
+    if (CTL.el && CTL.el.classList.contains('open')) { ctrlClose(); return; }
+    if (!CTL.el) { const d = document.createElement('div'); d.id = 'ctl-help'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.appendChild(d); CTL.el = d; ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true })); }
+    const R = (a, k, p) => `<tr><td>${a}</td><td><kbd>${k}</kbd></td><td><kbd class="pad">${p}</kbd></td></tr>`, H = (t) => `<tr class="h"><td colspan="3">${t}</td></tr>`;
+    CTL.el.innerHTML = `<div class="ct-c"><div class="ct-h"><h2>Controles</h2><span>Teclado · Mando de PlayStation (Xbox: A = ✕, B = ○, X = □, Y = △)</span><button type="button" class="ct-x" aria-label="Cerrar">×</button></div><div class="ct-b"><table>
+      ${H('Moverse y mirar')}${R('Caminar', 'W A S D · flechas', 'Stick izquierdo')}${R('Correr', 'Shift', 'R2 · L3')}${R('Mirar', 'Ratón', 'Stick derecho')}${R('Saltar · volar (dos veces en el aire)', 'Espacio', '✕')}${R('Bajar en vuelo', 'C', 'L2')}${R('Tomarse de la mano al volar', 'M', '□')}
+      ${H('Interactuar y menús')}${R('Interactuar · hablar', 'E · Enter', '□ · ✕')}${R('Lámpara del reloj', 'L', 'R1')}${R('Reloj y calendario holográfico', 'H', '△')}${R('Vista: tu ajolote · primera persona', 'V', 'R3')}${R('Mapa de cuero y viaje rápido', 'M', 'OPTIONS')}${R('Diario de recuerdos', 'J', 'Share (tocar)')}${R('Esta pantalla de controles', 'K', 'Share (sostener)')}${R('Salir del juego (con confirmación)', 'Esc · Retroceso', '○')}${R('Mover el cursor · hacer clic', 'Ratón', 'Touchpad')}
+      ${H('Xibalbá · espada y puños')}${R('Técnicas de espada en combo: Nukitsuke · Kesa-giri · Gyaku-kesa · Dō · Tsuki · Men', 'F (tocar)', 'L2 (tocar)')}${R('Ki de la espada → Hoja de Fuego Azul', 'F (mantener y soltar)', 'L2 (mantener y soltar)')}${R('Puño cargado', 'G (mantener y soltar)', 'L1 (mantener) · R2 en los recuerdos')}${R('Golpe doble · búnker de cuarzos', 'Shift + G · T', 'Touchpad · L2 + R2 en los recuerdos')}
+      ${H("Chippewa 'Ol · elementos")}${R('Escudo de los Elementos · onda del elemento', 'F (tocar)', 'L2 (tocar)')}${R('Cambiar de elemento (Tierra, Agua, Viento, Fuego)', 'Q', 'L3')}${R('Poder grande: terremoto · maremoto · tornado · bola de fuego', 'F (mantener y soltar)', 'L2 (mantener y soltar)')}${R('Onda de los cuatro elementos · Flor de Loto suprema', 'T', 'Touchpad')}${R('Combinaciones', 'Fuego sobre tornado · Agua + Viento · Energía + Agua + Tierra + Viento', '')}
+      ${H('Los dos')}${R('Sanarse mutuamente (+1 corazón cada 5 s)', 'X (mantener)', 'L1 + R1 (mantener)')}${R('Abrazar (última batalla)', 'E', '□')}
+      </table></div><p class="ct-k">○ · Esc · K: cerrar</p></div>`;
+    CTL.el.querySelector('.ct-x').onclick = ctrlClose; keys.clear(); CTL.el.classList.add('open'); document.body.classList.add('lab-ui-open'); setTimeout(() => { try { gpSetFocus(CTL.el.querySelector('.ct-x')); } catch (e) {} }, 60);
+  }
+  function ctrlClose() { if (!CTL.el) return; CTL.el.classList.remove('open'); if (GP.focus && CTL.el.contains(GP.focus)) gpSetFocus(null); if (!document.querySelector('.open[aria-modal="true"]:not(#ctl-help), #qs-modal.open')) document.body.classList.remove('lab-ui-open'); }
   /* v69 · MAPA GRANDE de cuero (M · OPTIONS): el mapa a pantalla, con viaje rápido y las tierras de los recuerdos */
   const BM = { el: null };
   function bigMapOpen() {
@@ -1895,8 +1922,8 @@ const collections = [
     const D = MAP_DEF[currentZone]; if (!D || !(typeof QS !== 'undefined' && QS.on())) { showToast('Aquí no hay mapa de cuero.', 2200); return; } if (CINE.on || transitionBusy) return;
     if (!MAPQ.bg) { MAPQ.layers = mapBuild(currentZone); MAPQ.zone = currentZone; MAPQ.bg = mapCompose(D); }
     if (!BM.el) { const d = document.createElement('div'); d.id = 'big-map'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-      d.innerHTML = '<div class="bm-c"><div class="bm-h"><h2>Mapa de cuero</h2><span class="bm-s"></span><button type="button" class="bm-x" aria-label="Cerrar">×</button></div><div class="bm-b"><div class="bm-m"><canvas width="1008" height="672"></canvas><div class="bm-pins"></div></div><div class="bm-side"><h3>Viaje rápido</h3><div class="bm-tl"></div><h3>Tierras de los recuerdos</h3><div class="bm-rl"></div></div></div><p class="bm-k">Cruceta: elegir · ✕/A: viajar · ○/B · OPTIONS · M · Esc: cerrar</p></div>';
-      document.body.appendChild(d); BM.el = d; ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true })); d.querySelector('.bm-x').onclick = bigMapClose; }
+      d.innerHTML = '<div class="bm-c"><div class="bm-h"><h2>Mapa de cuero</h2><span class="bm-s"></span><button type="button" class="bm-ctl">🎮 Controles</button><button type="button" class="bm-x" aria-label="Cerrar">×</button></div><div class="bm-b"><div class="bm-m"><canvas width="1008" height="672"></canvas><div class="bm-pins"></div></div><div class="bm-side"><h3>Viaje rápido</h3><div class="bm-tl"></div><h3>Tierras de los recuerdos</h3><div class="bm-rl"></div></div></div><p class="bm-k">Cruceta: elegir · ✕/A: viajar · ○/B · OPTIONS · M · Esc: cerrar</p></div>';
+      document.body.appendChild(d); BM.el = d; ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true })); d.querySelector('.bm-x').onclick = bigMapClose; d.querySelector('.bm-ctl').onclick = () => { bigMapClose(); setTimeout(ctrlOpen, 60); }; }
     const el = BM.el, cv = el.querySelector('canvas'), x = cv.getContext('2d'), sc = cv.width / MAPQ.W; x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, cv.width, cv.height); x.drawImage(MAPQ.bg, 0, 0, cv.width, cv.height);
     const pos = AV.root && AV.root.visible ? AV.root.position : camera.position; let [px, py] = mapXY(D, pos.x, pos.z); x.save(); x.scale(sc, sc); mapMarker(x, Math.max(22, Math.min(MAPQ.W - 22, px)), Math.max(22, Math.min(MAPQ.H - 22, py)), Math.atan2(-Math.sin(yaw), Math.cos(yaw)), null); x.restore();
     const can = currentZone === 'sotano' && typeof QB !== 'undefined' && QB.canTravel && QB.canTravel(), pts = currentZone === 'sotano' && typeof QB !== 'undefined' && QB.travelPts ? QB.travelPts() : [];
@@ -1929,19 +1956,43 @@ const collections = [
   }
 
   const AV = { A: null, root: null, pov: true, k: 0, r: 0, shift: 0, face: 0, cine: null, saved: new THREE.Vector3(), pushed: false, D: 1.75, UP: -.02 }; if (DEBUG) window.__AV = AV;
-  /* v36 · cada supervisor tiene su ajolote: Xibalbá (leucístico) para el Dr. Cerezo; Chippewa 'Ol (silvestre) para Tere */
+  
   /* v53 · estaturas: Xibalbá más alto y Chippewa 'Ol un poco más pequeña, como en la vida real */
   const avScale = (k) => k === 'chip' ? 1.0 : 1.3;
   const AV_PROFILES = {
     xib: { who: 'Xibalbá', full: 'Xibalbá · Dr. GizMOgwai', lo: 'lo', opt: {}, file: 'SUPERVISION_01_XIBALBA.mp3',
       text: '¡Bienvenido al Modo de Supervisión! Soy Xibalbá, el Dr. GizMOgwai, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.' },
-    chip: { who: "Chippewa 'Ol", full: "Chippewa 'Ol · ajolote silvestre", lo: 'lo', opt: { variant: 'wild', name: "Chippewa 'Ol", pockets: [['TERE', '', '#7a2a5a'], null] }, file: 'SUPERVISION_02_CHIPPEWA.mp3',
-      text: "¡Bienvenida al Modo de Supervisión, Tere! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso." } };
-  const avKey = () => { try { return (typeof QS !== 'undefined' && QS.email && QS.email() === 'kemamialma@hotmail.com') ? 'chip' : 'xib'; } catch (e) { return 'xib'; } };
+    chip: { who: "Chippewa 'Ol", full: "Chippewa 'Ol · ajolote silvestre", lo: 'lo', opt: { variant: 'wild', name: "Chippewa 'Ol", pockets: [['CHIPPEWA', '', '#7a2a5a'], null] }, file: 'SUPERVISION_02_CHIPPEWA.mp3',
+      text: "¡Bienvenida al Modo de Supervisión! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso." } };
+  /* v75 · las cuentas se reconocen por su huella SHA-256 (la página ya no contiene los correos) */
+  const ACC_H = { xib: 'a5152f3a4aa8959fc4f2dd95ab4cd4e1a58c7232265b6dda83ce4500a7aa9d7f', chip: '2bef8b3b610343793ffea98a648dd44158efdaafbb2092ab7591fa4779e05de6' };
+  const ACC = { em: null, h: '' };
+  setInterval(() => { try { const em = (typeof CLOUD !== 'undefined' && CLOUD.user && CLOUD.user.email || '').toLowerCase(); if (em === ACC.em) return; ACC.em = em; if (!em) { ACC.h = ''; return; }
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode('IQ-CUENTA|' + em)).then((b) => { if (ACC.em !== em) return; ACC.h = [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); try { if (AV.key && AV.key !== avKey()) AV.key = null; } catch (e) {} try { privLoad(); } catch (e) {} }); } catch (e) {} }, 400);
+  const avKey = () => ACC.h === ACC_H.chip ? 'chip' : 'xib';
+  /* v75 · PAQUETE PRIVADO: los textos íntimos (el Recuerdo mayor, los nombres) viven en Firestore, en privado/patla,
+     y las reglas solo dejan leerlos a las dos cuentas (por su UID). Sin el paquete, el juego usa los textos públicos. */
+  const PACK = { d: null, busy: false, tries: 0 };
+  const PP = (k, def) => (PACK.d && typeof PACK.d[k] === 'string' && PACK.d[k]) || def;
+  async function privLoad() {
+    if (PACK.d || PACK.busy || PACK.tries > 4) return;
+    try { if (!(typeof QS !== 'undefined' && QS.allowed()) || !CLOUD.ok || !CLOUD.F || !CLOUD.user || CLOUD.user.uid === 'test') return; } catch (e) { return; }
+    PACK.busy = true; PACK.tries++;
+    try { const snap = await CLOUD.F.getDoc(CLOUD.F.doc(CLOUD.db, 'privado', 'patla')); if (snap.exists()) { PACK.d = snap.data(); privApply(); } else PACK.tries = 99; }
+    catch (e) { console.warn('paquete privado:', e && (e.code || e.message)); if (e && e.code === 'permission-denied') PACK.tries = 99; }
+    PACK.busy = false;
+  }
+  function privApply() {
+    document.querySelectorAll('[data-pp]').forEach((el) => { const v = PACK.d[el.dataset.pp]; if (typeof v === 'string') el.textContent = v; });
+    try { if (PACK.d.bolsa) { AV_PROFILES.chip.opt.pockets[0][0] = PACK.d.bolsa; if (AV.key === 'chip') AV.key = null; } } catch (e) {}
+    try { MAPQ.dirty = true; } catch (e) {}
+  }
+  if (DEBUG) { window.__PACK = (d) => { PACK.d = d; privApply(); }; window.__ACC = () => ({ ...ACC, key: avKey(), avk: AV.key }); }
+  
   const avP = () => AV_PROFILES[AV.key || AV.forceKey || avKey()];
   try { const v = localStorage.getItem('institutoQuimera.avatarPOV.v1'); if (v === '0') AV.pov = false; } catch (e) {}
   function avEnsure() { const key = AV.forceKey || avKey(), kid = AV.child === 'teen' ? .88 : AV.child ? .72 : 1; if (AV.A && AV.key === key && AV.kid === kid) return; AV.kid = kid; if (AV.root) { scene.remove(AV.root); } AV.key = key; AV.A = makeGizmogwai(THREE, avP().opt); AV.A.group.scale.setScalar(avScale(key) * kid); AV.D = 1.75 * avScale(key) * (kid < 1 ? (kid > .8 ? .9 : .8) : 1) / 1.12; AV.root = new THREE.Group(); AV.root.add(AV.A.group); AV.root.visible = false; AV.root.traverse((o) => { o.frustumCulled = false; }); scene.add(AV.root); }
-  /* v39 · la lámpara de auscultación ilumina hacia donde mira el ajolote (solo en el Sótano y el mundo mágico de Tere) */
+  
   const LAMP_ZONES = ['sotano'];
   function avLamp(dt) {
     if (!AV.A || !AV.A.lamp) return;
@@ -4668,6 +4719,8 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (AV.cine) { if (['Escape', 'Enter', ' '].includes(event.key)) { event.preventDefault(); avSkip(); } return; }   // v34
     if (event.key.toLowerCase() === 'v' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { avToggle(); }
     if (event.key.toLowerCase() === 'h' && !event.repeat && !(event.target && event.target.matches && event.target.matches('input, textarea'))) { holoToggle(); }   // v40: reloj holográfico
+    if (CTL.el && CTL.el.classList.contains('open')) { const k = event.key; event.preventDefault(); if (k === 'Escape' || k === 'Backspace' || k.toLowerCase() === 'k' || k === 'Enter') ctrlClose(); else if (k === 'ArrowDown' || k === 'PageDown') CTL.el.querySelector('.ct-b').scrollBy(0, 120); else if (k === 'ArrowUp' || k === 'PageUp') CTL.el.querySelector('.ct-b').scrollBy(0, -120); return; }
+    if (event.key.toLowerCase() === 'k' && !event.repeat && !event.ctrlKey && !event.metaKey && !(event.target && event.target.matches && event.target.matches('input, textarea')) && !document.body.classList.contains('lab-ui-open')) { event.preventDefault(); ctrlOpen(); return; }
     if (BM.el && BM.el.classList.contains('open')) { const k = event.key; if (k === 'Escape' || k === 'Backspace' || k.toLowerCase() === 'm') { event.preventDefault(); bigMapClose(); return; } if (k === 'Enter' || k === ' ') { event.preventDefault(); if (document.activeElement && BM.el.contains(document.activeElement)) document.activeElement.click(); return; }
       if (/^Arrow/.test(k)) { event.preventDefault(); try { gpMoveFocus(BM.el, k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); } catch (e) {} return; } return; }
     if (event.key.toLowerCase() === 'm' && !event.repeat && !FLY.on && !event.ctrlKey && !event.metaKey && !(event.target && event.target.matches && event.target.matches('input, textarea')) && !document.body.classList.contains('lab-ui-open')) { if (MAP_DEF[currentZone] && typeof QS !== 'undefined' && QS.on()) { event.preventDefault(); bigMapOpen(); return; } }
@@ -4773,7 +4826,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     HEAL.pad = !ui && !!(B[4] && B[5]);   /* v73: L1 + R1 sostenidos = sanar */
     if (down(5) && !ui && !B[4]) { if (typeof QB !== 'undefined' && QB.elemOn && QB.elemOn()) QB.elemQ(); else lampToggle(); }                                         // R1/RB: lámpara de la frente (v42)
     if (down(3) && !ui) gpKey('h');                                          // △/Y: reloj holográfico del ajolote
-    if (down(8)) GP.shT = now; if (B[8] && GP.shT && now - GP.shT > 700) { GP.shT = 0; showToast(gpHelp(), 9000); } if (!B[8] && P[8] && GP.shT) { GP.shT = 0; if (typeof QB !== 'undefined' && QB.diary && currentZone === 'sotano') QB.diary(); else showToast(gpHelp(), 7000); }   /* v68: SHARE breve = diario de recuerdos · sostenido = ayuda de controles */                     // SHARE/VIEW o △/Y: ayuda de controles
+    if (down(8)) GP.shT = now; if (B[8] && GP.shT && now - GP.shT > 700) { GP.shT = 0; ctrlOpen(); } if (!B[8] && P[8] && GP.shT) { GP.shT = 0; if (typeof QB !== 'undefined' && QB.diary && currentZone === 'sotano') QB.diary(); else showToast(gpHelp(), 7000); }   /* v68: SHARE breve = diario de recuerdos · sostenido = ayuda de controles */                     // SHARE/VIEW o △/Y: ayuda de controles
     if (down(17)) { if (typeof QB !== 'undefined' && QB.btOn && QB.btOn()) QB.btMax(); else if (!ui && typeof QB !== 'undefined' && QB.fwMax && QB.fwMax()) {} else if (!TP.dev) tpClick(); }   /* v67: en la última batalla, pulsar el touchpad = PODER MÁXIMO */                                      // v63: pulsar el touchpad = clic (sin WebHID, en el cursor o al centro)
     GP.prev = B;
   }
@@ -6363,10 +6416,29 @@ renderLyrics();
   const cloudRef = () => CLOUD.F.doc(CLOUD.db, 'visitantes', CLOUD.user.uid);
   const cloudLocalKey = () => 'institutoQuimera.nube.' + (CLOUD.user ? CLOUD.user.uid : '');
   const cloudName = () => (CLOUD.user && (CLOUD.user.displayName || (CLOUD.user.email || '').split('@')[0])) || 'visitante';
+  /* v74 · GUARDADO EN LA NUBE de Patlānāxōlōmeh: el avance (cuarzos, actos, diario, luciérnagas y corazones) viaja con la cuenta.
+     Se guarda en el mismo documento visitantes/{uid} (campo «patla»), así que no hacen falta reglas nuevas de Firestore. Gana la copia más reciente. */
+  const PCS = { last: '', t: 0, told: false };
+  const patlaLocalT = () => { try { return +localStorage.getItem('institutoQuimera.nubePatlaT.' + (CLOUD.user ? CLOUD.user.uid : '')) || 0; } catch (e) { return 0; } };
+  function patlaBlob() { const k = {}; try { Object.keys(localStorage).forEach((x) => { if (x.startsWith('institutoQuimera.patla.') || x === 'institutoQuimera.fuegosFatuos.v1' || x === AXV_KEY) k[x] = localStorage.getItem(x); }); } catch (e) {} return k; }
+  function patlaPull(d) {
+    try { if (!d || !d.patla || !CLOUD.user) return; const rt = +d.patlaT || 0; if (rt <= patlaLocalT()) return; const k = JSON.parse(d.patla);
+      Object.keys(localStorage).filter((x) => x.startsWith('institutoQuimera.patla.')).forEach((x) => localStorage.removeItem(x)); Object.entries(k).forEach(([x, v]) => { if (typeof v === 'string') localStorage.setItem(x, v); });
+      localStorage.setItem('institutoQuimera.nubePatlaT.' + CLOUD.user.uid, String(rt)); PCS.last = JSON.stringify(k); try { if (typeof AXV !== 'undefined' && AXV.key) axvLoad(AXV.key); } catch (e) {}
+      setTimeout(() => showToast('☁️ Recuperamos tu avance de Patlānāxōlōmeh desde la nube.', 4200), 2500); } catch (e) { console.warn('patla nube', e); }
+  }
+  async function patlaPush(force) {
+    if (!CLOUD.ok || !CLOUD.user || !CLOUD.F || CLOUD.user.uid === 'test') return; const blob = patlaBlob(), s = JSON.stringify(blob); if (!force && s === PCS.last) return; PCS.last = s; const t = Date.now();
+    try { await CLOUD.F.setDoc(cloudRef(), { patla: s, patlaT: t, actualizado: CLOUD.F.serverTimestamp() }, { merge: true }); localStorage.setItem('institutoQuimera.nubePatlaT.' + CLOUD.user.uid, String(t)); if (!PCS.told) { PCS.told = true; showToast('☁️ Tu avance de Patlānāxōlōmeh se guarda en la nube.', 3200); } } catch (e) { PCS.last = ''; }
+  }
+  setInterval(() => { if (currentZone === 'sotano' || PCS.last) patlaPush(false); }, 15000);
+  window.addEventListener('pagehide', () => { try { patlaPush(false); } catch (e) {} });
   async function cloudLoad() {
     let remote = null, local = null;
     let d, ok = false;
     try { const snap = await CLOUD.F.getDoc(cloudRef()); d = snap.exists() ? snap.data() : null; ok = true; remote = d && d.progreso ? JSON.parse(d.progreso) : (d ? null : undefined); } catch (e) { remote = undefined; }
+    if (ok && d) patlaPull(d);   /* v74: progreso de Patlānāxōlōmeh desde la nube */
+    setTimeout(() => { try { privLoad(); } catch (e) {} }, 600);   /* v75: paquete privado */
     if (ok && d && d.navegante === true) navOn('cuenta');                                   // la cuenta ya reunió los siete códigos
     else if (ok && navLocal()) { try { await CLOUD.F.setDoc(cloudRef(), { nombre: cloudName(), navegante: true, actualizado: CLOUD.F.serverTimestamp() }, { merge: true }); } catch (e) {} }
     try { local = JSON.parse(localStorage.getItem(cloudLocalKey()) || 'null'); } catch (e) {}
@@ -6822,7 +6894,8 @@ renderLyrics();
   }
   function saveBoot() {
     SAVE.store = saveRead();
-    if (DEBUG) { SAVE.ready = true; window.__SAVE = { cloud: () => ({ ok: CLOUD.ok, user: CLOUD.user && CLOUD.user.email, data: !!CLOUD.data, err: CLOUD.err, savedAt: CLOUD.savedAt || 0 }), capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, fake: (em) => { CLOUD.ok = true; CLOUD.user = { email: em || 'dr.cerezo@hotmail.com', uid: 'test', displayName: 'César' }; CLOUD.data = { t: Date.now() }; }, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
+    
+    if (DEBUG) { SAVE.ready = true; window.__SAVE = { cloud: () => ({ ok: CLOUD.ok, user: CLOUD.user && CLOUD.user.email, data: !!CLOUD.data, err: CLOUD.err, savedAt: CLOUD.savedAt || 0 }), capture: saveCapture, apply: saveApply, start: saveStart, store: () => SAVE.store, show: loginShow, fake: (em) => { CLOUD.ok = true; CLOUD.user = { email: em || 'demo@ejemplo.mx', uid: 'test', displayName: 'César' }; CLOUD.data = { t: Date.now() }; }, now: saveNow, profile: () => SAVE.profile }; if (!/[?&]login/.test(location.search)) return; SAVE.ready = false; }
     let auto = null; try { auto = sessionStorage.getItem(SAVE.AUTO); sessionStorage.removeItem(SAVE.AUTO); } catch (e) {}
     const cloudP = cloudInit().then(async () => { if (CLOUD.ok && CLOUD.user) CLOUD.data = await cloudLoad(); });
     const wait = setInterval(async () => {
@@ -6850,20 +6923,12 @@ renderLyrics();
     else if (v === 'switch') { saveNow(); location.reload(); }
     else if (v === 'reset') loginShow('reset');
   }
+  /* EDICIÓN PÚBLICA · inicio directo en Patlānāxōlōmeh: elección de personaje, instalación como aplicación y avance en este dispositivo */
+  
   saveBoot();
-  /* ==================================================================
-     v23 · MODO DE SUPERVISIÓN (acceso oculto a los elevadores)
-     · Cinco «ENTER» seguidos frente a un elevador cerrado del vestíbulo central.
-     · Solo para dos cuentas: dr.cerezo@hotmail.com y kemamialma@hotmail.com.
-     · Paso 1: código de 6 dígitos de una app autenticadora (TOTP, RFC 6238). La clave secreta vive en
-       Firestore (supervision/{uid}) y solo esa misma cuenta puede leerla (reglas en el LEEME).
-     · Paso 2: Encrypting PIN Pad con cinco códigos (3 numéricos y 2 en runas del Futhark antiguo).
-       En la página solo hay huellas SHA-256 de los códigos, nunca los códigos en claro.
-     · Al terminar: los elevadores se habilitan durante esta sesión, sin cambiar el porcentaje de
-       exploración y sin la cinemática del último cuarzo en el primer piso.
-     ================================================================== */
+  
   const QS = (() => {
-    const ALLOWED = ['dr.cerezo@hotmail.com', 'kemamialma@hotmail.com'];
+    const ALLOWED = [ACC_H.xib, ACC_H.chip];
     const KEY = 'institutoQuimera.supervision.v1';
     const HASH = ['c64c39e173d0abafd0b94d6688ea1fc206cdf4a578cfdcabc601587f4df25247', '1be5c6893a53f40b0d498fa3a2ec98c640a6b4c99b28389b9629598fb3d70513', '7ec26e8c6c72a7dd164f3cd0d99ce179835d3642f1daee35d28061286314444e', '2de62d38dd5680c97995e58b9efd2cc35dd3ff6d5139577845fe304f4b19bf86', '48ef9f33def0ee7b2de46dc3ead0a49f98092e67228384bbf4f9425b917304c6'];
     const ROWS = [{ kind: 'num', seg: [8] }, { kind: 'num', seg: [8] }, { kind: 'num', seg: [8] }, { kind: 'rune', seg: [5, 6, 6, 7] }, { kind: 'rune', seg: [5, 6, 7] }];
@@ -6873,10 +6938,10 @@ renderLyrics();
     const LAT = { 'ᚠ': 'f', 'ᚢ': 'u', 'ᚦ': 'th', 'ᚨ': 'a', 'ᚱ': 'r', 'ᚲ': 'k', 'ᚷ': 'g', 'ᚹ': 'w', 'ᚺ': 'h', 'ᚾ': 'n', 'ᛁ': 'i', 'ᛃ': 'j', 'ᛇ': 'ei', 'ᛈ': 'p', 'ᛉ': 'z', 'ᛊ': 's', 'ᛏ': 't', 'ᛒ': 'b', 'ᛖ': 'e', 'ᛗ': 'm', 'ᛚ': 'l', 'ᛜ': 'ng', 'ᛞ': 'd', 'ᛟ': 'o' };   // v29: letra latina bajo cada tecla
     const glyph = (c) => RUNE_D[c] ? `<svg class="qs-rn" viewBox="-1.5 -1.5 13 19" aria-label="${c}"><path d="${RUNE_D[c]}"/></svg>` : esc(c);
     const S = { on: false, presses: [], el: null, row: 0, val: ['', '', '', '', ''], st: ['', '', '', '', ''], pad: 'num', busy: false, secret: null };
-    try { S.on = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    try { S.on = sessionStorage.getItem(KEY) === '1'; } catch (e) {} 
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const email = () => (CLOUD && CLOUD.user && CLOUD.user.email ? CLOUD.user.email.toLowerCase() : '');
-    const allowed = () => ALLOWED.includes(email());
+    const allowed = () => !!ACC.h && ACC.em === email() && ALLOWED.includes(ACC.h);
 
     /* ---------- disparador: cinco ENTER frente a un elevador cerrado ---------- */
     const ACT = 'institutoQuimera.epp.v1';
@@ -7241,7 +7306,7 @@ renderLyrics();
       currentZone = 'formative'; activeCollection = null; $('touch-controls').classList.add('active'); gateCTA.classList.remove('visible');
       newWorld('interior', 0x07080e, .0058);
       const W = 24, L = 44;
-      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 5, pal: 3, chandStep: 1, floorEmblemZ: 6, windows: false, endWins: true, endClocks: true, endTitle: 'Área Informativa', endSub: 'Diez salas de cine · una por cada área del conocimiento', plinthGaps: DOOR_Z, plinthGapW: 1.5 });   // v33: muro del fondo igual al del Ala Visual   // v18: sin zócalo al pie de cada puerta
+      buildHall({ W, L, wallH: 8, rise: 3.6, bays: 5, pal: 3, chandStep: 1, floorEmblemZ: 6, windows: false, endWins: true, endClocks: true, endTitle: 'Área Informativa', endSub: 'Diez salas de cine · una por cada área del conocimiento', plinthGaps: DOOR_Z, plinthGapW: 1.5 });   
       returnPortal = addReturnPortal(W, L, 'Regresar al vestíbulo central');
       ACAD.forEach((A, a) => {
         const side = a < 5 ? -1 : 1, z = DOOR_Z[a % 5], x = side * (W / 2 - .24);
@@ -7719,6 +7784,7 @@ renderLyrics();
     function onElevator(data) {   // v24: tocar el elevador = pulsar el botón de llamada (las puertas solo se abren al llamarlo)
       if (transitionBusy) return; const lock = questLockFor('elevator', data);
       if (lock) { questDeny(lock); return; }
+      
       if (currentZone === 'atrium') { QS.press(); if (QS.isOpen()) { S.elev.forEach((E) => { E.called = false; }); return; } }
       const E = S.elev.find((q) => q.data === data) || S.elev.find((q) => q.data.to === data.to && q.data.side === data.side); if (E) callElev(E);
     }
@@ -8054,17 +8120,10 @@ renderLyrics();
     return { addAtriumElevators, onElevator, superUnlock, addElevator, elevUpdate, cabLocked: () => currentZone === 'elevcab' && (CAB.moving || CAB.cine), elevReset: () => { S.elev = []; }, cabPress, buildCab, musicStop, buildFloor1, buildF1Room, enterKind, enterHall, enterSub, buildF1Hall, buildF1Stub, hall: () => S.hall, sub: () => S.sub, openArea, closeArea, KINDS, side: () => S.side, kind: () => S.kind };
   })();
   if (DEBUG) window.__QE = QE;
-  /* ==================================================================
-     v23 · SÓTANO 01 · «El corazón del Instituto Quimera» (creado para Tere)
-     Caverna con cuarzos luminosos, estalactitas y estalagmitas de colores, flores de loto y un río
-     central que nace a media caverna y corre hacia el fondo. A unos diez pasos del elevador espera un
-     bote vikingo con runas talladas. Cinemática: pasos, mirada alrededor, el bote, abordar, levar el
-     ancla, soltar la amarra y comenzar a navegar con la corriente.
-     Etapa 1: la travesía llega hasta la boca del túnel del fondo (la capilla y la cascada llegarán en la etapa 2).
-     ================================================================== */
+  
   const QB = (() => {
     const S = { boat: null, ride: null, lock: false, t: 0, water: null, done: false };
-    const NARR_FILE = 'SOTANO_01_TERE.mp3';
+    const NARR_FILE = 'SOTANO_01_TERE.mp3'; 
     const SWIM = 44;   /* v40 · «un nado de ajolote» = de la boca de la caverna (z −80) al antiguo final del río (z −124) */
     const RIVER_Z0 = 13.9, RIVER_Z1 = -124 - 3 * SWIM,   /* v39: el río nace al pie del muro de la cantera */ RIVER_W = 6.2, DOCK = new THREE.Vector3(0, 0, 3.0), MOUTH_Z = -80, STOP_Z = -99, STUMP = new THREE.Vector3(RIVER_W / 2 + 1.35, 0, -99.6);
     const EDGE_Z = RIVER_Z1, CLIFF_H = 6 * SWIM, LAKE_Y = -CLIFF_H;   // acantilado de seis nados con la cascada al lago
@@ -8077,7 +8136,7 @@ renderLyrics();
       const d = Math.abs(x) / (RIVER_W / 2); if (d < 1.35) y = Math.min(y, -1.35 * Math.max(0, 1 - Math.max(0, d - .1) ** 2));
       return y;
     }
-    const rnd = (() => { let s = 20130523; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+    const rnd = (() => { let s = 0x1332adb; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
     const CRYS = [0x7ff3ff, 0xff8ad8, 0xb48cff, 0x8affb0, 0xffd27a, 0x6fa8ff, 0xff9a6a];
 
     function waterTex() {
@@ -8088,7 +8147,7 @@ renderLyrics();
     function runeBandTex() {
       const c = makeCanvas(1024, 64), x = c.getContext('2d'); x.fillStyle = '#4a2d16'; x.fillRect(0, 0, 1024, 64); x.strokeStyle = '#2a170a'; x.lineWidth = 3; x.strokeRect(2, 4, 1020, 56);
       x.fillStyle = '#e8b866'; x.shadowColor = '#ffcf7a'; x.shadowBlur = 6; x.font = '700 40px "Segoe UI Historic", "Noto Sans Runic", serif'; x.textBaseline = 'middle';
-      const txt = 'ᛗᚨᚱᛁᚨ ᛏᛖᚱᛖᛊᚨ ᛫ ᛊᛖᛊᚨᚱ ᛫ ᛗᚨᚱᛁᚨ ᛏᛖᚱᛖᛊᚨ ᛫ ᛊᛖᛊᚨᚱ ᛫ '; x.fillText(txt, 12, 34); return canvasTex(c, true, false);
+      const txt = PP('runas', 'ᛈᚨᛏᛚᚨᚾᚨᚲᛊᛟᛚᛟᛗᛖᚺ ᛫ ᚨᛃᛟᛚᛟᛏᛖᛊ ᛫ ᛈᚨᛏᛚᚨᚾᚨᚲᛊᛟᛚᛟᛗᛖᚺ ᛫ ᚨᛃᛟᛚᛟᛏᛖᛊ ᛫ '); x.fillText(txt, 12, 34); return canvasTex(c, true, false);
     }
 
     /* ---------- v23b · efectos de calidad AAA: agua física, cáusticas, rayos de luz, niebla, chispas, estela y sonido envolvente ---------- */
@@ -8415,11 +8474,7 @@ renderLyrics();
       const moss = makeGlowSprite(0x7fffd0, 1.4, .12); moss.position.set(0, .8, 0); sg2.add(moss); colliders.push({ x: STUMP.x, z: STUMP.z, r: .9, h: .72, top: true, name: 'tocón' });
       buildForestExt(z0);
     }
-    /* ==================================================================
-       v40 · EL BOSQUE MÁGICO DE TERE (fuera de la caverna)
-       río extendido tres nados · acantilado de seis nados con cascada y lago · colina del Instituto
-       · capilla a su pie, guiada por fuegos fatuos azules · luciérnagas que huyen del ajolote
-       ================================================================== */
+    
     function buildForestExt(z0) {
       const rockM = keep(M.cliffRock || (M.cliffRock = new THREE.MeshStandardMaterial({ color: 0x46403a, roughness: .95, flatShading: true })));
       /* — acantilado: pared de roca que cae seis nados hasta el lago — */
@@ -9068,6 +9123,7 @@ renderLyrics();
       if (n >= 6 && s.wed && !s.fin) { dlg([['Ya lo recuerdan: se eligieron antes de esta vida… y se volvieron a elegir en esta.', '18'], ['Todavía queda un último recuerdo, el más grande de todos. No lo guardo yo: lo guarda el Gran Cristal del Instituto.', '20'],
         ['Mi tarea termina aquí. Los ahuehuetes vivimos mil años para cuidar los recuerdos de quienes se aman… y los suyos ya despertaron.', '21'], ['Esta noche, las luciérnagas del bosque subirán al cielo para despedirme. Quédense conmigo y mírenlas.', '22']], () => { S.done = true; finaleStart(); }); return; }
       if (n >= 6 && s.fin) { dlg([['La estrella dorada cayó sobre el Instituto. El <b>Gran Cristal del Primer Piso</b> los espera: suban por cualquiera de los dos elevadores y pulsen el <b>1</b>.', '23']], () => finAgain()); return; }
+      
       if (s.power && !s.playa && n >= 2 && n < 6) { dlg([['Antes de seguir, deben recordar de dónde viene la energía de Xibalbá. No nace en las manos…', '26'], ['Cierren los ojos. Hay una playa de arena salina, un mar en calma y un niño que acaba de perderlo todo.', '27']], () => acStart()); return; }
       if (s.playa && !s.sky && n >= 3 && n < 6) { dlg([['Ya saben de dónde nace la energía. Ahora deben recordar cómo aprendió a sacarla al mundo: por las palmas, por las plantas de los pies… y por el filo de una espada.', '28'], ['Pero antes del cielo hubo una colina, y una niña vista a lo lejos. Cierren los ojos.', '29']], () => ahStart()); return; }
       if (s.elem && !s.batalla && n >= 5 && n < 6) { dlg([['Ya saben volar, pelear y llamar a los elementos. Ahora deben recordar el día en que tuvieron que hacerlo todo juntos.', '33'], ['Es el recuerdo más difícil que guardo. Las sombras bajaron del cielo… y ustedes pelearon espalda con espalda. Cierren los ojos.', '34']], () => btStart()); return; }
@@ -9153,7 +9209,7 @@ renderLyrics();
         x.strokeStyle = 'rgba(150,235,255,.85)'; x.lineWidth = 5; [[.2, .3, 26], [.32, .2, 22], [.7, .26, 24]].forEach(([u, v, r]) => { x.beginPath(); x.ellipse(W * u, H * v, r * .55, r, .3, 0, 7); x.stroke(); });
         fig(W * .42, H * .78, 1.0, 0, 0); glow(W * .42, H * .72, 46); fig(W * .6, H * .79, 1.25, 0, 1);
         x.fillStyle = 'rgba(200,240,255,.95)'; for (let i = 0; i < 9; i++) { const a = R(6.28), d = 18 + R(40); x.save(); x.translate(W * .45 + Math.cos(a) * d, H * .66 + Math.sin(a) * d * .6); x.rotate(a); x.fillRect(-2, -9, 4, 18); x.restore(); } }
-      if (k === 8) {   /* v61 · el zócalo de Puebla al crepúsculo, con llovizna: la catedral de dos torres, los faroles y ellos dos */
+      if (k === 8) {   
         const sky = x.createLinearGradient(0, 0, 0, H * .7); sky.addColorStop(0, '#2a2a52'); sky.addColorStop(.6, '#8a5a70'); sky.addColorStop(1, '#e8a070'); x.fillStyle = sky; x.fillRect(0, 0, W, H * .7);
         const cx = W * .5, base = H * .7, tw = (tx, th) => { x.fillRect(tx - 22, base - th, 44, th); x.fillRect(tx - 17, base - th - 34, 34, 34); x.beginPath(); x.arc(tx, base - th - 34, 17, Math.PI, 0); x.fill(); x.fillRect(tx - 2, base - th - 70, 4, 22); x.fillRect(tx - 8, base - th - 62, 16, 3); };
         x.fillStyle = '#1a1424'; tw(cx - 118, 150); tw(cx + 118, 150); x.fillRect(cx - 96, base - 120, 192, 120); x.beginPath(); x.arc(cx, base - 120, 46, Math.PI, 0); x.fill(); x.fillRect(cx - 4, base - 210, 8, 46);
@@ -10650,12 +10706,9 @@ renderLyrics();
       });
     }
 
-    /* ---------- v45 · FINAL: «Sosteniendo el viento», la canción de Tere para su papá ----------
-       Después de que el Viejo Ahuehuete florece por última vez y se despide, todas las luciérnagas del bosque
-       suben en espiral y se vuelven estrellas que iluminan el firmamento, durante toda la canción.
-       Luego dibujan en el cielo el ciclo sin fin (las dos flechas del título) y aparece una estrella dorada.
-       Se puede ver ya con ?final=1 al bajar al Sótano 01 (supervisión). */
-    const FIN_SONG = 'audio/patlanaxolomeh/' + encodeURIComponent('SOSTENIENDO_EL_VIENTO.mp3'), FIN_C = new THREE.Vector3(-110, 0, -140);
+    
+    const FIN_SONG = 'audio/patlanaxolomeh/' + encodeURIComponent('SOSTENIENDO_EL_VIENTO.mp3');
+    const FIN_C = new THREE.Vector3(-110, 0, -140);
     function finaleBuild() {
       const F = S.flies, N = F.NF, from = new Float32Array(N * 3), to = new Float32Array(N * 3), del = new Float32Array(N), seed = new Float32Array(N), con = new Float32Array(N);
       for (let i = 0; i < N * 3; i++) from[i] = F.fp[i];
@@ -10713,12 +10766,9 @@ renderLyrics();
     function finalReady() { try { const raw = localStorage.getItem(PTLK()); const s = raw ? JSON.parse(raw) : {}; return !!s.fin; } catch (e) { return false; } }
     function finalMemory() {
       if (!PTL.s) ptlLoad(); if (PTL.busy) return;
-      memoryShowCustom('Recuerdo mayor · Zócalo de Puebla, 23 de mayo de 2013', [
-        'Un jueves de llovizna, a las seis de la tarde —la hora del crepúsculo—, en el zócalo de la ciudad de Puebla, él la vio.',
-        'Al verla, todos los recuerdos de las vidas anteriores regresaron de golpe. Algo dentro de él sabía que era ella. Platicaron cuatro horas.',
-        'Tres semanas después dejó el doctorado que le había tomado treinta años alcanzar, para dedicarle cada día de su existencia.',
-        'Se casaron el 9 de abril de 2016, en el jardín de la casa de su papá. Ella es su familia. Ella es su recuerdo mayor.'
-      ], 8, () => creditsShow());
+      const M = PACK.d && PACK.d.mayor;   /* v75: el Recuerdo mayor verdadero llega de Firebase solo para las dos cuentas */
+      if (M && M.t && Array.isArray(M.p)) memoryShowCustom(M.t, M.p, M.k || 8, () => creditsShow());
+      else memoryShowCustom('Recuerdo mayor · Esta vida', ['Las vidas pasan, pero los guardianes siempre vuelven a encontrarse.', 'En esta vida también se reconocieron: bastó una mirada para que todos los recuerdos regresaran de golpe.', 'Y esta vez eligieron quedarse juntos, para cuidarse el uno al otro… y para volver a volar.'], 12, () => creditsShow());
     }
     /* v59 · reiniciar SOLO Patlānāxōlōmeh (el progreso del Instituto Quimera 3D es independiente) */
     function ptlReset() { try { Object.keys(localStorage).filter((k) => k.startsWith('institutoQuimera.patla.')).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
@@ -10776,10 +10826,10 @@ renderLyrics();
       if (p > .985 && gradePass) gradePass.uniforms.uFlash.value = 0;
       lyricStep(F);
     }
-    /* letra sincronizada con la voz de Tere (archivo .lrc junto al .mp3); la dedicatoria final permanece hasta el último acorde */
+    
     function lyricStep(F) {
       const t = F.t, L = F.lrc; let html = '';
-      if (t > 1.2 && t < 14.5) html = '<span class="t1">Sosteniendo el viento</span><span class="t2">María Teresa Rivera Sánchez</span>';
+      if (t > 1.2 && t < 14.5) html = '<span class="t1">Sosteniendo el viento</span><span class="t2">©2006 TRS</span>';
       else if (L.length) {
         const DED = 300; if (t >= DED) { L.filter((l) => l.t >= DED && l.t <= t).forEach((l) => { html += /^©/.test(l.s) ? `<span class="cp">${l.s}</span>` : `<span class="ded">${l.s}</span>`; }); }
         else { let k = -1; for (let i = 1; i < L.length; i++) if (L[i].t <= t) k = i; if (k > 0) { const nx = L[k + 1] ? L[k + 1].t : 1e9; if (t - L[k].t < Math.min(nx - L[k].t, 8.5)) html = L[k].s; } }
@@ -10794,12 +10844,13 @@ renderLyrics();
       if (S.flies) { S.flies.flies.visible = true; S.flies.fp.set(S.flies.home); S.flies.flies.geometry.attributes.position.needsUpdate = true; }
       DAY.night = false; DAY.last = -1e9; WX.hold = false; skyUniforms.uAurora.value = F.aur0; document.body.classList.remove('ptl-on', 'fin-ui'); setCaption(''); clearTimeout(F.lyrT); const fl = $('fin-lyric'); fl.classList.remove('show'); fl.innerHTML = '';
       if (PTL.s.wed) { PTL.s.fin = true; ptlSave(); setTimeout(() => dlg([['Las luciérnagas ya son estrellas, y una de ellas, dorada, cayó sobre el Instituto Quimera.', '24'], ['El recuerdo mayor duerme en el <b>Gran Cristal del Primer Piso</b>. Suban por cualquiera de los dos elevadores, pulsen el <b>1</b> y acérquense a él.', '25']], () => finAgain()), 900); }
+      
       else showToast(skipped ? 'Final interrumpido.' : 'Las luciérnagas ya son estrellas.', 5200);
     }
 
-    /* el mensaje grabado para Tere suena después de la bienvenida (solo en su perfil; ?mensaje=1 para escucharlo en otro) */
+    
     function teresMessage() {
-      const forced = /[?&]mensaje=1/.test(location.search); if (!(forced || avKey() === 'chip')) return;
+       const forced = /[?&]mensaje=1/.test(location.search); if (!(forced || avKey() === 'chip')) return;
       const a = new Audio('audio/patlanaxolomeh/' + encodeURIComponent('MENSAJE_PARA_TERE.mp3')); a.volume = 1; TT.msg = a; TT.duck = true;
       a.onended = a.onerror = () => { TT.duck = false; }; a.play().catch(() => { TT.duck = false; });
     }
@@ -10808,7 +10859,7 @@ renderLyrics();
     function arrivalCine(noNarr) {
       if (S.done) { setCaption('El bote vikingo espera en el muelle. Acércate y súbete para navegar por el río.'); return; }
       const B = S.boat, BOAT = () => new THREE.Vector3(0, 1.2, B.z), dz = B.z, deck = 2.0 - .28, SX = S.side || 1;
-      if (!noNarr) labWing.narrPlay(NARR_FILE, 'Bienvenida al corazón del Instituto Quimera');
+      if (!noNarr && NARR_FILE) labWing.narrPlay(NARR_FILE, 'Bienvenida al corazón del Instituto Quimera');
       cinePlay([
         { t: 0, x: SX * 8.6, z: 11.3, yaw: SX * Math.PI / 2, pitch: 0 },          // v59: frente al otro elevador…
         { t: 1.6, x: SX * 7.6, z: 11.0, yaw: SX * Math.PI / 2, pitch: .02 },
@@ -13059,7 +13110,7 @@ renderLyrics();
       if (reflFloor) { reflFloor.hide = [fl, cor]; reflection = reflFloor; reflection.y = 0; } else reflection = null;
       const ce = new THREE.Mesh(new THREE.PlaneGeometry(W, Dz), LM.ceil); ce.rotation.x = HALF; ce.position.y = H; world.add(ce);
       const b = labBatch, I = new THREE.Matrix4(), p = P(b, I);
-      /* muros perimetrales con zócalo y pilastras */
+      
       p.box(W + .4, H, .2, LM.wall, 0, H / 2, -Dz / 2 - .1, { tile: 2.4 }); p.box(W + .4, H, .2, LM.wall, 0, H / 2, Dz / 2 + .1, { tile: 2.4 });
       p.box(.2, H, Dz, LM.wall, -W / 2 - .1, H / 2, 0, { tile: 2.4 }); p.box(.2, H, Dz, LM.wall, W / 2 + .1, H / 2, 0, { tile: 2.4 });
       const xSeg = (s, f) => (s > 0 ? [[-W / 2, -1.45], [1.45, W / 2]] : [[-W / 2, W / 2]]).forEach(([a, b2]) => f(b2 - a, (a + b2) / 2));   // v18: hueco en la puerta de salida
@@ -13389,7 +13440,7 @@ renderLyrics();
       const s1 = new THREE.Mesh(new THREE.PlaneGeometry(4.4, .82), AMa.sign); s1.applyMatrix4(itemMatrix(F, 0, -.16, 3.78)); world.add(s1);
       const dr = slidingDoor(F, { color: 0 }, { frame: AM.woodDark, frost: AM.frost, glass: AM.glass }); const rc = new THREE.Vector3(0, 0, -5.5).applyMatrix4(F);
       CULL.push({ o: dr.leaves[0].parent, x: dr.center.x, z: dr.center.z, r: 30 }); const det = new THREE.Group(); world.add(det); CULL.push({ o: det, x: rc.x, z: rc.z, r: 15 });
-      /* muros: fondo, divisiones, zócalo de madera */
+      
       p.box(10.8, 4.6, .3, AM.plaster, 0, 2.3, -ROOM_D - .15, { tile: 2.4 }); p.box(10.4, 1.1, .05, AM.wood, 0, .55, -ROOM_D + .02, { tile: 1.6 }); p.box(10.4, .05, .08, AM.brass, 0, 1.12, -ROOM_D + .04);
       footprintCollider(itemMatrix(F, 0, ROOM_D + .15), 10.8, .3, .05);
       [-1, 1].forEach((s) => { p.box(.4, 4.6, ROOM_D, AM.plaster, s * 5.4, 2.3, -ROOM_D / 2, { tile: 2.4 }); [-1, 1].forEach((k) => p.box(.04, 1.1, ROOM_D - .1, AM.wood, s * 5.4 + k * .22, .55, -ROOM_D / 2, { tile: 1.6 })); footprintCollider(itemMatrix(F, s * 5.4, ROOM_D / 2), .4, ROOM_D, .02); });
@@ -14263,13 +14314,14 @@ float dNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
 </script>
 <div id="fin-lyric" aria-live="polite"></div>
 <div id="fin-again" hidden><button class="fa-rep" type="button">↻ Volver a repetir «Sosteniendo el viento»</button><button class="fa-no" type="button">Continuar</button></div>
-<div id="ptl-credits" hidden><div class="cr-roll"><h1>Patlānāxōlōmeh</h1><p class="cr-sub">Ajolotes en Vuelo</p><p class="cr-sub">Un juego solo para Tere y César</p>
-<h2>Los sueños y la historia</h2><p>Dr. C. César Cerezo Camacho</p><p>María Teresa Rivera Sánchez</p>
-<h2>Reparto</h2><p>Xibalbá, el guardián</p><p>Chippewa 'Ol, la Maestra de los Elementos</p><p>El Viejo Ahuehuete</p><p>Los sabios de la Tierra, el Agua, el Aire y el Fuego</p><p>El maestro de espada y de vuelo</p>
-<h2>Música</h2><p>«Sosteniendo el viento»</p><p class="cr-sub">María Teresa Rivera Sánchez</p><p>«Tango Crepuscular»</p><p>«Vals del Bosque»</p><p>«Patlānāxōlōmeh - Ajolotes En Vuelo»</p><p class="cr-sub">Dr. C. César Cerezo Camacho</p>
+
+<div id="ptl-credits" hidden><div class="cr-roll"><h1>Patlānāxōlōmeh</h1><p class="cr-sub">Ajolotes en Vuelo</p><p class="cr-sub" data-pp="creditoSub">Un juego del Instituto Quimera</p>
+<h2>Los sueños y la historia</h2><p>Dr. C. César Cerezo Camacho</p><p data-pp="creditoSueños">TRS</p>
+<h2>Reparto</h2><p>Xibalbá, el guardián</p><p>Chippewa 'Ol, la Maestra de los Elementos</p><p>El Viejo Ahuehuete</p><p>Tlalli, Atl, Ehēcatl y Tletl, los maestros de los elementos</p><p>Chikawilistli, el maestro de espada y de vuelo</p>
+<h2>Música</h2><p>«Sosteniendo el viento»</p><p class="cr-sub">©2006 TRS</p><p>«Tango Crepuscular»</p><p>«Vals del Bosque»</p><p>«Patlānāxōlōmeh - Ajolotes En Vuelo»</p><p class="cr-sub">Dr. C. César Cerezo Camacho</p>
 <h2>Mundo, programación y arte</h2><p>Instituto Quimera</p><p class="cr-sub">con la ayuda de Claude</p>
-<h2>Dedicatoria</h2><p class="cr-sub">A la memoria de mi padre: un hombre complejo, un gran amigo.<br>Entre tus luces y sombras encontré una gran lección de vida.</p><p class="cr-sub">Un homenaje para Tere y para mi suegro.</p>
-<figure class="cr-fig"><img src="img/patlanaxolomeh/Patlanaxolomeh_creditos.webp" alt="Patlānāxōlōmeh · Ajolotes en Vuelo" loading="eager"><figcaption><p>Dedicado a todos nuestros maestros y guías espirituales: presentes, pasados y futuros.</p><p>Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa Tere, el único amor de esta vida, y de todas mis vidas pasadas y futuras.</p></figcaption></figure></div><div class="cr-final"><img src="img/patlanaxolomeh/FIN.webp" alt="Fin"><p class="cr-end">Donde tú vueles, yo volaré.</p></div><div class="cr-hint" style="cursor:pointer;pointer-events:auto">CERRAR ✕</div></div>
+<h2>Dedicatoria</h2><p class="cr-sub">A la memoria de mi padre: un hombre complejo, un gran amigo.<br>Entre tus luces y sombras encontré una gran lección de vida.</p><p class="cr-sub">Un homenaje para <span data-pp="homenaje">mi esposa</span> y para mi suegro.</p>
+<figure class="cr-fig"><img src="img/patlanaxolomeh/Patlanaxolomeh_creditos.webp" alt="Patlānāxōlōmeh · Ajolotes en Vuelo" loading="eager"><figcaption><p>Dedicado a todos nuestros maestros y guías espirituales: presentes, pasados y futuros.</p><p>Dedicado especialmente con todo el amor de mi ser a mi mayor maestra y guía espiritual: mi esposa<span data-pp="esposaNombre"></span>, el único amor de esta vida, y de todas mis vidas pasadas y futuras.</p></figcaption></figure></div><div class="cr-final"><img src="img/patlanaxolomeh/FIN.webp" alt="Fin"><p class="cr-end">Donde tú vueles, yo volaré.</p></div><div class="cr-hint" style="cursor:pointer;pointer-events:auto">CERRAR ✕</div></div>
 <div id="ptl-dlg" hidden><div class="d-n">El Viejo Ahuehuete</div><div class="d-t"></div><div class="d-k">Enter · clic · ✕/A para continuar</div></div>
 <div id="ptl-mem" hidden><div class="m-h"></div><canvas width="960" height="540"></canvas><div class="m-t"></div><div class="m-k">Enter · clic · ✕/A</div></div>
 <div id="fly-hud" hidden><div class="fh-t">Vuelo de los guardianes</div><div class="fh-r"><b>Altura</b><div class="fh-bar"><i class="fh-ab"></i></div><span class="fh-a">0 m</span></div><div class="fh-r"><b>Velocidad</b><div class="fh-bar"><i class="fh-vb"></i></div><span class="fh-v">0 km/h</span></div><div class="fh-r"><b>Energía</b><div class="fh-bar"><i class="fh-eb"></i></div><span class="fh-e"></span></div><div class="fh-k"><kbd>W</kbd>avanzar · <kbd>Espacio</kbd>subir · <kbd>C</kbd>bajar<br><kbd>Shift</kbd>rápido · <kbd>M</kbd>de la mano · <kbd>F</kbd>poder</div><div class="fh-d" hidden>Descenso vertical…</div></div>
