@@ -1,4 +1,4 @@
-# v78 · Cómo aplicar esta versión (5 minutos)
+# v79 · Cómo aplicar esta versión (5 minutos)
 
 1. Descomprime este zip en cualquier lugar, por ejemplo en el Escritorio.
 2. Cierra GitHub Desktop, o al menos no hagas commits mientras corre el paso 3.

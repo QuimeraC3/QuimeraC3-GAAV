@@ -986,3 +986,18 @@ Sin elemento elegido, Chipehua Óol sigue usando su Escudo.
 - Las lomas del valle de los santuarios (la del Acto III y en las que aparece Xibalbá muchacho) ahora son suaves y se suben caminando.
 - El piso de los cuatro santuarios también se sube caminando, y tiene un escalón alrededor.
 - Chikawilistli quedó de pie sobre la loma, ya no enterrado en ella.
+
+
+## v79 · Rostros más realistas para Xibalbá y Chipehua Óol
+Todo va pintado en la piel o engarzado en ella, para que nada flote al girar la cámara.
+- **Piel:**
+  - Mentón y garganta más claros, y la parte de arriba de la cabeza un poco más oscura.
+  - Rubor en las mejillas: rosado en Xibalbá, violáceo en Chipehua Óol.
+  - Poros finos con relieve.
+  - En Xibalbá, destellos dorados de iridóforos en la frente.
+- **Ojos:**
+  - Borde de párpado alrededor del ojo, para que quede engarzado en la piel.
+  - Cuenca con sombra suave y brillo sobre el párpado.
+  - Córnea transparente y dos reflejos de luz.
+  - Xibalbá tiene ahora un iris oscuro, apenas visible, como el de un ajolote leucístico. Chipehua Óol conserva su aro dorado.
+- **Fosas nasales:** pintadas en la piel, con su brillo. Antes eran dos esferitas pegadas por fuera.
