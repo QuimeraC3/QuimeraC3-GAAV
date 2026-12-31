@@ -1,7 +1,7 @@
-/* Patlānāxōlōmeh · edición pública · service worker (v79)
+/* Patlānāxōlōmeh · edición pública · service worker (v80)
    La página se pide primero a la red (para recibir siempre la versión nueva) y, sin conexión, sale de la caché.
    Texturas, música, modelos y Three.js se guardan al usarse: después el juego abre aunque no haya internet. */
-const C = 'patla-v79';
+const C = 'patla-v80';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('patla-') && k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

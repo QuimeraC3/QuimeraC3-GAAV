@@ -1001,3 +1001,18 @@ Todo va pintado en la piel o engarzado en ella, para que nada flote al girar la 
   - Córnea transparente y dos reflejos de luz.
   - Xibalbá tiene ahora un iris oscuro, apenas visible, como el de un ajolote leucístico. Chipehua Óol conserva su aro dorado.
 - **Fosas nasales:** pintadas en la piel, con su brillo. Antes eran dos esferitas pegadas por fuera.
+
+
+## v80 · Menú de inicio y partida guardada
+**Al llegar a Patlānāxōlōmeh aparece un menú:**
+- **▶ Continuar partida:** solo aparece si ya hay avance. Muestra cuántos cuarzos llevan, cerca de dónde se quedaron y la fecha y hora del guardado. Los lleva directo a ese lugar, con el bote ya amarrado: sin elevador, sin travesía y sin cinemática.
+- **✦ Nuevo juego:** si ya hay una partida, pide confirmación antes de borrarla. Después empieza desde el principio, con la cinemática y el bote.
+- **📖 Diario:** los recuerdos vividos.
+- **🎮 Controles:** la misma pantalla de la tecla K.
+- **⚙ Opciones:** calidad gráfica (Automática, Baja, Media, Alta o Ultra), música y sonido, pantalla completa y diagnóstico.
+- **✨ Créditos:** aparece cuando ya terminaron el juego.
+- **✕ Salir del juego:** pide confirmación. En el Instituto regresa al elevador; en la aplicación pública la cierra.
+
+**Cómo se maneja el menú:** con flechas o cruceta para elegir, y Enter o ✕/A para aceptar.
+
+**Guardado automático:** el lugar se guarda solo cada 4 segundos mientras exploran libremente del lado del prado y el bosque. Durante los actos, los sueños, el vuelo o el nado no se guarda, para no reaparecer a medio recuerdo. El avance de cada personaje es independiente y viaja a la nube con el resto de la partida.

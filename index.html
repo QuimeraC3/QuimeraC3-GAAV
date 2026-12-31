@@ -620,6 +620,13 @@
     #ptl-title .ptl-start { pointer-events: auto; position: relative; padding: 14px 34px; border: 2px solid #ffd77a; border-radius: 4px; background: rgba(10,8,20,.55); color: #ffe9a8; font: 700 clamp(16px, 2vw, 24px) "Share Tech Mono", ui-monospace, Consolas, monospace; letter-spacing: .32em; cursor: pointer; text-shadow: 0 0 10px #ffb347; box-shadow: 0 0 22px rgba(255,190,90,.35), inset 0 0 14px rgba(255,190,90,.2); animation: ptlBlink 1.1s steps(2, start) infinite; }
     #ptl-title .ptl-reset { pointer-events: auto; display: block; margin: 12px auto 0; padding: 7px 18px; border: 1px solid rgba(255,215,122,.55); border-radius: 4px; background: rgba(10,8,20,.45); color: #e9d8a8; font: 700 clamp(11px, 1.2vw, 14px) "Share Tech Mono", ui-monospace, Consolas, monospace; letter-spacing: .14em; cursor: pointer; }
     #ptl-title .ptl-reset:hover, #ptl-title .ptl-reset:focus-visible { background: rgba(60,30,10,.7); outline: none; }
+    #ptl-title .ptl-menu { display: flex; flex-direction: column; align-items: center; gap: 10px; } #ptl-title .ptl-menu[hidden], #ptl-title .ptl-opt[hidden], #ptl-title .ptl-menu [hidden] { display: none !important; }
+    #ptl-title .ptl-new:not(.solo) { font-size: clamp(14px, 1.6vw, 19px); padding: 10px 26px; animation: none; } #ptl-title .ptl-where { margin: -4px 0 4px; padding: 3px 12px; border-radius: 999px; background: rgba(8,6,16,.6); font: 500 13px/1.3 Inter, Arial, sans-serif; color: #fff0d2; text-shadow: 0 1px 3px #000; }
+    #ptl-title .ptl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; } #ptl-title .ptl-row .ptl-reset { display: inline-block; margin: 0; }
+    #ptl-title .ptl-opt { pointer-events: auto; margin: 0 auto; max-width: 560px; padding: 16px 20px; border: 1px solid #ffd77a; border-radius: 8px; background: rgba(12,8,20,.92); color: #ffe9c0; font: 600 14px Inter, Arial, sans-serif; }
+    #ptl-title .ptl-opt .po-h { margin: 0 0 6px; font: 700 20px Cinzel, Georgia, serif; color: #ffd77a; } #ptl-title .ptl-opt .po-l { margin: 10px 0 6px; color: #d9c79a; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    #ptl-title .ptl-opt button { margin: 3px; padding: 7px 14px; border-radius: 4px; border: 1px solid rgba(255,215,122,.6); background: rgba(10,8,20,.6); color: #ffe9c0; font: 600 13px Inter, Arial, sans-serif; cursor: pointer; }
+    #ptl-title .ptl-opt button.on { background: #ffd77a; color: #241606; } #ptl-title .ptl-opt button:hover, #ptl-title .ptl-opt button:focus-visible, #ptl-title .ptl-opt button.gp-focus { background: rgba(80,50,15,.8); color: #fff; outline: none; } #ptl-title .ptl-opt .po-x { margin-top: 12px; }
     #ptl-title .ptl-confirm { pointer-events: auto; margin: 14px auto 0; max-width: 460px; padding: 14px 18px; border: 1px solid #ffd77a; border-radius: 6px; background: rgba(12,8,20,.88); color: #ffe9c0; font: 600 15px/1.4 Manrope, Arial; }
     #ptl-title .ptl-confirm[hidden], #fin-again[hidden] { display: none !important; } #ptl-title .ptl-confirm button { margin: 10px 8px 0; padding: 7px 22px; border-radius: 4px; border: 1px solid #ffd77a; background: rgba(60,30,10,.7); color: #ffe9a8; font: 700 14px Manrope, Arial; cursor: pointer; }
     #fin-again { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 70; display: flex; gap: 10px; padding: 10px 14px; border: 1px solid rgba(255,215,122,.6); border-radius: 10px; background: rgba(8,8,22,.86); }
@@ -5149,7 +5156,7 @@ else setCamera(0, 1.72, 60, 0, 0);
     if (!EXQ.el) { const d = document.createElement('div'); d.id = 'ptl-exit'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
       d.innerHTML = '<div class="px-c"><p class="px-q">¿Quiere salir del juego?</p><div class="px-r"><button type="button" class="px-yes">Sí</button><button type="button" class="px-no">No</button></div></div>'; document.body.appendChild(d); EXQ.el = d;
       ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach((ev) => d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
-      d.querySelector('.px-no').onclick = () => exitAskClose(); d.querySelector('.px-yes').onclick = () => { exitAskClose(); goBack(); }; }
+      d.querySelector('.px-no').onclick = () => exitAskClose(); d.querySelector('.px-yes').onclick = () => { exitAskClose(); if (window.__PUBLIC__) { try { window.close(); } catch (e) {} setTimeout(() => location.reload(), 350); return; } goBack(); }; }   /* v80: en la edición pública, «salir» cierra la aplicación (o vuelve a la elección de personaje) */
     if (EXQ.el.classList.contains('open')) return; keys.clear(); EXQ.el.classList.add('open'); document.body.classList.add('lab-ui-open'); try { initSFX(); labWing.tone([523, 392], 'sine', .1, .03); } catch (e) {}
     const no = EXQ.el.querySelector('.px-no'); setTimeout(() => { try { gpSetFocus(no); } catch (e) { no.focus(); } }, 60);
   }
@@ -8981,6 +8988,7 @@ renderLyrics();
       S.li.instanceMatrix.needsUpdate = true; S.pi.instanceMatrix.needsUpdate = true;
     }
     function boatUpdate(t, dt) {
+      try { posTick(dt); } catch (e) {}
       const B = S.boat; if (!B) return;
       if (S.ride) { const R = S.ride; if (B.z < STOP_Z + 7) R.v = Math.max(.14, Math.min(R.v, (B.z - STOP_Z) * .3 + .14)); else R.v = Math.min(R.vmax, R.v + dt * .12); B.z -= R.v * dt; if (B.z <= STOP_Z) { B.z = STOP_Z; mooring(); } }   // v24: cruza el arco y se detiene en el prado
       B.g.position.z = B.z; B.g.position.y = -.28 + Math.sin(t * 1.1) * .03; B.g.rotation.z = Math.sin(t * .8) * .025; B.g.rotation.x = Math.sin(t * .6 + 1) * .012;
@@ -8994,26 +9002,81 @@ renderLyrics();
        Xibalbá y Chipehua Óol bailan tango bajo «21. Tango Crepuscular» (en bucle hasta que se elige INICIAR).
        Al iniciar, la pieza termina y comienza el Vals del Bosque; una cinemática sumerge al jugador en el mundo y sigue el abordaje del bote */
     const TT = { on: false, started: false };
-    window.addEventListener('keydown', (ev) => { if (TT.on && !TT.started && (ev.key === 'Enter' || ev.key === ' ') && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('.ptl-confirm, .ptl-reset'))) { ev.preventDefault(); ev.stopImmediatePropagation(); titlePress(); return; } if (typeof PTL !== 'undefined' && PTL.dlgNext && (ev.key === 'Enter' || ev.key === ' ' || ev.key.toLowerCase() === 'e') && !ev.repeat) { ev.preventDefault(); ev.stopImmediatePropagation(); PTL.dlgNext(); } }, true);
+    window.addEventListener('keydown', (ev) => { if (TT.on && !TT.started && $('ptl-title').classList.contains('open') && !document.querySelector('#ctl-help.open, #diag.open, #ptl-exit.open, #ptl-diary.open')) {   /* v80: el menú de inicio se maneja con flechas, Enter y cruceta */
+        const k = ev.key, inT = document.activeElement && document.activeElement.closest && document.activeElement.closest('#ptl-title button');
+        if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight' || k === 'w' || k === 's') { ev.preventDefault(); ev.stopImmediatePropagation(); const dx = k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, dy = k === 'ArrowUp' || k === 'w' ? -1 : k === 'ArrowDown' || k === 's' ? 1 : 0; const t = $('ptl-title'); if (!GP.focus || !t.contains(GP.focus)) { const f = gpFocusables(t); if (inT) gpSetFocus(document.activeElement); else if (f.length) { gpSetFocus(f[0]); return; } } gpMoveFocus(t, dx, dy); return; }
+        if (k === 'Enter' || k === ' ') { ev.preventDefault(); ev.stopImmediatePropagation(); const b = inT ? document.activeElement : (GP.focus && $('ptl-title').contains(GP.focus) ? GP.focus : null); if (b) b.click(); else titleDefault(); return; } } if (typeof PTL !== 'undefined' && PTL.dlgNext && (ev.key === 'Enter' || ev.key === ' ' || ev.key.toLowerCase() === 'e') && !ev.repeat) { ev.preventDefault(); ev.stopImmediatePropagation(); PTL.dlgNext(); } }, true);
     function titleStart() {
       caveHush(true); const SX = S.side || 1; Object.assign(TT, { on: true, started: false, t: 0, D: new THREE.Vector3(SX * 5.2, 0, 4.6), SX, fade: 1 }); S.lock = true;
       document.body.classList.add('ptl-on', 'ptl-ui');
       TT.pair = [['xib', 1], ['chip', -1]].map(([k, role]) => { const A = makeGizmogwai(THREE, { ...AV_PROFILES[k].opt, outfit: 'black' }); A.group.scale.setScalar(avScale(k)); const r = new THREE.Group(); r.add(A.group); world.add(r); return { A, r, role, face: 0 }; });
       if (S.ttLight !== world) { S.ttLight = world; addEmitter(new THREE.Vector3(TT.D.x, 3.0, TT.D.z + 1.6), 0xffd6a0, 34, 10, 0); }   // luz cálida del «escenario» (sin luces nuevas: no recompila sombreadores)
       TT.glow = makeGlowSprite(0xffc88a, 5, .35); TT.glow.position.set(TT.D.x, .1, TT.D.z); world.add(TT.glow);
-      const el = $('ptl-title'), logo = $('ptl-logo'); el.hidden = false; el.classList.remove('go', 'has-logo'); requestAnimationFrame(() => el.classList.add('show'));
+      const el = $('ptl-title'), logo = $('ptl-logo'); el.hidden = false; el.setAttribute('role', 'dialog'); el.classList.remove('go', 'has-logo'); el.classList.add('open'); requestAnimationFrame(() => el.classList.add('show'));
       logo.onload = () => el.classList.add('has-logo'); logo.onerror = () => el.classList.remove('has-logo'); logo.src = 'img/patlanaxolomeh/Patlanaxolomeh_Titulo.webp';
-      el.querySelector('.ptl-start').onclick = () => titlePress();
-      { const cf = el.querySelector('.ptl-confirm'); cf.hidden = true; el.querySelector('.ptl-reset').onclick = () => { cf.hidden = false; try { cf.querySelector('.pc-no').focus({ preventScroll: true }); } catch (e) {} };
-        cf.querySelector('.pc-no').onclick = () => { cf.hidden = true; }; cf.querySelector('.pc-yes').onclick = () => { cf.hidden = true; ptlReset(); caveHush(false); showToast('Patlānāxōlōmeh se reinició: comienza desde el principio. (Tu progreso en el Instituto Quimera se conserva.)', 5200); try { labWing.tone([784, 523], 'triangle', .1, .04); } catch (e) {} }; } setTimeout(() => { try { el.querySelector('.ptl-start').focus({ preventScroll: true }); } catch (e) {} }, 400);
+      titleMenu(el);   /* v80 · menú de inicio: continuar, nuevo juego, diario, controles, opciones, créditos y salir */
       setCaption('');
       try { initSFX(); } catch (e) {}
       if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); MUSIC.prio.delete(TT.tango); } TT.tango = new Audio(encodeURI('audio/albumes/quimera-electrotango/21._Tango_Crepuscular.mp3')); TT.tango.volume = ambientOn ? .85 : 0; MUSIC.prio.add(TT.tango);
       TT.tango.onended = () => { if (!TT.started && TT.on) { TT.tango.currentTime = 0; TT.tango.play().catch(() => {}); } else { THEME.force = true; } };   // sin INICIAR: se repite; con INICIAR: da paso al vals
       TT.tango.play().catch(() => { TT.needTap = true; });
     }
+    /* ---------- v80 · MENÚ DE INICIO Y PARTIDA GUARDADA ----------
+       La posición se guarda sola cada pocos segundos mientras se explora libremente (no durante actos, sueños, vuelos ni nado).
+       «Continuar partida» lleva directo a ese lugar, con el bote ya amarrado: sin elevador, sin travesía. */
+    const POSK = () => 'institutoQuimera.patla.pos.v1.' + avKey();
+    const POS = { t: 0 };
+    const posRead = () => { try { const p = JSON.parse(localStorage.getItem(POSK()) || 'null'); return p && isFinite(p.x) && isFinite(p.z) ? p : null; } catch (e) { return null; } };
+    const hasGame = () => !!(posRead() || (PTL.s && (PTL.s.met || (PTL.s.n || 0) > 0)));
+    function posTick(dt) {
+      POS.t += dt; if (POS.t < 4) return; POS.t = 0;
+      if (currentZone !== 'sotano' || !S.done || S.lock || S.ride || S.ending || CINE.on || TT.on || PTL.busy || PTL.memOn || transitionBusy) return;
+      if (DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on || TPL.on || FLY.on || S.lake || AXV.swimK > .3 || !PHY.ground) return;
+      const P = camera.position; if (P.z > MOUTH_Z - 2) return;   // solo del lado del prado y el bosque (el bote ya cruzó)
+      try { localStorage.setItem(POSK(), JSON.stringify({ x: +P.x.toFixed(2), z: +P.z.toFixed(2), f: +PHY.foot.toFixed(2), yaw: +yaw.toFixed(3), t: Date.now(), r: (typeof regionName === 'function' ? regionName(P.x, P.z) : '') })); } catch (e) {}
+    }
+    function titleMenu(el) {
+      const cont = el.querySelector('.ptl-cont'), neu = el.querySelector('.ptl-new'), where = el.querySelector('.ptl-where'), cf = el.querySelector('.ptl-confirm'), op = el.querySelector('.ptl-opt'), menu = el.querySelector('.ptl-menu');
+      if (!PTL.s) ptlLoad(); const has = hasGame(), p = posRead(); cont.hidden = !has; where.hidden = !has; neu.classList.toggle('solo', !has);
+      if (has) { const n = PTL.s ? PTL.s.got.filter(Boolean).length : 0, d = p && p.t ? new Date(p.t) : null;
+        where.textContent = `${n} de 7 cuarzos${p && p.r ? ' · ' + p.r : ''}${d ? ' · guardada el ' + d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }) : ''}`; }
+      el.querySelector('[data-m="cred"]').hidden = !(PTL.s && PTL.s.fin);
+      cf.hidden = true; op.hidden = true; menu.hidden = false;
+      const focus = (b) => setTimeout(() => { try { if (typeof GP !== 'undefined' && [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(Boolean)) gpSetFocus(b); else b.focus({ preventScroll: true }); } catch (e) {} }, 60);
+      cont.onclick = () => titleContinue();
+      neu.onclick = () => { if (!hasGame()) { titlePress(); return; } menu.hidden = true; cf.hidden = false; focus(cf.querySelector('.pc-no')); };
+      cf.querySelector('.pc-no').onclick = () => { cf.hidden = true; menu.hidden = false; focus(neu); };
+      cf.querySelector('.pc-yes').onclick = () => { cf.hidden = true; menu.hidden = false; ptlReset(); try { localStorage.removeItem(POSK()); } catch (e) {} try { labWing.tone([784, 523], 'triangle', .1, .04); } catch (e) {} titlePress(); };
+      const qWrap = op.querySelector('.po-q'), snd = op.querySelector('[data-o="snd"]');
+      const optSync = () => { qWrap.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.q === 'auto' ? Q.auto : !Q.auto && Q.level === +b.dataset.q)); snd.textContent = '🔊 Música y sonido: ' + (ambientOn ? 'Sí' : 'No'); };
+      qWrap.innerHTML = ['auto', 0, 1, 2, 3].map((q) => `<button type="button" data-q="${q}">${q === 'auto' ? 'Automática' : Q.names[q]}</button>`).join('');
+      qWrap.onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; const q = b.dataset.q; if (q === 'auto') { Q.auto = true; Q.mode = 'auto'; } else { Q.auto = false; Q.mode = q; } try { localStorage.setItem('quimera.quality', Q.mode); } catch (e) {} applyQuality(q === 'auto' ? Q.level : +q, true); try { onResize(); } catch (e) {} try { updateQualityButton(); } catch (e) {} optSync(); };
+      snd.onclick = () => { $('sound-button').click(); if (TT.tango) TT.tango.volume = ambientOn ? .85 : 0; optSync(); };
+      op.querySelector('[data-o="fs"]').onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) {} };
+      op.querySelector('[data-o="diag"]').onclick = () => diagOpen();
+      op.querySelector('.po-x').onclick = () => { op.hidden = true; menu.hidden = false; focus(el.querySelector('[data-m="opt"]')); };
+      el.querySelectorAll('.ptl-row [data-m]').forEach((b) => { b.onclick = () => { const m = b.dataset.m;
+        if (m === 'ctl') ctrlOpen(); else if (m === 'diario') { if (PTL.s && DIARY_ORDER.some((k) => (PTL.s.mem || {})[k] || (PTL.s.seen || []).includes(k))) diaryOpen(); else showToast('El diario está vacío: los recuerdos se escriben aquí conforme los vivas.', 3600); }
+        else if (m === 'opt') { menu.hidden = true; op.hidden = false; optSync(); focus(qWrap.querySelector('button')); }
+        else if (m === 'cred') creditsShow();
+        else if (m === 'salir') exitAsk(); }; });
+      focus(has ? cont : neu);
+    }
+    function titleContinue() {
+      if (!TT.on || TT.started) return; TT.started = true; const p = posRead(); caveHush(false); document.body.classList.remove('ptl-ui');
+      const el = $('ptl-title'); el.classList.remove('open'); el.classList.add('go'); setTimeout(() => { el.hidden = true; el.classList.remove('show', 'go'); }, 1700);
+      try { labWing.tone([523, 784, 1047], 'sine', .09, .05); } catch (e) {}
+      if (TT.tango) { TT.tango.onended = null; TT.tango.pause(); MUSIC.prio.delete(TT.tango); } THEME.force = true;
+      fadeTransition(() => { titleEnd(); S.lock = false; S.done = true; S.ride = null; S.ending = false; const B = S.boat;
+        if (B) { B.z = STOP_Z; B.anchorUp = 1; B.ropeA = new THREE.Vector3(STUMP.x, .78, STUMP.z); B.ropeOn = 1; if (B.hit) { const i = interactables.indexOf(B.hit); if (i >= 0) interactables.splice(i, 1); } }
+        const x = p ? p.x : 5.6, z = p ? p.z : STUMP.z + 1.6, yw = p ? p.yaw : Math.atan2(-(8 - 5.6), -(-6 - 1.6)); PHY.foot = p ? Math.max(0, p.f || 0) : 0; PHY.vy = 0; PHY.ground = true;
+        setCamera(x, BASE_EYE + PHY.foot, z, yw, 0); try { teresMessage(); } catch (e) {} try { MAPQ.dirty = true; ptlRefresh(); } catch (e) {}
+        setCaption(`Bienvenidos de vuelta. Su partida continúa justo donde la dejaron${p && p.r ? ', <strong>' + p.r + '</strong>' : ''}.`); });
+    }
+    function titleDefault() { const t = $('ptl-title'); if (GP.focus && t.contains(GP.focus) && GP.focus.offsetParent) { GP.focus.click(); return true; } if (!TT.on || TT.started) return false; if (hasGame()) titleContinue(); else titlePress(); return true; }
+    function regionName(x, z) { let best = null, bd = 45; try { TRAVEL.forEach((t) => { if (t.id === 'muelle') return; const d = Math.hypot(t.x - x, t.z - z); if (d < bd) { bd = d; best = t.n; } }); } catch (e) {} return best ? 'junto a ' + best : 'en el bosque'; }
     function titlePress() {
-      if (!TT.on || TT.started) return false; TT.started = true; caveHush(false); document.body.classList.remove('ptl-ui'); const el = $('ptl-title'); el.classList.add('go'); setTimeout(() => { el.hidden = true; el.classList.remove('show', 'go'); }, 1700);
+      if (!TT.on || TT.started) return false; TT.started = true; caveHush(false); document.body.classList.remove('ptl-ui'); const el = $('ptl-title'); el.classList.remove('open'); el.classList.add('go'); setTimeout(() => { el.hidden = true; el.classList.remove('show', 'go'); }, 1700);
       if (TT.needTap || (TT.tango && TT.tango.paused)) TT.tango.play().catch(() => { THEME.force = true; });
       try { labWing.tone([523, 659, 784, 1047], 'square', .09, .05); } catch (e) {}
       introCine(); return true;
@@ -9055,7 +9118,7 @@ renderLyrics();
     }
     if (DEBUG) window.__TTPAIR = () => TT.pair.map((p) => ({ x: p.r.position.x, z: p.r.position.z, th: p.r.rotation.y }));
     function titleEnd() {
-      if (!TT.on) return; TT.on = false; caveHush(false); document.body.classList.remove('ptl-on', 'ptl-ui'); const el = $('ptl-title'); el.hidden = true; el.classList.remove('show', 'go');
+      if (!TT.on) return; TT.on = false; caveHush(false); document.body.classList.remove('ptl-on', 'ptl-ui'); const el = $('ptl-title'); el.hidden = true; el.classList.remove('show', 'go', 'open');
       (TT.pair || []).forEach((p) => world.remove(p.r)); if (TT.glow) world.remove(TT.glow);
     }
     function introCine() {
@@ -11082,7 +11145,7 @@ renderLyrics();
       fwPunchOK: () => fwPunchOK(), fwQ: () => fwCycle(), fwMax: () => fwMax(),
       outdoors: () => (DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on || TPL.on) || (camera.position.z < MOUTH_Z - 2 && !TT.on),
       diary: () => diaryOpen(), diaryKey: (ev) => diaryKey(ev), diaryOpen: () => !!(DG.el && DG.el.classList.contains('open')),
-      charge: () => { const dbl = keys.has('shift'), ok = PTL.s && (PTL.s.punch || PL.ph === 'bunker'); if (PL.on && ok) return { v: PL.ch, dbl }; if (BT.on && avKey() === 'xib' && ok) return { v: BT.gch || 0, dbl }; if (FW.gHold && fwPunchOK()) return { v: FW.gch || 0, dbl }; if (PW.charging) return { v: Math.min(1, PW.ch / (isXib() && !(PTL.s && PTL.s.temple) ? 1.28 : 1)), label: isXib() ? 'Ki de la espada · fuego azul' : 'Poder de ' + (FW.el >= 0 ? FWE[FW.el].n : 'la energía') }; if (SK.on && (SK.ph === 'carga' || SK.ph === 'exceso')) return { v: SK.ch / 1.18, label: 'Energía de la espada' }; return null; }, inLake: () => !!S.lake && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on || TPL.on), finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => titlePress(), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
+      charge: () => { const dbl = keys.has('shift'), ok = PTL.s && (PTL.s.punch || PL.ph === 'bunker'); if (PL.on && ok) return { v: PL.ch, dbl }; if (BT.on && avKey() === 'xib' && ok) return { v: BT.gch || 0, dbl }; if (FW.gHold && fwPunchOK()) return { v: FW.gch || 0, dbl }; if (PW.charging) return { v: Math.min(1, PW.ch / (isXib() && !(PTL.s && PTL.s.temple) ? 1.28 : 1)), label: isXib() ? 'Ki de la espada · fuego azul' : 'Poder de ' + (FW.el >= 0 ? FWE[FW.el].n : 'la energía') }; if (SK.on && (SK.ph === 'carga' || SK.ph === 'exceso')) return { v: SK.ch / 1.18, label: 'Energía de la espada' }; return null; }, inLake: () => !!S.lake && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on || TPL.on), finalReady: () => finalReady(), finalMemory: () => finalMemory(), busy: () => !!PTL.busy, reset: () => ptlReset(), power: () => ptlPower(), dlgAdvance: () => { if (PTL.dlgNext) { PTL.dlgNext(); return true; } return false; }, mapExtra: () => mapExtra(), titlePress: () => (TT.on && !TT.started ? titleDefault() : false), title: () => titleStart(), finale: () => finaleStart(), inLake: () => !!S.lake, mapInfo: () => ({ RIVER_W, RIVER_Z0, MOUTH_Z, EDGE_Z, CHAPEL, WISP: WISP_PATH, SPRING }), free: () => { S.ride = null; S.lock = false; }, jump: (z) => { if (S.boat) { S.boat.z = z; S.boat.anchorUp = 1; S.boat.ropeOn = 0; S.ride = null; startRide(true); } }, food: () => S.food && S.food.filter((f) => f.dead <= 0).map((f) => [f.g.position.x, f.g.position.z, f.K.k]), debug: () => ({ z: S.boat && S.boat.z, ride: !!S.ride, lock: S.lock, anchor: S.boat && S.boat.anchorUp, rope: S.boat && S.boat.ropeOn }) };
   })();
   if (DEBUG) window.__QB = QB;
   if (DEBUG) window.__VIEW = (px, py, pz, tx, ty, tz) => { const c = camera.clone(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz); c.updateMatrixWorld(); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', .8); };
@@ -14493,10 +14556,15 @@ float dNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
     <p class="ptl-sub">Ajolotes en Vuelo</p>
   </div>
   <div style="text-align:center;position:relative">
-    <button class="ptl-start" type="button">▶ INICIAR</button>
-    <button class="ptl-reset" type="button">↺ REINICIAR</button>
-    <div class="ptl-confirm" hidden><p>En caso de reiniciar, se perderá todo su progreso, ¿quiere continuar?</p><button class="pc-yes" type="button">Sí</button><button class="pc-no" type="button">No</button></div>
-    <p class="ptl-foot">Presiona Enter o ✕/A · Instituto Quimera</p>
+    <div class="ptl-menu">
+      <button class="ptl-start ptl-cont" type="button" hidden>▶ CONTINUAR PARTIDA</button>
+      <p class="ptl-where" hidden></p>
+      <button class="ptl-start ptl-new" type="button">✦ NUEVO JUEGO</button>
+      <div class="ptl-row"><button class="ptl-reset" data-m="diario" type="button">📖 Diario</button><button class="ptl-reset" data-m="ctl" type="button">🎮 Controles</button><button class="ptl-reset" data-m="opt" type="button">⚙ Opciones</button><button class="ptl-reset" data-m="cred" type="button" hidden>✨ Créditos</button><button class="ptl-reset" data-m="salir" type="button">✕ Salir del juego</button></div>
+    </div>
+    <div class="ptl-confirm" hidden><p>Si empieza un nuevo juego, se borrará su partida guardada (cuarzos, actos y recuerdos). ¿Quiere continuar?</p><button class="pc-yes" type="button">Sí, empezar de nuevo</button><button class="pc-no" type="button">No</button></div>
+    <div class="ptl-opt" hidden><p class="po-h">Opciones</p><p class="po-l">Calidad gráfica</p><div class="po-q"></div><p class="po-l">Sonido y pantalla</p><div class="po-s"><button type="button" data-o="snd"></button><button type="button" data-o="fs">⛶ Pantalla completa</button><button type="button" data-o="diag">🩺 Diagnóstico</button></div><button type="button" class="po-x">Listo</button></div>
+    <p class="ptl-foot">Flechas o cruceta para elegir · Enter o ✕/A para aceptar · Instituto Quimera</p>
   </div>
 </div>
 </body>
