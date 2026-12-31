@@ -25,7 +25,7 @@ Suno está hecho para música, así que para voz hablada los resultados varían:
 | `AHUEHUETE_05.mp3` | Primera plática | Ya los dibujé en su mapa de cuero; el mapa se irá pirograbando a medida que caminen. Vayan, pequeños. Aquí estaré, con mis raíces en la tierra y mis ramas en el cielo. |
 | `AHUEHUETE_06.mp3` | Pista del reloj | El reloj de la capilla se detuvo. Despierta cuando sus manecillas marcan la hora de los despiertos… la misma que guarda tu reloj de oro. |
 | `AHUEHUETE_07.mp3` | Pista de la niebla (Xibalbá) | En el borde del acantilado, la niebla esconde un cuarzo. Tu Mandoble de Luz (tecla F · L2) puede cortarla. |
-| `AHUEHUETE_08.mp3` | Pista de la niebla (Chippewa 'Ol) | En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu Escudo de los Elementos (tecla F · L2) no podrá robarte el aliento. |
+| `AHUEHUETE_08.mp3` | Pista de la niebla (Chipehua Óol) | En el borde del acantilado, la niebla esconde un cuarzo. Dentro de tu Escudo de los Elementos (tecla F · L2) no podrá robarte el aliento. |
 | `AHUEHUETE_09.mp3` | Pista del salto | Ahora recuerdas cómo vuelan los guardianes: corre con todas tus fuerzas (Shift) hasta el borde del acantilado… y salta. La energía nace de las manos cuando el corazón no duda. |
 | `AHUEHUETE_10.mp3` | Pista del vuelo | El último cuarzo flota frente al Instituto, sobre la colina. Vuela: Espacio para subir, C para bajar, Shift para ir más rápido. Y si vuelan juntos, tómense de la mano (M). |
 | `AHUEHUETE_11.mp3` | Invitación al sueño compartido | Los seis cuarzos han vuelto. El Corazón late otra vez, ¿lo sienten? |

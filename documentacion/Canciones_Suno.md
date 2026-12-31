@@ -37,7 +37,7 @@ El archivo MP3 va en `audio/patlanaxolomeh/musica/`, con el nombre exacto que se
 ### 4. Los Santuarios de los Elementos · Acto V
 - **Archivo:** `SANTUARIOS_DE_LOS_ELEMENTOS.mp3`
 - **Duración:** 3:00, en bucle.
-- **Ánimo:** la niña Chippewa 'Ol aprendiendo con sus cuatro maestros. Curiosa, tierna y un poco traviesa (la mariposa), con un toque mágico.
+- **Ánimo:** la niña Chipehua Óol aprendiendo con sus cuatro maestros. Curiosa, tierna y un poco traviesa (la mariposa), con un toque mágico.
 - **Estilo para Suno:** `whimsical magical orchestral, music box, harp, marimba, clay ocarina, soft hand percussion, playful pizzicato, gentle waltz feel, 96 bpm, major key, children wonder, instrumental, loop`
 
 ### 5. La Playa de los Cuarzos · Acto II

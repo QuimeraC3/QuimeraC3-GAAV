@@ -174,15 +174,15 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
   - **Corrección:** ahora solo cambia a primera persona al sentarte en la butaca y durante las cinemáticas.
   - **Cámara en espacios estrechos:** la cámara se acerca para no atravesar los muros. Si aun así no cabe detrás, el ajolote se adelanta un poco para que siempre se vea completo.
 - **Control:** L1/R1 ya no envían flechas fuera de los menús, lo que antes podía dejar al personaje caminando solo. Ahora L1 sostenido es la vista de reversa.
-- **Chippewa 'Ol, el ajolote de TRS:** cuando la cuenta en supervisión es la cuenta de TRS, el avatar es Chippewa 'Ol.
+- **Chipehua Óol, el ajolote de TRS:** cuando la cuenta en supervisión es la cuenta de TRS, el avatar es Chipehua Óol.
   - **Aspecto:** ajolote silvestre de piel verde olivo con manchas oscuras y destellos dorados, ojos con anillo dorado y branquias violáceas.
-  - **Vestuario:** bata con «TRS» en el bolsillo y gafete «Chippewa 'Ol».
-  - **Funciones:** tiene la misma cinemática, la vista POV, la vista de reversa y el botón «Chippewa: sí/no».
+  - **Vestuario:** bata con «TRS» en el bolsillo y gafete «Chipehua Óol».
+  - **Funciones:** tiene la misma cinemática, la vista POV, la vista de reversa y el botón «Chipehua Óol: sí/no».
 - **Espejo frontal:** ahora es más pequeño e inclinado en ambos ajolotes.
 
 ### Audio por grabar · audio/SUPERVISION_02_CHIPPEWA.mp3
 
-> «¡Bienvenida al Modo de Supervisión, TRS! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.»
+> «¡Bienvenida al Modo de Supervisión, TRS! Soy Chipehua Óol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.»
 
 ## v37
 
@@ -202,7 +202,7 @@ Narración de la bienvenida (unos 15 a 20 s). Mientras no exista el archivo, la 
 - **Corriente:** el agua corre hacia la boca de la caverna, en el mismo sentido que el bote.
 - **Cuarzo bioluminiscente:** todas las estalactitas y estalagmitas son prismas hexagonales de cuarzo que brillan con su propio color, en siete tonos. Ninguna está sin iluminar, y una de cada cuatro tiene halo en la punta.
 
-### Ajolotes (Xibalbá y Chippewa 'Ol)
+### Ajolotes (Xibalbá y Chipehua Óol)
 - **Nado:** en el agua nadan con el cuerpo horizontal, las patas recogidas, la cola ondulando y ondas en la superficie. Nadan normal o rápido (Shift / R2) y se oye el chapoteo. Las orillas del río solo dejan pasar a los ajolotes.
 - **Histamina:** la barra azul de abajo a la izquierda se consume al correr o nadar rápido (unos 6.5 s) y se recupera sola en 5 s, de forma proporcional.
   - **Si se agota:** crisis de asma con sonido, 2 s sin moverse, barra roja y recarga completa en 5 s. Mientras se recarga, el ajolote puede caminar pero no correr.
@@ -269,10 +269,10 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - Aplica al **sendero exterior** y al **bosque** del Sótano. Dentro de la caverna y en las salas no cambia.
 - **Prueba de cualquier hora:** agrega `?hora=13` (o `&hora=19.5`) a la dirección.
 
-### Multijugador de supervisión (Xibalbá y Chippewa 'Ol)
+### Multijugador de supervisión (Xibalbá y Chipehua Óol)
 - Cuando las dos cuentas de supervisión están dentro al mismo tiempo, cada una **ve al ajolote de la otra**, con su nombre encima, en la misma zona.
   - Se ve caminando, nadando o sentado, con movimiento suave.
-  - Al encontrarse aparece el aviso: «Chippewa 'Ol está contigo en el Sótano».
+  - Al encontrarse aparece el aviso: «Chipehua Óol está contigo en el Sótano».
 - Usa la **misma base de Firestore** que ya tienes: no hay que activar nada nuevo.
   - **Solo falta un paso:** publicar las reglas de `Firebase_reglas_Firestore.txt`, que agregan la colección `presencia`. En la consola de Firebase, entra a **Firestore Database → Reglas**, pega el archivo completo y presiona **Publicar**.
   - Mientras no se publiquen, el sitio funciona igual, solo sin ver al otro ajolote.
@@ -308,9 +308,9 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - El manantial ahora se llama **Géiser**. Borbotea siempre y, al tocarlo, **estalla** en una columna de agua que te lanza a lo alto del acantilado.
 - Hay **5 400 luciérnagas** en el bosque (+500 %).
 
-### Música: «El Último Vuelo de Chippewa 'Ol y Xibalbá»
+### Música: «El Último Vuelo de Chipehua Óol y Xibalbá»
 - Está en `audio/EL_ULTIMO_VUELO.mp3`: 2 min 31 s, en Re mayor y vals lento, para piano, cello y violines.
-- **Forma:** introducción de piano, el cello canta (Xibalbá), los violines responden (Chippewa 'Ol), puente nostálgico en Si menor, el vuelo y la despedida.
+- **Forma:** introducción de piano, el cello canta (Xibalbá), los violines responden (Chipehua Óol), puente nostálgico en Si menor, el vuelo y la despedida.
 - Suena suave en el bosque y en el lago, y se desvanece al volver a la caverna. Respeta el botón de Ambiente.
 - Es una maqueta sintetizada. Si algún día la graban músicos reales, basta reemplazar el archivo con el mismo nombre.
 
@@ -321,7 +321,7 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 - Al bajar al Sótano 01 por cualquiera de los dos elevadores aparece la pantalla de inicio, de estilo arcade ochentero.
   - Muestra el título **Patlānāxōlōmeh** y el subtítulo **Ajolotes en Vuelo**; las dos L llevan sus flechas del ciclo.
   - Abajo parpadea el botón **▶ INICIAR**, que responde al clic, a Enter o a ✕/A.
-  - Detrás, Xibalbá y Chippewa 'Ol **bailan tango** abrazados, con ochos y una «sentada» cada 16 tiempos.
+  - Detrás, Xibalbá y Chipehua Óol **bailan tango** abrazados, con ochos y una «sentada» cada 16 tiempos.
 - **Música:** suena `21._Tango_Crepuscular.mp3`, el mismo archivo de la rocola en la raíz del sitio. Se repite mientras no se elija INICIAR. Al elegirlo, la pieza sigue hasta terminar y entonces comienza el **Vals del Bosque**, que acompaña toda la travesía.
 - **Al iniciar:** la cámara se eleva alrededor de los bailarines, que se desvanecen en luz, y recorre la caverna con dos frases del despertar. Después sigue la cinemática del bote, ya sin la narración anterior. Si el bote ya se usó, quedas libre en el muelle.
 - **Imagen del título:** guarda tu imagen sin fondo como `Patlanaxolomeh_Titulo.webp` en la raíz del sitio, junto a `index.html`. Si existe, sustituye al título de texto.
@@ -363,7 +363,7 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 ## v44 · Título e interpretación del Vals del Bosque
 - **`Patlanaxolomeh_Titulo.webp`** va en la raíz, junto a `index.html`. Es tu imagen, con el fondo transparente intacto, reducida a 1400 px de ancho para que cargue rápido (372 KB).
   - En la pantalla de inicio flota suavemente sobre los bailarines.
-  - La cámara se acomodó para que Xibalbá y Chippewa 'Ol bailen debajo del título, sin que los tape.
+  - La cámara se acomodó para que Xibalbá y Chipehua Óol bailen debajo del título, sin que los tape.
 - **`audio/VALS_DEL_BOSQUE.mp3`** es ahora la versión de Suno (3 min 19 s). Sustituye a la maqueta sintetizada en el bosque, en el lago y después del tango.
 
 
@@ -392,7 +392,7 @@ Respiración asmática de unos 2 s. Mientras no exista, suena una respiración s
 
 
 ## v47–v50 · Patlānāxōlōmeh: la misión de los seis Cuarzos de la Memoria
-Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda por separado para Xibalbá y para Chippewa 'Ol.
+Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda por separado para Xibalbá y para Chipehua Óol.
 
 ### v47 · El Viejo Ahuehuete, los cuarzos y el Reloj Soñado
 - **El Viejo Ahuehuete** está a unos 20 m de la capilla, al lado sur del camino de fuegos fatuos.
@@ -425,7 +425,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 ### v49 · Los poderes azules
 - Despiertan con el **segundo recuerdo**. Se usan con la tecla **F** o **L2**, y cada uso gasta el 22 % de la histamina.
   - **Xibalbá · Destello Azul:** un rayo de luz que sale de las manitas hacia donde miras. Disipa la **Niebla del Olvido**, y la niebla disipada ya no vuelve.
-  - **Chippewa 'Ol · Burbuja Azul:** una esfera de energía de 5 s. Dentro de ella la niebla no te roba el aliento, puedes tomar el cuarzo escondido y, si caes, flotas suavemente.
+  - **Chipehua Óol · Burbuja Azul:** una esfera de energía de 5 s. Dentro de ella la niebla no te roba el aliento, puedes tomar el cuarzo escondido y, si caes, flotas suavemente.
 - **La Niebla del Olvido** rodea el cuarzo del acantilado. Si entras sin protección, te va robando la histamina.
 
 ### v50 · El vuelo nace en el borde
@@ -459,7 +459,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 ## v51 · El sueño compartido: la aldea del valle
 - **Cómo se llega:** con los seis Cuarzos de la Memoria, habla con el Viejo Ahuehuete. Él los invita a soñar juntos y el sueño comienza.
 - **El valle:** está entre montañas nevadas, con cabañas de madera alrededor de un lago que alimenta un río. Es casi medianoche, con la Luna llena en el cenit. Las cabañas arden, suben brasas y se escucha el crujir de la madera.
-- **Para TRS (Chippewa 'Ol, la Maestra de los Elementos):**
+- **Para TRS (Chipehua Óol, la Maestra de los Elementos):**
   1. Las sombras de energía oscura avanzan desde las montañas. Con **F / L2** lanzas una onda de elementos que las deshace, y al deshacerse se vuelven la Niebla del Olvido.
   2. Cuando son demasiadas, **mantén F** para liberar la energía de la **Flor de Loto**: florece un loto de luz enorme y una onda barre todas las sombras.
   3. La aldea ya ardía y el Loto casi le cuesta la vida. Ella queda sentada en el suelo, abrazando sus piernas.
@@ -474,7 +474,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 
 ### Cambios en la historia y los poderes
 - **Xibalbá** no tiene poderes de energía más allá de llevar la energía a las manos. Por eso su poder ahora es el **Mandoble de Luz**: la energía de sus manos forma una espada que corta la niebla con un arco de luz.
-- **Chippewa 'Ol** es la Maestra de los Elementos. Su poder ahora es el **Escudo de los Elementos**, y en el sueño, la onda de elementos y la Flor de Loto.
+- **Chipehua Óol** es la Maestra de los Elementos. Su poder ahora es el **Escudo de los Elementos**, y en el sueño, la onda de elementos y la Flor de Loto.
 - Los recuerdos III y V se ajustaron a sus sueños:
   - Ella jugaba en vez de aprender a dominar sus poderes.
   - Él saltó tras su hermano, apenas frenó la caída antes del mar, y un sabio lo rescató y lo crió en una caverna.
@@ -490,7 +490,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 
 
 ## v52 · Indumentarias
-- **Chippewa 'Ol, siempre (Instituto3D y Patlānāxōlōmeh):** vestido blanco holgado de estilo medieval.
+- **Chipehua Óol, siempre (Instituto3D y Patlānāxōlōmeh):** vestido blanco holgado de estilo medieval.
   - Corpiño con canesú de holán, cuello ruso alto con holán y botoncitos al frente.
   - Mangas largas hasta las muñecas, con holanes en los puños.
   - Falda amplia hasta los tobillos, con doble holán en la bastilla.
@@ -506,14 +506,14 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 ## v53 · Lámpara del reloj y estaturas
 - La lámpara ya no va en la frente durante Patlānāxōlōmeh: los dos llevan la luz en el reloj de la muñeca izquierda.
 - Al encenderla (tecla L, R1 o botón «Lámpara»), el personaje eleva el brazo y el reloj ilumina el camino hacia donde mira. El holograma (H) es un comando aparte, y tiene prioridad si se usan los dos.
-- Chippewa 'Ol también tiene lámpara en el reloj. La lámpara de frente de Xibalbá solo aparece con la bata del Instituto.
-- Estaturas: Xibalbá es más alto (1.30) y Chippewa 'Ol un poco más pequeña (1.00). Se aplica al jugador, al multijugador, a la pareja del título y al sueño.
+- Chipehua Óol también tiene lámpara en el reloj. La lámpara de frente de Xibalbá solo aparece con la bata del Instituto.
+- Estaturas: Xibalbá es más alto (1.30) y Chipehua Óol un poco más pequeña (1.00). Se aplica al jugador, al multijugador, a la pareja del título y al sueño.
 - Corregido: la intensidad de la lámpara no se actualizaba (v52).
 
 ## v54 · El sueño de la boda
 - Con los seis cuarzos y el sueño de la aldea completados, el Viejo Ahuehuete ofrece el segundo sueño: la capilla al pie del castillo, al borde del acantilado, al atardecer sobre el mar.
 - Llegada: cinemática del mar, el castillo en la colina y la capilla con las puertas abiertas.
-- Pasillo: el jugador camina hacia el altar (W o stick izquierdo) a paso solemne. Xibalbá va a la izquierda de Chippewa 'Ol y ella a su derecha, en los dos perfiles.
+- Pasillo: el jugador camina hacia el altar (W o stick izquierdo) a paso solemne. Xibalbá va a la izquierda de Chipehua Óol y ella a su derecha, en los dos perfiles.
 - La mirada: a mitad del pasillo, ella levanta la vista y descubre las canas en las branquias laterales de él. Son las puntas plateadas de las branquias; no hay cabello. Xibalbá solo las tiene en este sueño.
 - Altar: frente a frente, tomados de las manos; luz en el rosetón, campanas y vista del acantilado. Al terminar despiertan frente al altar de la capilla del Sótano 01, con el recuerdo pintado «La capilla del acantilado».
 - Voz: se suman las líneas AHUEHUETE_17 y AHUEHUETE_18, y la 16 cambia de texto (ver Guion_Voz_Ahuehuete.md).
@@ -523,7 +523,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - **Música:** nunca suenan dos canciones a la vez. Si «Tango Crepuscular» está sonando, el Vals del Bosque espera a que termine (o se retira suavemente si el tango vuelve a empezar). La regla vale para cualquier canción de escena que se agregue después.
 - **Bosque norte:** se corrigió el «loop» que había junto a la colina. Al caminar hacia la boca de la caverna por fuera, el juego te mandaba de golpe al sendero interior; ahora la colina simplemente detiene el paso.
 - **Pantalla de título:** el tango va sincronizado con la canción (≈145 pulsos por minuto; un paso cada dos pulsos). Bailan siempre frente a frente y mirándose a los ojos. Ella mira hacia arriba y él hacia abajo.
-  - La derecha de Xibalbá toma la izquierda extendida de Chippewa 'Ol.
+  - La derecha de Xibalbá toma la izquierda extendida de Chipehua Óol.
   - La derecha de ella descansa en el hombro izquierdo de él; la izquierda de él, en la cintura de ella.
   - La coreografía alterna frases de 8 pasos: caminata en círculo, giro completo, ochos y una «sentada».
 - **La boda:**
@@ -533,7 +533,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - **La revelación:** el sabio de la energía siempre fue él.
   - **El sello del crepúsculo:** los esposos se miran a los ojos durante los 3:58 de «Tango Crepuscular», mientras el sol baja hasta el mar.
   - **Cierre:** con el último rayo, el beso de comunión y las campanas.
-- **Cuarzo de la niebla:** no se puede tomar hasta disipar la niebla con el poder azul (F · L2). La niebla densa empuja hacia atrás. El Escudo de los Elementos de Chippewa 'Ol también la disipa si se usa cerca.
+- **Cuarzo de la niebla:** no se puede tomar hasta disipar la niebla con el poder azul (F · L2). La niebla densa empuja hacia atrás. El Escudo de los Elementos de Chipehua Óol también la disipa si se usa cerca.
 - **Tras cada cuarzo:** el Ahuehuete te llama y una columna de luz se eleva sobre él hasta que vas a hablarle; ahí te da la siguiente misión.
 - **Corregido:** al terminar un recuerdo, el ajolote ya no queda flotando. La altura de los pies se borraba durante los recuerdos.
 - **Reloj Soñado:** la hora correcta es siempre las 6 (el crepúsculo, la hora de la boda), no la hora actual. Hay una nueva línea de voz, la 19 (ver Guion_Voz_Ahuehuete.md).
@@ -545,7 +545,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 
 ## v56 · Brazos sin cruzarse, vuelo de pie y el acto final
 - **Brazos:** el modelo nombra «R» a su brazo izquierdo, y por eso los brazos se cruzaban. Ya se corrigió.
-  - **Tango del título:** la derecha de Xibalbá sostiene en alto la izquierda de Chippewa 'Ol, con los dos brazos estirados. La derecha de ella va en el hombro izquierdo de él, y la izquierda de él en la cintura de ella.
+  - **Tango del título:** la derecha de Xibalbá sostiene en alto la izquierda de Chipehua Óol, con los dos brazos estirados. La derecha de ella va en el hombro izquierdo de él, y la izquierda de él en la cintura de ella.
   - **Boda, caminata:** ella va abrazada al antebrazo derecho de él y mira las canas de su sien derecha.
   - **Boda, altar:** las manos se toman a la altura del pecho de ella, con los brazos paralelos.
 - **Vuelo inmóvil:** si te quedas quieto en el aire, el ajolote se pone de pie, con los brazos colgando y la energía azul brotando de sus manos. De la mano de su pareja, esa energía brilla más.
@@ -577,7 +577,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Álbumes: «Quimera - Electrotango» y «Patlānāxōlōmeh - Ajolotes en Vuelo».
 - **Galería:** la octava exposición se llama ahora **Banda Sonora** e incluye las dos carátulas de cada álbum.
 - **Nombres de la banda sonora de Patlānāxōlōmeh:**
-  - 01. El Último Vuelo De Chippewa 'Ol Y Xibalbá
+  - 01. El Último Vuelo De Chipehua Óol Y Xibalbá
   - 02. Vals Del Bosque: el tema del bosque en el juego.
   - 03. Patlānāxōlōmeh - Ajolotes En Vuelo: los créditos.
 - **Repositorio organizado en subcarpetas:** ver LEEME_ESTRUCTURA.md. El index ya usa las rutas nuevas.
@@ -604,7 +604,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 - **Recuerdo mayor:** su texto verdadero vive en el paquete privado (Firestore, `privado/patla`).
 - **Acto II · La playa de los cuarzos:** es un recuerdo jugable de la primera infancia de Xibalbá.
   - **Cuándo:** el Ahuehuete lo ofrece en cuanto despierta el poder azul (con 2 cuarzos o más).
-  - **Cómo se vive:** con los ojos de Xibalbá niño, también si juega Chippewa 'Ol.
+  - **Cómo se vive:** con los ojos de Xibalbá niño, también si juega Chipehua Óol.
   - **El maestro:** lo guía el guardián Chikawilistli.
   - **Controles:** **G** (mantener = reunir la energía del pecho en los puños, soltar = golpe) y **Shift + G** (golpe doble).
   - **Lecciones:**
@@ -680,7 +680,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 
 
 ## v66 · Acto V · Los santuarios de los elementos (19 dic 2026)
-- **Dónde:** un valle entre montañas nevadas, con un lago y cuatro santuarios. Se juega con Chippewa 'Ol niña, también si entra Xibalbá.
+- **Dónde:** un valle entre montañas nevadas, con un lago y cuatro santuarios. Se juega con Chipehua Óol niña, también si entra Xibalbá.
   - Tlalli, la Tierra, al Norte
   - Atl, el Agua, al Este
   - Ehēcatl, el Viento, al Sur
@@ -712,9 +712,9 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 6. **El final:** la flor estalla y todas las sombras se vuelven luciérnagas. Los dos quedan con 5 corazones.
 
 **Controles:**
-- F · L2: atacar. Xibalbá corta con la espada y, rota la espada, golpea con el puño. Chippewa 'Ol lanza la onda de los elementos.
+- F · L2: atacar. Xibalbá corta con la espada y, rota la espada, golpea con el puño. Chipehua Óol lanza la onda de los elementos.
 - G · R2 (solo Xibalbá): mantener para cargar el puño, soltar para golpear.
-- **Touchpad del mando o T: PODER MÁXIMO.** Xibalbá hace el golpe doble y Chippewa 'Ol invoca la Flor de Loto suprema. Funciona sin pedir ningún permiso.
+- **Touchpad del mando o T: PODER MÁXIMO.** Xibalbá hace el golpe doble y Chipehua Óol invoca la Flor de Loto suprema. Funciona sin pedir ningún permiso.
 - E · □ (Xibalbá): abrazarla durante la Flor de Loto. Si no lo haces a tiempo, Xibalbá la abraza solo.
 - Espalda con espalda (cerca del compañero) se recibe menos daño. En esta batalla nadie baja de 3 corazones antes del clímax.
 
@@ -784,7 +784,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Con 4: Acto V.
   - Con 5: Acto VII.
   - Con 6: el sueño de la aldea (VI), la boda (VIII), el Gran Cristal y el Recuerdo mayor.
-- **Partida completa revisada** en el simulador, de cero a la boda, con Xibalbá y con Chippewa 'Ol: cada cuarzo se libera en orden y cada acto lleva al siguiente sin trabarse.
+- **Partida completa revisada** en el simulador, de cero a la boda, con Xibalbá y con Chipehua Óol: cada cuarzo se libera en orden y cada acto lleva al siguiente sin trabarse.
 - **Diario:** suma el «Acto I · El acantilado» (15 recuerdos en total).
 
 
@@ -796,7 +796,7 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
   - Muñeco de paja: se corta con el Mandoble de Luz (F · L2).
   - Tres bloques de cuarzo: estallan con el puño cargado.
   - Golpe doble: levanta un búnker de cuarzos alrededor.
-- Para Chippewa 'Ol, tras el Acto V, cada cosa responde a su elemento: rocas (Tierra), fuente (Agua), linternas (Viento) y braseros (Fuego).
+- Para Chipehua Óol, tras el Acto V, cada cosa responde a su elemento: rocas (Tierra), fuente (Agua), linternas (Viento) y braseros (Fuego).
 - Todo vuelve a su lugar con el tiempo.
 
 **Ecos de sombra**
@@ -811,11 +811,11 @@ Todo esto ocurre en el Sótano 01, en modo de supervisión. El avance se guarda 
 | Espada (Xibalbá) | F | L2 tocado |
 | Puño cargado (Xibalbá) | G sostenido | L2 sostenido |
 | Golpe doble (Xibalbá) | Shift + G | touchpad |
-| Cambiar de elemento (Chippewa 'Ol) | Q | L3 |
-| Lanzar la onda (Chippewa 'Ol) | F | L2 |
-| Onda de los cuatro elementos (Chippewa 'Ol) | T | touchpad |
+| Cambiar de elemento (Chipehua Óol) | Q | L3 |
+| Lanzar la onda (Chipehua Óol) | F | L2 |
+| Onda de los cuatro elementos (Chipehua Óol) | T | touchpad |
 
-Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
+Sin elemento elegido, Chipehua Óol sigue usando su Escudo.
 
 **Pulido gráfico**
 - En calidad Alta y Ultra, el sol proyecta sombras que siguen a la cámara: en el bosque, en el claro y en todos los recuerdos. Dentro de la caverna se apagan.
@@ -872,7 +872,7 @@ Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
 - **Sin temple:** si se carga de más, la hoja de luz se quiebra y se rehace en 12 s.
 - **En el mando:** el puño cargado de Xibalbá pasa a L1 sostenido en el bosque, porque L2 sostenido ahora carga el ki.
 
-**Elementos de Chippewa 'Ol** (Q · L3 elige el elemento; mantener F · L2 = poder grande)
+**Elementos de Chipehua Óol** (Q · L3 elige el elemento; mantener F · L2 = poder grande)
 - **Tierra:** terremoto; picos de roca brotan en onda y la cámara tiembla.
 - **Agua:** maremoto, un muro de agua que avanza. A toda carga, también lluvia.
 - **Viento:** tornado que atrae y eleva a las sombras.
@@ -905,7 +905,7 @@ Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
 
 **Edición pública (carpeta `publico/`)**
 - Dirección: `https://quimerac3.github.io/QuimeraC3-GAAV/publico/`
-- Abre directo en Patlānāxōlōmeh con una pantalla para elegir personaje (Xibalbá o Chippewa 'Ol). Sin cuentas, sin supervisión y sin Instituto.
+- Abre directo en Patlānāxōlōmeh con una pantalla para elegir personaje (Xibalbá o Chipehua Óol). Sin cuentas, sin supervisión y sin Instituto.
 - Se instala como aplicación: en Chrome o Edge, botón «⬇ Instalar como aplicación» o el ícono de instalar de la barra de direcciones. En Android: menú › Instalar aplicación. En iPhone: Compartir › Agregar a inicio.
 - Después de jugar una vez, abre también sin internet (guarda lo que ya usó).
 - El avance se guarda en el dispositivo, aparte del Instituto.
@@ -964,3 +964,25 @@ Sin elemento elegido, Chippewa 'Ol sigue usando su Escudo.
 **Reinicio del historial**
 - Está en la carpeta `REINICIO_HISTORIAL` de este zip. El organizador no la copia al repositorio.
 - Instrucciones en su LEEME_REINICIO.md.
+
+
+## v77 · El nombre correcto: Chipehua Óol
+- En todo el juego, las dos ediciones y la documentación, «Chippewa 'Ol» ahora es **Chipehua Óol**: diálogos, avisos, créditos, pantalla de elección de personaje, controles y diario. La bolsa de la bata dice CHIPEHUA.
+- **Sin cambios:** los nombres de archivo ya publicados (`01._El_Último_Vuelo_De_Chippewa_'Ol_Y_Xibalbá.mp3` y `SUPERVISION_02_CHIPPEWA.mp3`), para que el juego los siga encontrando. En la lista del álbum, el título de la pista ya aparece con el nombre nuevo.
+
+
+## v78 · Rostros de una sola pieza, el color real de Chipehua Óol y lomas que se suben
+
+**Los maestros (Tlalli, Atl, Ehēcatl, Tletl y Chikawilistli)**
+- El rostro ahora es una sola pieza, como el de los ajolotes: la sonrisa, el rubor, las fosas nasales, las arrugas de la frente y las patas de gallo van pintadas en la piel, con relieve y piel satinada. **Ya no flotan delante de la cara al girar la cámara.**
+- Ojos oscuros de ajolote con anillo de iris (del color de su elemento), brillo de córnea y párpados superior e inferior.
+- Cejas canosas y barba de filamentos (Ehēcatl) pegadas a la piel.
+
+**Chipehua Óol**
+- Con los colores de su foto: gris violáceo con manchitas oscuras, branquias color vino y un aro dorado más vivo en el ojo.
+- También cambió el círculo de su tarjeta en la pantalla de elección de personaje.
+
+**Lomas y santuarios**
+- Las lomas del valle de los santuarios (la del Acto III y en las que aparece Xibalbá muchacho) ahora son suaves y se suben caminando.
+- El piso de los cuatro santuarios también se sube caminando, y tiene un escalón alrededor.
+- Chikawilistli quedó de pie sobre la loma, ya no enterrado en ella.

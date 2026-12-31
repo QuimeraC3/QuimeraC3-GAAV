@@ -1384,7 +1384,7 @@ const collections = [
     { title: "26. Tango Eterno", file: "audio/albumes/quimera-electrotango/26._Tango_Eterno.mp3" }
   ] },
   { id: 'patlanaxolomeh', title: 'Patlānāxōlōmeh - Ajolotes en Vuelo', cover: "img/galeria/08-banda-sonora/Patlānāxōlōmeh - Ajolotes En Vuelo 1600x900.webp", quest: 'g:trk:pa:', tracks: [
-    { title: "01. El Último Vuelo De Chippewa 'Ol Y Xibalbá", file: "audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/01._El_Último_Vuelo_De_Chippewa_'Ol_Y_Xibalbá.mp3" },
+    { title: "01. El Último Vuelo De Chipehua Óol Y Xibalbá", file: "audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/01._El_Último_Vuelo_De_Chippewa_'Ol_Y_Xibalbá.mp3" },
     { title: "02. Vals Del Bosque", file: "audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/02._Vals_Del_Bosque.mp3" },
     { title: "03. Patlānāxōlōmeh - Ajolotes En Vuelo", file: "audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/03._Patlānāxōlōmeh_-_Ajolotes_En_Vuelo.mp3" }
   ] }
@@ -1434,20 +1434,21 @@ const collections = [
     /* ---------- materiales ---------- */
     const WILD = opt.variant === 'wild';   
     const skinC = cv(512, 512), sx = skinC.getContext('2d');   // piel leucística: blanco rosado translúcido con pecas doradas muy tenues
-    if (WILD) {   // silvestre: verde olivo-pardo con manchas oscuras y destellos dorados de iridóforos
-      sx.fillStyle = '#5d5a3c'; sx.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 700; i++) { const k = Math.random(); sx.fillStyle = k < .5 ? `rgba(${70 + Math.random() * 30},${80 + Math.random() * 30},${50 + Math.random() * 20},.35)` : `rgba(${30 + Math.random() * 20},${30 + Math.random() * 20},${20 + Math.random() * 12},${.25 + Math.random() * .35})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 11, 0, 7); sx.fill(); }
-      for (let i = 0; i < 260; i++) { sx.fillStyle = `rgba(${200 + Math.random() * 40},${170 + Math.random() * 40},${90 + Math.random() * 40},${.35 + Math.random() * .4})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, .7 + Math.random() * 1.5, 0, 7); sx.fill(); }
+    if (WILD) {   // v78 · como Chipehua Óol de verdad: gris violáceo con manchitas oscuras, vientre más claro y destellos de iridóforos
+      sx.fillStyle = '#968ea2'; sx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 900; i++) { const k = Math.random(); sx.fillStyle = k < .7 ? `rgba(${180 + Math.random() * 30},${165 + Math.random() * 25},${178 + Math.random() * 25},${.10 + Math.random() * .12})` : `rgba(${66 + Math.random() * 26},${52 + Math.random() * 20},${74 + Math.random() * 22},${.22 + Math.random() * .3})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, 1.5 + Math.random() * 8, 0, 7); sx.fill(); }
+      for (let i = 0; i < 300; i++) { sx.fillStyle = `rgba(${62 + Math.random() * 20},${50 + Math.random() * 14},${72 + Math.random() * 16},${.5 + Math.random() * .3})`; sx.beginPath(); sx.ellipse(Math.random() * 512, Math.random() * 512, 1.6 + Math.random() * 3.2, 1.2 + Math.random() * 2.4, Math.random() * 3, 0, 7); sx.fill(); }   // manchitas
+      for (let i = 0; i < 160; i++) { sx.fillStyle = `rgba(${215 + Math.random() * 30},${200 + Math.random() * 30},${150 + Math.random() * 40},${.25 + Math.random() * .3})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, .6 + Math.random() * 1.2, 0, 7); sx.fill(); }
     } else {
     sx.fillStyle = '#f8d9d2'; sx.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 900; i++) { sx.fillStyle = `rgba(${200 + Math.random() * 40},${140 + Math.random() * 40},${130 + Math.random() * 30},${Math.random() * .10})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 7, 0, 7); sx.fill(); }
     for (let i = 0; i < 70; i++) { sx.fillStyle = `rgba(190,150,95,${.10 + Math.random() * .16})`; sx.beginPath(); sx.arc(Math.random() * 512, Math.random() * 512, .8 + Math.random() * 1.6, 0, 7); sx.fill(); }
     }
     const skinMap = tex(skinC); skinMap.wrapS = skinMap.wrapT = THREE.RepeatWrapping;   // v39: relieve sutil de la piel (bumpMap)
-    const skin = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: skinMap, roughness: .36, clearcoat: .85, clearcoatRoughness: .22, sheen: .7, sheenColor: new THREE.Color(WILD ? 0x9fa070 : 0xff9fb0), sheenRoughness: .45, vertexColors: true, bumpMap: skinMap, bumpScale: .35 });
-    const gillM = WILD ? new THREE.MeshPhysicalMaterial({ color: 0x4a2c3c, roughness: .45, clearcoat: .5, sheen: 1, sheenColor: new THREE.Color(0x9a6a86), emissive: 0x140810, emissiveIntensity: .3 })
+    const skin = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: skinMap, roughness: .36, clearcoat: .85, clearcoatRoughness: .22, sheen: .7, sheenColor: new THREE.Color(WILD ? 0xc8b4c4 : 0xff9fb0), sheenRoughness: .45, vertexColors: true, bumpMap: skinMap, bumpScale: .35 });
+    const gillM = WILD ? new THREE.MeshPhysicalMaterial({ color: 0x8e2f56, roughness: .42, clearcoat: .5, sheen: 1, sheenColor: new THREE.Color(0xd0708e), emissive: 0x2a0816, emissiveIntensity: .3 })   // branquias color vino
       : new THREE.MeshPhysicalMaterial({ color: 0xe2486c, roughness: .42, clearcoat: .5, sheen: 1, sheenColor: new THREE.Color(0xff8aa4), emissive: 0x3a0612, emissiveIntensity: .35 });
-    const finM = new THREE.MeshPhysicalMaterial({ color: WILD ? 0x6d6a48 : 0xfbe2dc, roughness: .3, transmission: .45, thickness: .02, transparent: true, opacity: .82, side: THREE.DoubleSide, clearcoat: .6, sheen: .5, sheenColor: new THREE.Color(0xffb7c4) });
+    const finM = new THREE.MeshPhysicalMaterial({ color: WILD ? 0x7c6c7a : 0xfbe2dc, roughness: .3, transmission: .45, thickness: .02, transparent: true, opacity: .82, side: THREE.DoubleSide, clearcoat: .6, sheen: .5, sheenColor: new THREE.Color(0xffb7c4) });
     const eyeM = new THREE.MeshPhysicalMaterial({ color: 0x0a0b12, roughness: .05, clearcoat: 1, clearcoatRoughness: .02 });
     const glintM = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const coatC = cv(256, 256), cx = coatC.getContext('2d'); cx.fillStyle = '#f4f5f2'; cx.fillRect(0, 0, 256, 256);
@@ -1473,10 +1474,10 @@ const collections = [
     const headC = cv(2048, 1024), hx = headC.getContext('2d'); for (let ix = 0; ix < 4; ix++) for (let iy = 0; iy < 2; iy++) hx.drawImage(skinC, ix * 512, iy * 512);
     { const P = (ph) => [ph / (Math.PI * 2) * 2048, smTh(ph) / Math.PI * 1024], line = (w, col, dy, blur) => { hx.save(); hx.strokeStyle = col; hx.lineWidth = w; hx.lineCap = 'round'; hx.lineJoin = 'round'; hx.filter = blur ? `blur(${blur}px)` : 'none'; hx.beginPath();
         for (let i = 0; i <= 60; i++) { const ph = Math.PI / 2 - SMW + i / 60 * SMW * 2, [x, y] = P(ph); i ? hx.lineTo(x, y + dy) : hx.moveTo(x, y + dy); } hx.stroke(); hx.restore(); };
-      line(30, WILD ? 'rgba(20,18,10,.35)' : 'rgba(150,70,80,.25)', 2, 6);            // sombra suave del pliegue
-      line(13, WILD ? '#231d12' : '#8c4650', 0, 0);                                     // línea de la boca
-      line(5, WILD ? 'rgba(170,160,110,.35)' : 'rgba(255,225,225,.55)', 12, 2);         // brillo del labio inferior
-      [-1, 1].forEach((s) => { const ph = Math.PI / 2 + s * SMW, [x, y] = P(ph); hx.fillStyle = WILD ? '#231d12' : '#8c4650'; hx.beginPath(); hx.arc(x, y, 8, 0, 7); hx.fill(); });   // comisuras
+      line(30, WILD ? 'rgba(30,18,34,.35)' : 'rgba(150,70,80,.25)', 2, 6);            // sombra suave del pliegue
+      line(13, WILD ? '#2a1a2c' : '#8c4650', 0, 0);                                     // línea de la boca
+      line(5, WILD ? 'rgba(210,190,205,.4)' : 'rgba(255,225,225,.55)', 12, 2);         // brillo del labio inferior
+      [-1, 1].forEach((s) => { const ph = Math.PI / 2 + s * SMW, [x, y] = P(ph); hx.fillStyle = WILD ? '#2a1a2c' : '#8c4650'; hx.beginPath(); hx.arc(x, y, 8, 0, 7); hx.fill(); });   // comisuras
     }
     const headMap = tex(headC); const headSkin = skin.clone(); headSkin.map = headMap; headSkin.bumpMap = headMap; headSkin.bumpScale = .6;
     { const p = hg.attributes.position, uv = hg.attributes.uv; for (let i = 0; i < p.count; i++) { const ph = uv.getX(i) * Math.PI * 2, th = (1 - uv.getY(i)) * Math.PI; if (Math.abs(ph - Math.PI / 2) > SMW + .05) continue; const d = Math.abs(th - smTh(ph)); if (d < .05) { const k = (1 - d / .05) * .006, x = p.getX(i), y = p.getY(i), z = p.getZ(i), L = Math.hypot(x, y, z); p.setXYZ(i, x - x / L * k, y - y / L * k, z - z / L * k); } } hg.computeVertexNormals(); }
@@ -1484,7 +1485,7 @@ const collections = [
     [-1, 1].forEach((s) => {   // ojos negros brillantes (leucístico, no albino)
       const e = new THREE.Group(); e.position.set(s * .255, .05, .2); head.add(e);
       const ball = new THREE.Mesh(new THREE.SphereGeometry(.043, 32, 24), eyeM); ball.scale.set(1, 1, .85); e.add(ball);
-      if (WILD) { const iris = new THREE.Mesh(new THREE.TorusGeometry(.03, .0065, 8, 32), new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: .3, metalness: .4, emissive: 0x2a1e06 })); iris.position.z = .032; e.add(iris); }   // anillo dorado del iris
+      if (WILD) { const iris = new THREE.Mesh(new THREE.TorusGeometry(.03, .0065, 8, 32), new THREE.MeshStandardMaterial({ color: 0xf0bf48, roughness: .28, metalness: .45, emissive: 0x3a2806 })); iris.position.z = .032; e.add(iris); }   // anillo dorado del iris
       const gl = new THREE.Mesh(new THREE.SphereGeometry(.011, 12, 8), glintM); gl.position.set(-s * .006 + .008, .018, .034); e.add(gl);
       const lid = new THREE.Mesh(new THREE.SphereGeometry(.047, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), skin); lid.geometry = tint(lid.geometry, base); lid.rotation.x = -Math.PI / 2 + .02; lid.scale.set(1, 1, .01); e.add(lid); e.userData.lid = lid;
       (head.userData.eyes = head.userData.eyes || []).push(e);
@@ -1662,7 +1663,7 @@ const collections = [
 
     /* ===== v52 · INDUMENTARIAS =====
        coat  · la bata del Instituto (Xibalbá dentro del Instituto3D)
-       dress · Chippewa 'Ol: vestido blanco holgado, medieval, con holanes en cuello ruso, puños y bastilla (siempre; sin estetoscopio ni lámpara)
+       dress · Chipehua Óol: vestido blanco holgado, medieval, con holanes en cuello ruso, puños y bastilla (siempre; sin estetoscopio ni lámpara)
        black · Xibalbá en el Sótano 01 y en todo Patlānāxōlōmeh: conjunto antiguo negro con ribetes dorados, capa y espada */
     const frill = (rt, rb, h, waves, amp, mat) => { const g = new THREE.CylinderGeometry(rt, rb, h, 128, 3, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(x, z), w = (.5 - y / h), k = 1 + amp * Math.sin(a * waves) * Math.max(0, w) * 2; p.setX(i, x * k); p.setZ(i, z * k); } g.computeVertexNormals(); return new THREE.Mesh(g, mat); };
     const fabC = cv(256, 256), fx = fabC.getContext('2d'); fx.fillStyle = '#fbf7ee'; fx.fillRect(0, 0, 256, 256); for (let i = 0; i < 256; i += 8) { fx.fillStyle = `rgba(200,190,170,${.08 + .06 * Math.sin(i)})`; fx.fillRect(i, 0, 3, 256); } for (let i = 0; i < 1800; i++) { fx.fillStyle = `rgba(160,150,130,${Math.random() * .05})`; fx.fillRect(Math.random() * 256, Math.random() * 256, 2, 1); }
@@ -1930,7 +1931,7 @@ const collections = [
     M.forEach((m) => L.push(['Música de región', m, 'audio/patlanaxolomeh/musica/' + m + '.mp3']));
     L.push(['Final', 'Sosteniendo el viento', 'audio/patlanaxolomeh/SOSTENIENDO_EL_VIENTO.mp3'], ['Final', 'Letra sincronizada (.lrc)', 'audio/patlanaxolomeh/SOSTENIENDO_EL_VIENTO.lrc'],
       ['Créditos', 'Patlānāxōlōmeh - Ajolotes En Vuelo', 'audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/03._Patlānāxōlōmeh_-_Ajolotes_En_Vuelo.mp3'], ['Tema', 'Vals del Bosque', 'audio/albumes/patlanaxolomeh-ajolotes-en-vuelo/02._Vals_Del_Bosque.mp3'], ['Tema', 'Tango Crepuscular', 'audio/albumes/quimera-electrotango/21._Tango_Crepuscular.mp3']);
-    L.push(['Mensaje', 'Mensaje grabado (perfil de Chippewa)', 'audio/patlanaxolomeh/MENSAJE_PARA_TERE.mp3']);
+    L.push(['Mensaje', 'Mensaje grabado (perfil de Chipehua Óol)', 'audio/patlanaxolomeh/MENSAJE_PARA_TERE.mp3']);
     for (let i = 1; i <= 34; i++) { const id = String(i).padStart(2, '0'); L.push(['Voz del Ahuehuete', 'Línea ' + id, 'audio/voces/ahuehuete/AHUEHUETE_' + id + '.mp3']); }
     return L; };
   async function diagAudioCheck() {
@@ -1999,7 +2000,7 @@ const collections = [
       ${H('Moverse y mirar')}${R('Caminar', 'W A S D · flechas', 'Stick izquierdo')}${R('Correr', 'Shift', 'R2 · L3')}${R('Mirar', 'Ratón', 'Stick derecho')}${R('Saltar · volar (dos veces en el aire)', 'Espacio', '✕')}${R('Bajar en vuelo', 'C', 'L2')}${R('Tomarse de la mano al volar', 'M', '□')}
       ${H('Interactuar y menús')}${R('Interactuar · hablar', 'E · Enter', '□ · ✕')}${R('Lámpara del reloj', 'L', 'R1')}${R('Reloj y calendario holográfico', 'H', '△')}${R('Vista: tu ajolote · primera persona', 'V', 'R3')}${R('Mapa de cuero y viaje rápido', 'M', 'OPTIONS')}${R('Diario de recuerdos', 'J', 'Share (tocar)')}${R('Esta pantalla de controles', 'K', 'Share (sostener)')}${R('Diagnóstico: rendimiento, errores y audios', 'F9', '—')}${R('Salir del juego (con confirmación)', 'Esc · Retroceso', '○')}${R('Mover el cursor · hacer clic', 'Ratón', 'Touchpad')}
       ${H('Xibalbá · espada y puños')}${R('Técnicas de espada en combo: Nukitsuke · Kesa-giri · Gyaku-kesa · Dō · Tsuki · Men', 'F (tocar)', 'L2 (tocar)')}${R('Ki de la espada → Hoja de Fuego Azul', 'F (mantener y soltar)', 'L2 (mantener y soltar)')}${R('Puño cargado', 'G (mantener y soltar)', 'L1 (mantener) · R2 en los recuerdos')}${R('Golpe doble · búnker de cuarzos', 'Shift + G · T', 'Touchpad · L2 + R2 en los recuerdos')}
-      ${H("Chippewa 'Ol · elementos")}${R('Escudo de los Elementos · onda del elemento', 'F (tocar)', 'L2 (tocar)')}${R('Cambiar de elemento (Tierra, Agua, Viento, Fuego)', 'Q', 'L3')}${R('Poder grande: terremoto · maremoto · tornado · bola de fuego', 'F (mantener y soltar)', 'L2 (mantener y soltar)')}${R('Onda de los cuatro elementos · Flor de Loto suprema', 'T', 'Touchpad')}${R('Combinaciones', 'Fuego sobre tornado · Agua + Viento · Energía + Agua + Tierra + Viento', '')}
+      ${H("Chipehua Óol · elementos")}${R('Escudo de los Elementos · onda del elemento', 'F (tocar)', 'L2 (tocar)')}${R('Cambiar de elemento (Tierra, Agua, Viento, Fuego)', 'Q', 'L3')}${R('Poder grande: terremoto · maremoto · tornado · bola de fuego', 'F (mantener y soltar)', 'L2 (mantener y soltar)')}${R('Onda de los cuatro elementos · Flor de Loto suprema', 'T', 'Touchpad')}${R('Combinaciones', 'Fuego sobre tornado · Agua + Viento · Energía + Agua + Tierra + Viento', '')}
       ${H('Los dos')}${R('Sanarse mutuamente (+1 corazón cada 5 s)', 'X (mantener)', 'L1 + R1 (mantener)')}${R('Abrazar (última batalla)', 'E', '□')}
       </table></div><p class="ct-k">○ · Esc · K: cerrar</p></div>`;
     CTL.el.querySelector('.ct-x').onclick = ctrlClose; CTL.el.querySelector('.ct-dg').onclick = () => { ctrlClose(); diagOpen(); }; keys.clear(); CTL.el.classList.add('open'); document.body.classList.add('lab-ui-open'); setTimeout(() => { try { gpSetFocus(CTL.el.querySelector('.ct-x')); } catch (e) {} }, 60);
@@ -2047,13 +2048,13 @@ const collections = [
 
   const AV = { A: null, root: null, pov: true, k: 0, r: 0, shift: 0, face: 0, cine: null, saved: new THREE.Vector3(), pushed: false, D: 1.75, UP: -.02 }; if (DEBUG) window.__AV = AV;
   
-  /* v53 · estaturas: Xibalbá más alto y Chippewa 'Ol un poco más pequeña, como en la vida real */
+  /* v53 · estaturas: Xibalbá más alto y Chipehua Óol un poco más pequeña, como en la vida real */
   const avScale = (k) => k === 'chip' ? 1.0 : 1.3;
   const AV_PROFILES = {
     xib: { who: 'Xibalbá', full: 'Xibalbá · Dr. GizMOgwai', lo: 'lo', opt: {}, file: 'SUPERVISION_01_XIBALBA.mp3',
       text: '¡Bienvenido al Modo de Supervisión! Soy Xibalbá, el Dr. GizMOgwai, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso.' },
-    chip: { who: "Chippewa 'Ol", full: "Chippewa 'Ol · ajolote silvestre", lo: 'lo', opt: { variant: 'wild', name: "Chippewa 'Ol", pockets: [['CHIPPEWA', '', '#7a2a5a'], null] }, file: 'SUPERVISION_02_CHIPPEWA.mp3',
-      text: "¡Bienvenida al Modo de Supervisión! Soy Chippewa 'Ol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso." } };
+    chip: { who: "Chipehua Óol", full: "Chipehua Óol · ajolote silvestre", lo: 'lo', opt: { variant: 'wild', name: "Chipehua Óol", pockets: [['CHIPEHUA', '', '#7a2a5a'], null] }, file: 'SUPERVISION_02_CHIPPEWA.mp3',
+      text: "¡Bienvenida al Modo de Supervisión! Soy Chipehua Óol, tu ajolote guía. Desde ahora caminaré contigo y te guiaré a través de la exploración del Instituto Quimera: llévame a donde quieras ir y recorreremos juntos cada área, cada sala y cada piso." } };
   /* v75 · las cuentas se reconocen por su huella SHA-256 (la página ya no contiene los correos) */
   const ACC_H = { xib: 'a5152f3a4aa8959fc4f2dd95ab4cd4e1a58c7232265b6dda83ce4500a7aa9d7f', chip: '2bef8b3b610343793ffea98a648dd44158efdaafbb2092ab7591fa4779e05de6' };
   const ACC = { em: null, h: '' };
@@ -2232,7 +2233,7 @@ if (AV.root && AV.root.visible) P.set(W.x - Math.sin(yaw) * .55 * rise + Math.co
     if (r > .001) { _avE.set(pitch * (1 - r) - .1 * r, yaw + th, 0); camera.quaternion.setFromEuler(_avE); }
     camera.updateMatrixWorld();
   }
-  /* v41 · MULTIJUGADOR de supervisión: Xibalbá y Chippewa 'Ol se ven en la misma zona (Firestore, colección «presencia») */
+  /* v41 · MULTIJUGADOR de supervisión: Xibalbá y Chipehua Óol se ven en la misma zona (Firestore, colección «presencia») */
   /* v73 · SANACIÓN MUTUA: cerca del otro ajolote (conectado), mantener X · L1 + R1 le pasa energía: +1 corazón cada 5 segundos.
      No funciona en la última batalla (no hay tiempo con tantas sombras). */
   const HEAL = { key: false, pad: false, on: false, mate: null, beam: null, got: 0, told: 0 };
@@ -4631,8 +4632,15 @@ else setCamera(0, 1.72, 60, 0, 0);
   /* v42 · FÍSICA del ajolote: gravedad, salto y escalada. Los objetos con altura (h) se pueden brincar si son bajos,
      escalar si son trepables (rocas, cuarzos, árboles) y, si tienen cima (top), pararse encima */
   const PHY = { foot: 0, vy: 0, ground: true, climb: 0, hit: null, jumpQ: 0, G: 15.5, JUMP: 5.6, CLIMB: 1.5 };
+  /* v78 · RELIEVE CAMINABLE: lomas y plataformas que se suben caminando (antes se atravesaban).
+     Cada una: { x, z, r, h(d) → altura a la distancia d del centro, mesh (solo cuenta si está visible), step (escalón máximo) } */
+  const SUPPORTS = [];
+  if (DEBUG) window.__PHYS = () => ({ foot: PHY.foot, ground: PHY.ground, n: SUPPORTS.length, sup: SUPPORTS.map((s) => [+s.x.toFixed(1), +s.z.toFixed(1), s.r, supVisible(s.mesh)]) });
+  if (DEBUG) window.__SUPP = (x, z, f) => { const o = PHY.foot; PHY.foot = f; const r = phySupport(x, z); PHY.foot = o; return r; };
+  const supVisible = (o) => { while (o) { if (!o.visible) return false; if (o === scene) return true; o = o.parent; } return false; };
   function phySupport(x, z) {   // altura del suelo bajo los pies: el piso (0) o la cima de un objeto
-    let g = 0; for (const c of colliders) { if (c.h === undefined || !c.top) continue; let inside;
+    let g = 0; for (const s of SUPPORTS) { const dx = x - s.x, dz = z - s.z, d2 = dx * dx + dz * dz; if (d2 > s.r * s.r || (s.mesh && !supVisible(s.mesh))) continue; const h = s.h(Math.sqrt(d2)); if (h > g && h <= PHY.foot + (s.step || .45)) g = h; }
+    for (const c of colliders) { if (c.h === undefined || !c.top) continue; let inside;
       if (c.box) inside = x > c.box[0] && x < c.box[1] && z > c.box[2] && z < c.box[3]; else inside = Math.hypot(x - c.x, z - c.z) < c.r * .92;
       if (inside && c.h <= PHY.foot + .4 && c.h > g) g = c.h; }
     return g;
@@ -4911,7 +4919,7 @@ else setCamera(0, 1.72, 60, 0, 0);
       if (down(6) && !ui && !FLY.on && !(B[7] && typeof QB !== 'undefined' && QB.trainOn && QB.trainOn())) { gpKey('f'); GP.fSent = true; }
       if (!B[6] && P[6] && GP.fSent) { gpKey('f', 'keyup'); GP.fSent = false; }
       if (fwP) { if (B[4] && !B[5]) { keys.add('g'); GP.l1G = true; } else if (GP.l1G) { keys.delete('g'); GP.l1G = false; } } else if (GP.l1G) { keys.delete('g'); GP.l1G = false; } }
-    if (down(10) && !ui && typeof QB !== 'undefined' && QB.fwQ) QB.fwQ();   /* v71: L3 = cambiar de elemento (Chippewa 'Ol) */                                // L2: poder azul (v49)
+    if (down(10) && !ui && typeof QB !== 'undefined' && QB.fwQ) QB.fwQ();   /* v71: L3 = cambiar de elemento (Chipehua Óol) */                                // L2: poder azul (v49)
     if (down(2) && !ui) { if (typeof QB !== 'undefined' && QB.btOn && QB.btOn() && QB.btHug()) {} else gpKey(FLY.on ? 'm' : 'e'); }                           // □ / X: interactuar (alternativo); en vuelo, tomarse de la mano
     if (ui) { if (down(4)) gpKey('PageUp'); if (down(5)) gpKey('PageDown'); }
     GP.rev = !ui && !!B[4] && !(typeof QB !== 'undefined' && QB.fwPunchOK && QB.fwPunchOK());   // L1 sostenido: ver a tu ajolote de frente (Xibalbá en el bosque: puño cargado)
@@ -8967,7 +8975,7 @@ renderLyrics();
     }
 
     /* ---------- v43 · PANTALLA DE INICIO de «Patlānāxōlōmeh · Ajolotes en Vuelo» ----------
-       Xibalbá y Chippewa 'Ol bailan tango bajo «21. Tango Crepuscular» (en bucle hasta que se elige INICIAR).
+       Xibalbá y Chipehua Óol bailan tango bajo «21. Tango Crepuscular» (en bucle hasta que se elige INICIAR).
        Al iniciar, la pieza termina y comienza el Vals del Bosque; una cinemática sumerge al jugador en el mundo y sigue el abordaje del bote */
     const TT = { on: false, started: false };
     window.addEventListener('keydown', (ev) => { if (TT.on && !TT.started && (ev.key === 'Enter' || ev.key === ' ') && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('.ptl-confirm, .ptl-reset'))) { ev.preventDefault(); ev.stopImmediatePropagation(); titlePress(); return; } if (typeof PTL !== 'undefined' && PTL.dlgNext && (ev.key === 'Enter' || ev.key === ' ' || ev.key.toLowerCase() === 'e') && !ev.repeat) { ev.preventDefault(); ev.stopImmediatePropagation(); PTL.dlgNext(); } }, true);
@@ -8995,7 +9003,7 @@ renderLyrics();
       introCine(); return true;
     }
     /* v55 · TANGO SINCRONIZADO con «21. Tango Crepuscular» (≈145 pulsos por minuto → un paso cada 2 pulsos, 72.5 pasos por minuto).
-       Siempre frente a frente, mirándose a los ojos: la mano derecha de Xibalbá toma la izquierda extendida de Chippewa 'Ol;
+       Siempre frente a frente, mirándose a los ojos: la mano derecha de Xibalbá toma la izquierda extendida de Chipehua Óol;
        la derecha de ella descansa en el hombro izquierdo de él y la izquierda de él en la cintura (lado derecho) de ella.
        Frases de 8 pasos: caminata en círculo (él avanza, ella retrocede) · giro completo de la pareja · ochos con «sentada» al final */
     const TANGO = { sub: 60 / 145.04, off: .22, d: .86 };
@@ -9053,7 +9061,7 @@ renderLyrics();
        v47–v50 · PATLĀNĀXŌLŌMEH · la misión de los seis Cuarzos de la Memoria
        v47: el Viejo Ahuehuete, los seis cuarzos y el acertijo del Reloj Soñado (y el mapa que se pirograba al explorar)
        v48: los recuerdos del mundo antiguo (uno por cuarzo, en orden)
-       v49: poderes azules — Destello (Xibalbá) y Burbuja (Chippewa 'Ol) — contra la Niebla del Olvido
+       v49: poderes azules — Destello (Xibalbá) y Burbuja (Chipehua Óol) — contra la Niebla del Olvido
        v50: el salto desde el acantilado: la energía nace de las manos y los guardianes vuelan
        ===================================================================================== */
     const AHU = new THREE.Vector3(-106, 0, -127);
@@ -9440,7 +9448,7 @@ renderLyrics();
        v51 · EL SUEÑO COMPARTIDO · La aldea del valle
        Un valle entre montañas nevadas; cabañas de madera alrededor de un lago que alimenta un río.
        Sombras de energía oscura arrasan la aldea y, al deshacerse, se vuelven la Niebla del Olvido.
-       Chippewa 'Ol (la maestra de los elementos) defiende la aldea y, como último recurso, libera la energía de la Flor de Loto:
+       Chipehua Óol (la maestra de los elementos) defiende la aldea y, como último recurso, libera la energía de la Flor de Loto:
        casi muere, no logra salvarla y queda sentada abrazando sus piernas. A medianoche, con la Luna llena en el cenit,
        Xibalbá (su guardián) la busca desde el aire; ella levanta la mirada y lo ve inmóvil, su silueta en el centro de la Luna.
        Él desciende, la abraza y la eleva; ella se desmaya y él la lleva volando a la caverna donde vivía. Ahí le enseña a volar de nuevo.
@@ -9708,6 +9716,8 @@ renderLyrics();
     /* v73 · LOS MAESTROS, rehechos: ajolotes sabios con rostro de verdad (ojos con iris, brillo y párpados, cejas, sonrisa, mejillas),
        branquias plumosas, mangas y manos que sostienen el orbe y el báculo, túnica con pliegues, faja y cuello; respiran, parpadean y miran. */
     const SAGE_LIST = [];
+    if (DEBUG) window.__MKSAGE = (i) => { const S0 = [[0x23264a, 0x7fd8ff, 0, 0, 1], [0x4a5a2a, 0x9fd36a, 1, 0, 0], [0x8a96a8, 0xf0f8ff, 0, 1, 0]][i || 0]; const g = makeSage(...S0); world.add(g); return g; };
+    if (DEBUG) window.__MKAX = (k) => { const A = makeGizmogwai(THREE, { ...AV_PROFILES[k || 'chip'].opt }); world.add(A.group); return A.group; };
     function makeSage(robeC, elemC, crown, staff, sword) {
       const g = new THREE.Group(), robeM = keep(new THREE.MeshStandardMaterial({ color: robeC, roughness: .82 })), robeD = keep(new THREE.MeshStandardMaterial({ color: new THREE.Color(robeC).multiplyScalar(.62), roughness: .9 })), trimM = keep(new THREE.MeshStandardMaterial({ color: 0xd8b36a, roughness: .35, metalness: .7 })),
         skinM = keep(new THREE.MeshStandardMaterial({ color: 0xead8d6, roughness: .5 })), skinD = keep(new THREE.MeshStandardMaterial({ color: 0xd8bcbc, roughness: .6 })), gillM = keep(new THREE.MeshStandardMaterial({ color: new THREE.Color(0xc8a8b8).lerp(new THREE.Color(elemC), .25), roughness: .6, emissive: 0x201820 }));
@@ -9727,23 +9737,51 @@ renderLyrics();
         sh.rotation.x = -.75; sh.rotation.z = s * .18; arms.push({ sh, hand, s }); });
       /* cabeza: rostro de ajolote sabio */
       const headG = new THREE.Group(); headG.position.set(0, 1.22, .06); body.add(headG);
-      const hg = new THREE.SphereGeometry(.3, 40, 26); hg.scale(1.32, .76, 1.04); headG.add(new THREE.Mesh(hg, skinM));
-      const snout = new THREE.Mesh(new THREE.SphereGeometry(.2, 28, 16), skinM); snout.scale.set(1.35, .5, .75); snout.position.set(0, -.07, .17); headG.add(snout);
-      [-1, 1].forEach((s) => { const ch = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 10), keep(new THREE.MeshStandardMaterial({ color: 0xf0b8c0, roughness: .6, transparent: true, opacity: .55 }))); ch.scale.set(1, .6, .4); ch.position.set(s * .24, -.07, .23); headG.add(ch); });
-      const mouth = new THREE.Mesh(new THREE.TorusGeometry(.12, .009, 6, 24, Math.PI * .8), skinD); mouth.rotation.set(Math.PI, 0, Math.PI * .1); mouth.position.set(0, -.08, .3); mouth.scale.set(1.25, .6, 1); headG.add(mouth);
-      const eyes = []; [-1, 1].forEach((s) => { const eg = new THREE.Group(); eg.position.set(s * .165, .04, .27); headG.add(eg);
-        const wht = new THREE.Mesh(new THREE.SphereGeometry(.05, 16, 12), keep(new THREE.MeshStandardMaterial({ color: 0xf6f2ea, roughness: .3 }))); wht.scale.set(1, 1, .6); eg.add(wht);
-        const iris = new THREE.Mesh(new THREE.CircleGeometry(.032, 20), keep(new THREE.MeshStandardMaterial({ color: new THREE.Color(elemC).multiplyScalar(.55), emissive: elemC, emissiveIntensity: .25, roughness: .3 }))); iris.position.z = .03; eg.add(iris);
-        const pup = new THREE.Mesh(new THREE.CircleGeometry(.015, 16), keep(new THREE.MeshBasicMaterial({ color: 0x0a0608 }))); pup.position.z = .031; eg.add(pup);
-        const gl = new THREE.Mesh(new THREE.CircleGeometry(.007, 10), keep(new THREE.MeshBasicMaterial({ color: 0xffffff }))); gl.position.set(-.01, .011, .032); eg.add(gl);
-        const lid = new THREE.Mesh(new THREE.SphereGeometry(.054, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), skinD); lid.scale.set(1.02, 1, .66); lid.rotation.x = -.8; eg.add(lid);
-        const brow = new THREE.Mesh(new THREE.CapsuleGeometry(.011, .07, 3, 6), skinD); brow.rotation.z = Math.PI / 2 - s * .22; brow.position.set(0, .068, .02); eg.add(brow);
+      /* v78 · rostro de una sola pieza, como el de Xibalbá y Chipehua Óol: la sonrisa, el rubor, las arrugas de sabio y las fosas nasales
+         van PINTADOS en la piel (ya no flotan delante de la cara al girar la cámara), con relieve y piel satinada */
+      const hg = new THREE.SphereGeometry(.3, 64, 44);
+      { const p = hg.attributes.position; for (let q = 0; q < p.count; q++) { let x = p.getX(q), y = p.getY(q), z = p.getZ(q); x *= 1.3; y *= .76; z *= 1.04; if (y < 0) y *= .84; const fr = Math.max(0, z / .3); x *= 1 + .07 * fr; y += .018 * fr * (1 - Math.abs(x) / .42); z += .03 * Math.max(0, -y / .2) * fr; p.setXYZ(q, x, y, z); } hg.computeVertexNormals(); }
+      const SW = .74, sTh = (ph) => { const d = (ph - Math.PI / 2) / SW; return Math.PI / 2 + .2 + .36 * (1 - d * d) - .05 * d ** 4; };
+      const fc = document.createElement('canvas'); fc.width = 1024; fc.height = 512; const fx = fc.getContext('2d'), skC = new THREE.Color(0xead8d6), hex = (c, k = 1) => '#' + c.clone().multiplyScalar(k).getHexString();
+      { fx.fillStyle = hex(skC); fx.fillRect(0, 0, 1024, 512);
+        for (let q = 0; q < 1300; q++) { const k = Math.random(); fx.fillStyle = k < .6 ? `rgba(190,140,140,${Math.random() * .08})` : `rgba(255,245,240,${Math.random() * .12})`; fx.beginPath(); fx.arc(Math.random() * 1024, Math.random() * 512, 1 + Math.random() * 6, 0, 7); fx.fill(); }
+        for (let q = 0; q < 60; q++) { fx.fillStyle = `rgba(170,120,90,${.08 + Math.random() * .12})`; fx.beginPath(); fx.arc(Math.random() * 1024, Math.random() * 300, .8 + Math.random() * 2, 0, 7); fx.fill(); }   // pecas de la edad
+        const P = (ph, th) => [ph / (Math.PI * 2) * 1024, th / Math.PI * 512];
+        const curve = (w, col, f, blur, a0 = -1, a1 = 1) => { fx.save(); fx.strokeStyle = col; fx.lineWidth = w; fx.lineCap = 'round'; fx.filter = blur ? `blur(${blur}px)` : 'none'; fx.beginPath(); for (let q = 0; q <= 50; q++) { const u = a0 + (a1 - a0) * q / 50, [x, y] = f(u); q ? fx.lineTo(x, y) : fx.moveTo(x, y); } fx.stroke(); fx.restore(); };
+        const sm = (u) => { const ph = Math.PI / 2 + u * SW; return P(ph, sTh(ph)); };
+        const blob = (ph, th, r, col) => { const [x, y] = P(ph, th), gr = fx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); fx.fillStyle = gr; fx.fillRect(x - r, y - r, r * 2, r * 2); };
+        blob(Math.PI / 2, Math.PI / 2 + .55, 120, 'rgba(255,250,246,.35)');   // mentón y garganta más claros
+        [-1, 1].forEach((s) => blob(Math.PI / 2 + s * .62, Math.PI / 2 + .12, 46, 'rgba(236,120,140,.38)'));   // rubor en las mejillas
+        curve(26, 'rgba(120,60,70,.22)', (u) => { const [x, y] = sm(u); return [x, y + 3]; }, 7);   // sombra del pliegue de la sonrisa
+        curve(7, '#7a3c48', sm, 0);   // la sonrisa
+        curve(3, 'rgba(255,235,235,.55)', (u) => { const [x, y] = sm(u); return [x, y + 7]; }, 1.5, -.8, .8);   // brillo del labio
+        [-1, 1].forEach((s) => { const [x, y] = sm(s); fx.fillStyle = '#7a3c48'; fx.beginPath(); fx.arc(x, y, 4.5, 0, 7); fx.fill(); curve(2.5, 'rgba(120,60,70,.45)', (u) => { const ph = Math.PI / 2 + s * (SW + .04 + u * .05), [x2, y2] = P(ph, sTh(Math.PI / 2 + s * SW) - .05 + u * .06); return [x2, y2]; }, .5, 0, 1); });   // comisuras y su arruga
+        [-1, 1].forEach((s) => { fx.fillStyle = 'rgba(90,40,50,.7)'; const [x, y] = P(Math.PI / 2 + s * .13, Math.PI / 2 + .02); fx.beginPath(); fx.ellipse(x, y, 4, 2.6, s * .4, 0, 7); fx.fill(); });   // fosas nasales
+        for (let w = 0; w < 3; w++) curve(2.2, `rgba(130,80,80,${.22 - w * .05})`, (u) => P(Math.PI / 2 + u * (.42 - w * .06), Math.PI / 2 - .62 - w * .07 + .05 * u * u), .6);   // arrugas de la frente
+        [-1, 1].forEach((s) => { for (let w = 0; w < 3; w++) curve(1.8, 'rgba(130,80,80,.25)', (u) => P(Math.PI / 2 + s * (.62 + u * .1), Math.PI / 2 - .1 + (w - 1) * .05 + u * (w - 1) * .03), .5, 0, 1); });   // patas de gallo
+        [-1, 1].forEach((s) => blob(Math.PI / 2 + s * .5, Math.PI / 2 - .12, 38, 'rgba(120,70,80,.16)'));   // cuencas de los ojos
+      }
+      const fMap = new THREE.CanvasTexture(fc); fMap.colorSpace = THREE.SRGBColorSpace; fMap.anisotropy = 8;
+      const headM = keep(new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: fMap, bumpMap: fMap, bumpScale: .5, roughness: .48, clearcoat: .45, clearcoatRoughness: .35, sheen: .6, sheenColor: new THREE.Color(0xffc8cf), sheenRoughness: .5 })); headM.userData.noDet = true;
+      { const p = hg.attributes.position, uv = hg.attributes.uv; for (let q = 0; q < p.count; q++) { const ph = uv.getX(q) * Math.PI * 2, th = (1 - uv.getY(q)) * Math.PI; if (Math.abs(ph - Math.PI / 2) > SW + .05) continue; const d = Math.abs(th - sTh(ph)); if (d < .04) { const k = (1 - d / .04) * .005, x = p.getX(q), y = p.getY(q), z = p.getZ(q), L = Math.hypot(x, y, z); p.setXYZ(q, x - x / L * k, y - y / L * k, z - z / L * k); } } hg.computeVertexNormals(); }
+      headG.add(new THREE.Mesh(hg, headM));
+      /* punto de la superficie de la cara para (x, y): ojos, cejas y barba quedan pegados a la piel */
+      const HP = hg.attributes.position, surfZ = (x, y) => { let best = -1; for (let q = 0; q < HP.count; q++) { const z = HP.getZ(q); if (z > 0 && Math.abs(HP.getX(q) - x) < .03 && Math.abs(HP.getY(q) - y) < .03 && z > best) best = z; } return best; };
+      const eyes = []; [-1, 1].forEach((s) => { const ex = s * .2, ey = .035, eg = new THREE.Group(); eg.position.set(ex, ey, surfZ(ex, ey) - .022); eg.rotation.y = s * .32; headG.add(eg);
+        const wht = new THREE.Mesh(new THREE.SphereGeometry(.048, 24, 18), keep(new THREE.MeshPhysicalMaterial({ color: 0x14100e, roughness: .08, clearcoat: 1, clearcoatRoughness: .03 }))); wht.scale.set(1, 1, .7); eg.add(wht);
+        const iris = new THREE.Mesh(new THREE.TorusGeometry(.025, .0042, 8, 32), keep(new THREE.MeshStandardMaterial({ color: new THREE.Color(elemC).lerp(new THREE.Color(0xc9a24a), .5).multiplyScalar(.5), emissive: elemC, emissiveIntensity: .1, roughness: .3, metalness: .35 }))); iris.position.z = .031; eg.add(iris);   // anillo del iris, como los ajolotes de verdad
+        const pup = new THREE.Mesh(new THREE.SphereGeometry(.0075, 12, 8), keep(new THREE.MeshBasicMaterial({ color: 0xffffff }))); pup.position.set(-s * .006 + .007, .016, .03); eg.add(pup);   // brillo de la córnea
+        const gl = new THREE.Mesh(new THREE.SphereGeometry(.004, 8, 6), keep(new THREE.MeshBasicMaterial({ color: 0xffffff }))); gl.position.set(.012, -.012, .032); eg.add(gl);
+        const lidM = keep(new THREE.MeshPhysicalMaterial({ color: 0xe6d0ce, roughness: .5, sheen: .5, sheenColor: new THREE.Color(0xffc8cf) })); lidM.userData.noDet = true;
+        const lid = new THREE.Mesh(new THREE.SphereGeometry(.052, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), lidM); lid.scale.set(1.04, 1, .76); lid.rotation.x = -.8; eg.add(lid);   // párpado (sabios: medio caído)
+        const low = new THREE.Mesh(new THREE.SphereGeometry(.051, 20, 8, 0, Math.PI * 2, Math.PI * .72, Math.PI * .28), lidM); low.scale.set(1.02, 1, .74); eg.add(low);   // párpado inferior
+        const by = ey + .072, brow = new THREE.Mesh(new THREE.CapsuleGeometry(.0085, .07, 4, 8), keep(new THREE.MeshStandardMaterial({ color: 0xf4efe9, roughness: .95 }))); brow.scale.set(1, 1, .45); brow.rotation.z = Math.PI / 2 - s * .2; brow.rotation.y = s * .3; brow.position.set(ex - s * .005, by, surfZ(ex, by) - .004); headG.add(brow);   // cejas canosas, pegadas a la frente
         eyes.push({ eg, lid, iris, pup });
         /* branquias plumosas */
         for (let k = 0; k < 3; k++) { const gb = new THREE.Group(); gb.position.set(s * (.36 + .04 * k), .07 + .07 * (1 - k), -.06); gb.rotation.z = s * (-.9 + k * .45); headG.add(gb); const st = new THREE.Mesh(new THREE.CapsuleGeometry(.026, .24, 4, 8), gillM); st.position.y = .15; gb.add(st);
           for (let f = 0; f < 7; f++) { const fl = new THREE.Mesh(new THREE.ConeGeometry(.012, .09, 4), gillM); fl.position.set(0, .05 + f * .035, .022); fl.rotation.x = .9; gb.add(fl); const fl2 = fl.clone(); fl2.position.z = -.022; fl2.rotation.x = -.9; gb.add(fl2); } } });
       /* maestros: barba de filamentos; maestras: diadema y aretes de luz */
-      if (staff) for (let k = 0; k < 9; k++) { const u = k / 8 - .5, bs = new THREE.Mesh(new THREE.ConeGeometry(.018, .18 + Math.random() * .1, 5), gillM); bs.position.set(u * .2, -.2, .23 - Math.abs(u) * .06); bs.rotation.x = Math.PI - .25; headG.add(bs); }
+      if (staff) { const bM = keep(new THREE.MeshStandardMaterial({ color: 0xeee8e2, roughness: .85 })); bM.userData.noDet = true; for (let k = 0; k < 15; k++) { const u = k / 14 - .5, x = u * .24, y = -.15 - Math.abs(u) * .02, L = .2 + Math.random() * .12 - Math.abs(u) * .1, bs = new THREE.Mesh(new THREE.ConeGeometry(.016, L, 6), bM); bs.geometry.rotateX(Math.PI); bs.geometry.translate(0, -L / 2, 0); bs.position.set(x, y, surfZ(x, y) - .012); bs.rotation.set(-.3 - Math.random() * .1, 0, -u * .5); headG.add(bs); } }   // barba de filamentos, nacida de la barbilla
       if (crown) { const c = new THREE.Mesh(new THREE.TorusGeometry(.3, .016, 6, 40), trimM); c.rotation.x = Math.PI / 2 - .25; c.position.set(0, .2, -.04); headG.add(c); const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.035, 0), keep(new THREE.MeshBasicMaterial({ color: elemC, toneMapped: false }))); gem.position.set(0, .2, .27); headG.add(gem);
         [-1, 1].forEach((s) => { const er = new THREE.Mesh(new THREE.SphereGeometry(.018, 10, 8), keep(new THREE.MeshBasicMaterial({ color: elemC, toneMapped: false }))); er.position.set(s * .37, -.08, .05); headG.add(er); }); }
       /* el orbe en la mano derecha; báculo o espada en la izquierda */
@@ -9911,7 +9949,7 @@ renderLyrics();
        El guardián Chikawilistli le enseña a llevar la energía del pecho a las manos golpeando bloques de cuarzo:
        primero se iluminan, luego estallan y al final nacen del suelo salino-arenoso. Con la rabia de no haber salvado
        a su hermano, golpea la arena con los dos puños y nace su primer búnker de cuarzos.
-       Se vive con los ojos de Xibalbá niño (también si juega Chippewa 'Ol). Controles: G (mantener = cargar, soltar = golpe) · Shift + G = golpe doble */
+       Se vive con los ojos de Xibalbá niño (también si juega Chipehua Óol). Controles: G (mantener = cargar, soltar = golpe) · Shift + G = golpe doble */
     const PLV = new THREE.Vector3(-1600, 0, -2000), PSEA = PLV.z + 26;
     const PL = { on: false, built: false, ph: '', ch: 0, hold: false, pT: 0, kind: 0, cnt: 0, blocks: [], frags: [], grow: [] };
     const qzM = () => keep(new THREE.MeshStandardMaterial({ color: 0xdff4ff, roughness: .12, metalness: .05, transparent: true, opacity: .86, emissive: 0x7fd8ff, emissiveIntensity: .08, flatShading: true }));
@@ -10225,7 +10263,7 @@ renderLyrics();
         if (was && k > .3) { SWD.fire = Math.min(1, k * 1.2); swStrike('ogi'); setTimeout(() => { SWD.fire = PTL.s && PTL.s.temple ? .35 : 0; }, 900); return; }
         if (!BT.on) { if (performance.now() < PTL.cool) return; if (AXV.his < .12) { showToast('Te falta aliento para la espada.', 1600); return; } AXV.his -= .12; PTL.cool = performance.now() + 330; }
         const now = performance.now(); if (now - SWC.last > 1100) SWC.i = 0; SWC.last = now; const nm = SWC.chain[SWC.i % SWC.chain.length]; SWC.i++; swStrike(nm); AV.powerFx = 1; return; }
-      /* Chippewa 'Ol */
+      /* Chipehua Óol */
       if (was && k > .3) { epCast(BT.on ? (FW.el >= 0 ? FW.el : (BT.kills >> 1) % 4) : FW.el, k); return; }
       if (BT.on) { btAttack(); return; } fwChipTap();
     }
@@ -10241,7 +10279,7 @@ renderLyrics();
       if (PTL.s.elem && FW.el >= 0) { fwWave(FW.el, 7); epCombo(FW.el); return; }
       PTL.bubble = 5; fwWave(-1, 3.2); epCombo(-1); const P = camera.position, f = PTL.fogs.find((f) => f.alive > .5 && Math.hypot(P.x - f.x, P.z - f.z) < f.r + 7);
       if (f) { f.alive = 0; PTL.s.fogGone = true; ptlSave(); ptlRefresh(); showToast('¡El agua y el aire de tu Escudo de los Elementos disipan la Niebla del Olvido!', 3400); if (gradePass) gradePass.uniforms.uFlash.value = .35; } }
-    /* ---------- v73 · LOS ELEMENTOS DE CHIPPEWA 'OL: poderes grandes (mantener F · L2) y combinaciones ----------
+    /* ---------- v73 · LOS ELEMENTOS DE CHIPEHUA ÓOL: poderes grandes (mantener F · L2) y combinaciones ----------
        Tierra: terremoto (picos de roca que brotan en onda) · Agua: maremoto (muro de agua que avanza) y, a toda carga, lluvia
        Viento: tornado que atrae y eleva · Fuego: bola de fuego que estalla
        Combinaciones: fuego sobre un tornado = TORNADO DE FUEGO · agua + viento = VENTISCA (congela pies y lagos; el fuego los derrite)
@@ -10313,10 +10351,10 @@ renderLyrics();
 
     /* ---------- v71 · EL MUNDO ABIERTO PARA LUCIR LOS PODERES ----------
        · El Claro de los Guardianes (junto al Ahuehuete): bloques de cuarzo que estallan con el puño de Xibalbá, un muñeco de paja para la espada,
-         rocas (Tierra), braseros (Fuego), linternas (Viento) y una fuente (Agua) para los elementos de Chippewa 'Ol. Todo vuelve a su sitio con el tiempo.
+         rocas (Tierra), braseros (Fuego), linternas (Viento) y una fuente (Agua) para los elementos de Chipehua Óol. Todo vuelve a su sitio con el tiempo.
        · Ecos de sombra: de noche, restos del éter negro rondan el bosque; al vencerlos se vuelven luciérnagas y devuelven aliento.
        Controles: F · L2 espada / onda · G (mantener) · L2 sostenido = puño cargado · Shift + G o TOUCHPAD = golpe doble (búnker)
-                  Q · L3 = cambiar de elemento (Chippewa 'Ol, tras el Acto V) · TOUCHPAD = onda de los cuatro elementos */
+                  Q · L3 = cambiar de elemento (Chipehua Óol, tras el Acto V) · TOUCHPAD = onda de los cuatro elementos */
     const FW = { g: null, built: false, c: null, ob: [], sh: [], fl: [], spikes: [], el: -1, gch: 0, gHold: false, cool: 0, spawnT: 0, hurtT: 0, told: false };
     const FWE = [{ k: 'tierra', n: 'Tierra', c: 0x9fd36a }, { k: 'agua', n: 'Agua', c: 0x5ab8ff }, { k: 'viento', n: 'Viento', c: 0xf0f8ff }, { k: 'fuego', n: 'Fuego', c: 0xff7a2a }];
     function fwActive() { return currentZone === 'sotano' && !!PTL.s && PTL.s.met && !(DR.on || WD.on || PL.on || SK.on || SV.on || BT.on || AC.on || AH.on || TPL.on) && !TT.on; }
@@ -10480,7 +10518,7 @@ renderLyrics();
       if (!AH.girl) { const G = makeGizmogwai(THREE, { ...AV_PROFILES.chip.opt }); G.group.scale.setScalar(avScale('chip') * .7); const r = new THREE.Group(); r.add(G.group); r.traverse((o) => { o.frustumCulled = false; }); AH.girl = { A: G, r }; AH.gl = makeGlowSprite(0xffc0e8, 2.4, .6); r.add(AH.gl); }
       dreamFade(() => {
         SV.g.add(AH.girl.r); SV.g.visible = true; SV.xib.r.visible = false; SV.ck.visible = true; SV.tg.forEach((t) => { t.o.visible = false; });
-        const start = H.clone().addScaledVector(dir, 26); SV.ck.position.copy(H.clone().addScaledVector(dir, 3)); SV.ck.rotation.y = Math.atan2(SVV.x - H.x, SVV.z - H.z);
+        const start = H.clone().addScaledVector(dir, 26); SV.ck.position.copy(H.clone().addScaledVector(dir, 3)); SV.ck.position.y = 2.6 * (1 + Math.cos(Math.PI * 3 / 8.5)) / 2 - .06;   /* v78: de pie SOBRE la loma */ SV.ck.rotation.y = Math.atan2(SVV.x - H.x, SVV.z - H.z);
         (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 18.0; DAY.last = -1e9; WX.hold = true; THEME.mute = false; AV.noLamp = true; AV.forceKey = 'xib'; AV.child = true;
         zoneBounds = { minX: Math.min(start.x, H.x) - 14, maxX: Math.max(start.x, H.x) + 14, minZ: Math.min(start.z, H.z) - 14, maxZ: Math.max(start.z, H.z) + 14 };
         zoneTitle.textContent = 'Recuerdo de Xibalbá · La colina'; S.outTitle = 9; setCamera(start.x, BASE_EYE, start.z, Math.atan2(dir.x, dir.z), 0);
@@ -10592,11 +10630,11 @@ renderLyrics();
       btRing(BT.ring2, C, 0x9fe8ff, 14); for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, r = 2.8 + (i % 2) * .5, h = 2.2 + (i % 3) * .8, o = quartzSpike(h, h * .17, qzM()); o.position.set(C.x + Math.cos(a) * r, 0, C.z + Math.sin(a) * r); o.rotation.order = 'YXZ'; o.rotation.y = Math.atan2(Math.cos(a), Math.sin(a)); o.rotation.x = .42; o.scale.setScalar(.01); BT.g.add(o); BT.spikes.push(o); }
       BT.sh.forEach((s) => { if (!s.alive) return; const d = s.g.position.clone().sub(C).setY(0); if (d.length() < 5.5) s.kb.copy(d.normalize()).multiplyScalar(s.kind === 'coloso' ? 3 : 9); });
       btSay('', '', 'Xibalbá golpea el suelo con los <b>dos puños</b>: todo se ilumina, las sombras salen volando y nace el <b>gran búnker de cuarzos</b>, con las puntas hacia afuera.');
-      setTimeout(() => { if (BT.on && BT.ph === 'bunker') { BT.ph = 'loto'; BT.t2 = 0; if (btMe() === 'chip') btSay("Chippewa 'Ol", '#ffc0e8', 'El búnker no aguantará para siempre… Es el momento: <b>T · touchpad</b> (o mantén <b>F · L2</b>) para invocar la <b>Flor de Loto suprema</b>.'); else setTimeout(btLotusBegin, 1800); } }, 5200);
+      setTimeout(() => { if (BT.on && BT.ph === 'bunker') { BT.ph = 'loto'; BT.t2 = 0; if (btMe() === 'chip') btSay("Chipehua Óol", '#ffc0e8', 'El búnker no aguantará para siempre… Es el momento: <b>T · touchpad</b> (o mantén <b>F · L2</b>) para invocar la <b>Flor de Loto suprema</b>.'); else setTimeout(btLotusBegin, 1800); } }, 5200);
     }
     function btLotusBegin() {
       if (BT.ph !== 'loto' || BT.lotK) return; BT.lotK = .01; const C = btChip(); BT.lotus.visible = true; BT.lotus.position.set(C.x, 2.6, C.z); BT.lotus.scale.setScalar(.01); try { labWing.tone([392, 523, 659, 784, 1047], 'sine', .8, .05); } catch (e) {}
-      btSay('', '', "Chippewa 'Ol eleva los brazos. Sobre ella crece la <b>Flor de Loto suprema</b>… y sus corazones se apagan uno a uno, más rápido cuanto más grande es la flor." + (btMe() === 'xib' ? ' <b>¡Abrázala! E · □ · touchpad</b>' : ''));
+      btSay('', '', "Chipehua Óol eleva los brazos. Sobre ella crece la <b>Flor de Loto suprema</b>… y sus corazones se apagan uno a uno, más rápido cuanto más grande es la flor." + (btMe() === 'xib' ? ' <b>¡Abrázala! E · □ · touchpad</b>' : ''));
     }
     function btHug() {
       if (!BT.on || BT.ph !== 'loto' || BT.hugged || !BT.lotK) return false; if (btMe() === 'xib' && camera.position.distanceTo(BT.mate.r.position.clone().setY(camera.position.y)) > 4.5) { showToast('Acércate a ella para abrazarla.', 2000); return true; }
@@ -10648,7 +10686,7 @@ renderLyrics();
       if (BT.ph === 'loto') { BT.t2 += dt; if (btMe() === 'chip' && !BT.lotK && (keys.has('f') || GP.l2) && BT.t2 > .6) btLotusBegin(); if (btMe() === 'chip' && !BT.lotK && BT.t2 > 18) btLotusBegin();
         if (BT.lotK) { BT.lotK = Math.min(1, BT.lotK + dt * (BT.hugged ? .25 : .07)); BT.lotus.scale.setScalar(.01 + 2.6 * BT.lotK); BT.lotus.rotation.y += dt * .4; BT.lotusGlow.material.opacity = .4 + .5 * BT.lotK;
           if (!BT.hugged) { BT.drainT = (BT.drainT || 0) + dt * (1 + BT.lotK * 2); if (BT.drainT > .9) { BT.drainT = 0; if (btMe() === 'chip') { AXV.hearts = Math.max(1, AXV.hearts - 1); } else BT.oh = Math.max(1, BT.oh - 1); }
-            const h = btMe() === 'chip' ? AXV.hearts : BT.oh; if (btMe() === 'xib') setCaption(`<b style="color:#ffc0e8">Corazones de Chippewa 'Ol:</b> ${'♥'.repeat(Math.max(0, Math.floor(h)))} · <b>¡Abrázala! E · □ · touchpad</b>`); if (h <= 2 && !BT.hugged) { if (btMe() === 'xib') showToast('Xibalbá no lo piensa: la abraza.', 2400); btHug(); } }
+            const h = btMe() === 'chip' ? AXV.hearts : BT.oh; if (btMe() === 'xib') setCaption(`<b style="color:#ffc0e8">Corazones de Chipehua Óol:</b> ${'♥'.repeat(Math.max(0, Math.floor(h)))} · <b>¡Abrázala! E · □ · touchpad</b>`); if (h <= 2 && !BT.hugged) { if (btMe() === 'xib') showToast('Xibalbá no lo piensa: la abraza.', 2400); btHug(); } }
           else { BT.hugT += dt; BT.sphere.material.opacity = Math.min(.45, BT.hugT * .3) * (.85 + .15 * Math.sin(t * 6)); const v = BT.sphere.scale.x; BT.sphere.scale.setScalar(1 + .05 * Math.sin(t * 3)); if (btMe() === 'chip') AXV.hearts = Math.min(5, AXV.hearts + dt * 2); else BT.oh = Math.min(5, BT.oh + dt * 2); if (BT.hugT > 4 && BT.lotK >= 1) btBurst(); } } }
       if (BT.ph === 'estallido') { BT.t2 += dt; BT.sphere.material.opacity = Math.max(0, BT.sphere.material.opacity - dt * .1); BT.lotus.scale.setScalar(2.6 + BT.t2 * 1.4); BT.lotus.position.y = 2.6 + BT.t2 * 1.5; BT.lotusGlow.material.opacity = Math.max(0, .9 - BT.t2 * .45); BT.lotus.children.forEach((c) => { if (c.children[0] && c.children[0].material) c.children[0].material.opacity = Math.max(0, .8 - BT.t2 * .3); }); }
       /* las sombras */
@@ -10668,7 +10706,7 @@ renderLyrics();
     }
     function btPose() { if (!BT.on || btMe() !== 'xib' || !BT.gHold) return null; const P = AV.root.position, f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), l = new THREE.Vector3(-f.z, 0, f.x), S = avScale('xib'); return { ik: { R: P.clone().addScaledVector(f, .1 * S).addScaledVector(l, -.32 * S).setY(P.y + .62 * S) }, glow: .3 + 1.3 * (BT.gch || 0) }; }
 
-    /* ---------- v66 · ACTO V · LOS SANTUARIOS DE LOS ELEMENTOS (infancia de Chippewa 'Ol) ----------
+    /* ---------- v66 · ACTO V · LOS SANTUARIOS DE LOS ELEMENTOS (infancia de Chipehua Óol) ----------
        Un valle de montaña con un lago y cuatro santuarios: Tlalli (Tierra, Norte), Atl (Agua, Este), Ehēcatl (Viento, Sur) y Tletl (Fuego, Oeste).
        Cada maestro le enseña su elemento con una prueba (F · L2 lanza la onda; Q · R1 cambia de elemento). Después Chikawilistli intenta
        enseñarle la energía, con poca paciencia y una alumna distraída. Xibalbá, muchacho, la mira siempre desde lejos. */
@@ -10683,10 +10721,11 @@ renderLyrics();
       { k: 'fuego', name: 'Fuego', who: 'la maestra Tletl', c: 0xff7a2a, robe: 0x6a2418, a: -Math.PI / 2, crown: 1, staff: 0, task: 'enciende los tres braseros', verb: 'enciende',
         hi: 'Soy Tletl. El fuego es el más honesto de los elementos: quema lo que está oscuro y calienta lo que está vivo. <b>Enciende los tres braseros</b> (F · L2).', done: 'Arde limpio, como tu corazón. Con este fuego, ninguna sombra te va a tocar.' }
     ];
+    if (DEBUG) window.__SVB = () => { elemBuild(); SV.g.visible = true; return { hills: SV.hills.map((h) => [h.x, h.z]), sh: SV.sh.map((q) => [q.p.x, q.p.z]) }; };
     const SV = { on: false, built: false, ph: '', cur: -1, learned: [], done: [], tg: [], waves: [], cool: 0, ch: 0, distr: 0 };
     const svPos = (a, r) => new THREE.Vector3(SVV.x + Math.sin(a) * r, 0, SVV.z + Math.cos(a) * r);
     function elemBuild() {
-      if (SV.built && SV.world === world) return; SV.built = true; SV.world = world; const g = new THREE.Group(); world.add(g); SV.g = g;
+      if (SV.built && SV.world === world) return; SV.built = true; SV.world = world; for (let q = SUPPORTS.length - 1; q >= 0; q--) { let o = SUPPORTS[q].mesh; while (o && o !== scene) o = o.parent; if (!o) SUPPORTS.splice(q, 1); } const g = new THREE.Group(); world.add(g); SV.g = g;
       const M = (c, o = {}) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true, ...o }));
       const grass = M(0x4f7a3c, { flatShading: false }), rock = M(0x6a6a72), stone = M(0xb0a890), snow = M(0xf2f6ff, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), wood = M(0x6a4a2c), paper = M(0xfff0d0, { emissive: 0x332010 });
       const gr = new THREE.Mesh(new THREE.CircleGeometry(160, 48), grass); gr.rotation.x = -Math.PI / 2; gr.position.set(SVV.x, 0, SVV.z); g.add(gr);
@@ -10700,6 +10739,8 @@ renderLyrics();
       /* los cuatro santuarios */
       SV.sh = ELEM.map((E, i) => { const p = svPos(E.a, SVR), sg = new THREE.Group(); sg.position.copy(p); sg.rotation.y = E.a + Math.PI; g.add(sg); const em = M(E.c, { emissive: E.c, emissiveIntensity: .35 });
         const base = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.6, .6, 8), stone); base.position.y = .3; sg.add(base);
+        SUPPORTS.push({ x: p.x, z: p.z, r: 5.05, h: (dd) => dd < 4.5 ? .6 : .3, mesh: base });   /* v78: el piso del santuario se sube */
+        { const stp = new THREE.Mesh(new THREE.CylinderGeometry(4.9, 5.1, .3, 8), stone); stp.position.y = .15; sg.add(stp); }   // escalón alrededor
         for (let q = 0; q < 6; q++) { const aa = q / 6 * Math.PI * 2, col = new THREE.Mesh(new THREE.CylinderGeometry(.25, .3, 3.6, 8), stone); col.position.set(Math.cos(aa) * 3.4, 2.4, Math.sin(aa) * 3.4); sg.add(col); }
         const roof = new THREE.Mesh(new THREE.ConeGeometry(4.6, 2.4, 6), M(E.robe)); roof.position.y = 5.4; sg.add(roof); const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.6, 0), em); gem.position.y = 7.3; sg.add(gem);
         const glow = makeGlowSprite(E.c, 5, .55); glow.position.y = 7.3; sg.add(glow);
@@ -10718,7 +10759,9 @@ renderLyrics();
       /* Chikawilistli, junto a la orilla, y Xibalbá muchacho, lejos, en una colina */
       const ck = makeSage(0x23264a, 0x7fd8ff, 0, 0, 1), cp = svPos(Math.PI * .25, SVL + 4); ck.position.copy(cp); ck.rotation.y = Math.atan2(SVV.x - cp.x, SVV.z - cp.z) + Math.PI; g.add(ck); SV.ck = ck; ck.visible = false;
       SV.spots = [[Math.PI * .75, 66], [-Math.PI * .7, 70], [Math.PI * .1, 72], [-Math.PI * .25, 64]];
-      SV.hills = SV.spots.map(([a, d]) => { const p = svPos(a, d), h = new THREE.Mesh(new THREE.SphereGeometry(7, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), grass); h.scale.y = .35; h.position.copy(p); g.add(h); return p; });
+      SV.hills = SV.spots.map(([a, d]) => { const p = svPos(a, d), HH = 2.6, RR = 8.5, prof = (dd) => HH * (1 + Math.cos(Math.PI * Math.min(1, dd / RR))) / 2,
+          h = new THREE.Mesh(new THREE.LatheGeometry(Array.from({ length: 25 }, (_, q) => new THREE.Vector2(RR * (24 - q) / 24, prof(RR * (24 - q) / 24))), 48), grass); h.position.copy(p); h.position.y = -.03; g.add(h);
+        SUPPORTS.push({ x: p.x, z: p.z, r: RR, h: (dd) => prof(dd) - .05, mesh: h }); return p; });   // v78: loma suave que se sube caminando   // v78: la loma se sube caminando
       const X = makeGizmogwai(THREE, { ...AV_PROFILES.xib.opt, outfit: 'black' }); X.group.scale.setScalar(avScale('xib') * .86); const xr = new THREE.Group(); xr.add(X.group); g.add(xr); SV.xib = { A: X, r: xr, spot: 0, fade: 1, away: 0 };
       SV.ring = new THREE.Mesh(new THREE.TorusGeometry(1, .09, 8, 48), keep(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }))); SV.ring.rotation.x = Math.PI / 2; g.add(SV.ring);
       g.visible = false;
@@ -10730,7 +10773,7 @@ renderLyrics();
       dreamFade(() => {
         SV.g.visible = true; SV.ck.visible = false; (S.moonRefl || []).forEach((g) => { g.visible = false; }); DAY.night = false; DAY.hourOv = 17.1; DAY.last = -1e9; WX.hold = true; THEME.mute = false; AV.noLamp = true;
         AV.forceKey = 'chip'; AV.child = true; zoneBounds = { minX: SVV.x - 78, maxX: SVV.x + 78, minZ: SVV.z - 78, maxZ: SVV.z + 78 };
-        zoneTitle.textContent = "Recuerdo de Chippewa 'Ol · Los santuarios de los elementos"; S.outTitle = 9; const p = svPos(Math.PI * .25, SVL + 9); setCamera(p.x, BASE_EYE, p.z, Math.atan2(p.x - SVV.x, p.z - SVV.z), -.02);
+        zoneTitle.textContent = "Recuerdo de Chipehua Óol · Los santuarios de los elementos"; S.outTitle = 9; const p = svPos(Math.PI * .25, SVL + 9); setCamera(p.x, BASE_EYE, p.z, Math.atan2(p.x - SVV.x, p.z - SVV.z), -.02);
         setCaption("<strong>Un valle entre montañas.</strong> Alrededor del lago brillan cuatro santuarios: el de la <b style='color:#9fd36a'>Tierra</b> al Norte, el del <b style='color:#5ab8ff'>Agua</b> al Este, el del <b style='color:#f0f8ff'>Viento</b> al Sur y el del <b style='color:#ff9a5a'>Fuego</b> al Oeste. Ve con cada maestro.");
       });
     }
@@ -10746,12 +10789,12 @@ renderLyrics();
     }
     function elemCycle() { if (!SV.on || !SV.learned.length) { if (SV.on) showToast('Aún no aprendes ningún elemento: visita un santuario.', 2400); return; } const i = SV.learned.indexOf(SV.cur); SV.cur = SV.learned[(i + 1) % SV.learned.length]; const E = ELEM[SV.cur]; showToast(`Elemento: <b style="color:#${new THREE.Color(E.c).getHexString()}">${E.name}</b> (${E.verb})`, 1800); try { labWing.tone([523 + SV.cur * 110], 'sine', .1, .04); } catch (e) {} }
     function elemWave() {
-      if (!SV.on) return; if (SV.ph === 'energia') return; if (SV.cur < 0) { svSay("Chippewa 'Ol", 0xffc0e8, 'Todavía no sé llamar a ningún elemento… debo visitar un santuario.'); return; }
+      if (!SV.on) return; if (SV.ph === 'energia') return; if (SV.cur < 0) { svSay("Chipehua Óol", 0xffc0e8, 'Todavía no sé llamar a ningún elemento… debo visitar un santuario.'); return; }
       const now = performance.now(); if (now < SV.cool) return; SV.cool = now + 700; const E = ELEM[SV.cur], P = camera.position; AV.powerFx = 1;
       SV.ring.material.color.set(E.c); SV.ring.position.set(P.x, .3, P.z); SV.ringT = 0; try { initSFX(); labWing.tone({ tierra: [131, 196], agua: [392, 523, 659], viento: [784, 988, 1175], fuego: [262, 330, 392] }[E.k], E.k === 'tierra' ? 'sawtooth' : 'sine', .14, .05); } catch (e) {}
       let hit = 0, wrong = 0; SV.tg.forEach((t) => { if (t.done) return; const d = Math.hypot(t.o.position.x - P.x, t.o.position.z - P.z); if (d > 7.5) return; if (t.e !== E.k) { wrong++; return; } t.done = true; t.t = 0; hit++;
         if (t.e === 'tierra') t.v.set(t.o.position.x - P.x, 0, t.o.position.z - P.z).normalize().multiplyScalar(7); });
-      if (wrong && !hit) { const W = ELEM.find((x) => x.k === SV.tg.find((t) => !t.done && Math.hypot(t.o.position.x - P.x, t.o.position.z - P.z) < 7.5).e); svSay("Chippewa 'Ol", 0xffc0e8, `Esto no responde al ${E.name.toLowerCase()}… necesito ${W.name === 'Agua' || W.name === 'Tierra' ? 'la' : 'el'} <b>${W.name}</b>. (<b>Q · R1</b> cambia de elemento)`); return; }
+      if (wrong && !hit) { const W = ELEM.find((x) => x.k === SV.tg.find((t) => !t.done && Math.hypot(t.o.position.x - P.x, t.o.position.z - P.z) < 7.5).e); svSay("Chipehua Óol", 0xffc0e8, `Esto no responde al ${E.name.toLowerCase()}… necesito ${W.name === 'Agua' || W.name === 'Tierra' ? 'la' : 'el'} <b>${W.name}</b>. (<b>Q · R1</b> cambia de elemento)`); return; }
       if (!hit) return; const sh = SV.sh[SV.cur], left = SV.tg.filter((t) => t.ei === SV.cur && !t.done).length;
       if (left === 0 && !SV.done[SV.cur]) { SV.done[SV.cur] = true; svSay(E.who.replace(/^la |^el /, (m) => m.toUpperCase().charAt(0) + m.slice(1)), E.c, E.done); if (gradePass) gradePass.uniforms.uFlash.value = .3;
         if (SV.done.every(Boolean)) setTimeout(() => elemEnergy(), 4200); else setTimeout(() => { if (SV.on && SV.ph === 'explora') setCaption(`Te faltan ${SV.done.filter((x) => !x).length} santuarios. ${ELEM.filter((x, i) => !SV.done[i]).map((x) => `<b style="color:#${new THREE.Color(x.c).getHexString()}">${x.name}</b>`).join(' · ')}`); }, 4200); }
@@ -10777,7 +10820,7 @@ renderLyrics();
       /* Xibalbá muchacho la observa desde lejos; si ella se acerca, desaparece entre los árboles y aparece en otra colina */
       const X = SV.xib; if (X) { const hp = SV.hills[X.spot], dx = P.x - hp.x, dz = P.z - hp.z, near = Math.hypot(dx, dz) < 24;
         if (near && !X.away) { X.away = 1; } if (X.away) { X.fade = Math.max(0, X.fade - dt * 1.6); if (X.fade <= 0) { X.spot = (X.spot + 1 + Math.floor(Math.random() * 2)) % SV.hills.length; X.away = 0; } } else X.fade = Math.min(1, X.fade + dt * .8);
-        const h = SV.hills[X.spot]; X.r.position.set(h.x, 2.3, h.z); X.r.rotation.y = Math.atan2(P.x - h.x, P.z - h.z); X.r.scale.setScalar(Math.max(.001, X.fade)); X.r.visible = X.fade > .02;
+        const h = SV.hills[X.spot]; X.r.position.set(h.x, 2.52, h.z); X.r.rotation.y = Math.atan2(P.x - h.x, P.z - h.z); X.r.scale.setScalar(Math.max(.001, X.fade)); X.r.visible = X.fade > .02;
         X.A.update(simT, dt, null, { avatar: true, speed: 0, swim: 0, sit: 0, watch: 0, pitch: -.1, turn: 0 }); }
       /* la lección de energía de Chikawilistli: la alumna se distrae */
       if (SV.ph === 'energia') { const held = keys.has('f') || GP.l2; if (SV.ck) { SV.ck.userData.og.material.opacity = .55 + .2 * Math.sin(t * 2.3); }
@@ -14418,7 +14461,7 @@ float dNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
 
 <div id="ptl-credits" hidden><div class="cr-roll"><h1>Patlānāxōlōmeh</h1><p class="cr-sub">Ajolotes en Vuelo</p><p class="cr-sub" data-pp="creditoSub">Un juego del Instituto Quimera</p>
 <h2>Los sueños y la historia</h2><p>Dr. C. César Cerezo Camacho</p><p data-pp="creditoSueños">TRS</p>
-<h2>Reparto</h2><p>Xibalbá, el guardián</p><p>Chippewa 'Ol, la Maestra de los Elementos</p><p>El Viejo Ahuehuete</p><p>Tlalli, Atl, Ehēcatl y Tletl, los maestros de los elementos</p><p>Chikawilistli, el maestro de espada y de vuelo</p>
+<h2>Reparto</h2><p>Xibalbá, el guardián</p><p>Chipehua Óol, la Maestra de los Elementos</p><p>El Viejo Ahuehuete</p><p>Tlalli, Atl, Ehēcatl y Tletl, los maestros de los elementos</p><p>Chikawilistli, el maestro de espada y de vuelo</p>
 <h2>Música</h2><p>«Sosteniendo el viento»</p><p class="cr-sub">©2006 TRS</p><p class="cr-yt"><a href="https://youtu.be/11oMJ3nYpVA" target="_blank" rel="noopener">▶ Escúchala en YouTube</a></p><p>«Tango Crepuscular»</p><p>«Vals del Bosque»</p><p>«Patlānāxōlōmeh - Ajolotes En Vuelo»</p><p class="cr-sub">Dr. C. César Cerezo Camacho</p>
 <h2>Mundo, programación y arte</h2><p>Instituto Quimera</p><p class="cr-sub">con la ayuda de Claude</p>
 <h2>Dedicatoria</h2><p class="cr-sub">A la memoria de mi padre: un hombre complejo, un gran amigo.<br>Entre tus luces y sombras encontré una gran lección de vida.</p><p class="cr-sub">Un homenaje para <span data-pp="homenaje">mi esposa</span> y para mi suegro.</p>
